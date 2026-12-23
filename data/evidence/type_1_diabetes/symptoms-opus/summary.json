@@ -40,13 +40,32 @@
    "seed_papers_read": 10,
    "seed_papers_with_sound_support": 5,
    "settled_by_seeds": true
+  },
+  {
+   "link": "hyperglycemia__decreasedCirculating15AnhydroglucitolConcentration",
+   "statement": "Hyperglycemia raises Decreased circulating 1,5 anhydroglucitol concentration",
+   "papers_read": 15,
+   "quotes_proposed": 18,
+   "quotes_found_in_paper": 18,
+   "sound_supports": 16,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 13,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.383656,
+   "cost_checker_usd": 0.586938,
+   "cost_per_sound_quote_usd": 0.060662,
+   "seed_pmids": 15,
+   "seed_papers_read": 15,
+   "seed_papers_with_sound_support": 13,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.666547,
- "cost_checker_usd": 0.609208,
+ "cost_searcher_usd": 0.383656,
+ "cost_checker_usd": 0.586938,
+ "links_not_run": 2,
  "links_waiting": 0,
- "sound_quotes": 11,
- "cost_total_usd": 1.275755,
- "cost_per_sound_quote_usd": 0.115978,
- "checker_cost_per_sound_quote_usd": 0.055383
+ "sound_quotes": 27,
+ "cost_total_usd": 0.970594,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

@@ -25807,3 +25807,70 @@ sentence searches are free.
     # add the 2 rows to rejected.tsv, run the same command again, then
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-b-b-b-a: type 1 diabetes, decreased 1,5-anhydroglucitol joined off hyperglycemia (symptoms 5 -> 6 of 8)
+
+**Type 1 diabetes symptoms 5 -> 6 of 8 (62.5 -> 75.0 percent). Genes (6 of 31, 19.4 percent) still set the floor, so
+the lowest share does not move.** Steps 5 of 13 and treatments 6 of 6 as before. Cost $1.56 (all-Opus seeds-only run:
+searcher $0.38, checker $0.59; Opus recheck after the meaning was reworded to name the HPO label, $0.59); the sentence
+search is free.
+
+**Placement.** No DisMech link names decreased circulating 1,5-anhydroglucitol (HP:0410050). `symptom_placement.HAND`
+places it off #8 hyperglycemia: glucose filtered above the renal threshold competes with 1,5-AG for tubular
+reabsorption, so 1,5-AG is lost in the urine and its blood level falls. The skeleton has no glucosuria step (glucosuria
+is a skeleton symptom), so the link starts at the step. "Hyperglycemia" is both a step and a skeleton symptom, so the
+type 1 diabetes entry in `HAND_STEP_AGENT` makes the step the agent (`s_hyperglycemia`, which the chains reach); without it
+the link would start at the HPO sign `p_hyperglycemia`, which nothing reaches. Symptoms only; no gene link.
+
+**Meaning (hand).** Hyperglycemia is named by hyperglycemia (including postprandial or hyperglycemic excursions), raised
+blood glucose, blood glucose above the renal threshold, or glucosuria from it; the sign by a fall or low level of 1,5-AG
+in serum, plasma or blood, not raised urinary 1,5-AG or lowered reabsorption alone. An inverse correlation with glucose,
+"a marker of hyperglycemia" alone, or a fall caused by an SGLT2 inhibitor or kidney disease is not the link.
+
+| search | hits read | sentences kept | seeds chosen |
+|---|---:|---:|---|
+| 1,5-AG + hyperglycemia or glucosuria + a causal or lowering word (open access) | 400 papers | 356 in 175 papers | 12, one sentence each, plus HPO's 3 cited papers |
+
+**13 sound papers** (Opus checked every quote, then checked them again after the meaning was reworded; the two
+passes agree on every row): 42158844, 41752836, 40697594, 40572656, 39544236, 40452684, 40732933,
+36900114, 39911238, 32280712, 35218183, 28588231 (the 12 seeds) and 9357814 (an HPO seed: "Reduction of plasma [AG] has
+been noted in diabetics and is due to accelerated excretion of AG during hyperglycemia"). Typical: "when glucose levels
+rise above the renal threshold for glycosuria (≥10 mmol/L), the elevated amounts of glucose block tubular reabsorption
+of 1,5-AG, causing a decline in serum levels of 1,5-AG" (40572656). HPO's 17659063 gave no quote. The checker turned
+down 9357814's second quote (it names whole-body AG, not plasma AG).
+
+- **Lead read (D5).** Every quote read. I turned down 16731998, an HPO seed: serum 1,5-AG "drops as serum glucose rises
+  above the renal threshold" and "has been proposed as a marker" states co-variation, not a cause
+  (`symptoms-rejected.tsv`). 13 papers remain.
+- **What joins it.** insulin deficiency -> hyperglycemia holds 3 sound papers, so the new link lies on sound chains from
+  autoimmune destruction of beta cells; T1D `Chains.lean` gains 16 derivations ending at the sign.
+- **Cautions.** No person has checked the marks. Every sound quote is a background or review sentence restating the
+  renal mechanism (most cite Yamanouchi's work); none measures 1,5-AG against glucose itself. Most say "blood glucose exceeds
+  the renal threshold", which the meaning takes to name hyperglycemia. One new chain reads wrong pharmacologically:
+  sotagliflozin (an SGLT1/2 inhibitor) lowers hyperglycemia, so the chain says it lowers the fall in 1,5-AG, but SGLT2
+  inhibitors themselves drop serum 1,5-AG through the glucosuria they cause. The chain composes two sound links and moves
+  no figure (treatments were 6 of 6 before), but it is not a prediction to trust.
+- **Not taken from the item.** Diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and step
+  #6; the choice is under Blocked on Dan.
+
+Rerun (cached; `S` holds the search TSV):
+
+    SS="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|secondary|because|consequen|attribut|driv|reduc|decreas|lower|fall|drop|declin|deplet|inhibit|compet|block|displac|prevent'
+    $SS search --n 400 --query '("1,5-anhydroglucitol" OR "1,5-AG" OR "anhydroglucitol") AND (hyperglycemia OR hyperglycaemia OR glucosuria OR glycosuria) AND OPEN_ACCESS:y' \
+        --term 'anhydroglucitol|1,5-AG\b|1,5AG' --term 'hyperglyc|glucosuri|glycosuri|urinary glucose|glucose (excretion|level|concentration)|blood glucose|plasma glucose|serum glucose|renal threshold' \
+        --term "$C" --out $S/ag1.tsv
+    # cut by hand to the chosen sentences (ag_cut.tsv)
+    L=data/evidence/type_1_diabetes_symptom_links.json; D=data/evidence/type_1_diabetes; R=BioLean/Lib/Diseases/Type1Diabetes
+    ID=hyperglycemia__decreasedCirculating15AnhydroglucitolConcentration
+    uv run python scripts/diseases/symptom_placement.py links type_1_diabetes --ids $ID
+    $SS seed --links $L --id $ID --from $S/ag_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/symptoms-opus --full-text pmc --max-papers 0 --keep-earlier \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv --workers 4 --lean $R/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/symptoms-opus/marks.tsv --out $S/ag-recheck \
+        --checker-model opus --workers 6 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms-opus --recheck $S/ag-recheck --rejected $D/symptoms-rejected.tsv --lean $R/SymptomStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps data/evidence/type_1_diabetes_links.json $R/StepStatements.lean \
+        --symptoms $L $R/SymptomStatements.lean --joins data/evidence/type_1_diabetes_join_links.json $R/JoinStatements.lean --treatments \
+        --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    uv run python scripts/coverage/g3.py --write-figures

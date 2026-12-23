@@ -1,5 +1,5 @@
 {
- "_about": "2 links from a step of type 1 diabetes mellitus's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "3 links from a step of type 1 diabetes mellitus's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "type 1 diabetes mellitus",
  "lean": {
   "imports": [
@@ -118,6 +118,80 @@
     "name": "st_impairedGlucoseUtilization_polyphagia",
     "text": "impaired glucose utilization raises polyphagia",
     "claim": ".effect s_impairedGlucoseUtilization .pos (.phenotype p_polyphagia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hyperglycemia__decreasedCirculating15AnhydroglucitolConcentration",
+   "agent": "Hyperglycemia",
+   "effect": "raises",
+   "target": "Decreased circulating 1,5 anhydroglucitol concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0410050",
+   "placed_by": "hand (G3.12m): glucose filtered above the renal threshold blocks the tubular reabsorption of 1,5-anhydroglucitol, which is lost in the urine",
+   "meaning": "In type 1 diabetes mellitus, hyperglycemia leads to decreased circulating 1,5 anhydroglucitol concentration: glucose filtered above the renal threshold competes with 1,5-anhydroglucitol (1,5-AG) for reabsorption in the renal tubule, so 1,5-AG is lost in the urine and its level in the blood falls. Hyperglycemia is named by hyperglycemia or hyperglycaemia (including hyperglycemic or postprandial excursions), raised or high blood, plasma or serum glucose, blood glucose exceeding the renal threshold, or glucosuria arising from such glucose. Decreased circulating 1,5-AG is named by a decrease, decline, fall, reduction or low level of 1,5-AG (or 1,5-anhydro-D-glucitol) in serum, plasma, blood or the circulation; increased urinary 1,5-AG excretion alone, or reduced reabsorption alone, is not the sign. The quote must name both ends and say that the first causes, leads to or results in the second (in this disease, in diabetes generally, or in general). An inverse correlation of 1,5-AG with glucose with no cause given is not the link, nor is a statement that 1,5-AG is a marker of hyperglycemia alone, nor a fall caused by an SGLT2 inhibitor's glucosuria or by kidney disease.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "9357814",
+    "17659063",
+    "16731998",
+    "42158844",
+    "41752836",
+    "40697594",
+    "40572656",
+    "39544236",
+    "40452684",
+    "40732933",
+    "36900114",
+    "39911238",
+    "32280712",
+    "35218183",
+    "28588231"
+   ],
+   "seed_sentences": {
+    "42158844": [
+     "When patients’ blood glucose levels exceed the renal glucose threshold (8.9–10.0 mmol/L), reabsorption of 1,5-AG by the renal tubules decreases, resulting in a large amount of 1,5-AG being excreted out of the body with the urine, which ultimately causes a significant decrease in serum 1,5-AG concentrations.24 Changes in 1,5-AG levels mainly reflect hyperglycemic fluctuations when blood glucose exceeds the renal glucose threshold, rather than overall blood glucose variability."
+    ],
+    "41752836": [
+     "However, when blood glucose exceeds the renal glucose threshold, 1,5-AG reabsorption in the kidneys is competitively inhibited by glucose, leading to a decline in serum levels [31]."
+    ],
+    "40697594": [
+     "However, when blood glucose levels exceed the renal threshold of approximately 180 mg/dL, glucose competitively inhibits the renal reabsorption of 1,5-AG, leading to a decrease in its circulating concentration."
+    ],
+    "40572656": [
+     "However, in the context of poor diabetes control and, in turn, hyperglycemia, when glucose levels rise above the renal threshold for glycosuria (≥10 mmol/L), the elevated amounts of glucose block tubular reabsorption of 1,5-AG, causing a decline in serum levels of 1,5-AG [43]."
+    ],
+    "39544236": [
+     "When blood glucose exceeds the renal threshold, glucose hinders the reabsorption of 1,5-AG, leading to increased excretion in urine and decreased serum levels (26)."
+    ],
+    "40452684": [
+     "When blood glucose levels exceed the renal threshold (>10 mmol/L), glucose competes with 1,5-AG for reabsorption, resulting in an increased urinary excretion of 1,5-AG and a decreased circulating concentration [15]."
+    ],
+    "40732933": [
+     "When postprandial hyperglycemia persists, glucose saturates renal tubular reabsorption, which, in turn, inhibits 1,5-AG reabsorption and reduces its blood concentration."
+    ],
+    "36900114": [
+     "1,5-AG is a biomarker for acute hyperglycemia; in acute hyperglycemia, renal reabsorption is inhibited by glucose and 1,5-AG is excreted in the urine, whereas its serum level decreases rapidly."
+    ],
+    "39911238": [
+     "Reabsorption is competitively inhibited by glucose therefore, in states of hyperglycaemia with glucosuria, 1,5-AG is rapidly excreted in the urine, resulting in a reduction of levels in the body (26)."
+    ],
+    "32280712": [
+     "The reabsorption process of 1,5-AG can be competitively inhibited by glucose, which leads to a decline in serum 1,5-AG level under conditions of hyperglycemia, making 1,5-AG a short-term (1–2 weeks) glucose monitoring indicator [17, 18]."
+    ],
+    "35218183": [
+     "In the setting of hyperglycemia, 1,5-AG cannot be reabsorbed by the renal tubules owing to glucose and is excreted in the urine, which results in lower circulating concentrations of 1,5-AG (63)."
+    ],
+    "28588231": [
+     "When blood glucose concentrations exceed the renal glucose threshold of approximately 180 mg/dL, glucose is excreted in the urine and inhibits tubular re-absorption of 1,5-AG, resulting in lower blood 1,5-AG concentrations2."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperglycemia_decreasedCirculating15AnhydroglucitolConcentration",
+    "text": "hyperglycemia raises decreased circulating 1,5 anhydroglucitol concentration",
+    "claim": ".effect s_hyperglycemia .pos (.phenotype p_decreasedCirculating15AnhydroglucitolConcentration)"
    },
    "need": 2
   }

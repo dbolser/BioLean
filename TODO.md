@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-b-b-b-a T1D: the 3 checklist symptoms left** (small; from G3.21a-d-i-t-d-b-b-b, PR 600). Opus 5.5, t3/t1d-anhydroglucitol-symptom, 2026-12-23: 1,5-anhydroglucitol only; the other two go to Blocked on Dan. Decreased
-  1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or glucosuria (glucose blocks its renal reabsorption):
-  a hand link and a sentence search; diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and
-  step #6, so decide whether a mapping row is honest there (ask Dan). Genes set the floor, so none moves it.
 ## Ready
 - **G3.43-d-a-a link_evidence: read a paper that has no abstract** (tiny, code; from G3.43-d-a). `EuropePMC.search`
   adds `HAS_ABSTRACT:Y`, so `paper()` finds no record for an abstract-less paper and its quotes are marked "paper not
@@ -91,7 +87,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
   start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
   drug starts. Check whether any figure rests on a drug branch alone, and whether that is intended (levodopa ->
-  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`.
+  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`. A drug chain can also read wrong: since G3.21a-d-i-t-d-b-b-b-a, T1D derives "sotagliflozin lowers
+  hyperglycemia, so lowers decreased 1,5-anhydroglucitol", but SGLT2 inhibitors lower 1,5-AG themselves (glucosuria).
 - **G3.21a-d-i-t-d-a-a-c-a-a-b Huntington's #6 and #7: links in from correlations with repeat length** (tiny,
   decision first; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). The juvenile imaging papers never say the expansion causes
   the brain change; they report it within patients ("CAG repeat length was predictive only of white matter volume and
@@ -1655,6 +1652,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.21a-d-i-t-d-b-b-b-a-a T1D: count diabetes mellitus and autoimmunity on the symptoms checklist?** (tiny, decision;
+  from G3.21a-d-i-t-d-b-b-b-a). HPO lists both for type 1 diabetes; each names the disease or a step, not a sign beside
+  it. (1) Autoimmunity (HP:0002960) is the parent of step #6, autoimmune destruction of beta cells. A mapping row, as
+  ketoacidosis -> DKA, would join it once a sound link reaches the step. Recommendation: yes, the step is an autoimmune
+  reaction, so the row is honest. (2) Diabetes mellitus (HP:0000819) is the disease itself; HPO defines it by
+  hyperglycemia, so a row to the hyperglycemia step would join it at once, but it counts hyperglycemia's evidence a
+  second time and says nothing new. Recommendation: no row; leave it unjoined (T1D symptoms then top out at 7 of 8).
+  Now 6 of 8; genes (19.4 percent) set the floor either way.
 - **G3.43-d-a-c Smith-Magenis: a light-input step between RAI1 loss and the melatonin rhythm?** (tiny, decision; from
   G3.43-d-a). Recommendation: no, not now. Four papers raise impaired light input (melanopsin ganglion cells) as the
   route, all hedged and all inferred from the melatonin rhythm itself (31330985 "could be partly involved", 28548639
