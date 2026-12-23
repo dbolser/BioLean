@@ -25371,6 +25371,45 @@ Rerun (`S` holds the search TSVs, `KO` as in G3.21a-d-i-t-e-b-a-a):
     uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-e-b-a-a-a-a: Alzheimer's CASS4 and TSPAN14, new papers searched again (no join; genes stay 35 of 51)
+
+**No join. Alzheimer's genes stay 35 of 51 (68.6 percent), still its lowest share.** No figure moves. Cost $0: Europe
+PMC and PubMed searches only, no model calls.
+
+**Method (no new code).** Reran both citing-paper searches, then searched every Europe PMC paper since June 2025 that
+names CASS4 or TSPAN14 beside Alzheimer's, amyloid, microglia, TREM2 or ADAM10 (CASS4: 64 hits, 53 with full text;
+TSPAN14: 61 hits, 50 with full text), and pulled each sentence naming the gene. A PubMed title-and-abstract search
+for either gene in 2026 found 12 papers; the 2 not already seen are the IL-34 preprint's journal version (`42396292`)
+and an unrelated metal-analysis paper.
+
+| gene | link | citers of the one primary | new papers naming it | perturbation result on the step | result |
+|---|---|---:|---:|---|---|
+| CASS4 | #1 Amyloid Plaque Formation, *lowers* | 0 (`42944718`) | 43 | none | still one paper short |
+| TSPAN14 | #5 Neuroinflammation, *raises* | 9 (`40715455`), none naming it | 45 | none beyond `42190655` (enhancer deletion lowers IL-6, IL-8) | still one paper short |
+
+- **CASS4.** Every other sentence is GWAS association, colocalisation or fine-mapping (`42227173`, `43045849`,
+  `42443949`), CASS4 as a microglia marker gene, or CASS4 expression changed by something else (organoid EVs,
+  `41408986`; PPARG knockdown, `42865737`). None changes CASS4 and measures amyloid-beta.
+- **TSPAN14, and the phagocytosis question.** `40715455` (the scPRS paper) itself reports that TSPAN14 siRNA in iPSC
+  microglia lowers uptake of pHrodo beads: "suppression impaired microglial phagocytosis". That does not open a
+  better link. The Alzheimer's model has no phagocytosis or amyloid-clearance step, and beads are not amyloid-beta,
+  so the quote cannot name step 1. It is also the same single lab line as `42190655`. The rest are QTL papers
+  (`41611629`), reviews restating that rs7922621 lowers ADAM10 and sTREM2 (`41690978`), or endothelial and platelet
+  Notch work (`42021732`, `42024179`) that the meaning rules out.
+- **Ceiling unchanged.** Mapped but not covered: CASS4, CTSH (waits on Dan, G3.21a-d-i-q-a), SHARPIN
+  (G3.21a-d-i-t-e-a), TSPAN14. Nothing here is worth another run before new papers appear.
+
+Rerun (`S` a scratch folder):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query 'CITES:42944718_MED' --n 50 --term 'CASS4|Cass4' --term '.' --out $S/cass4_cites.tsv
+    $SS --query 'CITES:40715455_MED' --n 50 --term 'TSPAN14|Tspan14' --term '.' --out $S/tspan14_cites.tsv
+    $SS --query '(CASS4 OR "Cas scaffolding protein family member 4") AND (Alzheimer* OR amyloid OR microglia*) AND FIRST_PDATE:[2025-06-01 TO 2026-12-31]' \
+        --n 100 --term '\bCASS4\b|\bCass4\b' --term '.' --out $S/cass4_new.tsv
+    $SS --query '(TSPAN14 OR Tspan14) AND (Alzheimer* OR amyloid OR microglia* OR TREM2 OR ADAM10) AND FIRST_PDATE:[2025-06-01 TO 2026-12-31]' \
+        --n 100 --term '\bTSPAN14\b|\bTspan14\b' --term '.' --out $S/tspan14_new.tsv
+    # PubMed: (CASS4[tiab] OR TSPAN14[tiab]) AND 2026[dp]
+
 ## G3.21a-d-i-t-d-a-a: coronary artery disease, the metabolic signs' onward links (9 gene joins now go through a step)
 
 **All 5 sign-to-step links reach the 2-paper bar, so the 9 genes G3.21a-d-i-t-d-a joined through a checklist sign
@@ -28697,4 +28736,107 @@ Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1
         --joins ${L}_join_links.json $M/JoinStatements.lean --treatments \
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
+    uv run python scripts/coverage/g3.py --write-figures
+
+## G3.41-a-b-a: Huntington disease, agitation off cortical neuron loss; delusion, libido and hallucinations stay unjoined (symptoms 34 -> 35 of 47)
+
+**Huntington disease symptoms 34 to 35 of 47 (72.3 to 74.5 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1 and steps 17 of 21 as before. Nine free Europe PMC sentence searches, one hand link, a seeds-only run.
+
+**Agitation joins** on a hand link (`"hand": true`) off the cortical neuron degeneration node (G3.41-a-a-b), so no new
+node. Its one sound paper is an Alzheimer disease review: "AD is also associated with degeneration in cholinergic
+neuron-rich regions, such as the nucleus basalis of Meynert, frontal cortex, and anterior and posterior cingulate
+cortex, which can lead to the symptoms of memory impairment and agitation" (37784171). Haiku turned it down as about
+Alzheimer disease; Opus passed it, since the meaning allows a general cause. The meaning asks for agitation itself
+(psychomotor agitation is a narrower HPO term and not this sign) and for loss of cortical neurons or of named cortical
+regions, not a focal lesion.
+
+- **The lead's D5 read** kept it, with cautions: one paper; hedged ("can lead to"); about another disease, so under
+  the strict G3.15s line (Blocked on Dan) agitation would drop again (35 to 34 of 47; `other_disease_reads.tsv` row
+  added, `other_disease_quotes.py` lists it as the one Huntington join lost); and the sentence frames the regions as
+  cholinergic, with the nucleus basalis (not cortex) listed first.
+
+**Left unjoined, with the reason:**
+
+| sign | what the searches found | why no join |
+|---|---|---|
+| hallucinations (HP:0000738) | Parkinson's dementia review 25888551 (loss of cholinergic input to cortex "could underlie" hallucinations; frontal breakdown "may play a contributory role"); 34099005 "Visual hallucinations are mainly caused by atrophy ... in the occipital lobe"; 26106326 DRD2 "dysfunction leads to hallucinations" (a postoperative delirium review) | cholinergic deafferentation is not cortical neuron loss, and every hedge is double; visual hallucinations is a narrower HPO term (D5); DRD2 "dysfunction" is unsigned, and dopamine blockers relieve hallucinations, so loss of D2 medium spiny neurons would not raise them |
+| delusion (HP:0000746) | 32532978: delusions from "hyperdopaminergic, over-driven striosomes", and somatic and misidentification delusions from right frontal lesions; 23805107 cingulate and parietal "dysfunctions ... may mediate" delusions of control; 29467603 schizophrenia efference copy | striosome over-activity is not a model step (HD loses striosomes); the frontal sentences name lesions and delusion subtypes (D5); the rest are about schizophrenia circuits, not neuron loss |
+| abnormal libido (HP:0031845) | HD papers say the cause is unknown (29883458, "the underlying mechanisms are not known"; 39117301 blames "behavioral symptoms" in general); general sentences name hypersexuality or sexual disinhibition from frontal lesions (29977520, 18030335, 26014671 in Alzheimer disease) or reduced libido from raised prolactin (29601486) | none names abnormal libido itself; hypersexuality, sexual disinhibition and reduced libido are narrower or other signs (D5); the frontal causes are lesions; the model has no prolactin step |
+| agitation, other routes | irritability: 30 sentences in 25 papers name both, but as a list or a definition (DSM-5: agitation "accompanied by increased tension and irritability", 34624057); HD agitation papers (13 sentences) give drug causes or none | no sentence says irritability leads to agitation; stays off irritability |
+
+**Cost $0.07:** Opus extraction on the seed $0.04, Haiku check $0.002, Opus check $0.03. The sentence searches are free.
+
+    S=<scratch>; D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/HuntingtonDisease
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc|give rise|account|trigger'
+    B='loss|degenerat|neurodegen|patholog|atroph|damage|dysfunction|lesion'
+    uv run python scripts/evidence/sentence_search.py search --query 'agitation AND (frontal OR cortical OR cortex) AND
+        (neurodegeneration OR atrophy OR "neuronal loss" OR lesion OR damage) AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' \
+        --term '\bagitat' --term 'cortic|cortex|frontal|temporal|neocort|orbitofrontal|cingulate' --term "$B" --term "$C" --out $S/agitG.tsv
+    # likewise (hallucinations OR delusions) with neurodegeneration and a cortical word (CITED desc, 500); hallucinations
+    # with cortical pathology; delusions with neurodegeneration; agitation AND irritability; libido, hypersexuality or
+    # sexual disinhibition with a frontal, cortical or striatal word; HD with agitation, sexual words, psychotic signs
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id corticalNeuronDegeneration__agitation --from $S/agit-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids corticalNeuronDegeneration__agitation \
+        --out $D/links --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier --rejected $D/rejected.tsv
+    # append the new row to $D/all-quotes.tsv, then Opus check, review, chains, other-disease sort, figures
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids corticalNeuronDegeneration__agitation \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+## G3.17h-steps-a: type 1 diabetes, step #5 (interferon-driven beta cell response) joins destruction (steps 7 -> 8 of 13)
+
+**Type 1 diabetes steps 7 -> 8 of 13 (53.8 -> 61.5 percent); lowest share unchanged at 41.9 percent, still set by genes
+(13 of 31).** Lighting step #5 does not move T1D's floor; it is forward progress on the model. Cost: one seeds-only
+Opus+Haiku run ($0.62) and one Opus recheck ($1.43); the search (`ifn.tsv`, below) was written down in G3.17h-steps and
+is cached, so it reran free.
+
+**The hand meaning.** The default meaning ("must name both", with the words "beta cell response") scored 0 of 12
+quotes. The new meaning for `interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells`: the quote must name
+type I interferon (IFN-alpha, IFN-beta, IFN-I, type I/type 1 IFN or T1-IFN) acting on beta cells — or beta cells
+mounting a type I IFN response — that produces HLA (MHC) class I hyperexpression, CXCL10 or other chemokine release, or
+an interferon-stimulated antigen-presentation signature in the islet; and say this raises the recognition, targeting,
+attack, cytotoxicity or killing of beta cells by cytotoxic CD8+ T cells (immune-mediated/autoimmune beta-cell
+destruction, insulitis). An IFN-gamma-only quote (type II), a bare correlation with no causal verb, a figure legend or
+methods line, or an effect that stops at antigen presentation does not count.
+
+**Seeds and result.** 13 seeds were cut by hand from the 200-sentence search; Haiku found 13 sound papers, the Opus
+recheck 12 distinct sound papers.
+
+| link | sound papers kept | what the papers say |
+|---|---|---|
+| interferon-driven beta cell response raises autoimmune destruction of beta cells | 12: 42974164, 42072684, 41153754, 41200280, 41026533, 40966855, 38926794, 36289205, 35650334, 34335595, 33679609, 32226409 | "type I interferons and T-cell-derived IFN-γ ... increase β-cell HLA class I expression, enhancing recognition by cytotoxic CD8+ T cells" (42974164); "IFN-α ... upregulates MHC class I expression on pancreatic β-cells, enhancing their visibility to CD8+ T cells; ... stimulates autoimmune reactivity against β-cells; ... β-cell dysfunction and destruction" (41153754); "locally released IFN‐I induces aberrantly high expression of ... (HLA‐I) on islet cells, facilitating T‐cell activation and ultimately leading to β‐cell destruction" (41200280); "type 1 interferon signalling, improving HLA class I expression on β-cells, thus enhancing cytotoxic CD-8 T cell-mediated destruction" (38926794) |
+
+- **Lead read (D5).** Opus did the strict reads and turned down 25574400 (says only "IFNs", never type I) and the
+  paragraph quotes it pulled that name only IFN-gamma (16306347, 10342808, 42430551), only the disease as a whole
+  (42072684's first quote, 42430551), or neutrophil chemotaxis rather than CD8 killing (36171907). No further turndown
+  by hand.
+- **Cautions.** No person has checked the marks. Every sound quote is a review or background sentence (one human and
+  two cell-line studies among them), none a study of this link; several state the chain as a believed mechanism
+  ("could promote", "may"), which the meaning allows. 33679609's first clause is correlational, its second causal.
+- **Not done (checked, not forced).** The #3 enteroviral-infection -> #5 link
+  (`persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse`) has causal candidate sentences in
+  the same search — 38446892 ("CVB infection triggers a type I IFN response ... induce the secondary HLA-I
+  hyperexpression ... in islets of patients with T1D"), 40090995 (its seed: enterovirus "could trigger IFN responses,
+  leading to ... the hyperexpression of HLA-I molecules") and 32635205 (enterovirus-infected β-cells "synthesize
+  IFN-α/β") — which read as cause, not only association. Left unseeded for a dedicated task (G3.17h-steps-a-next, Ready).
+
+Rerun (cached). The step #5 search (`ifn.tsv`) is the third command in the G3.17h-steps rerun block above. Then, with
+its chosen sentences cut into `ifn5_cut.tsv` (`D=data/evidence/type_1_diabetes; L=${D}_links.json;
+R=BioLean/Lib/Diseases/Type1Diabetes; ID=interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells`):
+
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from $S/ifn5_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc \
+        --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv \
+        --out $D/steps-opus --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus \
+        --rejected $D/steps/rejected.tsv --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
+        --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures

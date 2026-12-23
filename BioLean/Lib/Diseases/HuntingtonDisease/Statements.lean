@@ -495,6 +495,14 @@ def st_corticalNeuronDegeneration_hyperreflexia : Statement where
     { pmid := 37185741, year := 2023, kind := .review, polarity := .supports, note := "Additionally, due to upper motor neuron involvement, patients will present with spastic hypertonia, hyperreflexia, and Babinski’s sign." }
   ]
 
+def st_corticalNeuronDegeneration_agitation : Statement where
+  id := "st_corticalNeuronDegeneration_agitation"
+  text := "cortical neuron degeneration raises agitation"
+  claim := .effect s_corticalNeuronDegeneration .pos (.phenotype p_agitation)
+  evidence := [
+    { pmid := 37784171, year := 2023, kind := .review, polarity := .supports, note := "Pathological evidence indicates that AD is also associated with degeneration in cholinergic neuron-rich regions, such as the nucleus basalis of Meynert, frontal cortex, and anterior and posterior cingulate cortex, which can lead to the symptoms of memory impairment and agitation." }
+  ]
+
 -- st_corticalNeuronDegeneration_oralPharyngealDysphagia: no sound quote, no statement.
 
 def st_httCAGRepeatExpansion_hyperactivity : Statement where

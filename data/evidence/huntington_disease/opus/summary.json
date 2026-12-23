@@ -134,8 +134,8 @@
    "link": "juvenileRangeCAGExpansion__juvenileOnsetBrainMorphometricDivergence",
    "statement": "Juvenile-Range CAG Expansion raises Juvenile-Onset Brain Morphometric Divergence",
    "papers_read": null,
-   "quotes_proposed": 22,
-   "quotes_found_in_paper": 22,
+   "quotes_proposed": 24,
+   "quotes_found_in_paper": 24,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
@@ -1195,6 +1195,20 @@
    "cost_per_sound_quote_usd": 0.042245
   },
   {
+   "link": "corticalNeuronDegeneration__agitation",
+   "statement": "Cortical Neuron Degeneration raises Agitation",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.026585,
+   "cost_per_sound_quote_usd": 0.026585
+  },
+  {
    "link": "corticalNeuronDegeneration__oralPharyngealDysphagia",
    "statement": "Cortical Neuron Degeneration raises Oral-pharyngeal Dysphagia",
    "papers_read": null,
@@ -1266,11 +1280,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 2.347053,
- "links_not_run": 86,
+ "cost_checker_usd": 0.026585,
+ "links_not_run": 90,
  "links_waiting": 0,
- "sound_quotes": 143,
- "cost_total_usd": 2.347053,
+ "sound_quotes": 144,
+ "cost_total_usd": 0.026585,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
