@@ -26,6 +26,7 @@ from scripts.coverage.g3 import (
     load_term_mappings,
     load_lean_disease_model,
     main,
+    shows_symptom,
     sound_link_reaches,
     step_symptom_reached,
     strip_lean_comments,
@@ -481,6 +482,23 @@ def test_gene_joined_only_to_a_sign_is_beside_not_covered(tmp_path: Path) -> Non
     assert genes.beside_items == []
 
 
+def test_drug_lowering_a_symptom_does_not_cover_it(tmp_path: Path) -> None:
+    # G3.21a-d-i-t-d-b-b-c: drug1 raises step A, which lowers symptom 1, so the drug lowers the symptom. That joins
+    # the drug (treatments) but is a treatment effect: it covers neither the symptom nor the step on the way.
+    _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
+    lean = tmp_path / "BioLean" / "TestDisease.lean"
+    # drug1 keeps its CHEBI curie: the treatments mapping row alone marks it a drug.
+    src = lean.read_text(encoding="utf-8").replace(
+        "def toSym : Derivation (.effect g1 .pos (.phenotype sym1)) :=\n  viaProcess (lit gene_step) (lit step_sym)",
+        "def toSym : Derivation (.effect drug1 .neg (.phenotype sym1)) :=\n  viaProcess (lit drug_step) (lit step_sym)",
+    )
+    lean.write_text(src, encoding="utf-8")
+    d = compute_g3_report(repo_root=tmp_path).large_diseases[0].checklists
+    assert d["treatments"].covered == 1
+    assert d["symptoms"].covered == 0
+    assert d["steps"].covered == 0
+
+
 def test_uncompiled_module_rejected(tmp_path: Path) -> None:
     _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
     with pytest.raises(ValueError, match="not in lakefile.toml"):
@@ -513,8 +531,10 @@ def test_cli_uv_run_entrypoint() -> None:
     assert "92.1% (35/38)" in proc.stdout
 
 
-def _stmt(name: str, kind: str, agent: str, target: str, target_kind: str = "phenotype") -> LeanStatement:
-    return LeanStatement(name, name, "", LeanClaim(kind, agent, target, target_kind, "pos"), [], "M")
+def _stmt(
+    name: str, kind: str, agent: str, target: str, target_kind: str = "phenotype", sign: str = "pos"
+) -> LeanStatement:
+    return LeanStatement(name, name, "", LeanClaim(kind, agent, target, target_kind, sign), [], "M")
 
 
 def _branch(*links: tuple[str, str, str]) -> LeanDerivationBranch:
@@ -534,22 +554,51 @@ def test_step_symptom_reached_rule() -> None:
         "up_step": _stmt("up_step", "effect", "s_up", "s_step"),
         "step_sym": _stmt("step_sym", "effect", "s_step", "p_sym"),
         "gene_step": _stmt("gene_step", "effect", "g_gene", "s_first"),
-        "drug_step": _stmt("drug_step", "effect", "drug", "s_drugged"),
+        "drug_step": _stmt("drug_step", "effect", "drug", "s_drugged", sign="neg"),
+        "drug_causes": _stmt("drug_causes", "effect", "drug", "s_caused"),
         "isa_step": _stmt("isa_step", "rel", "p_kind", "s_kindof", "isA"),
         "kindof_sym": _stmt("kindof_sym", "effect", "s_kindof", "p_sym"),
     }
     mid = _branch(("up_step", "s_up", "s_step"), ("step_sym", "s_step", "p_sym"))
     first = _branch(("gene_step", "g_gene", "s_first"))
     drugged = _branch(("drug_step", "drug", "s_drugged"))
+    caused = _branch(("drug_causes", "drug", "s_caused"))
     isa = _branch(("isa_step", "p_kind", "s_kindof"), ("kindof_sym", "s_kindof", "p_sym"))
-    branches = [mid, first, drugged, isa]
+    branches = [mid, first, drugged, caused, isa]
     drugs = {"drug"}
     assert step_symptom_reached("s_step", branches, stmts, drugs)  # mid-chain, a sound link into it
     assert step_symptom_reached("s_first", branches, stmts, drugs)  # first step, by its joined gene
     assert not step_symptom_reached("s_up", branches, stmts, drugs)  # only ever a branch start
     assert not step_symptom_reached("s_drugged", branches, stmts, drugs)  # a drug lowering it is no sign it occurs
+    assert step_symptom_reached("s_caused", branches, stmts, drugs)  # a drug causing it, on one link (shows_symptom)
     assert not step_symptom_reached("s_kindof", branches, stmts, drugs)  # reached only by isA, not an effect
     assert not step_symptom_reached("s_step", [], stmts, drugs)  # no qualifying branch at all
+
+
+def test_shows_symptom_rule() -> None:
+    # G3.21a-d-i-t-d-b-b-c: a drug shows a symptom only as one link that raises it (levodopa raises dyskinesia).
+    stmts = {s.name: s for s in [
+        _stmt("causes", "effect", "drug", "p_sym"),
+        _stmt("treats", "effect", "drug", "p_sym", sign="neg"),
+        _stmt("lowers_x", "effect", "drug", "p_x", sign="neg"),
+        _stmt("x_raises", "effect", "p_x", "p_sym"),
+        _stmt("x_lowers", "effect", "p_x", "p_sym", sign="neg"),
+        _stmt("is_a", "rel", "drug", "p_sym", "isA"),
+        _stmt("restores", "effect", "drug", "s_deficiency", "activity"),
+        _stmt("gene_lowers", "effect", "g_gene", "p_sym", sign="neg"),
+    ]}
+    drugs = {"drug"}
+    assert shows_symptom(_branch(("causes", "drug", "p_sym")), stmts, drugs)
+    assert not shows_symptom(_branch(("treats", "drug", "p_sym")), stmts, drugs)  # a treatment effect
+    # insulin lowers insulin deficiency, which raises polyphagia: the drug lowers it, read through the model
+    assert not shows_symptom(_branch(("lowers_x", "drug", "p_x"), ("x_raises", "p_x", "p_sym")), stmts, drugs)
+    # raises at the end of two links, yet no quote names the drug and the symptom (dasiglucagon -> polyuria)
+    raising_chain = _branch(("lowers_x", "drug", "p_x"), ("x_lowers", "p_x", "p_sym"))
+    assert not shows_symptom(raising_chain, stmts, drugs)
+    assert not shows_symptom(_branch(("is_a", "drug", "p_sym")), stmts, drugs)  # not an effect link
+    assert not shows_symptom(_branch(("restores", "drug", "s_deficiency")), stmts, drugs)  # enzyme replacement
+    assert shows_symptom(_branch(("gene_lowers", "g_gene", "p_sym")), stmts, drugs)  # any sign from a non-drug
+    assert shows_symptom(raising_chain, stmts, set())  # only a drug start is read this way
 
 
 def test_sound_link_reaches_rule() -> None:

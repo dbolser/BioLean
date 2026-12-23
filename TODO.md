@@ -92,13 +92,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   pipeline read only the abstract. Cut its sentence by hand into a seed TSV (as CDKN1A's `cdkn1a.cut.tsv`, PR 589),
   `sentence_search.py seed --from`, seeds-only run, Opus recheck. Moves no figure. `docs/g3-joins.md`,
   "G3.21a-d-i-t-d-c-d-a-a".
-- **G3.21a-d-i-t-d-b-b-c Does a drug-started chain cover a symptom?** (tiny, a rules check; Gemini Carbon F3 on PR 594).
-  `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
-  start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
-  drug starts. Check whether any figure rests on a drug branch alone, and whether that is intended (levodopa ->
-  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`. A drug chain can also read wrong: since
-  G3.21a-d-i-t-d-b-b-b-a, T1D derives "sotagliflozin lowers hyperglycemia, so lowers decreased 1,5-anhydroglucitol",
-  but SGLT2 inhibitors lower 1,5-AG themselves (glucosuria).
 - **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
   `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
   guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most

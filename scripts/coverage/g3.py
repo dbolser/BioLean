@@ -9,7 +9,8 @@ Per disease, coverage is the lowest of four shares:
   - symptoms   (HPO, frequent or more, or all if no frequency is given):
                covered when a compiled Lean derivation runs from a cause to the symptom, or when the
                symptom is itself a skeleton step (same ontology term, or a hand mapping row) that a
-               sound effect link reaches, not from a drug (`step_symptom_reached`, G3.15ad-b)
+               sound effect link reaches (`step_symptom_reached`, G3.15ad-b). A derivation from a drug
+               counts only as one link by which the drug raises the symptom (`shows_symptom`, G3.21a-d-i-t-d-b-b-c)
                A derivation that starts at a sign (a phenotype that is not a step) counts only when a
                sound route from a step reaches that sign (`drop_unreached_sign_branches`, G3.23-b-b)
   - genes      (GenCC/ClinGen Definitive or Strong; else Open Targets genetic score cut):
@@ -1073,6 +1074,28 @@ def _compute_readouts(model: LeanDiseaseModel, min_quotes: int) -> ModelReadouts
     )
 
 
+def shows_symptom(
+    branch: LeanDerivationBranch,
+    statements: dict[str, LeanStatement],
+    drug_entities: set[str],
+) -> bool:
+    """Whether a qualifying branch can show that the symptom it ends at occurs (G3.21a-d-i-t-d-b-b-c).
+
+    A branch from anything but a drug can. A branch from a drug can only as one link by which the drug raises
+    a phenotype: the drug causes it, on quotes that name both (levodopa raises dyskinesia, G3.13c). A drug raising
+    an activity or process is no sign: enzyme replacement raises the activity whose deficiency is the step. A drug lowering
+    a symptom is a treatment effect, not a sign the symptom occurs. A longer chain from a drug is the treatment read
+    through the model, with no quote naming the drug and the symptom (D5), and it can read wrong: sotagliflozin lowers
+    hyperglycemia, so the chain says it lowers decreased 1,5-anhydroglucitol, yet SGLT2 inhibitors lower
+    1,5-anhydroglucitol themselves (glucosuria)."""
+    if branch.start_entity not in drug_entities:
+        return True
+    if len(branch.axioms) != 1:
+        return False
+    claim = statements[branch.axioms[0]].claim
+    return claim is not None and claim.kind == "effect" and claim.sign == "pos" and claim.target_kind == "phenotype"
+
+
 def step_symptom_reached(
     step: str,
     qualifying_branches: list[LeanDerivationBranch],
@@ -1087,11 +1110,11 @@ def step_symptom_reached(
       - the symptom resolves to the step entity by the same ontology term or a hand mapping row (no name match);
       - some qualifying branch (every link at the quote bar) holds an effect link whose target is the step,
         so the step is reached by sound links, or, for a first step, by its joined gene's link;
-      - the branch does not start at a drug: a treatment lowering a step does not show the symptom occurs;
+      - the branch shows a symptom (`shows_symptom`): a drug lowering the step does not show the symptom occurs;
       - being the start of a branch, or the target of a `.rel` link (isA), does not count.
     """
     for br in qualifying_branches:
-        if br.start_entity in drug_entities:
+        if not shows_symptom(br, statements, drug_entities):
             continue
         for ax in br.axioms:
             claim = statements[ax].claim
@@ -1195,6 +1218,12 @@ def evaluate_disease(
     # Collect all qualifying derivation branches and qualifying direct statements.
     qualifying_branches: list[LeanDerivationBranch] = []
     qualifying_statements: list[LeanStatement] = []
+    # Drugs: ChEMBL entities, and any entity a treatments mapping row names (it may carry a CHEBI curie).
+    drug_entities: set[str] = set()
+    if model is not None:
+        drug_entities = {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")}.union(
+            *(_resolve_item_entities("treatments", i, [], mappings, model) for k, i in mappings if k == "treatments")
+        )
     if model is not None:
         for deriv in model.derivations.values():
             for br in deriv.branches:
@@ -1218,17 +1247,18 @@ def evaluate_disease(
             qualifying_branches,
             model.entities,
             steps,
-            {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")},
+            drug_entities,
         )
 
     # First pass: load symptoms so we know which Lean entities are symptoms of this disease.
     results: dict[str, ChecklistCoverage] = {}
     disease_symptom_entities: set[str] = set()
     skeleton_step_entities: set[str] = set(model.skeleton_steps.values()) if model is not None else set()
-    drug_entities: set[str] = (
-        {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")}
+    # Branches that can show a symptom occurs; the treatments share still reads every qualifying branch.
+    sign_branches = (
+        [br for br in qualifying_branches if shows_symptom(br, model.statements, drug_entities)]
         if model is not None
-        else set()
+        else []
     )
 
     if checklist_meta is None:
@@ -1267,9 +1297,9 @@ def evaluate_disease(
                     continue
                 if any(
                     br.end_entity in sym_ents and br.end_target_kind in EFFECT_TARGET_KINDS
-                    for br in qualifying_branches
+                    for br in sign_branches
                 ) or any(
-                    step_symptom_reached(st, qualifying_branches, model.statements, drug_entities)
+                    step_symptom_reached(st, sign_branches, model.statements, drug_entities)
                     for st in step_ents
                 ):
                     covered_sym.append(f"{hid} ({label})" if label else hid)
@@ -1292,13 +1322,13 @@ def evaluate_disease(
         if disease_symptom_entities:
             symptom_branches = [
                 br
-                for br in qualifying_branches
+                for br in sign_branches
                 if br.end_entity in disease_symptom_entities
                 and br.end_target_kind in EFFECT_TARGET_KINDS
             ]
         elif results["symptoms"].status == "no_checklist":
             symptom_branches = [
-                br for br in qualifying_branches if br.end_target_kind == "phenotype"
+                br for br in sign_branches if br.end_target_kind == "phenotype"
             ]
         else:
             symptom_branches = []
