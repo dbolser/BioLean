@@ -54,11 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.43-d-a-a-a-a `link_evidence.py check --ids` drops recheck rows missing from `--quotes`** (tiny, code; from
-  G3.43-d-a-a-a). `check --ids X --out D` rewrites D's marks for X from the quotes file alone, so X's rows that were
-  checked in later rounds but never copied into `all-quotes.tsv` vanish (21 Huntington `opus/marks.tsv` rows in
-  G3.43-d-a-a-a, restored from git). Keep D's rows for X that `--quotes` does not hold, or refuse with a message.
-  Moves no figure. `docs/g3-joins.md`, "G3.43-d-a-a-a".
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
