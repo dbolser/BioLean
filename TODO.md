@@ -54,6 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+<<<<<<< HEAD
 - **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
   G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
   (`29051763`); it needs a second that names the Th1/Th17 response or CNS inflammation in p35-deficient or p35-treated
@@ -76,6 +77,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   checked in later rounds but never copied into `all-quotes.tsv` vanish (21 Huntington `opus/marks.tsv` rows in
   G3.43-d-a-a-a, restored from git). Keep D's rows for X that `--quotes` does not hold, or refuse with a message.
   Moves no figure. `docs/g3-joins.md`, "G3.43-d-a-a-a".
+||||||| 6b00e284
+- **G3.43-d-a-a-a-a `link_evidence.py check --ids` drops recheck rows missing from `--quotes`** (tiny, code; from
+  G3.43-d-a-a-a). `check --ids X --out D` rewrites D's marks for X from the quotes file alone, so X's rows that were
+  checked in later rounds but never copied into `all-quotes.tsv` vanish (21 Huntington `opus/marks.tsv` rows in
+  G3.43-d-a-a-a, restored from git). Keep D's rows for X that `--quotes` does not hold, or refuse with a message.
+  Moves no figure. `docs/g3-joins.md`, "G3.43-d-a-a-a".
+=======
+>>>>>>> origin/main
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
@@ -88,6 +97,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 26 of 36 (7 short;
   G3.12w-a-c, G3.12w-e-a), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
+- **G3.41-b-a Huntington: a cerebellar node for ataxia, gait ataxia and broad-based gait** (small, study; from
+  G3.41-b). Ataxia (a skeleton symptom with no link), gait ataxia and broad-based gait (placed under medium spiny neuron
+  degeneration by is_a, and broad-based gait off chorea, whose one quote review turned down) have no sound quote: HD papers list ataxia, mostly in juvenile HD, and give no striatal cause (8 sentence searches, G3.41-b). HD
+  also loses cerebellar Purkinje and dentate neurons. Next step: one sentence search for cerebellar degeneration or
+  Purkinje cell loss causing ataxia in HD; if a sound sentence exists, add a `HAND_NODE` (as Alzheimer's nigral neuron
+  loss) reached from the CAG expansion and hang the signs off it. Stay off the juvenile-branch links (G3.43-d-a-a-a).
+  `docs/g3-joins.md`, "G3.41-b".
+- **G3.41-b-b Huntington: abnormal involuntary eye movements** (tiny, study; from G3.41-b). Placed under medium spiny
+  neuron degeneration (is_a); the only seed (28649493) names anti-saccade errors, a neighbouring sign, so no sound
+  quote. Next step: a sentence search for saccadic intrusions, square-wave jerks or gaze impersistence with a cause
+  (caudate or frontal eye field loss; the cortical neuron degeneration node may be the better agent), seeds-only run.
+  `docs/g3-joins.md`, "G3.41-b".
+- **G3.41-b-c Chains through a shared step can join a context the quotes split** (tiny, design; from G3.41-b's Sol
+  review). Huntington's rigidity quotes put it on late direct-pathway (D1) MSN loss; `skeleton_chains.py` still writes
+  a chain from D2-MSN selective vulnerability through medium spiny neuron degeneration to rigidity, as it does for every
+  root that reaches a step. No figure rests on that chain (other roots reach the step). Decide whether a link's quotes
+  may restrict which upstream links it chains with, or whether such a step should be split (early indirect-pathway,
+  late direct-pathway loss). `docs/g3-joins.md`, "G3.41-b".
 - **G3.43-d-a-b Smith-Magenis: the RAI1 gene and tasimelteon join a step that reaches no sign** (tiny, study; from
   G3.43-d-a). Both join step 3 (clock dysregulation), and no sound sentence takes step 3 to the melatonin rhythm. Since
   G3.43-d-a the rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1). Check whether the checklist and ChEMBL
@@ -336,8 +363,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.21a-d-i-t-a-f), BRCA1 (waits on Dan, G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Decide whether
   any risk-locus gene has a route (EPCAM through the mismatch-repair step, as the Lynch tumours in G3.26-i-a, is the
   likeliest). `docs/g3-joins.md`, "G3.26-j-a".
-- **G3.41-b Huntington: the 12 checklist symptoms not in the model** (small; from G3.41). 35 of 47 are in the
-  skeleton; place the other 12 (`symptom_placement.py measure`, then imports and hand placements) as G3.12w-b did.
 - **G3.41-c Huntington: read the 9 joining quotes for the other-disease line** (tiny; from G3.41). Seizure rests on
   stroke and organophosphate sentences, smell on an Alzheimer's review; add rows to `other_disease_reads.tsv` (C28).
   By the lead's read, 5 of 47 under the line.
@@ -2068,7 +2093,9 @@ Any time:
   rule (one line in `write_disease_checklists`). Recommendation: undo the rule, list the junk ones.
 - **Tuberculosis has no gene checklist under D12** (PR 102): Open Targets has no gene at 0.7 (5 at 0.5) and no
   Mendelian gene, so TB can never count. Options: a lower cut for TB alone, or host susceptibility genes from GenCC's
-  Moderate class, or accept it.
+  Moderate class, or accept it. Step-out (coordinator, 2026-12-23): a fourth option is the IUIS Mendelian
+  susceptibility to mycobacterial disease genes (IL12RB1, IFNGR1, IFNGR2, STAT1, IRF8, ...), already in
+  G2's inborn-error list (`data/immunology/`), as TB's gene checklist.
 - **Person check of 20 rows of required facts (D16).** Read each row's paraphrase (`data/alevel/spec.tsv`) and its
   facts (`data/alevel/required_facts.tsv`); mark any fact wrong, off the row or missing. About 30 minutes. Chosen to
   span 3.2 and 3.3, the merge route's first output; 3.1 was hand-written and reviewed. 3.2: 3.2.1.1-1 (organelles),

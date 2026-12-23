@@ -1504,6 +1504,65 @@ def test_check_ids_keeps_the_other_links_verdicts(tmp_path: pathlib.Path) -> Non
     assert "lys_agg2" in (tmp_path / "Out.lean").read_text()
 
 
+def test_check_keeps_a_checked_links_rows_that_quotes_does_not_hold(tmp_path: pathlib.Path,
+                                                                    links_file: pathlib.Path) -> None:  # fmt: skip
+    """G3.43-d-a-a-a-a: `check --ids X1 --quotes NEW` rewrote X1's rows from NEW alone, so X1's rows an earlier round
+    wrote into `--out` and never copied into NEW vanished. Now they stay as written, in place; a quote NEW holds is
+    checked again in its row's place, and a new quote follows."""
+    q1 = ("Loss of glucocerebrosidase caused lysosome failure, which led to accumulation of α-synuclein aggregates "
+          "in cultured neurons.")  # fmt: skip
+    q2, q3 = "lysosome failure drives synuclein aggregation in neurons", "Lysosomal failure did not change synuclein aggregation in mice."
+    head = "id\tlink\tpmid\tstance\tquote\n"
+    first = tmp_path / "first.tsv"
+    first.write_text(head + f"K1\tX1\t111\tsupport\t{q1}\nK2\tX1\t111\tsupport\t{q2}\n")
+    a = args(tmp_path, links_file, quotes=str(first), lean=None, ids="X1")
+    le.cmd_check(a, FakeModel("c", checker_answer), le.EuropePMC(le.Cache(None), FakeWeb()))
+    before = le.read_tsv(tmp_path / "out" / "marks.tsv")
+
+    def flipped(system: str, prompt: str) -> dict:
+        return {"study_type": "cell", "says_link": "no", "right_direction": "no", "mark": "irrelevant",
+                "sound": False, "reason": "second round"}  # fmt: skip
+
+    second = tmp_path / "second.tsv"  # the next round's quotes alone: K2 again, and a new one
+    second.write_text(head + f"K2\tX1\t111\tsupport\t{q2}\nK3\tX1\t222\toppose\t{q3}\n")
+    a.quotes = str(second)
+    summary = le.cmd_check(a, FakeModel("c2", flipped), le.EuropePMC(le.Cache(None), FakeWeb()))
+    after = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert [r["id"] for r in after] == ["K1", "K2", "K3"]
+    assert after[0] == before[0]  # K1 as written, not dropped
+    assert after[1]["reason"] == "second round" and after[2]["reason"] == "second round"
+    assert summary["links"][0]["quotes_proposed"] == 3 and summary["links"][0]["papers_with_sound_support"] == 1
+    assert summary["cost_checker_usd"] == 0.02  # today's 2 calls only
+
+
+def test_check_ids_keeps_the_huntington_recheck_rows(tmp_path: pathlib.Path) -> None:
+    """The real case (G3.43-d-a-a-a): `check --ids` on the three juvenile Huntington links with `--quotes all-quotes.tsv`
+    and `--out opus` dropped the 21 `opus/marks.tsv` rows for them that `all-quotes.tsv` never held. Offline: no paper
+    is found and no model is called; those 21 rows must come back as written."""
+    import shutil
+
+    hd = ROOT / "data/evidence/huntington_disease"
+    ids = ["juvenileRangeCAGExpansion__juvenileOnsetBrainMorphometricDivergence",
+           "juvenileOnsetBrainMorphometricDivergence__mediumSpinyNeuronDegeneration",
+           "juvenileRangeCAGExpansion__highlyExpandedPediatricHDCerebralHypometabolicState"]  # fmt: skip
+    out = tmp_path / "opus"
+    out.mkdir()
+    shutil.copy(hd / "opus" / "marks.tsv", out / "marks.tsv")
+    quoted = {(r["link"], r["pmid"], le.norm(r["quote"])) for r in le.read_tsv(hd / "all-quotes.tsv")}
+    unquoted = [r for r in le.read_tsv(out / "marks.tsv")
+                if r["link"] in ids and (r["link"], r["pmid"], le.norm(r["quote"])) not in quoted]  # fmt: skip
+    assert len(unquoted) == 21
+
+    def nothing(url: str) -> str | None:
+        return json.dumps({"resultList": {"result": []}}) if "fullTextXML" not in url else None
+
+    a = args(tmp_path, ROOT / "data/evidence/huntington_disease_links.json", quotes=str(hd / "all-quotes.tsv"),
+             out=str(out), lean=None, ids=",".join(ids), pending=None)  # fmt: skip
+    le.cmd_check(a, NoCLI("opus"), le.EuropePMC(le.Cache(None), nothing))
+    after = le.read_tsv(out / "marks.tsv")
+    assert all(r in after for r in unquoted)
+
+
 REPORTED = [  # (links file, link, PMID, the sentence a person found), from G3.15p-ald and G3.15p-gaucher-next-e
     ("adrenoleukodystrophy_symptom_links.json", "adrenocorticalDysfunction__increasedCirculatingACTHLevel", "42898843",
      "primary adrenal insufficiency is characterised by elevated serum ACTH due to loss of negative feedback"),
