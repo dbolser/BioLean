@@ -46,7 +46,14 @@ def st_environmentalTriggers_autoimmuneDestructionOfBetaCells : Statement where
     { pmid := 42714681, year := 2026, kind := .review, polarity := .supports, note := "Type 1 Diabetes (T1D) is an autoimmune disorder where a combination of genetic predisposition and environmental factors trigger the immune system to destroy the pancreatic β-cells, resulting in a severe and absolute insulin deficiency." }
   ]
 
--- st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellResponse: no sound quote, no statement.
+def st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellResponse : Statement where
+  id := "st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellResponse"
+  text := "persistent low-grade islet enteroviral infection raises interferon-driven beta cell response"
+  claim := .effect s_persistentLowGradeIsletEnteroviralInfection .pos (.phenotype s_interferonDrivenBetaCellResponse)
+  evidence := [
+    { pmid := 38446892, year := 2024, kind := .inVitro, polarity := .supports, note := "However, besides causing β cell lysis and self-antigen release, CVB infection triggers a type I IFN response (1), which may create an immunogenic environment and induce the secondary HLA-I hyperexpression colocalized with viral VP1 protein in islets of patients with T1D (10) and persisting years after clinical diagnosis (40)." },
+    { pmid := 41053097, year := 2025, kind := .inVitro, polarity := .supports, note := "In line with previous reports11,57,58, infection of human islets with CVB3 and CVB4 induced a strong type I interferon response, evidenced by the upregulation of IFN-β (IFNB1) mRNA and the consequent production of of interferon-stimulated genes (ISGs), including CXCL10 and OAS1 (Figure S7G–I)." }
+  ]
 
 -- st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
 

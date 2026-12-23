@@ -98,19 +98,19 @@
   {
    "link": "persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse",
    "statement": "Persistent Low-Grade Islet Enteroviral Infection raises Interferon-Driven Beta Cell Response",
-   "papers_read": 25,
-   "quotes_proposed": 15,
-   "quotes_found_in_paper": 15,
-   "sound_supports": 0,
+   "papers_read": 3,
+   "quotes_proposed": 20,
+   "quotes_found_in_paper": 20,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.027504,
-   "cost_checker_usd": 0.019497,
-   "cost_per_sound_quote_usd": null,
-   "seed_pmids": 1,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.126392,
+   "cost_checker_usd": 0.033563,
+   "cost_per_sound_quote_usd": 0.079978,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -406,12 +406,12 @@
    "cost_per_sound_quote_usd": 0.082276
   }
  ],
- "cost_searcher_usd": 0.570247,
- "cost_checker_usd": 0.054189,
+ "cost_searcher_usd": 0.126392,
+ "cost_checker_usd": 0.033563,
  "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 91,
- "cost_total_usd": 0.624436,
+ "sound_quotes": 93,
+ "cost_total_usd": 0.159955,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

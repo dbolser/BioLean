@@ -84,16 +84,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   joins on one Pompe sentence (28624186, muscle wasting "resulting in hypotonia"), so the G3.15s line drops it (36 of
   39). Hyporeflexia and hamstring contractures: searched twice (G3.42-b, G3.42-b-a), only listed, never caused; stop.
   Steps (17 of 19) set the floor and wait on G3.42-c-a. `docs/g3-joins.md`, "G3.42-b-a".
-- **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
-  from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
-  its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
-  or a second NOD GATA3-Treg primary (NOT `29033948`, which has no GATA3). FTO (step 3, raises): a second on-target
-  islet-enterovirus paper (`CITES:39744389_MED` when citers appear). SIRPG (step 6, lowers): unlikely — human-only, one
-  hedged review (`34603322`), and the risk-variant direction is contested (`34603322` vs `42827453`). KCNQ1 stays
-  contested (sign both ways). A join moves genes 13 -> 14 of 31 (T1D's floor); genes need 17 of 31 before steps (53.8)
-  take over. Separately (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it
-  `.hypothesis` (0) — same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`. `docs/g3-joins.md`,
-  "G3.17h-a-next-2-genes-b".
+- **G3.17h-a-next-2-genes-b-a-a T1D genes GATA3/FTO: rerun the two leads in 2027** (tiny, later; from
+  G3.17h-a-next-2-genes-b-a, this PR). All three one-short genes stayed one paper short, so genes hold at 13 of 31
+  (T1D's floor). The only live leads: FTO — a `CITES:39744389_MED` recheck once an on-target islet-enterovirus citer
+  appears (the one 2026 citer, 41019992, is an off-islet m6A/virus review); GATA3 — a human read of `30780005` (its
+  abstract names GATA3 only as an IL-33-induced Treg marker, so unlikely), or a true NOD GATA3-Treg perturbation
+  primary (none in open PMC; general Gata3-Treg-deletion papers are off-model). SIRPG is spent (human-only, contested).
+  `39925809` is now a tested-unsound seed on G-GATA3. `docs/g3-joins.md`, "G3.17h-a-next-2-genes-b". Separately
+  (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it `.hypothesis` (0) —
+  same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`.
 - **G3.30a-gaucher-next-g Gaucher: re-place fetal growth restriction** (small, optional; from G3.30a-gaucher-next-e).
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
@@ -108,14 +107,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   parietal bossing, severe platyspondyly, megalencephaly, and (G3.21a-d-i-t-d-c-d-a-a-a-a) polyhydramnios, so
   premature rupture of membranes too: searched and empty, stop. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
-- **G3.17h-steps-a-next T1D step #3: enteroviral infection -> interferon-driven beta cell response** (small; from
-  G3.17h-steps-a). Step #5 is now lit (steps 8 of 13), so a sound #3 -> #5 link would light step #3 too. The step #5
-  search (`ifn.tsv`, cached) already holds causal candidate sentences, read but not seeded: 38446892 ("CVB infection
-  triggers a type I IFN response ... induce the secondary HLA-I hyperexpression ... in islets of patients with T1D"),
-  40090995 (the link's own seed: enterovirus "could trigger IFN responses, leading to ... the hyperexpression of HLA-I
-  molecules") and 32635205 (enterovirus-infected β-cells "synthesize IFN-α/β"). Write a hand meaning (enterovirus /
-  coxsackievirus infection of beta cells induces a type I IFN response: HLA-I hyperexpression, CXCL10, ISGs) and run
-  seeds-only. No floor move (genes, 13 of 31, set it). `docs/g3-joins.md`, "G3.17h-steps-a".
+- **G3.17h-steps-b T1D: light the last seedable step link** (small; from G3.17h-steps-a-next, this PR). Step #3 ->
+  #5 is now lit (steps 9 of 13, 69.2), so the gene floor (13 of 31) still sets T1D's lowest share; steps become the
+  floor only once genes reach 17 of 31. The one remaining unlit step-to-step link with a seedable upstream is the
+  environmental-triggers / gut-pancreas-lymph-node-crosstalk route into autoimmune destruction; it needs a sound
+  2-paper link with a hand meaning, and the `env.tsv` / enteroviral searches from G3.17h-steps may already hold
+  candidates. The chronic-complications and downstream step-symptom links wait on the step-symptom ruling
+  (G3.21a-d-i-t-d-b-b-b-b, Blocked on Dan), not on more search. `docs/g3-joins.md`, "G3.17h-steps-a-next" and
+  "G3.17h-steps".
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
   review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351
@@ -128,13 +127,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dalfampridine act on no step; dexamethasone, ofatumumab, prednisolone have no candidate quote; four interferon or
   steroid rows have only unsound candidates; ocrelizumab's one sound quote refutes. `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-treatments".
-- **G3.17g-a-next-2-ms-genes-c-next-a-a MS: intention tremor needs one more sound paper** (tiny; from
-  G3.17g-a-next-2-ms-genes-c-next-a). `demyelination__intentionTremor` has 1 sound paper (35095448: the intention tremor
-  component is due to MS plaques in cerebellar outflow pathways). Five PMC searches found MS tremor papers that blame
-  "lesions in the cerebellum and its connections" (37445583, 34395055, 33053877), which the meaning does not count as
-  demyelination. Leads: Alusi et al. 2001 (Brain, the tremor-in-MS study 35095448 cites) or a pathology paper on MS
-  cerebellar plaques; or decide (design) whether a lesion "in MS" names demyelination, then reread those three from the
-  cache. Moves symptoms 21 -> 22 of 22, not the floor (genes since PR 642). `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a".
+- **G3.17g-a-next-2-ms-genes-c-next-a-b MS: decide whether intention tremor's meaning may widen** (tiny, design; from
+  G3.17g-a-next-2-ms-genes-c-next-a-a). `demyelination__intentionTremor` stays at 1 sound paper (35095448) after a sixth
+  search (400 papers, no OA limit); Alusi 2001's abstract gives no cause. Candidates exist only if the meaning widens:
+  "tremor" in an MS cerebellar-demyelination sentence as intention tremor (37492129, 40196423), or an MS lesion as
+  demyelination (37445583, 34395055, 33053877). Fable or Carbon decides; then reread from the cache and seed. Moves MS
+  symptoms 21 -> 22 of 22, not the floor. `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a-a".
 - **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
   later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
   mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or
@@ -178,11 +176,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (vascular endothelial storage), as arrhythmia was in G3.30a-fabry-next-b, then a sign-to-sign link to optic atrophy;
   one sentence search each (general sentences on ischaemic optic neuropathy giving optic atrophy are common), seeds-only
   Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
-- **G3.30a-fabry-next-e Fabry is at its ceiling (71.6): spend the next small-disease searches elsewhere** (note; from
-  G3.30a-fabry-next-c). All 19 unjoined Fabry terms have had a sentence search with no sound sentence
-  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 27 of 36 (6 short,
-  one identified route left: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
-  both are worked out.
 - **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
   study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
   HdhQ200 and R6/2 mice, no human paper), 5 against (cerebellum spared or enlarged in YAC128, HdhQ150, zQ175 and
@@ -483,17 +476,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   demyelination" is a link or a restatement (if a restatement, place them as the step's own imaging sign, a rule for
   Dan); then one sentence search for ALD or leukodystrophy MRI sentences giving periventricular or diffuse white matter
   change from the inflammatory demyelination. `docs/g3-joins.md`, "G3.30a-ald-next".
-- **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
-  sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
-  cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
-  of PKU mouse papers (Pah enu2 with "serotonin synthesis" or "dopamine synthesis" and a memory or learning task) may
-  give one.
-- **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
-  placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
-  is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
-  or an association. One search outside PKU (tyrosine hydroxylase or BH4 deficiency, or tyrosine depletion, naming
-  reduced dopamine synthesis as the cause of ADHD); if none, record ADHD as unreachable under D5. `docs/g3-joins.md`,
-  "G3.12w-c".
 - **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
   If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
   with an approved drug, with treatments status `none_approved` (naming ChEMBL_37) for an empty ChEMBL list; teach
@@ -1665,12 +1647,13 @@ Any time:
 ## Blocked on Dan
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
   (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
-  leave one identified route: of the 9 unjoined only ADHD (G3.12w-c-a), which would make 28 (77.8); cerebral
+  leave no route: ADHD, the last identified one, found no sound sentence in four searches, so it is unreachable under D5 for now (G3.12w-c-a; it would join
+  only if "ADHD symptoms" may stand for ADHD, quote 39339712, 28 of 36, 77.8); cerebral
   calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), compulsive behaviour and self-mutilation only
   associations, hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are
   unplaced. **For Dan:** whether phenylketonuria is worth more (a D5 change, or new placements for
   cataract and dry skin) against diseases nearer 90; if not, spend no more searches here. `docs/g3-joins.md`,
-  "G3.12w-e-a".
+  "G3.12w-e-a" and "G3.12w-a-c and G3.12w-c-a".
 - **G3.21a-d-i-t-d-b-b-b-a-a T1D: count diabetes mellitus and autoimmunity on the symptoms checklist?** (tiny, decision;
   from G3.21a-d-i-t-d-b-b-b-a). HPO lists both for type 1 diabetes; each names the disease or a step, not a sign beside
   it. (1) Autoimmunity (HP:0002960) is the parent of step #6, autoimmune destruction of beta cells. A mapping row, as

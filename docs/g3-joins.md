@@ -21403,7 +21403,7 @@ quotes.
 - **Turned down by the lead (D5, `rejected.tsv`):** 42040349 (fly mutants lacking 5-HT production lose locomotor and
   olfactory behaviour; cognition is only the authors' inference) and 23158229 (worms "may" deprive the host of
   tyrosine, which "may in turn impact on dopamine synthesis", twice hedged). Opus's other turn-downs stand: dopamine
-  or serotonin levels or depletion named in place of synthesis (24371792, 30367646, 41515262), and "may explain
+  or serotonin levels or depletion named in place of synthesis (24371792, 34017006, 41515262), and "may explain
   neuropsychiatric symptoms" (41274966).
 - **Cautions.** None of the six monoamine quotes is about classic PKU itself: one is BH4 deficiency, one a cited
   hypothesis, three other causes of low synthesis (iron, PCPA, tryptophan loss). The residual-activity link's third
@@ -21551,6 +21551,72 @@ Rerun (cached), as above, with:
         --term 'learning (disabilit\w*|difficult\w*|disorder\w*|problem\w*)|school\w* (problem\w*|difficult\w*|performance|failure|achievement|outcome\w*)|academic\w* (achievement|difficult\w*|problem\w*|performance|underachiev\w*|skills|outcome\w*)|special education|dyslexi\w*|dyscalcul\w*' \
         --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|processing speed|phenylalanine|\bPhe\b' --term "$C" --out ld2.tsv
     # 43041086 and 36009138 came from the first, unscoped search (the same terms, `--n 300`, no ABSTRACT: field)
+
+## G3.12w-a-c and G3.12w-c-a: phenylketonuria, no classic-PKU monoamine quote and no sound ADHD sentence
+
+**No figure moves: phenylketonuria stays at 75.0 percent, symptoms 27 of 36.** Four free Europe PMC full-text
+sentence searches (`sentence_search.py`); nothing was seeded, so no model ran.
+
+**G3.12w-a-c, a classic-PKU quote for the two monoamine links.** Both links are already joined (3 papers each, G3.12w-a),
+but on BH4 deficiency, a cited hypothesis and other causes of low synthesis. Two searches of PKU mouse papers:
+
+| search | sentences kept | what they say |
+|---|---|---|
+| PKU or Pah-enu2, "serotonin synthesis" or "dopamine synthesis", a memory or learning word | 17 in 15 of 122 papers | correlations (42290942: gains "correlated with increased serotonin synthesis"), excess tyrosine, other diseases, and G3.12w-a's own quotes (34220424, 42249944) |
+| PKU or ENU2, 5-HTP or brain amines, a memory or learning word | 44 in 24 of 110 | the 5-HTP rescue in ENU2 mice (21040618) and the reviews citing it (40264019), naming 5-HT levels for cognition; synthesis only for locomotion or neurodevelopment |
+
+- **Nearest, not seeded:** Andolina et al. 2011 (21040618, Pah-enu2 mice): "early 5-HTP treatment reverses cognitive
+  deficits in spatial and object recognition tests", and "low brain 5-HT levels during this critical period could be
+  the major cause of cognitive ... abnormalities observed in adult ENU2 mice"; its body also has "Phe interference with
+  brain 5-HT synthesis could be a major cause of neurodevelopmental disturbances", a hypothesis on a broader target.
+  The experiment is the right one (5-HTP
+  bypasses tryptophan hydroxylase), but the sentences name 5-HT levels, hedged, and Opus turned down levels or
+  depletion named in place of synthesis in G3.12w-a (24371792, 34017006, 41515262; G3.12w-a had
+  30367646 for 34017006, corrected here). Dopamine: only "reducing the amount
+  of dopamine in the prefrontal cortex is thought to be the cause of memory disruption" (27057246) and "impaired
+  dopamine (DA) transmission ... due to reduced availability of the precursor tyrosine" (22447154), the same objection.
+- **The same group's open-access ENU2 papers** (28850618, 24376837, 29615849, 41677594, read by PMID): reduced 5-HT
+  synthesis is explained by tryptophan transport (28850618), and tied to reduced locomotor activity (29615849), not to
+  cognition.
+- **Abstracts only, read by the lead:** Pascucci et al. 2008 (18502400, the ENU2 study 21040618 builds on): "deficits in
+  brain availability of biogenic amines during critical developmental phases might underlie neurodevelopmental
+  disturbances associated with cognitive impairment", put as the hypothesis tested, and it measures amines, not
+  cognition. Pascucci et al. 2002 (12499868) puts serotonin deficits on 5-hydroxytryptophan synthesis, with no cognition.
+  Neither would pass D5; the search for a classic-PKU quote can stop.
+
+**G3.12w-c-a, ADHD off a sentence outside PKU.** One search, no PKU term: ADHD or hyperactivity, "dopamine synthesis"
+or "dopamine production", and tyrosine hydroxylase, BH4, tyrosine depletion or iron deficiency (19 sentences in 18 of
+300 papers). Nearly all are iron deficiency and ADHD.
+
+- **Nearest:** "As a cofactor of tyrosine hydroxylase, its [iron's] deficiency leads to lower dopamine production,
+  resulting in increased ADHD symptoms" (39339712) and "iron deficiency may lead to a lower dopamine production and
+  enhanced ADHD symptoms" (32992575, hedged). Both name ADHD symptoms, which G3.12w-c turned down as not ADHD itself.
+  The rest name iron's "role in dopamine synthesis" beside ADHD, or "may" or "potentially" (42832553, 42219438).
+- **Against:** "ADHD ... is biologically attributable to impaired dopaminergic signaling rather than impaired dopamine
+  synthesis" (38001993, a review).
+- **So ADHD is unreachable under D5 for now.** Four searches (G3.12w-c's three and this one, each at most 300 papers)
+  found no sentence saying reduced dopamine synthesis, or brain phenylalanine, causes ADHD. That bounds, not proves, the
+  absence: the cause-word filters leave out "produces", and closed-access papers are not read. It would join only if D5 lets "ADHD symptoms" stand for
+  ADHD; then 39339712 is the quote to read first. Phenylketonuria's reachable count under today's rules, as far as the searches go, is its 27 of 36.
+
+**Cost.** None: the searches are free.
+
+Rerun (cached), with `SS` as in G3.12w-b:
+
+    C='caus\w*|lead\w*|led\b|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR "Pah-enu2" OR "Pahenu2" OR "enu2" OR "PKU mice" OR "PKU mouse") AND ("serotonin synthesis" OR "dopamine synthesis" OR "monoamine synthesis" OR "serotonin biosynthesis" OR "dopamine biosynthesis") AND (memory OR learning OR cognitive OR "object recognition" OR maze) AND OPEN_ACCESS:y' \
+        --term '(dopamine|serotonin|5-HT|monoamine|neurotransmitter|catecholamine)\W+(\w+\W+){0,3}(synthes\w*|production|biosynthes\w*)|(synthes\w*|production|biosynthes\w*)\W+(\w+\W+){0,4}(dopamine|serotonin|5-HT|monoamine|neurotransmitter|catecholamine)' \
+        --term 'memory|learning|cognit\w*|recogni\w*|maze|executive|behavio\w*' --term "$C" --out pkumono.tsv
+    C5="$C"'|induc\w*|rescu\w*|restor\w*|improv\w*|revers\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR "Pah-enu2" OR "Pahenu2" OR "ENU2" OR "PKU mice") AND ("5-HTP" OR "5-hydroxytryptophan" OR "amine availability" OR "brain amines" OR "serotonin deficiency" OR "dopamine deficiency") AND (memory OR learning OR cognitive OR "object recognition") AND OPEN_ACCESS:y' \
+        --term '(dopamine|serotonin|5-HT|amine|monoamine|catecholamine)\w*\W+(\w+\W+){0,3}(synthes\w*|production|biosynthes\w*|availab\w*|deficien\w*|deplet\w*|reduc\w*)|(synthes\w*|production|biosynthes\w*|availab\w*|deficien\w*|deplet\w*|reduc\w*)\W+(\w+\W+){0,4}(dopamine|serotonin|5-HT|amine|monoamine|catecholamine)|5-HTP|5-hydroxytryptophan' \
+        --term 'memory|learning|cognit\w*|recogni\w*|maze|executive' --term "$C5" --out pku5htp.tsv
+    CA='caus\w*|lead\w*|led\b|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|account\w*|explain\w*|mediat\w*|induc\w*|gives? rise'
+    uv run python $SS search --n 300 --query '(ADHD OR "attention deficit" OR "attention-deficit" OR hyperactivity) AND ("dopamine synthesis" OR "dopamine biosynthesis" OR "dopamine production" OR "catecholamine synthesis") AND ("tyrosine hydroxylase" OR tetrahydrobiopterin OR BH4 OR "tyrosine depletion" OR "phenylalanine/tyrosine depletion" OR "iron deficiency") AND OPEN_ACCESS:y' \
+        --term 'ADHD|attention[- ]deficit|hyperactiv\w*' --term 'dopamine (synthes\w*|biosynthes\w*|production)|synthes\w* of dopamine|production of dopamine|catecholamine (synthes\w*|biosynthes\w*)|(reduc\w*|decreas\w*|impair\w*|diminish\w*|low\w*)\W+(\w+\W+){0,3}(tyrosine hydroxylase|TH) activity' \
+        --term "$CA" --out adhd.tsv
+    uv run python $SS search --n 20 --query 'EXT_ID:28850618 OR EXT_ID:24376837 OR EXT_ID:29615849 OR EXT_ID:41677594' \
+        --term 'serotonin|5-HT|amine|dopamin\w*' --term 'synthes\w*' --out pasc.tsv
 
 ## G3.21a-d-i-t: Alzheimer's, the 23 unjoined genes ranked; SIGLEC9 joins through its mouse ortholog Siglec-E (genes 28 -> 29 of 51)
 
@@ -27592,6 +27658,33 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next-a-a: multiple sclerosis, intention tremor stays at 1 sound paper (no change)
+
+**No change: multiple sclerosis symptoms stay 21 of 22; `demyelination__intentionTremor` stays at 1 sound paper
+(35095448).** One focused Europe PMC sentence search, not limited to open access, for MS tremor papers that name
+plaques or demyelination beside the cerebellum or its outflow (400 papers, 373 with full text; 39 sentences in 26
+papers) found no second sentence that names both ends of the meaning. Nothing was seeded and no model was run ($0).
+
+What came back: 35095448 again (abstract and body). The rest name tremor in general, not intention tremor: 40196423
+("demyelinating lesions that affect the cerebellum and its output pathways might play important roles in tremor
+generation", a DBS mini-review, already noted in G3.17g-a-next-2-ms-genes-c-next-a), 37492129 (cerebellar demyelinating
+lesions "causing ... tremor, ataxia, and dysarthria"), 40523174 (cerebellar demyelination "manifesting as tremors"),
+34395055 (demyelination tied to dysmetria, not tremor), 36910419; or Holmes tremor (43066393, 42097154, 40867132,
+42016633), neuropathic tremor (43066288, 34413826) or mouse models (41981455, 42185264). The lead, Alusi et al. 2001
+(PMID 11287372, Brain, not open access), has an abstract on prevalence and subtypes of MS tremor (12 percent isolated
+intention tremor) that gives no cause; its plaque statement is only as 35095448 cites it.
+
+**Next.** A second paper needs either a design decision or a paywalled read: whether "tremor" in an MS paper about
+cerebellar demyelination may count as intention tremor (37492129 and 40196423 would then be candidates), or whether a
+lesion "in MS" names demyelination (37445583, 34395055, 33053877 in the earlier cache). Both widen the meaning; neither
+is taken here.
+
+Rerun (cached). `S=scripts/evidence`:
+
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv|respons|explain|manifest|associated with|from|origin'
+    uv run python $S/sentence_search.py search --n 400 --query '"multiple sclerosis" AND tremor AND (plaque OR plaques OR demyelinating OR demyelination) AND (cerebellar OR cerebellum OR dentate OR thalamus OR "cerebellar peduncle" OR dentatorubrothalamic)' \
+        --term 'tremor' --term 'demyelin|plaque' --term "$C" --out tremor6.tsv
+
 ## G3.17g-a-next-2-ms-genes-c-next-a: multiple sclerosis, diplopia joins off internuclear ophthalmoplegia; intention tremor one paper short (symptoms 20 -> 21 of 22)
 
 **Multiple sclerosis symptoms 20 -> 21 of 22 (90.9 -> 95.5 percent).** Diplopia joins through a new hand link,
@@ -28848,6 +28941,12 @@ unlikely (human only, its one kept quote a hedged hypothesis in a single review,
 contested). KCNQ1 stays contested unless a clear-sign beta-cell study
 settles it. The rest are spent for the gene route; the live T1D levers are then its untouched step and symptom links.
 
+**Followed up (G3.17h-a-next-2-genes-b-a, 2026-12-23).** The three one-short genes stayed one paper short; no join,
+genes still 13 of 31. FTO's one 2026 citer (41019992) is an off-islet m6A/virus review; a new 2025 GATA3 candidate
+(39925809, now a 4th G-GATA3 seed in the links file, so `joins-opus/summary.json` records seeds read: 4) is the same
+IL-33-induced-correlate shape and gave no sound quote; SIRPG stayed spent. See the `G3.17h-a-next-2-genes-b-a`
+changelog fragment.
+
 Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`. The three links
 (`G-GATA3`, `G-SIRPG` on step 6, `G-FTO` on step 3) and their seeds are in the links file:
 
@@ -28965,6 +29064,67 @@ R=BioLean/Lib/Diseases/Type1Diabetes; ID=interferonDrivenBetaCellResponse__autoi
         --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
         --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.17h-steps-a-next: type 1 diabetes, step #3 (enteroviral infection) -> step #5 (interferon-driven response) lit (steps 8 -> 9 of 13)
+
+**Type 1 diabetes steps 8 -> 9 of 13 (61.5 -> 69.2 percent); lowest share unchanged at 41.9 percent, still set by genes
+(13 of 31).** Lighting step #3 does not move T1D's floor; it is forward progress on the model. Cost: one seeds-only
+Opus+Haiku run ($0.16) and one Opus recheck ($0.66); the search (`ifn.tsv`) was cached from G3.17h-steps and reran free.
+
+**The hand meaning.** The default meaning ("name both, first causes second") is too loose. The new meaning for
+`persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse`: the quote must name enteroviral
+(coxsackievirus, CVB, enterovirus, picornavirus) infection, replication or presence in pancreatic islet beta cells (or
+in islets/beta cells) and say it induces, triggers, drives, elicits or leads to a type I interferon response — type I
+IFN (IFN-alpha, IFN-beta, IFN-I) production, synthesis or signalling by the beta cells/islets, HLA (MHC) class I
+hyperexpression, CXCL10 or other chemokine release, or an ISG / antigen-presentation signature in the islet. The
+infection must be the cause and the type I IFN response the effect, named with a causal verb. An IFN-gamma-only (type
+II) response, a bare correlation, infection of a non-islet cell line, a figure legend or methods line, or m6A/other
+biology without the virus does not count; a hedged mechanism (could, may, hypothesis) is allowed when it states the
+chain.
+
+**Seeds and result.** The three cached candidate sentences from the step #5 search (`ifn.tsv`) were cut and seeded
+(38446892, 40090995, 32635205). With `--keep-earlier` the run and Opus recheck also covered the link's earlier cached
+quotes. Two distinct sound papers kept, meeting the 2-paper bar:
+
+| link | sound papers | what the papers say |
+|---|---|---|
+| persistent low-grade islet enteroviral infection raises interferon-driven beta cell response | 2: 41053097, 38446892 | "infection of human islets with CVB3 and CVB4 induced a strong type I interferon response, evidenced by the upregulation of IFN-β (IFNB1) mRNA and the consequent production of interferon-stimulated genes (ISGs), including CXCL10 and OAS1" (41053097, a Results sentence); "besides causing β cell lysis and self-antigen release, CVB infection triggers a type I IFN response ... induce the secondary HLA-I hyperexpression colocalized with viral VP1 protein in islets of patients with T1D" (38446892) |
+
+- **Lead read (D5).** 40090995 (low-grade persisting enterovirus infection "could trigger IFN responses, leading to or
+  contributing to the hyperexpression of HLA-I molecules") was turned down: it names only generic "IFN responses" (not
+  type I; compare 25574400, rejected at step #5 for bare "IFNs"), disclaims causality (a cross-sectional donor IHC
+  paper) and is doubly hedged ("support the hypothesis ... could trigger"). Opus turned down 32635205's two quotes (one
+  a reduced-hygiene hypothesis clause, one IFN-α/β synthesis stated as a general nucleated-cell capacity, not tied to
+  the beta-cell infection) and the many off-meaning sentences the cached extraction had pulled: IFN-gamma-only
+  (19641142), non-islet lines (41480350 PANC-1, others HeLa), antibody induction (12378375), CXCL10 without naming type
+  I IFN (20059481), and bare correlations.
+- **Cautions.** No person has checked the marks. 41053097 restates its own human-islet result; 38446892's quote is a
+  Discussion background citation (refs 1, 10, 40), stamped `.inVitro` from the paper's overall study type, whereas that
+  paper's own acute β-cell co-culture experiment showed surface HLA-I downregulation and no detectable IFN-α/β — the
+  quote states the cited mechanism, which the rules allow.
+
+Rerun (cached). `D=data/evidence/type_1_diabetes; L=${D}_links.json; R=BioLean/Lib/Diseases/Type1Diabetes;
+ID=persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse; S=<scratch>`. The `ifn.tsv` search is
+the third command in the G3.17h-steps rerun block. Cut 38446892, 40090995 and 32635205 into `ifn3_cut.tsv`, then:
+
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from $S/ifn3_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc \
+        --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv \
+        --out $D/steps-opus --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus \
+        --rejected $D/steps/rejected.tsv --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
+        --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.StepStatements
+    uv run python scripts/coverage/g3.py --write-figures
+
+**Next.** T1D's floor is genes (13 of 31); steps become the floor once genes reach 17 of 31. The one remaining
+unlit step-to-step link with a seedable upstream is the environmental-triggers / gut-pancreas-lymph-node-crosstalk
+route into autoimmune destruction; the chronic-complications links and the downstream step-symptom links wait on the
+step-symptom ruling (G3.21a-d-i-t-d-b-b-b-b), not on more search. The gene route is spent (G3.17h-a-next-2-genes-b-a).
 
 ## G3.42-b-a: Duchenne muscular dystrophy, hypotonia joined on a Pompe sentence; hyporeflexia and hamstring contractures stay unjoined (symptoms 36 -> 37 of 39)
 

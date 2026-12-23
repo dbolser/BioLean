@@ -368,18 +368,18 @@
   {
    "link": "G-GATA3",
    "statement": "GATA3 (Trans-acting T-cell-specific transcription factor GATA-3) lowers Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
-   "papers_read": 3,
+   "papers_read": 4,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.180597,
+   "cost_searcher_usd": 0.871158,
    "cost_checker_usd": 0.033134,
-   "cost_per_sound_quote_usd": 0.213731,
-   "seed_pmids": 3,
-   "seed_papers_read": 3,
+   "cost_per_sound_quote_usd": 0.904292,
+   "seed_pmids": 4,
+   "seed_papers_read": 4,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
@@ -420,12 +420,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.666503,
- "cost_checker_usd": 1.479666,
- "links_not_run": 22,
+ "cost_searcher_usd": 0.871158,
+ "cost_checker_usd": 0.033134,
+ "links_not_run": 24,
  "links_waiting": 0,
  "sound_quotes": 137,
- "cost_total_usd": 2.146169,
+ "cost_total_usd": 0.904292,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
