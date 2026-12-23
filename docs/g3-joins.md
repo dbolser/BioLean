@@ -27050,3 +27050,106 @@ seeded primaries read seeds-only, not from a sentence search), so the pipeline i
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.30a-hemophilia-next-a: hemophilia A, a clot-level sentence search; abnormal bleeding joins (symptoms 5 -> 6 of 24)
+
+**Hemophilia A: symptoms 5 to 6 of 24 (20.8 to 25.0 percent, still its lowest share), steps 3 to 4 of 6 (50.0 to
+66.7).** Genes 1 of 1 and treatments 17 of 19 as before. The two links the task named, persistent bleeding after
+trauma and prolonged bleeding following procedure, still find no sound quote. But the same search found what G3.12i's
+did not: hemophilia papers that name the poorly formed clot as the cause of prolonged bleeding. So the skeleton link
+"unstable fibrin clot formation -> prolonged bleeding" (HP:0001892, abnormal bleeding) is the first of the 18 clot ->
+bleed links to hold a sound quote, and step 6 is now reached. The shape question under Blocked on Dan is not decided
+here; this works within the clot-level rule (G3.12i).
+
+**Step out (TODO rule 4).** As in G3.30a-hemophilia-next: no import holds a clot-level cause for a named bleed, so
+the route is a PMC full-text sentence search (`sentence_search.py`), seeds by `seed --from`, then a seeds-only run.
+
+**Search (free).** Three searches, each kept sentence naming a clot word, a bleed and a causal word:
+
+| search | papers read | sentences kept |
+|---|---|---|
+| hemophilia + clot or fibrin + rebleeding, persistent or delayed bleeding, or bleeding after injury | 400 | 36 in 34 |
+| hemophilia + clot or fibrin + surgery, extraction or circumcision + rebleeding, prolonged or excessive bleeding | 400 | 92 in 75 |
+| hemophilia + clot, fibrin or fibrinolysis + "invasive procedure(s)" | 300 | 31 in 26 |
+
+Most kept sentences are about other bleeding disorders (factor XIII, alpha-2-antiplasmin, PAI-1, fibrinogen
+deficiency, platelet disorders) or trauma coagulopathy; these were not seeded, on G3.12f's standard (a quote must be
+about hemophilia A, or general). The lead seeded sentences from 12 papers onto 6 links (15 seeds).
+
+**Seeds-only read** (Opus extractor and checker, `--max-papers 0 --keep-earlier --paragraphs 20 --batch 3`):
+
+| link (all off unstable fibrin clot formation) | file | seeds | quotes | Opus sound | kept after the lead's read |
+|---|---|---|---|---|---|
+| persistent bleeding after trauma | symptom | 38792643, 31606899, 25999618, 28298793 | 10 | 0 | 0 |
+| prolonged bleeding following procedure | symptom | 34614267, 28298793 | 6 | 0 | 0 |
+| bleeding with minor or no trauma | symptom | 38397876 | 3 | 1 | 0 |
+| prolonged bleeding (abnormal bleeding) | skeleton | 41080604, 36798897, 39990738, 40368339, 43006037 | 10 | 4 (3 papers) | 4 (3 papers): **joins** |
+| prolonged bleeding after surgery | skeleton | 38792643, 34614267 | 5 | 1 | 0 |
+| oral cavity bleeding | skeleton | 39370935 | 3 | 1 | 0 |
+
+- **Abnormal bleeding joins on 3 papers.** "The deficiency or dysfunction of FVIII impairs the formation of a stable
+  fibrin clot, leading to prolonged bleeding episodes" (41080604); "In hemophilia patients, insufficient thrombin
+  production due to FVIII or FIX deficiency results in inadequate clot formation, which leads to excessive bleeding"
+  (40368339, two quotes; "excessive" rather than the meaning's "prolonged", which fits abnormal bleeding); "A key difficulty in treating hemophilic wounds is the inability to form effective clots,
+  which leads to prolonged bleeding" (39990738, the weakest: "effective clots" only just names the clot). All three
+  are background sentences in their papers, not results. Read as this disease (41080604) and hemophilia in general
+  (39990738) in `other_disease_reads.tsv`. Turned down by Opus: 36798897's "insufficient thrombin generation, leading to
+  an unstable clot and excessive bleeding" (clot and bleeding side by side, both results of thrombin) and its "reduced
+  clot stability, leading to various bleeding manifestations" (bleeding not named as prolonged); 43006037's "an inability
+  to clot blood in a typical way, causing prolonged bleeding" (the disease's definition, no clot named).
+- **The two named links: no join.** Turned down by Opus: "the inability of blood to clot properly, which leads to
+  prolonged bleeding following injury or surgery" (38792643; no clot named, the disease hallmark); "absent ... FVIII or
+  FIX activity prevents adequate clot formation, and severe deficiency may result in ... severe/prolonged bleeding
+  following traumatic injury" (31606899; the cause of the bleeding is the deficiency, the clot is a parallel effect);
+  reduced TAFI "leads to ease distillation of fibrin clot, failing to achieve robust hemostasis, and easy rebleeding"
+  (25999618; rebleeding, no injury named: D5); "rebleeding or delayed bleeding during the physiologic lysis of clots"
+  (28298793; normal lysis, and rebleeding, D5); "Unexpected bleeding during the postoperative period of major
+  procedures is common due to the normal lysis of the fibrin mesh" (34614267, hemophilia with inhibitors; normal
+  lysis, and unexpected postoperative bleeding is not prolonged bleeding following a procedure).
+- **Turned down by the lead (3), against Opus.** 42957417 ("The oral environment promotes prolonged postoperative
+  bleeding owing to the high fibrinolytic activity of saliva ...") on prolonged bleeding after surgery and oral cavity
+  bleeding (`rejected.tsv`): the cause is saliva's fibrinolysis, not the hemophilic clot, the reason the same quote was
+  turned down on prolonged bleeding following procedure in G3.30a-hemophilia-next. Opus now calls it sound on both, as
+  it did once there; the recheck is not stable on this quote. 38397876 on bleeding with minor or no trauma
+  (`symptoms-rejected.tsv`): "the blood may not clot properly, leading to prolonged bleeding or spontaneous bleeding,
+  even without an injury" is about coagulation factor deficiencies in general, and its cause is the disease hallmark,
+  not a named clot defect. Opus called the sentence alone not sound and the same sentence with the paragraph around it
+  sound, and turned down the same wording in 38792643 and 43006037.
+- **What this adds to the Blocked-on-Dan item.** Under the clot-level rule, 1 of the 18 clot -> bleed links now holds
+  (abnormal bleeding, the general term); the other 17 bleeds still have none. The line the checker draws is fine:
+  "impairs the formation of a stable fibrin clot, leading to" counts, "the inability of blood to clot properly, which
+  leads to" does not. Papers write the first only for bleeding in general; for a named bleed they write the second.
+- **Checks.** `stamp_link_hash.py --only data/evidence/hemophilia_a`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean. `Chains.lean`: 7 derivations (6 before), the new one
+  `viaProcess (impaired thrombin generation -> unstable clot) (unstable clot -> prolonged bleeding)`. `lake build` of
+  the hemophilia A modules and `uv run pytest` (816 passed) pass. Cost $2.06 in Opus calls; the searches are free.
+
+    S=<scratch>; D=data/evidence/hemophilia_a; M=BioLean/Lib/Diseases/HemophiliaA
+    CAUSE='caus\w*|result\w*|lead\w*|led to|due to|because|secondary to|attribut\w*|responsib\w*|consequen\w*|contribut\w*|explain\w*|predispos\w*|underl\w*|owing to|thereby|so that|susceptib\w*|prone'
+    CLOT='clots?\b|clotting|fibrin\w*|thromb(us|i)\b|haemostatic plug|hemostatic plug|clot (stability|strength|structure)'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(hemophilia OR haemophilia) AND (clot OR fibrin) AND (rebleeding OR "re-bleeding" OR rebleed OR "persistent bleeding" OR "delayed bleeding" OR "after injury" OR "after trauma" OR "following trauma") AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 \
+        --term "$CLOT" \
+        --term 're-?bleed\w*|persistent bleeding|delayed bleeding|prolonged bleeding|bleed\w* (\w+ ){0,4}(after|following) (an? )?(injury|injuries|trauma|wound\w*)|(after|following) (\w+ ){0,3}(injury|trauma)\w* (\w+ ){0,4}bleed\w*' \
+        --term "$CAUSE" --out $S/trauma.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(hemophilia OR haemophilia) AND (clot OR fibrin) AND (surgery OR surgical OR procedure OR extraction OR postoperative OR "post-operative" OR circumcision) AND (rebleeding OR "prolonged bleeding" OR "persistent bleeding" OR "delayed bleeding" OR "excessive bleeding") AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 \
+        --term "$CLOT" \
+        --term 're-?bleed\w*|persistent bleeding|delayed bleeding|prolonged bleeding|excessive bleeding|post-?operative (bleed\w*|hemorrhage|haemorrhage)|bleed\w* (\w+ ){0,4}(after|following) (\w+ ){0,2}(surger\w*|procedure\w*|extraction\w*|operation\w*|circumcision)' \
+        --term "$CAUSE" --out $S/proc.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(hemophilia OR haemophilia) AND (clot OR fibrin OR fibrinolysis) AND ("invasive procedure" OR "invasive procedures" OR "procedural bleeding" OR "after procedures" OR "following procedures") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'clots?\b|clotting|fibrin\w*|haemostatic plug|hemostatic plug' --term 'procedur\w*|interventions?\b' \
+        --term 'bleed\w*|hemorrhag\w*|haemorrhag\w*' --term "$CAUSE" --out $S/proc2.tsv
+    # cut each TSV to the chosen sentences, then for each of the 6 links:
+    uv run python scripts/evidence/sentence_search.py seed --links <${D}_symptom_links.json or ${D}_links.json> --id <link> --from <cut TSV>
+    SY=unstableFibrinClotFormation__persistentBleedingAfterTrauma,unstableFibrinClotFormation__prolongedBleedingFollowingProcedure,unstableFibrinClotFormation__bleedingWithMinorOrNoTrauma
+    SK=unstableFibrinClotFormation__prolongedBleeding,unstableFibrinClotFormation__prolongedBleedingAfterSurgery,unstableFibrinClotFormation__oralCavityBleeding
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $SY --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --paragraphs 20 --batch 3 --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $SK --out $D/links --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --paragraphs 20 --batch 3 --full-text pmc --link-workers 2 --workers 2 --recheck $D/opus
+    # the lead's rows in rejected.tsv and symptoms-rejected.tsv, then `review` for each file (as the runs, without
+    # the run-only flags), `skeleton_chains.py` as in G3.30a-hemophilia-next, `other_disease_quotes.py --write`

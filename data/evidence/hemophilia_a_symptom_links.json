@@ -155,8 +155,26 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "34017743"
+    "34017743",
+    "38792643",
+    "31606899",
+    "25999618",
+    "28298793"
    ],
+   "seed_sentences": {
+    "38792643": [
+     "Hemophilia is a genetic bleeding disorder characterized by the inability of blood to clot properly, which leads to prolonged bleeding following injury or surgery [1,2]."
+    ],
+    "31606899": [
+     "In these patients, absent or significantly decreased FVIII or FIX activity prevents adequate clot formation, and severe deficiency may result in spontaneous bleeding into joints and muscles and severe/prolonged bleeding following traumatic injury.1 Haemophilia A and B are heterogeneous disorders due to a host of different mutations that result in differing levels of factor activity and therefore disease severity."
+    ],
+    "25999618": [
+     "This lifelong disorder has three phenotypes (severe, moderate and mild) that correlates with factor VIII (FVIII) levels in plasma (<1%, 1-5%, 5-30% respectively) and its clinical phenotypes.11,12 The lack or severe decrease of FVIII can cause joint and muscle bleeding, which is regarded as the hallmark of severe HA.13 Also, the production of thrombin-activable fibrinolysis inhibitor (TAFI) is reduced in HA that leads to ease distillation of fibrin clot, failing to achieve robust hemostasis, and easy rebleeding.14 Nowadays, with the improvement of therapeutic facilities, the median life expectancy has been increased noticeably.15"
+    ],
+    "28298793": [
+     "Moreover, rebleeding or delayed bleeding during the physiologic lysis of clots can also occur after a period of apparent hemostasis.[4] Hence, trivial trauma can sometimes lead to life-threatening hemorrhage in hemophilia patients."
+    ]
+   },
    "lean": {
     "name": "st_unstableFibrinClotFormation_persistentBleedingAfterTrauma",
     "text": "blood coagulation, fibrin clot formation lowers persistent bleeding after trauma",
@@ -200,7 +218,14 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "38397876"
+   ],
+   "seed_sentences": {
+    "38397876": [
+     "In individuals with deficiencies or abnormalities in coagulation factors, the blood may not clot properly, leading to prolonged bleeding or spontaneous bleeding, even without an injury."
+    ]
+   },
    "lean": {
     "name": "st_unstableFibrinClotFormation_bleedingWithMinorOrNoTrauma",
     "text": "blood coagulation, fibrin clot formation lowers bleeding with minor or no trauma",
@@ -220,7 +245,18 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "34614267",
+    "28298793"
+   ],
+   "seed_sentences": {
+    "34614267": [
+     "Unexpected bleeding during the postoperative period of major procedures is common due to the normal lysis of the fibrin mesh following a period of apparent successful haemostasis."
+    ],
+    "28298793": [
+     "Moreover, rebleeding or delayed bleeding during the physiologic lysis of clots can also occur after a period of apparent hemostasis.[4] Hence, trivial trauma can sometimes lead to life-threatening hemorrhage in hemophilia patients."
+    ]
+   },
    "lean": {
     "name": "st_unstableFibrinClotFormation_prolongedBleedingFollowingProcedure",
     "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding following procedure",

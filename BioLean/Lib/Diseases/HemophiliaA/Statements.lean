@@ -60,7 +60,15 @@ def st_defectiveTAFIActivationAndPrematureFibrinolysis_hemarthrosis : Statement 
 
 -- st_unstableFibrinClotFormation_hemarthrosis: no sound quote, no statement.
 
--- st_unstableFibrinClotFormation_prolongedBleeding: no sound quote, no statement.
+def st_unstableFibrinClotFormation_prolongedBleeding : Statement where
+  id := "st_unstableFibrinClotFormation_prolongedBleeding"
+  text := "blood coagulation, fibrin clot formation lowers abnormal bleeding"
+  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleeding)
+  evidence := [
+    { pmid := 39990738, year := 2025, kind := .mechanistic, polarity := .supports, note := "A key difficulty in treating hemophilic wounds is the inability to form effective clots, which leads to prolonged bleeding." },
+    { pmid := 40368339, year := 2025, kind := .review, polarity := .supports, note := "10 In hemophilia patients, insufficient thrombin production due to FVIII or FIX deficiency results in inadequate clot formation, which leads to excessive bleeding." },
+    { pmid := 41080604, year := 2025, kind := .inVitro, polarity := .supports, note := "The deficiency or dysfunction of FVIII impairs the formation of a stable fibrin clot, leading to prolonged bleeding episodes." }
+  ]
 
 -- st_unstableFibrinClotFormation_easyBruising: no sound quote, no statement.
 
