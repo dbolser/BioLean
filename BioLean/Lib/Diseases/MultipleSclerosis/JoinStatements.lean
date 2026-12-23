@@ -196,7 +196,15 @@ def drug_glatiramerAcetate_demyelination : Statement where
 
 -- drug_interferonBeta1b_demyelination: no sound quote, no statement.
 
--- drug_methylprednisolone_demyelination: no sound quote, no statement.
+def drug_methylprednisolone_demyelination : Statement where
+  id := "drug_methylprednisolone_demyelination"
+  text := "methylprednisolone lowers demyelination"
+  claim := .effect methylprednisolone .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 37621667, year := 2023, kind := .mechanistic, polarity := .supports, note := "Several studies have shown that methylprednisolone remarkably improved the clinical score of EAE and ameliorated the spinal cord inflammation and demyelination [22]." },
+    { pmid := 38980500, year := 2025, kind := .mechanistic, polarity := .supports, note := "These findings indicate that MP effectively alleviates inflammatory cell infiltration and demyelination in a murine model of EAE." },
+    { pmid := 42630219, year := 2026, kind := .observational, polarity := .supports, note := "Furthermore, methylprednisolone has been reported to inhibit the entry of T cells into the central nervous system, suppress pro-inflammatory T cell activity, and promote Treg cell activity." }
+  ]
 
 def drug_methylprednisoloneHemisuccinate_demyelination : Statement where
   id := "drug_methylprednisoloneHemisuccinate_demyelination"
@@ -244,7 +252,17 @@ def drug_ocrelizumab_demyelination : Statement where
     { pmid := 42964802, year := 2026, kind := .observational, polarity := .refutes, note := "Over the subsequent two years, she experienced recurrent flares of TMS with new demyelinating lesions despite disease-modifying therapy (DMT) with ocrelizumab, resulting in progressive disability accrual." }
   ]
 
--- drug_ofatumumab_demyelination: no sound quote, no statement.
+def drug_ofatumumab_demyelination : Statement where
+  id := "drug_ofatumumab_demyelination"
+  text := "ofatumumab lowers demyelination"
+  claim := .effect ofatumumab .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 41096667, year := 2025, kind := .review, polarity := .supports, note := "In a phase II trial in RRMS, ofatumumab reduced enhancing lesions at 12 weeks across multiple dosing regimens, emphasizing the unclear optimal extent of B-cell suppression for these patients [72]." },
+    { pmid := 41239063, year := 2025, kind := .observational, polarity := .supports, note := "The seminal MIRROR study assessing efficacy and safety outcomes of ofatumumab demonstrated an approximate 65% reduction in the cumulative number of new MS lesions for all ofatumumab dose groups compared to placebo [9]." },
+    { pmid := 41488677, year := 2025, kind := .observational, polarity := .supports, note := "Ofatumumab, a fully human anti-CD20 monoclonal antibody, has demonstrated robust efficacy in relapsing forms of MS by selectively targeting and depleting circulating B cells, thereby attenuating the autoimmune cascade responsible for demyelination and axonal injury (2)." },
+    { pmid := 42741082, year := 2026, kind := .observational, polarity := .supports, note := "Ofatumumab, one of the DMTs, is an anti-CD20 monoclonal antibody that depletes circulating B cells to suppress demyelination and is used to prevent relapse and slow the progression of MS." },
+    { pmid := 42793314, year := 2026, kind := .review, polarity := .supports, note := "MRI was used to study patients with recurrent forms of MS in the phase II of trials of ofatumumab, which revealed a significant decrease in the activity of new CNS lesions compared with baseline or compared with placebo [33,34]." }
+  ]
 
 def drug_ozanimod_demyelination : Statement where
   id := "drug_ozanimod_demyelination"

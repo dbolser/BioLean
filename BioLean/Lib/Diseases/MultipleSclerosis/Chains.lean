@@ -32,6 +32,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_opticNeuritis)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_opticNeuritis :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_opticNeuritis :=
@@ -42,6 +44,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_opticNeuritis)
+def chain_drug_ofatumumab_demyelination_st_demyelination_opticNeuritis :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_drug_ozanimod_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_drug_ponesimod_demyelination_st_demyelination_opticNeuritis :=
@@ -118,6 +122,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_visionProblems)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_visionProblems)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_visionProblems :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_visionProblems)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_visionProblems)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_visionProblems :=
@@ -128,6 +134,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_visionProblems)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_visionProblems)
+def chain_drug_ofatumumab_demyelination_st_demyelination_visionProblems :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_visionProblems)
 def chain_drug_ozanimod_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_visionProblems)
 def chain_drug_ponesimod_demyelination_st_demyelination_visionProblems :=
@@ -204,6 +212,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_internuclearOphthalmopl
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_internuclearOphthalmoplegia :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_internuclearOphthalmoplegia :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_internuclearOphthalmoplegia :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_internuclearOphthalmoplegia :=
@@ -214,6 +224,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_internuclearOphthalmop
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_internuclearOphthalmoplegia :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
+def chain_drug_ofatumumab_demyelination_st_demyelination_internuclearOphthalmoplegia :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_drug_ozanimod_demyelination_st_demyelination_internuclearOphthalmoplegia :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_drug_ponesimod_demyelination_st_demyelination_internuclearOphthalmoplegia :=
@@ -290,6 +302,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_nystagmus)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_nystagmus)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_nystagmus :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_nystagmus)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_nystagmus)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_nystagmus :=
@@ -300,6 +314,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_nystagmus)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_nystagmus)
+def chain_drug_ofatumumab_demyelination_st_demyelination_nystagmus :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_nystagmus)
 def chain_drug_ozanimod_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_nystagmus)
 def chain_drug_ponesimod_demyelination_st_demyelination_nystagmus :=
@@ -376,6 +392,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_vertigo)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_vertigo)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_vertigo :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_vertigo)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_vertigo)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_vertigo :=
@@ -386,6 +404,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_vertigo)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_vertigo)
+def chain_drug_ofatumumab_demyelination_st_demyelination_vertigo :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_vertigo)
 def chain_drug_ozanimod_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_vertigo)
 def chain_drug_ponesimod_demyelination_st_demyelination_vertigo :=
@@ -462,6 +482,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_dysphagia)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_dysphagia)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_dysphagia :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_dysphagia)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_dysphagia)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_dysphagia :=
@@ -472,6 +494,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_dysphagia)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_dysphagia)
+def chain_drug_ofatumumab_demyelination_st_demyelination_dysphagia :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_dysphagia)
 def chain_drug_ozanimod_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_dysphagia)
 def chain_drug_ponesimod_demyelination_st_demyelination_dysphagia :=
@@ -548,6 +572,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_ataxia)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_ataxia)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_ataxia :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_ataxia)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_ataxia)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_ataxia :=
@@ -558,6 +584,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_ataxia)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_ataxia)
+def chain_drug_ofatumumab_demyelination_st_demyelination_ataxia :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_ataxia)
 def chain_drug_ozanimod_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_ataxia)
 def chain_drug_ponesimod_demyelination_st_demyelination_ataxia :=
@@ -634,6 +662,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_intentionTremor :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_intentionTremor)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_intentionTremor :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_intentionTremor)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_intentionTremor :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_intentionTremor)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_intentionTremor :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_intentionTremor)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_intentionTremor :=
@@ -644,6 +674,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_intentionTremor :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_intentionTremor)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_intentionTremor :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_intentionTremor)
+def chain_drug_ofatumumab_demyelination_st_demyelination_intentionTremor :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_intentionTremor)
 def chain_drug_ozanimod_demyelination_st_demyelination_intentionTremor :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_intentionTremor)
 def chain_drug_ponesimod_demyelination_st_demyelination_intentionTremor :=
@@ -720,6 +752,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_spasticity)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_spasticity)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_spasticity :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_spasticity)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_spasticity)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_spasticity :=
@@ -730,6 +764,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_spasticity)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_spasticity)
+def chain_drug_ofatumumab_demyelination_st_demyelination_spasticity :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_spasticity)
 def chain_drug_ozanimod_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_spasticity)
 def chain_drug_ponesimod_demyelination_st_demyelination_spasticity :=
@@ -806,6 +842,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_sensoryDisturbances :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_sensoryDisturbances)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_sensoryDisturbances :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_sensoryDisturbances)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_sensoryDisturbances :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_sensoryDisturbances)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_sensoryDisturbances :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_sensoryDisturbances)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_sensoryDisturbances :=
@@ -816,6 +854,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_sensoryDisturbances :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_sensoryDisturbances)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_sensoryDisturbances :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_sensoryDisturbances)
+def chain_drug_ofatumumab_demyelination_st_demyelination_sensoryDisturbances :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_sensoryDisturbances)
 def chain_drug_ozanimod_demyelination_st_demyelination_sensoryDisturbances :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_sensoryDisturbances)
 def chain_drug_ponesimod_demyelination_st_demyelination_sensoryDisturbances :=
@@ -892,6 +932,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_paresthesia)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_paresthesia)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_paresthesia :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_paresthesia)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_paresthesia)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_paresthesia :=
@@ -902,6 +944,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_paresthesia)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_paresthesia)
+def chain_drug_ofatumumab_demyelination_st_demyelination_paresthesia :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_paresthesia)
 def chain_drug_ozanimod_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_paresthesia)
 def chain_drug_ponesimod_demyelination_st_demyelination_paresthesia :=
@@ -978,6 +1022,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_dysesthesia)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_dysesthesia)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_dysesthesia :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_dysesthesia)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_dysesthesia)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_dysesthesia :=
@@ -988,6 +1034,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_dysesthesia)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_dysesthesia)
+def chain_drug_ofatumumab_demyelination_st_demyelination_dysesthesia :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_dysesthesia)
 def chain_drug_ozanimod_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_dysesthesia)
 def chain_drug_ponesimod_demyelination_st_demyelination_dysesthesia :=
@@ -1064,6 +1112,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_lhermitteSign)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_lhermitteSign :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_lhermitteSign :=
@@ -1074,6 +1124,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_lhermitteSign)
+def chain_drug_ofatumumab_demyelination_st_demyelination_lhermitteSign :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_drug_ozanimod_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_drug_ponesimod_demyelination_st_demyelination_lhermitteSign :=
@@ -1150,6 +1202,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_bladderAndBowelDysfunct
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_bladderAndBowelDysfunction :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_bladderAndBowelDysfunction :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_bladderAndBowelDysfunction :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_bladderAndBowelDysfunction :=
@@ -1160,6 +1214,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_bladderAndBowelDysfunc
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_bladderAndBowelDysfunction :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
+def chain_drug_ofatumumab_demyelination_st_demyelination_bladderAndBowelDysfunction :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
 def chain_drug_ozanimod_demyelination_st_demyelination_bladderAndBowelDysfunction :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_bladderAndBowelDysfunction)
 def chain_drug_ponesimod_demyelination_st_demyelination_bladderAndBowelDysfunction :=
@@ -1236,6 +1292,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_maleSexualDysfunction :
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_maleSexualDysfunction)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_maleSexualDysfunction :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_maleSexualDysfunction)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_maleSexualDysfunction :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_maleSexualDysfunction)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_maleSexualDysfunction :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_maleSexualDysfunction)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_maleSexualDysfunction :=
@@ -1246,6 +1304,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_maleSexualDysfunction 
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_maleSexualDysfunction)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_maleSexualDysfunction :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_maleSexualDysfunction)
+def chain_drug_ofatumumab_demyelination_st_demyelination_maleSexualDysfunction :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_maleSexualDysfunction)
 def chain_drug_ozanimod_demyelination_st_demyelination_maleSexualDysfunction :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_maleSexualDysfunction)
 def chain_drug_ponesimod_demyelination_st_demyelination_maleSexualDysfunction :=
@@ -1322,6 +1382,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_fatigue)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_fatigue)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_fatigue :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_fatigue)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_fatigue)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_fatigue :=
@@ -1332,6 +1394,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_fatigue)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_fatigue)
+def chain_drug_ofatumumab_demyelination_st_demyelination_fatigue :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_fatigue)
 def chain_drug_ozanimod_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_fatigue)
 def chain_drug_ponesimod_demyelination_st_demyelination_fatigue :=
@@ -1408,6 +1472,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_depression)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_depression)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_depression :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_depression)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_depression)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_depression :=
@@ -1418,6 +1484,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_depression)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_depression)
+def chain_drug_ofatumumab_demyelination_st_demyelination_depression :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_depression)
 def chain_drug_ozanimod_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_depression)
 def chain_drug_ponesimod_demyelination_st_demyelination_depression :=
@@ -1494,6 +1562,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_memoryImpairment :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_memoryImpairment)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_memoryImpairment :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_memoryImpairment)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_memoryImpairment :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_memoryImpairment)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_memoryImpairment :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_memoryImpairment)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_memoryImpairment :=
@@ -1504,6 +1574,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_memoryImpairment :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_memoryImpairment)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_memoryImpairment :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_memoryImpairment)
+def chain_drug_ofatumumab_demyelination_st_demyelination_memoryImpairment :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_memoryImpairment)
 def chain_drug_ozanimod_demyelination_st_demyelination_memoryImpairment :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_memoryImpairment)
 def chain_drug_ponesimod_demyelination_st_demyelination_memoryImpairment :=
@@ -1580,6 +1652,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_pain :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_pain)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_pain :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_pain)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_pain :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_pain)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_pain :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_pain)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_pain :=
@@ -1590,6 +1664,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_pain :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_pain)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_pain :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_pain)
+def chain_drug_ofatumumab_demyelination_st_demyelination_pain :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_pain)
 def chain_drug_ozanimod_demyelination_st_demyelination_pain :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_pain)
 def chain_drug_ponesimod_demyelination_st_demyelination_pain :=
@@ -1666,6 +1742,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_muscleWeakness :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_muscleWeakness)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_muscleWeakness :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_muscleWeakness)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_muscleWeakness :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_muscleWeakness)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_muscleWeakness :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_muscleWeakness)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_muscleWeakness :=
@@ -1676,6 +1754,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_muscleWeakness :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_muscleWeakness)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_muscleWeakness :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_muscleWeakness)
+def chain_drug_ofatumumab_demyelination_st_demyelination_muscleWeakness :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_muscleWeakness)
 def chain_drug_ozanimod_demyelination_st_demyelination_muscleWeakness :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_muscleWeakness)
 def chain_drug_ponesimod_demyelination_st_demyelination_muscleWeakness :=
@@ -1752,6 +1832,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_gaitAndBalanceIssues :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_gaitAndBalanceIssues :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_gaitAndBalanceIssues :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_gaitAndBalanceIssues :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_gaitAndBalanceIssues :=
@@ -1762,6 +1844,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_gaitAndBalanceIssues :
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_gaitAndBalanceIssues :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
+def chain_drug_ofatumumab_demyelination_st_demyelination_gaitAndBalanceIssues :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
 def chain_drug_ozanimod_demyelination_st_demyelination_gaitAndBalanceIssues :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_gaitAndBalanceIssues)
 def chain_drug_ponesimod_demyelination_st_demyelination_gaitAndBalanceIssues :=
@@ -1838,6 +1922,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_cognitiveImpairment)
+def chain_drug_methylprednisolone_demyelination_st_demyelination_cognitiveImpairment :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_drug_mitoxantrone_demyelination_st_demyelination_cognitiveImpairment :=
@@ -1848,6 +1934,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_drug_ocrelizumab_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_cognitiveImpairment)
+def chain_drug_ofatumumab_demyelination_st_demyelination_cognitiveImpairment :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_drug_ozanimod_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_drug_ponesimod_demyelination_st_demyelination_cognitiveImpairment :=
@@ -1952,6 +2040,8 @@ def chain_drug_fingolimod_demyelination_st_demyelination_internuclearOphthalmopl
   viaPhenotype (lit drug_fingolimod_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
 def chain_drug_glatiramerAcetate_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=
   viaPhenotype (lit drug_glatiramerAcetate_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
+def chain_drug_methylprednisolone_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=
+  viaPhenotype (lit drug_methylprednisolone_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
 def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=
   viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
 def chain_drug_mitoxantrone_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=
@@ -1962,6 +2052,8 @@ def chain_drug_natalizumab_demyelination_st_demyelination_internuclearOphthalmop
   viaPhenotype (lit drug_natalizumab_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
 def chain_drug_ocrelizumab_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=
   viaPhenotype (lit drug_ocrelizumab_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
+def chain_drug_ofatumumab_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=
+  viaPhenotype (lit drug_ofatumumab_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
 def chain_drug_ozanimod_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=
   viaPhenotype (lit drug_ozanimod_demyelination) (viaPhenotype (lit st_demyelination_internuclearOphthalmoplegia) (lit st_internuclearOphthalmoplegia_diplopia))
 def chain_drug_ponesimod_demyelination_st_demyelination_internuclearOphthalmoplegia_st_internuclearOphthalmoplegia_diplopia :=

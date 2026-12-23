@@ -576,7 +576,23 @@
         "text": "dexamethasone lowers demyelination",
         "claim": ".effect dexamethasone .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41157272",
+        "41408289",
+        "40235598"
+      ],
+      "seed_sentences": {
+        "41157272": [
+          "A longitudinal EAE optic neuritis study using dexamethasone showed expected short-term reductions in inflammation but no durable protection from axonal loss, and voxel-wise scatter plots confirmed direct correlations between DAPI counts and DBSI-RF and inverse relations between DBSI-RF and axonal markers [29] (Table 1)."
+        ],
+        "41408289": [
+          "THN313, even at low therapeutic dose 5 mg/kg, was as effective as the dexamethasone positive control in decreasing disease severity in EAE (Fig. 4B)."
+        ],
+        "40235598": [
+          "In addition, the mainstream clinically available drugs used to treat MS were studied, including GA, FTY-720, IFN-β, and DEX, all of which could improve mouse EAE."
+        ]
+      }
     },
     {
       "id": "T-dimethylFumarate",
@@ -709,7 +725,25 @@
         "text": "methylprednisolone lowers demyelination",
         "claim": ".effect methylprednisolone .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "38980500",
+        "37621667",
+        "42630219"
+      ],
+      "seed_sentences": {
+        "38980500": [
+          "These findings indicate that MP effectively alleviates inflammatory cell infiltration and demyelination in a murine model of EAE.",
+          "Histological analysis via HE and LFB staining revealed that MP treatment reduced inflammatory cell infiltration and demyelination in the spinal cords of EAE mice (P < 0.05, Fig. 1).",
+          "In light of the above findings, the therapeutic efficacy exhibited of MP treatment was confirmed by a notable decrease in the extent of demyelination, inflammation, and infiltration of immune cells, as well as the activation of microglia and astrocytes."
+        ],
+        "37621667": [
+          "Several studies have shown that methylprednisolone remarkably improved the clinical score of EAE and ameliorated the spinal cord inflammation and demyelination [22]."
+        ],
+        "42630219": [
+          "In experimental autoimmune encephalomyelitis (EAE) models, methylprednisolone has been shown to regulate the gene expression of CD4+ T lymphocytes, induce Treg cell proliferation, and reduce the secretion of pro-inflammatory cytokines (21)."
+        ]
+      }
     },
     {
       "id": "T-methylprednisoloneHemisuccinate",
@@ -847,7 +881,33 @@
         "text": "ofatumumab lowers demyelination",
         "claim": ".effect ofatumumab .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "42741082",
+        "41488677",
+        "41239063",
+        "41096667",
+        "42793314"
+      ],
+      "seed_sentences": {
+        "42741082": [
+          "Ofatumumab, one of the DMTs, is an anti-CD20 monoclonal antibody that depletes circulating B cells to suppress demyelination and is used to prevent relapse and slow the progression of MS."
+        ],
+        "41488677": [
+          "Ofatumumab, a fully human anti-CD20 monoclonal antibody, has demonstrated robust efficacy in relapsing forms of MS by selectively targeting and depleting circulating B cells, thereby attenuating the autoimmune cascade responsible for demyelination and axonal injury (2).",
+          "B-cell depletion with ofatumumab may reduce pro-inflammatory cytokine production relevant to both MS and eosinophilic inflammation, while IL-5 inhibition with mepolizumab attenuates eosinophil-mediated tissue damage, which may also influence neuroinflammation (Figure 1)."
+        ],
+        "41239063": [
+          "The seminal MIRROR study assessing efficacy and safety outcomes of ofatumumab demonstrated an approximate 65% reduction in the cumulative number of new MS lesions for all ofatumumab dose groups compared to placebo [9].",
+          "The seminal MIRROR study that assessed dose response effects of ofatumumab on safety and efficacy outcomes for MS demonstrated a 65% reduction in cumulative number of new lesions at week 12 [9]."
+        ],
+        "41096667": [
+          "In a phase II trial in RRMS, ofatumumab reduced enhancing lesions at 12 weeks across multiple dosing regimens, emphasizing the unclear optimal extent of B-cell suppression for these patients [72]."
+        ],
+        "42793314": [
+          "MRI was used to study patients with recurrent forms of MS in the phase II of trials of ofatumumab, which revealed a significant decrease in the activity of new CNS lesions compared with baseline or compared with placebo [33,34]."
+        ]
+      }
     },
     {
       "id": "T-ozanimod",
