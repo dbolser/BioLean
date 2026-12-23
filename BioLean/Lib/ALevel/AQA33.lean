@@ -674,11 +674,11 @@ def aqa_3_3_1_1_p : Statement where
   text := "A 3 cm cube has ratio 2"
   claim := .measure e_BLN_cube_3cm e_BLN_sa_v_ratio 2 2 "cm^-1"
   evidence := []
-/-- A small cell has a larger ratio than a large organism -/
+/-- A small cell almost always has a larger ratio than a large organism (a mycelium of fine hyphae is an exception) -/
 def aqa_3_3_1_1_q : Statement where
   id := "aqa-3.3.1-1.q"
-  text := "A small cell has a larger ratio than a large organism"
-  claim := .less e_BLN_large_organism e_BLN_small_cell e_BLN_sa_v_ratio
+  text := "A small cell almost always has a larger ratio than a large organism (a mycelium of fine hyphae is an exception)"
+  claim := .quant .most (.less e_BLN_large_organism e_BLN_small_cell e_BLN_sa_v_ratio)
   evidence := []
 /-- The ratio is surface area divided by volume -/
 def aqa_3_3_1_1_r : Statement where
@@ -788,10 +788,10 @@ def aqa_3_3_2_1_a : Statement where
   text := "A single-celled organism almost always has a big surface area for its volume (giant single cells such as Valonia are exceptions)"
   claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_unicellular_organism e_BLN_high_sa_v)
   evidence := []
-/-- Gases almost always travel only a short way to reach any part of a single cell (not in a giant one such as Valonia) -/
+/-- Gases almost always travel only a short way to reach any part of a single cell -/
 def aqa_3_3_2_1_b : Statement where
   id := "aqa-3.3.2-1.b"
-  text := "Gases almost always travel only a short way to reach any part of a single cell (not in a giant one such as Valonia)"
+  text := "Gases almost always travel only a short way to reach any part of a single cell"
   claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_unicellular_organism e_BLN_short_diffusion)
   evidence := []
 /-- In a single-celled organism the gases cross the cell-surface membrane by diffusion -/
