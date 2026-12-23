@@ -66,7 +66,7 @@ from import_go import UBERON_URL  # noqa: E402
 
 CHECKLISTS = REPO_ROOT / "data" / "diseases" / "checklists"
 OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_placement.tsv"
-# The 8 single-gene diseases D3 brought in (G3.15): the ones whose lowest share symptoms set.
+# The small diseases whose lowest share symptoms set: the 8 single-gene diseases D3 brought in (G3.15), then 4 more.
 SLUGS = ("gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
          "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia", "chronic_granulomatous_disease",
          "neurofibromatosis_type_1", "duchenne_muscular_dystrophy", "smith_magenis_syndrome")
@@ -1747,7 +1747,8 @@ def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wor
 def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict[str, str],
                  for_step: dict[str, set[str]], old: dict[str, dict]) -> tuple[dict, str]:
     """The links file and the entities module for the placements (`rows` of `placements`): one link per step that
-    either route gives a term (is_a's steps first)."""
+    either route gives a term (is_a's steps first). `old` (the file's links, by id) gives only each link's `meaning`;
+    `only` keeps the rest of what a person added."""
     by_name = {s.name: s for s in sk.steps}
     names = Names()
     names.used.update(n.ident for n in sk.steps + sk.symptoms + sk.others)
@@ -1806,7 +1807,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                 continue
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
-            links.append(lf.keep_seeds({
+            links.append({
                 "id": link_id,
                 "agent": step.name,
                 "effect": named,  # not kept from `old`: only `meaning` is edited by hand
@@ -1829,7 +1830,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                     "claim": f".effect {step.ident} .{'neg' if neg else 'pos'} (.phenotype {ident})",
                 },
                 "need": sl.need(slug),
-            }, old.get(link_id)))
+            })
         if len(links) > before and r["hpo_id"] not in own:
             entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
     module, ns = f"BioLean.Lib.Diseases.{module_name(slug)}", f"BioLean.Diseases.{module_name(slug)}"
@@ -1928,7 +1929,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    m = sub.add_parser("measure", help="count what each import places, for the 8 small diseases (or those named)")
+    m = sub.add_parser("measure", help="count what each import places, for the SLUGS diseases (or those named)")
     m.add_argument("slugs", nargs="*")
     m.set_defaults(fn=cmd_measure)
     k = sub.add_parser("links", help="write one disease's placements as a links file and entities")

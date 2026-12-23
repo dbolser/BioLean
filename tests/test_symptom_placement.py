@@ -1,5 +1,4 @@
 """G3.15c: placing checklist symptoms a DisMech skeleton lacks under one of its steps, from HPO and UBERON."""
-import hashlib
 import json
 import re
 import sys
@@ -458,15 +457,16 @@ def test_a_plain_rerun_keeps_the_files_order_and_each_links_seeds():
     """G3.43-b-a-d: a plain `links` rerun (`ids` None) is `--ids` for every placement: the file's order, new links at
     the end, a link no longer placed dropped, and a kept link's seeds and cached papers frozen (the marks the cached
     "earlier quoted papers" come from grow with every search)."""
-    def link(i, seeds, cached):
-        return {"id": i, "seed_pmids": seeds, "imported_pmids": {"k": cached}}
+    def link(i, seeds, cached, **hand):
+        return {"id": i, "seed_pmids": seeds, "imported_pmids": {"k": cached}, **hand}
 
-    old = [link("b", ["5"], ["5"]), link("gone", ["4"], []), link("a", ["1", "2"], ["2"])]
+    by_hand = {"seed_sentences": {"2": ["found"]}, "query_filter": "q"}
+    old = [link("b", ["5"], ["5"]), link("gone", ["4"], []), link("a", ["1", "2"], ["2"], **by_hand)]
     new = [link("a", ["1", "2", "9"], ["9"]), link("b", ["5", "6"], ["6"]), link("c", ["8"], ["8"])]
     out = sp.only(old, new, None, {"a": ["7"]})
     assert [x["id"] for x in out] == ["b", "a", "c"]
     assert out[0] == old[0] and out[2] == new[2]
-    assert out[1] == link("a", ["1", "2", "7"], ["2"])  # kept, plus its new hand seed; the drifted "9" is not added
+    assert out[1] == link("a", ["1", "2", "7"], ["2"], **by_hand)  # plus its new hand seed; the drifted "9" not added
 
 
 def test_a_dropped_placement_is_not_written_and_its_term_gets_no_entity(tmp_path, monkeypatch):
@@ -481,8 +481,8 @@ def test_a_dropped_placement_is_not_written_and_its_term_gets_no_entity(tmp_path
 
 
 def cached_for_rerun() -> bool:
-    url = sp.UBERON_URL
-    uberon = sp.bl.CACHE / hashlib.sha256(url.encode()).hexdigest()[:12] / url.rsplit("/", 1)[-1]
+    sp.bl.URL["uberon"] = sp.UBERON_URL  # as `ontologies` sets it
+    uberon = sp.bl.cache_path("uberon")
     files = {s: f for s, _, f in sp.sl.pinned_diseases()}
     return HPO_OBO.exists() and uberon.exists() and all(
         (sp.DEFAULT_CACHE_DIR / "dismech" / files[s]).exists() for s in sp.SLUGS)
@@ -491,11 +491,11 @@ def cached_for_rerun() -> bool:
 @pytest.mark.skipif(not cached_for_rerun(), reason="hp-base.obo, UBERON or the DisMech files not cached")
 def test_a_plain_rerun_rewrites_the_committed_files_byte_for_byte():
     """G3.43-b-a-d: each committed symptom links file and its entities module is what a plain `links` rerun writes.
-    No paper text is read: a kept link's seeds do not depend on it, and a placement the file lacks would show here."""
+    The one paper text names every checklist term, so each link finds a cached paper: a kept link must ignore it."""
     hp, uberon = sp.ontologies(sp.DEFAULT_CACHE_DIR)
     for slug in sp.SLUGS:
-        sk, (_, for_step) = sp.sl.load(slug), sp.quoted_papers(slug)
-        data, lean = sp.rerun(sk, slug, hp, uberon, {}, for_step)
+        texts = {"99999999": " ".join(label for label, _ in sp.kept_terms(slug).values()).lower()}
+        data, lean = sp.rerun(sp.sl.load(slug), slug, hp, uberon, texts, {})
         text = sp.links_path(slug).read_text(encoding="utf-8")
         assert json.dumps(data, indent=sp.lf.indent_of(text), ensure_ascii=False) + "\n" == text, slug
         assert lean == sp.entities_path(slug).read_text(encoding="utf-8"), slug
