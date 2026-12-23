@@ -1,6 +1,6 @@
 {
- "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 5 hand links (`hand`), which DisMech lacks.",
- "_notes": "G3.17g-a-next-2-ms-genes-c added the hand link Th1/Th17-mediated neuroinflammation (step 4) -> demyelination (step 1). G3.17g-a-next-2-ms-genes-c-steps added four more (`hand`), which DisMech lacks: inflammatory lesions (step 7) -> demyelination, so steps 3 and 7 can lie on a chain to a symptom (DisMech gives inflammatory lesions no link onward); and axonal damage (step 2) -> cognitive impairment, spasticity and muscle weakness, so the mtDNA chain (steps 12 -> 13 -> 2) and compartmentalized CNS inflammation (step 8 -> 2) can. Seeds for these four and for seven DisMech links came from Europe PMC sentence searches (`seed_sentences`; docs/g3-joins.md, \"G3.17g-a-next-2-ms-genes-c-steps\").",
+ "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 6 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.17g-a-next-2-ms-genes-c added the hand link Th1/Th17-mediated neuroinflammation (step 4) -> demyelination (step 1). G3.17g-a-next-2-ms-genes-c-steps added four more (`hand`), which DisMech lacks: inflammatory lesions (step 7) -> demyelination, so steps 3 and 7 can lie on a chain to a symptom (DisMech gives inflammatory lesions no link onward); and axonal damage (step 2) -> cognitive impairment, spasticity and muscle weakness, so the mtDNA chain (steps 12 -> 13 -> 2) and compartmentalized CNS inflammation (step 8 -> 2) can. Seeds for these four and for seven DisMech links came from Europe PMC sentence searches (`seed_sentences`; docs/g3-joins.md, \"G3.17g-a-next-2-ms-genes-c-steps\"). G3.17g-a-next-2-ms-genes-c-next-a added the hand link internuclear ophthalmoplegia -> diplopia, a symptom-to-symptom link (G3.30a), since DisMech gives diplopia no link; seeds from SemMedDB (`data/diseases/joins/semmed_proposed.tsv`) and a Europe PMC sentence search.",
  "context": "multiple sclerosis",
  "lean": {
   "imports": [
@@ -206,15 +206,27 @@
    "agent": "Demyelination",
    "effect": "raises",
    "target": "Intention Tremor",
-   "meaning": "In multiple sclerosis, demyelination leads to intention tremor. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In multiple sclerosis, demyelination leads to intention tremor. The quote must name both and say that the first causes or raises the second (in this disease or in general). It names the agent if it names demyelination, demyelinating lesions or pathways, or MS plaques (the demyelinated plaques of multiple sclerosis); a lesion of unnamed kind does not. It names the target if it names intention tremor itself (or intentional, ataxic intention or cerebellar intention tremor); tremor in general, action, postural or rest tremor, or hypomyelination (myelin never laid down) is not enough.",
    "seed_pmids": [
     "23439953",
     "17115075",
-    "40523174"
+    "40523174",
+    "32774387",
+    "27433033",
+    "35095448"
    ],
    "seed_sentences": {
     "40523174": [
      "About 80% of MS patients experience cerebellar inflammation-associated demyelination, manifesting as tremors, impaired motor control, and coordination loss throughout their lives (1–3)."
+    ],
+    "32774387": [
+     "The other likely diagnosis was multiple sclerosis, as patients presented with gait ataxia, intention tremor, and slurred speech due to inflammatory, demyelinating cerebellar pathways."
+    ],
+    "27433033": [
+     "Fascicular lesions like nuclear ones are also because of vascular pathology, demyelination or neoplasms.[25] These lesions may involve the surrounding brainstem structures and thus can present with signs of contralateral hemiplegia or contralateral intention tremor and ataxia."
+    ],
+    "35095448": [
+     "The MS tremor is complex because it contains an ataxic intentional tremor component due to the involvement of the cerebellum and cerebellar outflow pathways by MS plaques, which makes the MS tremor, in general, less responsive to medications or deep brain stimulation (DBS) than those associated with essential tremor or Parkinson's disease."
     ]
    },
    "lean": {
@@ -1245,6 +1257,48 @@
     "name": "st_axonalDamage_muscleWeakness",
     "text": "axonal damage raises muscle weakness",
     "claim": ".effect s_axonalDamage .pos (.phenotype p_muscleWeakness)"
+   },
+   "need": 2
+  },
+  {
+   "id": "internuclearOphthalmoplegia__diplopia",
+   "hand": true,
+   "agent": "Internuclear Ophthalmoplegia",
+   "effect": "raises",
+   "target": "Diplopia",
+   "meaning": "In multiple sclerosis, internuclear ophthalmoplegia (INO: a lesion of the medial longitudinal fasciculus, so the eye on that side fails to adduct) misaligns the eyes on lateral gaze, which gives diplopia (double vision). A symptom-to-symptom link (G3.30a): internuclear ophthalmoplegia (or internuclear ophthalmoparesis, INO) of any origin (demyelination, infarction, other). D5: the quote must name internuclear ophthalmoplegia and diplopia itself (or double vision), and say that the first causes, results in or explains the second (in this disease or in general). A list of MS or brainstem signs that names both side by side, a pseudo-INO (myasthenia), or diplopia from another named cause (a sixth nerve palsy, skew deviation) is not the link.",
+   "seed_pmids": [
+    "19673449",
+    "16175046",
+    "26588496",
+    "28347678",
+    "36420121",
+    "36017545",
+    "38711693",
+    "37859931",
+    "34069538"
+   ],
+   "seed_sentences": {
+    "36420121": [
+     "Patients with INO typically present with exophoria (X) or exotropia (XT), which increases when attempting to look in the direction of action of the affected medial rectus and results in symptoms of horizontal diplopia and oscillopsia (Nathan & Donahue, 2012)."
+    ],
+    "36017545": [
+     "Demyelination in the brainstem can result in internuclear ophthalmoplegia causing binocular horizontal diplopia."
+    ],
+    "38711693": [
+     "Some of the most common presentations of MS include optic neuritis, resulting in gradual unilateral vision loss; transverse myelitis, resulting in progressive pain, weakness, and sensory changes below the level of the lesion; internuclear ophthalmoplegia, resulting in diplopia; and gradual onset sensory loss or motor weakness on one side of the face [1]."
+    ],
+    "37859931": [
+     "Clinical syndromes typical for multiple sclerosis are unilateral optic neuritis, diplopia (due to internuclear ophthalmoplegia), facial sensory loss or trigeminal neuralgia, cerebellar syndromes (ataxia and nystagmus), sensory impairment, or motor weakness."
+    ],
+    "34069538": [
+     "Symptoms can include painless diplopia due to internuclear ophthalmoplegia (or sixth nerve palsy), cerebellar syndrome, facial numbness, partial transverse myelitis (i.e., Lhermitte sign), urge incontinence, and most notably unilateral optic neuritis [1,9]."
+    ]
+   },
+   "lean": {
+    "name": "st_internuclearOphthalmoplegia_diplopia",
+    "text": "internuclear ophthalmoplegia raises diplopia",
+    "claim": ".effect p_internuclearOphthalmoplegia .pos (.phenotype p_diplopia)"
    },
    "need": 2
   }

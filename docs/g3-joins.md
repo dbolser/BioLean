@@ -26660,6 +26660,73 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next-a: multiple sclerosis, diplopia joins off internuclear ophthalmoplegia; intention tremor one paper short (symptoms 20 -> 21 of 22)
+
+**Multiple sclerosis symptoms 20 -> 21 of 22 (90.9 -> 95.5 percent).** Diplopia joins through a new hand link,
+internuclear ophthalmoplegia -> diplopia (8 sound papers), chained onto demyelination -> internuclear
+ophthalmoplegia (already sound). Intention tremor reaches 1 sound paper of the 2 needed. MS's lowest share stays 48.1
+percent, set by treatments (13 of 27); genes 8 of 15 and steps 9 of 13 are unchanged. Derivations in `Chains.lean`
+916 -> 1,003 (step chains 177 -> 194).
+
+**Step out (rule 4).** DisMech gives diplopia no link and SemMedDB gives sign-to-sign pairs only as leads (G3.30); its
+row "INO is a common cause for diplopia" (`data/diseases/joins/semmed_proposed.tsv`, 4 PMIDs) supplied 4 seeds. The
+rest came from Europe PMC sentence searches, as in G3.17g-a-next-2-ms-genes-c-next.
+
+**Diplopia.** `internuclearOphthalmoplegia__diplopia` is a symptom-to-symptom hand link (`"hand": true`, G3.30a) in
+`multiple_sclerosis_links.json`; both ends are skeleton symptoms, so its statement sits in `StepStatements.lean` and
+`render_step_chains.py` chains it as T1D's polyuria -> polydipsia. Its meaning admits INO of any origin and turns down
+a list of signs side by side, a pseudo-INO and diplopia from another named cause. One search
+(`("internuclear ophthalmoplegia" OR "internuclear ophthalmoparesis") AND diplopia AND OPEN_ACCESS:y`, 300 papers, 66
+sentences); 5 seeded (36420121, 36017545, 38711693, 37859931, 34069538) beside the 4 SemMedDB PMIDs. Opus marked 11
+quotes in 9 papers sound. Two skeptic agents and Gemini Carbon then read them; one skeptic and Carbon turned down
+16175046 ("internuclear ophthalmoplegia and nystagmus, resulting in diplopia, oscillopsia ...": two causes and five
+signs, unpaired; `steps/rejected.tsv`), leaving 8 papers (10 quotes). Supports are MS reviews, MS case reports and general or
+other-cause INO papers (infarction, head injury, Duret haemorrhage), which the meaning admits.
+
+**Intention tremor.** The meaning of `demyelination__intentionTremor` now says what names each end: demyelination,
+demyelinating lesions or pathways, or MS plaques name the agent (a lesion of unnamed kind does not); intention tremor
+itself (intentional, ataxic intention or cerebellar intention tremor) names the target, not tremor in general, action,
+postural or rest tremor, nor hypomyelination. Five searches (open access with demyelination, plaques or lesions; MS
+only; demyelination or hypomyelination only; abstracts of 1,000 papers; MS tremor with cerebellar or intention) gave
+few sentences that name both ends: MS tremor papers say "lesions in the cerebellum and its connections" (37445583,
+34395055, 33053877), not demyelination, and demyelination papers say "tremor(s)" (40523174, 40196423). Three seeded;
+Opus kept 2. Both skeptic agents turned down 32774387 ("intention tremor ... due to inflammatory, demyelinating
+cerebellar pathways"): it is a differential diagnosis in a Wilson's disease case report, MS was ruled out, and the
+patients' tremor came from copper (`steps/rejected.tsv`). The one sound paper is 35095448 (an MS DBS case report: the
+"ataxic intentional tremor component" is "due to the involvement of the cerebellum and cerebellar outflow pathways by
+MS plaques", in the abstract and again in the full text). Not seeded: 20498442 (a historical account that Charcot
+"suggested that axonal demyelination underlay" intention tremor; a report of a past view) and 19715557 (a
+hypomyelinated mouse).
+
+**Cost.** Opus searcher, extractor and checker, seeds only: $0.96. `check_marks_current.py`: every folder current.
+`paper_versions.py --check`: clean.
+
+**Cautions.** No person has checked the marks. Intention tremor's chain is compiled but rests on one paper.
+
+Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis`:
+
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv|respons|explain|manifest|associated with|from|origin'
+    uv run python $S/sentence_search.py search --n 300 --query '("internuclear ophthalmoplegia" OR "internuclear ophthalmoparesis") AND diplopia AND OPEN_ACCESS:y' \
+        --term 'internuclear|\bINO\b' --term 'diplopi|double vision' --term "$C" --out ino.tsv
+    uv run python $S/sentence_search.py search --n 500 --query '"multiple sclerosis" AND ("intention tremor" OR "cerebellar tremor" OR "MS tremor") AND OPEN_ACCESS:y' \
+        --term 'intention(al)? tremor|cerebellar tremor|ataxic tremor|MS tremor' --term 'demyelin|plaque|lesion|myelin' --term "$C" --out tremor2.tsv
+    uv run python $S/sentence_search.py search --n 500 --query '("intention tremor" OR "ataxic tremor" OR "cerebellar tremor" OR "kinetic tremor") AND (demyelinating OR demyelination OR dysmyelination OR hypomyelination) AND OPEN_ACCESS:y' \
+        --term 'intention(al)? tremor|cerebellar tremor|ataxic tremor|kinetic tremor|action tremor' --term 'demyelin|myelin|plaque' --term "$C" --out tremor3.tsv
+    # cut each TSV to the chosen sentences, then
+    uv run python $S/sentence_search.py seed --links ${L}_links.json --id internuclearOphthalmoplegia__diplopia --from cut_ino.tsv
+    uv run python $S/sentence_search.py seed --links ${L}_links.json --id internuclearOphthalmoplegia__diplopia 19673449 16175046 26588496 28347678  # SemMedDB
+    uv run python $S/sentence_search.py seed --links ${L}_links.json --id demyelination__intentionTremor --from cut_tremor.tsv
+    uv run python $S/link_evidence.py run --links ${L}_links.json --out $L/steps --rejected $L/steps/rejected.tsv \
+        --lean $M/StepStatements.lean --searcher-model opus --extractor-model opus --checker-model opus --batch 4 \
+        --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --link-workers 2 --recheck $L/steps-opus \
+        --ids demyelination__intentionTremor,internuclearOphthalmoplegia__diplopia
+    uv run python $S/link_evidence.py review --links ${L}_links.json --out $L/steps --recheck $L/steps-opus \
+        --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes-c-next: multiple sclerosis, demyelination -> symptom links by sentence search (symptoms 6 -> 20 of 22)
 
 **Multiple sclerosis symptoms 6 -> 20 of 22 (27.3 -> 90.9 percent); MS's lowest share rises 27.3 -> 48.1 percent, now

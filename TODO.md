@@ -58,13 +58,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/make-links-rerun-idempotent`, 2026-12-23).
-- **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
 - **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/hemophilia-a-hematoma-mucosal-bleeds`, 2026-12-23).
-- **G3.17g-a-next-2-ms-treatments MS: treatments set the floor (13 of 27, 48.1 percent)** (Claude Opus 4.8,
-  thread 3b80c77d sub-agent, branch `t3/ms-treatments-floor`, 2026-12-23). Full-text rerun / sentence search for
-  the 4 one-short treatments (alemtuzumab, monomethyl fumarate, ponesimod, prednisone), then audit the other 10.
 - **G3.30a-gaucher-next-d Gaucher: hypometric horizontal saccades and the seizure links off neuronal dysfunction and
   loss** (Claude Opus 5.5, thread 3b80c77d sub-agent, branch `t3/gaucher-saccades-seizure-links`, 2026-12-23).
 - **G3.17h-steps T1D: steps set the floor (5 of 13, 38.5 percent)** (Claude Fable 5.2,
@@ -78,6 +73,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dysfunction, as the cause. A sentence search of ALD or AMN papers naming testicular or Leydig failure (or "primary
   testicular" dysfunction) giving hypogonadism may give one. Bare "hypogonadism" only: primary or hypergonadotropic
   hypogonadism is a narrower term (D5). Male hypogonadism (HP:0000026) is occasional, outside the 92, so not worth it.
+- **G3.17g-a-next-2-ms-treatments-a MS: the 10 unjoined treatments** (small; from G3.17g-a-next-2-ms-treatments,
+  PR 642). Treatments 17 of 27; genes (8 of 15) now set MS's floor. The PR 642 audit sorts the 10: baclofen and
+  dalfampridine act on no step; dexamethasone, ofatumumab, prednisolone have no candidate quote; four interferon or
+  steroid rows have only unsound candidates; ocrelizumab's one sound quote refutes. `docs/g3-joins.md`,
+  "G3.17g-a-next-2-ms-treatments".
+- **G3.17g-a-next-2-ms-genes-c-next-a-a MS: intention tremor needs one more sound paper** (tiny; from
+  G3.17g-a-next-2-ms-genes-c-next-a). `demyelination__intentionTremor` has 1 sound paper (35095448: the intention tremor
+  component is due to MS plaques in cerebellar outflow pathways). Five PMC searches found MS tremor papers that blame
+  "lesions in the cerebellum and its connections" (37445583, 34395055, 33053877), which the meaning does not count as
+  demyelination. Leads: Alusi et al. 2001 (Brain, the tremor-in-MS study 35095448 cites) or a pathology paper on MS
+  cerebellar plaques; or decide (design) whether a lesion "in MS" names demyelination, then reread those three from the
+  cache. Moves symptoms 21 -> 22 of 22, not the floor (genes since PR 642). `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a".
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
   G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
   acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
