@@ -56,13 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.41-a-b-a-a Huntington: a second, non-Alzheimer sentence for agitation off cortical neuron loss** (tiny, later;
-  from G3.41-a-b-a). Agitation joins (symptoms 35 of 47) on one hedged Alzheimer review sentence (37784171), so the
-  strict G3.15s line would take it off. Look for a general or HD sentence that loss of frontal or cingulate cortical
-  neurons causes agitation (frontotemporal dementia papers often say "behavioural variant"; keep to the plain sign,
-  not psychomotor agitation), seed it on `corticalNeuronDegeneration__agitation` and run seeds-only.
-  `docs/g3-joins.md`, "G3.41-a-b-a".
-  Claimed: Opus 5.5, branch t3/g3-41-a-b-a-a-agitation, 2026-12-23.
 ## Ready
 - **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: general sentences for nystagmus and dysarthria off
   cerebellar atrophy** (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy now holds general
