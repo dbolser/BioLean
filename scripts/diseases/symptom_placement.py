@@ -176,6 +176,17 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002385": [("Spinal neurofibroma", "spinal neurofibromas compress the cord and weaken both legs")],
         "HP:0007340": [("Spinal neurofibroma", "spinal neurofibromas compress the cord and weaken the legs")],
         "HP:0003401": [("Spinal neurofibroma", "spinal neurofibromas compress nerve roots and give paresthesia")],
+        # G3.43-c-a-d-b: the checklist merges in the 17q11.2 microdeletion syndromes; their growth, face and limb
+        # signs come from losing NF1's neighbours (SUZ12, RNF135), so they hang off a root node for the deletion
+        # (`HAND_NODE`).
+        "HP:0001548": [("Contiguous-Gene Deletion at 17q11.2", "haploinsufficiency of co-deleted SUZ12 or RNF135 "
+                                                      "gives overgrowth")],
+        "HP:0000098": [("Contiguous-Gene Deletion at 17q11.2", "haploinsufficiency of co-deleted SUZ12 or RNF135 "
+                                                      "makes patients tall")],
+        "HP:0001999": [("Contiguous-Gene Deletion at 17q11.2", "haploinsufficiency of co-deleted genes (SUZ12, "
+                                                      "RNF135) gives the facial dysmorphism")],
+        "HP:0001176": [("Contiguous-Gene Deletion at 17q11.2", "SUZ12 haploinsufficiency gives large hands")],
+        "HP:0001382": [("Contiguous-Gene Deletion at 17q11.2", "SUZ12 haploinsufficiency gives joint laxity")],
     },
     # G3.42-a: Duchenne muscular dystrophy's checklist signs the skeleton lacks hang off the step clinical papers blame:
     # the motor and orthopaedic signs off progressive muscle degeneration, the breathing ones off respiratory muscle
@@ -1142,6 +1153,16 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
         "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
         "dopamine dysfunction")},
 }
+# G3.43-c-a-d-b: causes a person adds beside the skeleton's own root, where the checklist merges in a syndrome with a
+# wider lesion: slug -> local `BIOLEAN:` id -> label. Each is a variant entity (a lesion, not a sign), so g3.py reads
+# a chain from it as one from a cause (`drop_unreached_sign_branches` would drop one from an unreached phenotype).
+# Nothing places it; `HAND` entries name it (by its label) as their agent. Neurofibromatosis type 1: the 17q11.2
+# microdeletion (ORPHA:97685, OMIM:613675) removes NF1 with its neighbours (SUZ12, RNF135), as Smith-Magenis's DisMech
+# step "Contiguous-Gene Deletion at 17p11.2" removes RAI1 with its neighbours.
+HAND_ROOT: dict[str, dict[str, str]] = {
+    "neurofibromatosis_type_1": {
+        "BIOLEAN:neurofibromatosis_type_1.contiguous_gene_deletion_17q11_2": "Contiguous-Gene Deletion at 17q11.2"},
+}
 # G3.21a-d-c: one placement for a whole HPO branch: slug -> [(HPO root, agent, why)]. Every checklist term at or under
 # the root that no import and no `HAND` entry places goes under the agent, so a few shared steps stand in for one hand
 # entry a term (an empty `HAND` entry keeps a term out). Each link is still its own claim with its own quote (D5).
@@ -1828,6 +1849,10 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
         by_name[r["label"]] = Node(ident, r["label"], "phenotype", r["hpo_id"],
                                    entity("phenotype", r["hpo_id"], r["label"]), "symptom")
+    for h, label in HAND_ROOT.get(slug, {}).items():
+        ident = names.fresh("v_" + camel(label))
+        by_name[label] = Node(ident, label, "variant", h, entity("variant", h, label), "other")
+        entities.append(f"def {ident} : Entity .variant := {entity('variant', h, label)}")
     # G3.30a: a placed checklist term may be a `HAND` agent too (by its label), as a node is, so a sign-to-sign link
     # can start from a sign no DisMech step names (Gaucher: a low leukocyte count raises respiratory infections).
     for r in rows:

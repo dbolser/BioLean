@@ -234,6 +234,24 @@ def test_a_hand_node_off_hpo_takes_the_names_given(tmp_path, monkeypatch):
         sc.chains(data["links"], {node["lean"]["name"], limb["lean"]["name"]})
 
 
+def test_a_hand_root_is_a_variant_cause_that_starts_its_own_chains(tmp_path, monkeypatch):
+    """G3.43-c-a-d-b: a hand root (`HAND_ROOT`, a lesion such as a contiguous-gene deletion) gets a variant entity
+    with no placement of its own; terms placed on it start their derivation there (a cause, not a sign g3.py drops)."""
+    hp, uberon = obos(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:3": ("Limb pain", [])})
+    root_id = "BIOLEAN:x.deletion"
+    monkeypatch.setattr(sp, "HAND_ROOT", {"x": {root_id: "Contiguous-Gene Deletion at 1q1"}})
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:3": [("Contiguous-Gene Deletion at 1q1", "a co-deleted gene")]}})
+    sk = skeleton()
+    data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, {}, {}, {})
+    (limb,) = data["links"]
+    assert limb["id"] == "contiguousGeneDeletionAt1q1__limbPain" and limb["effect"] == "raises"
+    assert limb["lean"]["claim"] == ".effect v_contiguousGeneDeletionAt1q1 .pos (.phenotype p_limbPain)"
+    assert f'def v_contiguousGeneDeletionAt1q1 : Entity .variant := ⟨"{root_id}", "Contiguous-Gene Deletion at 1q1"⟩' \
+        in lean
+    assert sc.chains(data["links"], {limb["lean"]["name"]}) == [(limb["lean"]["name"], f"lit {limb['lean']['name']}")]
+
+
 def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():
     for path in sorted((ROOT / "data" / "evidence").glob("*_symptom_links.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
