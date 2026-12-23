@@ -55,17 +55,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-d-c-d-a Mouse seeds: uPheno term pairs that share one species-neutral class** (Sol 6.2, branch t3/g3-21a-d-i-t-d-c-d-a-upheno, 2026-12-22).
   **Next step:** PR 595 passed pytest and Codex review. Check Lean CI and CodeRabbit, then merge and log unplaced signs seeded 23 -> 28 of 401. Follow-up papers are listed in the PR changelog fragment.
-- **G3.21a-d-i-t-d-a-a-c-a-a Huntington's: the two juvenile-only steps** (Fable 5.2, branch t3/g3-hd-juvenile-steps, 2026-12-22).
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (Opus 5.5, branch t3/g1-9i-c-sa-v-f4, 2026-12-22).
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
 ## Ready
-- **G3.21a-d-i-t-d-a-a-c-a-a Huntington's: the two juvenile-only steps (#6 morphometric divergence, #7 pediatric
-  hypometabolic state)** (small; from G3.21a-d-i-t-d-a-a-c-a, PR 592). Both are dark with no sound link in or out:
-  juvenile-range expansion -> #6 (4 quotes) and #6 -> medium spiny neuron degeneration (1); -> #7 (6) and #7 ->
-  developmental regression or seizures (4 and 2), all on DisMech's one seed 37898095 or none. Sentence-search juvenile
-  HD MRI (striatal or whole-brain volume) and FDG-PET (frontal hypometabolism) papers, seeds-only run, Opus recheck.
-  Steps 16 -> 18 of 21 only if both a link in and a link out of a step pass; symptoms (48.9) set the floor, so it stays.
-  Background: `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c-a".
+- **G3.21a-d-i-t-d-a-a-c-a-a-a Steps measure: a step with a parent in DisMech but no sound link in** (small, code,
+  then a decision; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). `g3.py` counts a step once it starts a compiled derivation
+  to a symptom. Huntington's #7 (pediatric hypometabolic state) now counts (steps 16 -> 17 of 21) on two sound links
+  out (seizures, developmental regression; GLUT1 deficiency papers), while its one DisMech link in (from
+  juvenile-range CAG expansion) has 0 of 9 sound quotes. Count, over the 30 diseases, the covered steps that DisMech
+  gives a parent step but that no sound link reaches; report the steps figures with and without them, then put the
+  choice to Dan (count them, or require a sound link in for any step that is not a DisMech root).
+- **G3.21a-d-i-t-d-a-a-c-a-a-b Huntington's #6 and #7: links in from correlations with repeat length** (tiny,
+  decision first; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). The juvenile imaging papers never say the expansion causes
+  the brain change; they report it within patients ("CAG repeat length was predictive only of white matter volume and
+  thalamic volume", 30971481; hypometabolism "correlates with CAG repeat expansion", 40908995) or compare juvenile and
+  adult groups. The searches are spent (562 and 591 papers read). The links pass only if a hand meaning accepts a
+  dose-response within carriers as the link (the cause is a germline repeat, so the direction is not in doubt), which
+  is a rule for every disease, not one link. Also #6 -> medium spiny neuron degeneration runs against the papers
+  (atrophy is read as the result of neuron loss); under DisMech's edge #6 can only light as an end step. Write both
+  up for Dan under "Blocked on Dan"; no more searching.
 - **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
   G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv` (87
   once PR 593 merges: conditional genotypes),
