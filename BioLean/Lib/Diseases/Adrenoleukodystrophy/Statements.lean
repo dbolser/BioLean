@@ -70,6 +70,12 @@ def st_veryLongChainFattyAcidAccumulation_gonadalDysfunction : Statement where
   text := "very long-chain fatty acid accumulation raises gonadal dysfunction"
   claim := .effect s_veryLongChainFattyAcidAccumulation .pos (.phenotype s_gonadalDysfunction)
   evidence := [
+    { pmid := 24020038, year := 2013, kind := .observational, polarity := .supports, note := "X-linked adrenoleukodystrophy (ALD) is an inherited peroxisomal disorder caused by mutation of the ABCD1 gene that results in accumulation of saturated very long chain fatty acids (VLCFA) in plasma, the central and peripheral nervous systems, adrenal glands and testes, which leads to dysfunction of these organs and systems [1]." },
+    { pmid := 35323197, year := 2022, kind := .review, polarity := .supports, note := "The mechanisms of testicular dysfunction are similar to those proposed for adrenal insufficiency. VLCFA are cytotoxic to Leydig cells and disrupt the androgen-receptor binding capabilities, leading to atrophy [52]." },
+    { pmid := 38038998, year := 2024, kind := .review, polarity := .supports, note := "The proposed mechanism of testicular dysfunction is the cytotoxic effect of VLCFAs on the Leydig cells which can disrupt androgen-receptor binding capabilities, leading to testicular atrophy." },
+    { pmid := 41097206, year := 2025, kind := .review, polarity := .supports, note := "VLCFA accumulation also affects the reproductive system: lipid inclusions have been observed in Leydig cells, with a potential detrimental impact on androgen production and male fertility [8,14]." },
+    { pmid := 41480351, year := 2025, kind := .review, polarity := .supports, note := "Although rare, male patients with X-ALD may present with hypogonadism with normal or reduced testosterone and elevated luteinizing hormone (LH) levels, likely due to VLCFA toxicity on testicular Sertoli and Leydig cells and potential androgen receptor resistance (39–41)." },
+    { pmid := 43082728, year := 2026, kind := .review, polarity := .supports, note := "VLCFA accumulation has been proposed to contribute to testicular dysfunction by affecting Leydig cells and androgen signaling, although the exact mechanisms remain poorly understood [287]." },
     { pmid := 43090903, year := 2026, kind := .review, polarity := .supports, note := "VLCFA accumulation has been observed in testicular Leydig cells and may contribute to impaired testosterone production [38]." },
     { pmid := 43060807, year := 2027, kind := .observational, polarity := .supports, note := "These mutations result in the accumulation of very long-chain fatty acids (VLCFAs) in cells, which has a detrimental effect mostly on the central and peripheral nervous systems, adrenal glands, and testis [1, 2]." }
   ]
@@ -190,6 +196,14 @@ def st_adrenocorticalDysfunction_anorexia : Statement where
     { pmid := 43090903, year := 2026, kind := .review, polarity := .supports, note := "Patients with adrenal insufficiency may present symptoms such as fatigue, anorexia, abdominal symptoms, nausea, vomiting, weight loss, muscle weakness, hypotension and hypoglycemia, and increased skin pigmentation can also be noticed [10]." }
   ]
 
--- st_gonadalDysfunction_hypogonadism: no sound quote, no statement.
+def st_gonadalDysfunction_hypogonadism : Statement where
+  id := "st_gonadalDysfunction_hypogonadism"
+  text := "gonadal dysfunction raises hypogonadism"
+  claim := .effect s_gonadalDysfunction .pos (.phenotype p_hypogonadism)
+  evidence := [
+    { pmid := 40747477, year := 2025, kind := .review, polarity := .supports, note := "Testosterone is most commonly administered as testosterone replacement therapy (TRT) in cases of pathological hypogonadism, which may result from testicular dysfunction leading to decreased testosterone production or from disorders affecting the hypothalamus or pituitary gland that impair the secretion of LH and FSH [11]." },
+    { pmid := 41921012, year := 2026, kind := .review, polarity := .supports, note := "Hypogonadism is a frequent finding after cancer therapy and may result either from primary gonadal injury (premature ovarian insufficiency, POI) or from impaired gonadotropin secretion secondary to hypothalamic–pituitary damage." },
+    { pmid := 42665423, year := 2026, kind := .mechanistic, polarity := .supports, note := "Background/aim Cisplatin is a widely used anti-cancer agent, but it can cause testicular dysfunction, leading to infertility and hypogonadism." }
+  ]
 
 end BioLean.Diseases.Adrenoleukodystrophy

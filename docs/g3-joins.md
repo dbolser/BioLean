@@ -16644,6 +16644,76 @@ recheck: $1.52.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-ald-next-c: hypogonadism joins off gonadal dysfunction, so the gonadal step counts
+
+**Adrenoleukodystrophy steps 9 to 10 of 10 and symptoms 23 to 24 of 92 (25.0 to 26.1 percent), still its lowest
+share: hypogonadism joins off gonadal dysfunction.** The step link into gonadal dysfunction (VLCFA accumulation) was
+already sound (2 papers, G3.15b); the step did not count because nothing led on from it to a symptom. Gene 1 of 1 and
+treatment 1 of 1 as before. 28 chains (27). The three hypogonadism quotes are not about adrenoleukodystrophy; one
+names no disease (40747477), so under the line proposed in G3.15s (Blocked on Dan) hypogonadism stays:
+`other_disease_quotes.py` gives 19 of 92 (20.7 percent; 18 before).
+
+**Search.** As "G3.30a-ald-next", on the step links file: PMC full-text sentence searches (`sentence_search.py`), the
+lead's pick seeded with its sentence, a seeds-only run (`--max-papers 0 --keep-earlier`), Opus searcher, extractor and
+checker, an Opus `check` into `opus/`, the lead's D5 read, `review` and `skeleton_chains.py --mapping`. No code change.
+Cost $1.10 (search $0.44, checker $0.66).
+
+| link | sentence search | chosen | Opus sound | kept papers |
+|---|---|---|---|---|
+| VLCFA accumulation -> gonadal dysfunction | 105 sentences in 83 of 400 papers | 7 | 6 new quotes, 6 papers | 43082728, 41097206, 41480351, 38038998, 35323197, 24020038 (with 43090903, 43060807 before) |
+| gonadal dysfunction -> hypogonadism | 150 in 108 of 400 | 9 | 8 quotes, 4 kept (3 papers) after D5 | 42665423, 41921012, 40747477 |
+
+- **Hypogonadism.** Cisplatin "can cause testicular dysfunction, leading to infertility and hypogonadism" (42665423, a
+  rat study's background), hypogonadism after cancer therapy "may result either from primary gonadal injury ... or
+  from impaired gonadotropin secretion" (41921012) and "pathological hypogonadism, which may result from testicular
+  dysfunction leading to decreased testosterone production" (40747477, a review on testosterone abuse; the sentence
+  names no disease). Opus reads testicular dysfunction or gonadal injury as gonadal dysfunction.
+- **Turned down by the lead (D5, `rejected.tsv`):** four Opus-sound quotes that name primary or hypergonadotropic
+  hypogonadism (HP:0000815, whose exact synonym is primary hypogonadism), a narrower term: 43052260 and 42474690
+  ("primary hypogonadism caused by testicular dysfunction", "results from testicular failure"), 39525446
+  (amiodarone, "thereby resulting in hypergonadotropic hypogonadism") and 41921012's second quote. Opus itself turned
+  down Leydig cell damage (41623933: not named as gonadal dysfunction), TESE injury (41373789) and iron-overload
+  gonadal damage (40974507: "could be related to").
+- **The step's incoming link** gains six adrenoleukodystrophy quotes: VLCFA accumulation "proposed to contribute to
+  testicular dysfunction by affecting Leydig cells" (43082728), the "proposed mechanism of testicular dysfunction is
+  the cytotoxic effect of VLCFAs on the Leydig cells" (38038998; 35323197 gives the "mechanisms of testicular
+  dysfunction" as "VLCFA are cytotoxic to Leydig cells"), Leydig inclusions with
+  "a potential detrimental impact on androgen production" (41097206), X-ALD hypogonadism "likely due to VLCFA toxicity
+  on testicular Sertoli and Leydig cells" (41480351) and accumulation in the testes "which leads to dysfunction of these
+  organs" (24020038). Opus turned down "disturbances of VLCFA can result in hypogonadism" (37845577: disturbance is not
+  accumulation).
+- **Male hypogonadism** (HP:0000026) is on the ALD checklist file but marked occasional (HP:0040283), so it is
+  outside the 92 frequent symptoms `g3.py` counts; joining it would move no figure.
+- **Other-disease reads** (`other_disease_reads.tsv`): 3 rows, 1 general (40747477), 2 other (cancer therapy,
+  cisplatin). `stamp_link_hash.py --only adrenoleukodystrophy`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Hypogonadism rests on general and other-condition sentences; the
+  ALD-specific sentence (41480351) names VLCFA toxicity, not gonadal dysfunction, as the cause.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|produc|manifest|consequen|underl|explain|respons|driv|impair'
+    uv run python $S/sentence_search.py search --query '(adrenoleukodystrophy OR adrenomyeloneuropathy OR ABCD1 OR \
+        "very long-chain fatty acid" OR VLCFA) AND (Leydig OR testis OR testes OR testicular OR gonadal) AND OPEN_ACCESS:y' \
+        --term 'VLCFA|very.long.chain fatty acid|ABCD1|ALDP|adrenoleukodystroph|adrenomyeloneuropath|C26' \
+        --term 'Leydig|testis|testes|testicular|gonad|ovar|sertoli|spermat|testosterone' --term "$C" --n 400 --out leydig.tsv
+    uv run python $S/sentence_search.py search --query '("testicular failure" OR "testicular damage" OR "testicular dysfunction" \
+        OR "gonadal dysfunction" OR "gonadal failure" OR "gonadal damage" OR "ovarian failure" OR "Leydig cell dysfunction" \
+        OR "Leydig cell failure") AND hypogonadism AND OPEN_ACCESS:y' \
+        --term 'testicular (failure|damage|dysfunction|injury|insufficiency)|gonadal (failure|damage|dysfunction|injury|insufficiency)|Leydig cell (dysfunction|failure|damage|loss|injury)|ovarian (failure|insufficiency|damage)|(damage|injury|dysfunction|failure) (of|to) the (testes|testis|gonads?|ovar)' \
+        --term 'hypogonadism' --term "$C" --n 400 --out hypog.tsv
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
+    IDS=veryLongChainFattyAcidAccumulation__gonadalDysfunction,gonadalDysfunction__hypogonadism
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/links --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 3 --link-workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/links/marks.tsv --ids $IDS \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/adrenoleukodystrophy.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Friedreich ataxia): sign-to-sign hand links from the G3.30 candidate list
 
 **Friedreich ataxia symptoms 16 to 19 of 57 (28.1 to 33.3 percent), still its lowest share: falls and clumsiness join
