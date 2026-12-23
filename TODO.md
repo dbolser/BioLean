@@ -56,13 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-e-b-a-a-a-a Alzheimer's: genes 35 of 51, CASS4 and TSPAN14 wait on papers** (small, later; from
-  G3.21a-d-i-t-e-b-a-a-a, PR 566). Genes 35 of 51 (68.6) are still the floor. Mapped but uncovered: CASS4, CTSH
-  (Dan, G3.21a-d-i-q-a), SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. CASS4 has one primary (`42944718`) and no citer;
-  TSPAN14's 9 citers of `40715455` never name it. Next step: rerun `CITES:42944718_MED` and `CITES:40715455_MED`
-  in late January 2027; if a TSPAN14 phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link
-  may replace the cytokine one. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a".
-  Claimed by Opus 5.5 (branch t3/g3-alzheimers-cass4-tspan14-joins), 2026-12-23.
 ## Ready
 - **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
   ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
@@ -72,6 +65,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   --head <branch> --state all`; delete local+remote only where the PR is merged or closed. Prune orphaned worktrees
   (`git worktree prune`, or `git worktree remove --force` for ones whose thread is settled). Do NOT batch-delete by
   `--no-merged`. Leave branches with an open PR or no PR and unmerged commits.
+- **G3.21a-d-i-t-e-b-a-a-a-a-a Alzheimer's: CASS4 and TSPAN14, rerun the searches in March 2027** (tiny, later; from
+  G3.21a-d-i-t-e-b-a-a-a-a). Both one paper short; the 2026-12-23 searches found no citer and no new primary. Rerun the
+  4 searches in `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a-a" (two `CITES:` and two dated gene searches, from
+  2026-12-23). Only a study that changes CASS4 and measures amyloid-beta, or changes TSPAN14 in microglia and measures
+  cytokines, counts. Genes 35 -> 36 of 51 per join.
 - **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
   from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
   its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
