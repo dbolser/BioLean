@@ -89,6 +89,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   4 searches in `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a-a" (two `CITES:` and two dated gene searches, from
   2026-12-23). Only a study that changes CASS4 and measures amyloid-beta, or changes TSPAN14 in microglia and measures
   cytokines, counts. Genes 35 -> 36 of 51 per join.
+- **G3.42-b-a-a Duchenne: a Duchenne or general sentence for hypotonia** (tiny, optional; from G3.42-b-a). Hypotonia
+  joins on one Pompe sentence (28624186, muscle wasting "resulting in hypotonia"), so the G3.15s line drops it (36 of
+  39). Hyporeflexia and hamstring contractures: searched twice (G3.42-b, G3.42-b-a), only listed, never caused; stop.
+  Steps (17 of 19) set the floor and wait on G3.42-c-a. `docs/g3-joins.md`, "G3.42-b-a".
 - **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
   from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
   its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
@@ -332,10 +336,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
   mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
   Lisch nodules (G3.43-c-c) are tracked there.
-- **G3.42-b-a Duchenne: hypotonia, hyporeflexia, hamstring contractures** (small, low priority; from G3.42-b, which
-  joined mild intellectual disability from G3.42-a-a). Symptoms are 36 of 39 (92.3), above the bar; steps set the floor.
-  Free sentence searches (Duchenne and any myopathy, causal-word regexes) find these signs only in symptom lists or
-  "the disease causes hypotonia". Try `CITES:<pmid>_MED` on a textbook-style review, or leave them. `docs/g3-joins.md`, "G3.42-b".
 - **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).

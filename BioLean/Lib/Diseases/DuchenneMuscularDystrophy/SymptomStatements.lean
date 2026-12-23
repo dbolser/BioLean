@@ -7,7 +7,13 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.DuchenneMuscularDystrophy
 
--- st_progressiveMuscleDegeneration_hypotonia: no sound quote, no statement.
+def st_progressiveMuscleDegeneration_hypotonia : Statement where
+  id := "st_progressiveMuscleDegeneration_hypotonia"
+  text := "progressive muscle degeneration raises hypotonia"
+  claim := .effect s_progressiveMuscleDegeneration .pos (.phenotype p_hypotonia)
+  evidence := [
+    { pmid := 28624186, year := 2017, kind := .inVitro, polarity := .supports, note := "Classic infantile patients are characterized by left ventricle hypertrophic cardiomyopathy, severe skeletal muscle wasting resulting in hypotonia and respiratory failure, and CNS abnormalities." }
+  ]
 
 def st_cnsDystrophinIsoformDeficiency_mildIntellectualDisability : Statement where
   id := "st_cnsDystrophinIsoformDeficiency_mildIntellectualDisability"
