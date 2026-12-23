@@ -703,7 +703,7 @@ def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
                  "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
         assert item in g.covered_items
-    assert (g.covered, g.total) == (67, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b
+    assert (g.covered, g.total) == (70, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b, 67 before -c
 
 
 def test_real_repo_gaucher_short_sign_links_join() -> None:
@@ -733,6 +733,18 @@ def test_real_repo_gaucher_purpura_and_coagulation_join() -> None:
     for item in ("HP:0000979 (Purpura)", "HP:0001928 (Abnormality of coagulation)"):
         assert item in g.covered_items
     assert not any(i.startswith("HP:0031956 ") for i in g.covered_items)
+
+
+def test_real_repo_gaucher_gaze_palsy_atrophy_and_immunoglobulin_join() -> None:
+    # G3.30a-gaucher-next-c: supranuclear gaze palsy and cerebral atrophy off neuronal dysfunction and loss (general and
+    # other-disease sentences), and increased circulating immunoglobulin off lysolipid-reactive B-cell stimulation (two
+    # Gaucher papers); that sound link out of step 18 also reaches the step (steps 18 to 19 of 21).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    d = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"]
+    for item in ("HP:0000605 (Supranuclear gaze palsy)", "HP:0002059 (Cerebral atrophy)",
+                 "HP:0010702 (Increased circulating immunoglobulin concentration)"):
+        assert item in d.checklists["symptoms"].covered_items
+    assert "#18 Lysolipid-Reactive B-Cell Stimulation" in d.checklists["steps"].covered_items
 
 
 def test_real_repo_symptoms_that_are_skeleton_steps() -> None:

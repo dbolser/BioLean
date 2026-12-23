@@ -282,8 +282,27 @@
    },
    "seed_pmids": [
     "28933363",
-    "20525256"
+    "20525256",
+    "28878733",
+    "38390227",
+    "31579148",
+    "35943202"
    ],
+   "seed_sentences": {
+    "28878733": [
+     "Failure of brainstem supranuclear centers for saccadic eye movements results in the clinical presence of a brainstem-mediated supranuclear saccadic gaze palsy (SGP), which is manifested as slowing of saccades with or without range of motion limitation of eye movements and as loss of quick phases of optokinetic nystagmus.",
+     "Failure of brainstem supranuclear saccade centers results in a brainstem-mediated supranuclear gaze palsy, which we refer to as a saccadic gaze palsy (SGP)."
+    ],
+    "38390227": [
+     "Supranuclear gaze palsy, seldom reported in SPG7, may be due to extension of neurodegeneration to the brainstem nuclei and pathways as demonstrated by pathologic studies (Thal et al., 2015)."
+    ],
+    "31579148": [
+     "PSP causes degeneration of both the cerebral cortex and midbrain, which leads, for example, to dementia and supranuclear gaze palsy, respectively."
+    ],
+    "35943202": [
+     "PSP affects movement, swallowing, speech, gait, eye movements, mood, behavior, and cognition and results in problems such as supranuclear gaze palsy, progressive axial rigidity, pseudobulbar palsy, and mild dementia, all of which are linked to the severity of abnormal tau accumulation and neuronal loss in various brain regions (Steele, 1972; Steele et al., 1964)."
+    ]
+   },
    "lean": {
     "name": "st_neuronalDysfunctionAndLoss_supranuclearGazePalsy",
     "text": "neuronal dysfunction and loss raises supranuclear gaze palsy",
@@ -1245,8 +1264,38 @@
     ]
    },
    "seed_pmids": [
-    "20525256"
+    "20525256",
+    "39726013",
+    "42711740",
+    "41597211",
+    "38975443",
+    "38694926",
+    "42433961",
+    "41226002"
    ],
+   "seed_sentences": {
+    "39726013": [
+     "Progressive ventricular enlargement with generalized cerebral atrophy can be observed in the AD brain as the result of massive neuronal loss [21]."
+    ],
+    "42711740": [
+     "This aggregation occurs alongside a pronounced state of cerebral atrophy, resulting from the massive loss of neurons and synapses [7]."
+    ],
+    "41597211": [
+     "Neurodegeneration is primarily driven by the gradual deterioration of neuronal function, ultimately leading to cerebral atrophy and widespread systemic impairment [1,2]."
+    ],
+    "38975443": [
+     "Hence, neurologists should be aware of XP as a possible cause of neuropsychiatric manifestations and diffuse cerebral atrophy (due to neurodegeneration) among young adults with a history of skin photosensitivity early in life."
+    ],
+    "38694926": [
+     "Cerebral atrophy, likely a consequence of neuron loss, contributes to dementia (Chiara et al., 2023)."
+    ],
+    "42433961": [
+     "Widespread cerebral atrophy on T2-weighted imaging in a 10-year-old patient with FIRES, reflecting neuronal loss and chronic structural changes."
+    ],
+    "41226002": [
+     "There is widespread cerebral atrophy, characterized by visibly widened sulci and significantly enlarged ventricles, reflecting substantial neuronal loss."
+    ]
+   },
    "lean": {
     "name": "st_neuronalDysfunctionAndLoss_cerebralAtrophy",
     "text": "neuronal dysfunction and loss raises cerebral atrophy",
@@ -1724,8 +1773,25 @@
     "42159762",
     "27441734",
     "25499455",
-    "39463025"
+    "39463025",
+    "38474117",
+    "28933361",
+    "34957117"
    ],
+   "seed_sentences": {
+    "42159762": [
+     "In vivo administration of βGL1-22 or Lyso-Gb1 induces expansion of these type II NKT subpopulations, resulting in germinal center hyperactivity, hypergammaglobulinemia, and the production of lipid-reactive autoantibodies."
+    ],
+    "38474117": [
+     "Our findings allow us to further hypothesize that hypergammaglobulinemia is observed in GD, not only due to the chronic inflammatory state of these patients, but also due to the chronic antigenic stimulation of the B lymphocytes caused by lyso-Gb1."
+    ],
+    "28933361": [
+     "It had been hypothesized that chronic antigenic stimulation by the abnormal lipid storage and associated immune dysregulation may be the underlying mechanism for the increased incidence of monoclonal and polyclonal gammopathies, as well as an increased incidence of multiple myeloma in patients with GD."
+    ],
+    "34957117": [
+     "This promotes the development of T helper and follicular helper T cells required for the formation and activation of germinal centers that drive B-cell differentiation and thus have an impact on immunoglobulin (IgG, IgA, and IgM) production, triggering hypergammaglobulinemia, which contributes to inflammation (Fazilleau et al., 2009; Pandey and Grabowski 2013; Nguyen et al., 2020)."
+    ]
+   },
    "lean": {
     "name": "st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration",
     "text": "lysolipid-reactive b-cell stimulation raises increased circulating immunoglobulin concentration",

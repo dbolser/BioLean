@@ -52,7 +52,14 @@ def st_thrombocytopenia_epistaxis : Statement where
 
 -- st_neuronalDysfunctionAndLoss_esotropia: no sound quote, no statement.
 
--- st_neuronalDysfunctionAndLoss_supranuclearGazePalsy: no sound quote, no statement.
+def st_neuronalDysfunctionAndLoss_supranuclearGazePalsy : Statement where
+  id := "st_neuronalDysfunctionAndLoss_supranuclearGazePalsy"
+  text := "neuronal dysfunction and loss raises supranuclear gaze palsy"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_supranuclearGazePalsy)
+  evidence := [
+    { pmid := 31579148, year := 2019, kind := .observational, polarity := .supports, note := "PSP causes degeneration of both the cerebral cortex and midbrain, which leads, for example, to dementia and supranuclear gaze palsy, respectively." },
+    { pmid := 38390227, year := 2023, kind := .review, polarity := .supports, note := "Supranuclear gaze palsy, seldom reported in SPG7, may be due to extension of neurodegeneration to the brainstem nuclei and pathways as demonstrated by pathologic studies (Thal et al., 2015)." }
+  ]
 
 def st_neuronalDysfunctionAndLoss_depression : Statement where
   id := "st_neuronalDysfunctionAndLoss_depression"
@@ -236,7 +243,18 @@ def st_splenomegaly_abdominalPain : Statement where
 
 -- st_neuronalGlycosphingolipidAccumulation_cerebralAtrophy: no sound quote, no statement.
 
--- st_neuronalDysfunctionAndLoss_cerebralAtrophy: no sound quote, no statement.
+def st_neuronalDysfunctionAndLoss_cerebralAtrophy : Statement where
+  id := "st_neuronalDysfunctionAndLoss_cerebralAtrophy"
+  text := "neuronal dysfunction and loss raises cerebral atrophy"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_cerebralAtrophy)
+  evidence := [
+    { pmid := 38694926, year := 2024, kind := .observational, polarity := .supports, note := "Cerebral atrophy, likely a consequence of neuron loss, contributes to dementia (Chiara et al., 2023)." },
+    { pmid := 38975443, year := 2024, kind := .observational, polarity := .supports, note := "Hence, neurologists should be aware of XP as a possible cause of neuropsychiatric manifestations and diffuse cerebral atrophy (due to neurodegeneration) among young adults with a history of skin photosensitivity early in life." },
+    { pmid := 39726013, year := 2024, kind := .review, polarity := .supports, note := "Progressive ventricular enlargement with generalized cerebral atrophy can be observed in the AD brain as the result of massive neuronal loss [21]." },
+    { pmid := 41597211, year := 2026, kind := .review, polarity := .supports, note := "Neurodegeneration is primarily driven by the gradual deterioration of neuronal function, ultimately leading to cerebral atrophy and widespread systemic impairment [1,2]." },
+    { pmid := 42433961, year := 2026, kind := .review, polarity := .supports, note := "Progressively decreased NAA on days 3 and 9, on the other hand, suggests persistent neuronal damage, which may have contributed to the development of cerebral atrophy described at later stages." },
+    { pmid := 42711740, year := 2026, kind := .mechanistic, polarity := .supports, note := "This aggregation occurs alongside a pronounced state of cerebral atrophy, resulting from the massive loss of neurons and synapses [7]." }
+  ]
 
 -- st_gba1AssociatedAlphaSynucleinProteostasis_cerebralAtrophy: no sound quote, no statement.
 
@@ -311,7 +329,14 @@ def st_glucocerebrosidaseDeficiency_ichthyosis : Statement where
 
 -- st_impairedSphingolipidCatabolism_ichthyosis: no sound quote, no statement.
 
--- st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
+def st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration : Statement where
+  id := "st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration"
+  text := "lysolipid-reactive b-cell stimulation raises increased circulating immunoglobulin concentration"
+  claim := .effect s_lysolipidReactiveBCellStimulation .pos (.phenotype p_increasedCirculatingImmunoglobulinConcentration)
+  evidence := [
+    { pmid := 27441734, year := 2016, kind := .observational, polarity := .supports, note := "Lyso-GL1 specific NK T cells induce B cell proliferation resulting in hypergammaglobulinemia and anti-lipid antibodies (3–5)." },
+    { pmid := 38474117, year := 2024, kind := .observational, polarity := .supports, note := "Our findings allow us to further hypothesize that hypergammaglobulinemia is observed in GD, not only due to the chronic inflammatory state of these patients, but also due to the chronic antigenic stimulation of the B lymphocytes caused by lyso-Gb1." }
+  ]
 
 -- st_macrophageInflammatoryMediatorRelease_increasedCirculatingImmunoglobulinConcentration: no sound quote, no statement.
 
