@@ -22,6 +22,9 @@ between agents. Keep each item to one or two lines with a pointer to where the d
 5. **Model choice.** Deep design or research: Fable, Carbon or Astra. Code: Opus or Sol (Neon when
    Sol is out of usage). Tedious bulk work: Hydrogen, Terra, Sonnet or Haiku, after a small
    validation sample shows the cheap model is good enough. Record the sample result here.
+   Reviews (sol-loop): if a Sol child still says "starting" after 5 minutes, Codex is out of credits;
+   cancel it and get the review from Carbon (gemini-4-carbon) or Opus. Don't wait on it (2026-12-23: three
+   agents stalled 20-30 min this way).
 6. **One Lean build at a time on this machine; run every lake command as `scripts/dev/lake.sh`**
    (e.g. `scripts/dev/lake.sh build`, `scripts/dev/lake.sh env lean F.lean`). A single `lean` process
    can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8; 6.2 GB since C16), and parallel builds have
