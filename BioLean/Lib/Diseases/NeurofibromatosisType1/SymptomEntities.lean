@@ -5,6 +5,8 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.NeurofibromatosisType1
 
+def p_abnormalityOfVision : Entity .phenotype := ⟨"HP:0000504", "Abnormality of vision"⟩
+def p_proptosis : Entity .phenotype := ⟨"HP:0000520", "Proptosis"⟩
 def p_pectusExcavatum : Entity .phenotype := ⟨"HP:0000767", "Pectus excavatum"⟩
 def p_cafeAuLaitSpot : Entity .phenotype := ⟨"HP:0000957", "Cafe-au-lait spot"⟩
 def p_intellectualDisability : Entity .phenotype := ⟨"HP:0001249", "Intellectual disability"⟩
@@ -13,11 +15,14 @@ def p_mildIntellectualDisability : Entity .phenotype := ⟨"HP:0001256", "Mild i
 def p_globalDevelopmentalDelay : Entity .phenotype := ⟨"HP:0001263", "Global developmental delay"⟩
 def p_freckling : Entity .phenotype := ⟨"HP:0001480", "Freckling"⟩
 def p_memoryImpairment : Entity .phenotype := ⟨"HP:0002354", "Memory impairment"⟩
+def p_paraparesis : Entity .phenotype := ⟨"HP:0002385", "Paraparesis"⟩
 def p_skeletalDysplasia : Entity .phenotype := ⟨"HP:0002652", "Skeletal dysplasia"⟩
 def p_recurrentFractures : Entity .phenotype := ⟨"HP:0002757", "Recurrent fractures"⟩
 def p_genuValgum : Entity .phenotype := ⟨"HP:0002857", "Genu valgum"⟩
 def p_slenderLongBone : Entity .phenotype := ⟨"HP:0003100", "Slender long bone"⟩
+def p_paresthesia : Entity .phenotype := ⟨"HP:0003401", "Paresthesia"⟩
 def p_symmetricSpinalNerveRootNeurofibromas : Entity .phenotype := ⟨"HP:0006851", "Symmetric spinal nerve root neurofibromas"⟩
+def p_lowerLimbMuscleWeakness : Entity .phenotype := ⟨"HP:0007340", "Lower limb muscle weakness"⟩
 def p_fewCafeAuLaitSpots : Entity .phenotype := ⟨"HP:0007429", "Few cafe-au-lait spots"⟩
 def p_generalizedHyperpigmentation : Entity .phenotype := ⟨"HP:0007440", "Generalized hyperpigmentation"⟩
 def p_astrocytoma : Entity .phenotype := ⟨"HP:0009592", "Astrocytoma"⟩

@@ -115,4 +115,52 @@ def st_schwannCellNeurofibromaInitiation_spinalNeurofibroma : Statement where
 
 -- st_osteoblastOsteoclastRemodelingDefect_sphenoidWingDysplasia: no sound quote, no statement.
 
+def st_opticPathwayGlioma_abnormalityOfVision : Statement where
+  id := "st_opticPathwayGlioma_abnormalityOfVision"
+  text := "optic nerve glioma raises abnormality of vision"
+  claim := .effect p_opticPathwayGlioma .pos (.phenotype p_abnormalityOfVision)
+  evidence := [
+    { pmid := 27923908, year := 2017, kind := .mechanistic, polarity := .supports, note := "In children with NF1, optical coherence tomography (OCT) is often used to monitor visual dysfunction secondary to OPG (Fisher et al., 2012)." },
+    { pmid := 38804352, year := 2024, kind := .review, polarity := .supports, note := "OPGs can occur anywhere along the optic pathway, from the optic nerve to the optic chiasm, and they can cause visual disturbances that can be either anatomical (strabismus-eye misalignment) or functional (by decreasing the visual field or visual acuity) [17]." },
+    { pmid := 40331046, year := 2025, kind := .review, polarity := .supports, note := "One of the most common brain tumors in NF1 patients is optic pathway gliomas, which are slow-growing pilocytic astrocytomas that can involve the optic nerves, chiasm, or tracts, often leading to vision problems [3, 18]." },
+    { pmid := 41971934, year := 2026, kind := .observational, polarity := .supports, note := "Annual clinical screening for common NF1-related conditions is recommended to prevent complications such as vision problems due to OPG or stroke from vascular abnormalities (3,5,7)." }
+  ]
+
+def st_opticPathwayGlioma_proptosis : Statement where
+  id := "st_opticPathwayGlioma_proptosis"
+  text := "optic nerve glioma raises proptosis"
+  claim := .effect p_opticPathwayGlioma .pos (.phenotype p_proptosis)
+  evidence := [
+    { pmid := 27257370, year := 2016, kind := .review, polarity := .supports, note := "Optic nerve glioma may cause strabismus and proptosis, and palpebral neurofibroma may reach considerable size and occasionally show malignant transformation." },
+    { pmid := 32014052, year := 2020, kind := .review, polarity := .supports, note := "OPG can cause a rapid onset of proptosis associated with moderate-to-severe visual loss in the affected eye; or to abnormal ophthalmological examinations without any visual symptoms [123, 127, 129].." },
+    { pmid := 34566848, year := 2021, kind := .review, polarity := .supports, note := "The majority of OPG patients suffer in childhood, younger than 7 years of age, and this lesion, localized within the optic pathway or brainstem, can result in unilateral proptosis, visual acuity loss, or field defects (100)." },
+    { pmid := 34909339, year := 2021, kind := .observational, polarity := .supports, note := "LGOPGs can be asymptomatic or unprogressive; over time, however, it can lead to eye proptosis, vision loss, and precocious puberty in about 50% of pediatric patients with females affected three to five times more than males [8]." },
+    { pmid := 35791167, year := 2022, kind := .observational, polarity := .supports, note := "Ocular manifestations include iris Lisch nodules (do not interfere with vision), and optic nerve gliomas (causing vision loss and proptosis).[1]" },
+    { pmid := 37465080, year := 2023, kind := .review, polarity := .supports, note := "However, due to their location within the optic pathway, ~20-30% of those harboring NF1-OPGs will experience symptoms, including progressive vision loss, proptosis, diplopia, and precocious puberty." },
+    { pmid := 40274012, year := 2025, kind := .review, polarity := .supports, note := "Symptomatically, optic pathway gliomas can cause proptosis and vision loss if located along the optic nerve." },
+    { pmid := 41069021, year := 2026, kind := .observational, polarity := .supports, note := "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma." }
+  ]
+
+def st_plexiformNeurofibromas_proptosis : Statement where
+  id := "st_plexiformNeurofibromas_proptosis"
+  text := "plexiform neurofibroma raises proptosis"
+  claim := .effect p_plexiformNeurofibromas .pos (.phenotype p_proptosis)
+  evidence := [
+    { pmid := 40551856, year := 2025, kind := .observational, polarity := .supports, note := "PN represent a less common manifestation of NF1 and can cause ptosis, strabismus, proptosis, and decreased vision [6, 7]." },
+    { pmid := 41069021, year := 2026, kind := .observational, polarity := .supports, note := "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma." },
+    { pmid := 42491403, year := 2026, kind := .review, polarity := .supports, note := "Upper eyelid plexiform neurofibromas are an important manifestation of NF1 and can lead to facial disfigurement, ptosis, visual obstruction, and even proptosis and compressive optic neuropathy in severe cases." }
+  ]
+
+-- st_spinalNeurofibroma_paraparesis: no sound quote, no statement.
+
+-- st_spinalNeurofibroma_paresthesia: no sound quote, no statement.
+
+def st_spinalNeurofibroma_lowerLimbMuscleWeakness : Statement where
+  id := "st_spinalNeurofibroma_lowerLimbMuscleWeakness"
+  text := "spinal neurofibroma raises lower limb muscle weakness"
+  claim := .effect p_spinalNeurofibroma .pos (.phenotype p_lowerLimbMuscleWeakness)
+  evidence := [
+    { pmid := 35140902, year := 2022, kind := .observational, polarity := .supports, note := "In addition to deformity affecting appearance and movement, symptoms such as pain, lower extremity numbness, lower extremity weakness, and urinary disturbance cauda equina compression are also the reasons why patients are seen, often because of a deformed spine or a paravertebral neurofibroma compressing the spinal canal and nerve roots inward [6]." }
+  ]
+
 end BioLean.Diseases.NeurofibromatosisType1

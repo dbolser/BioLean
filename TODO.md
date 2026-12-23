@@ -62,7 +62,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   colorectal). HPO's `phenotype.hpoa` gives disease->HPO-term annotations with provenance (PMID/OMIM). It cannot meet
   the 2-sound-quote bar on its own, but it could rank which signs a disease *has* and attach a starter PMID per sign,
   so the hand step is quote-reading not sign-hunting. Check whether `scripts/` already ingests HPOA; if not, scope a
-  one-disease pilot (NF1) before generalising.
+  one-disease pilot (NF1) before generalising. G3.43-c-a-d: it does, in part. `symptom_placement.kept_terms` reads the
+  checklist's HPOA rows (`hpoa_pmids` column of `data/diseases/joins/symptom_placement.tsv`) and seeds each placed
+  link with them; most NF1 signs have none (31 of the 49 unplaced had no PMID), and the ones cited are lists or cases.
+- **G3.43-c-a-d-a NF1: paraparesis and paresthesia, a sentence naming a spinal neurofibroma** (tiny; from G3.43-c-a-d).
+  Both are placed off Spinal neurofibroma; the only causal sentences found name "non-malignant spinal tumours" (23812910,
+  broader), a plain "neurofibroma" (42548028) or an NF2 or MPNST tumour. Try the citers of a familial spinal NF paper
+  (OMIM:162210, e.g. `CITES:<pmid>_MED`) or "cord compression" with neurofibroma. The same search can firm lower
+  limb muscle weakness, which joins on one cited either/or sentence (35140902). `docs/g3-joins.md`, "G3.43-c-a-d".
+- **G3.43-c-a-d-b NF1: the 17q11.2 microdeletion signs** (tiny, decision; from G3.43-c-a-d). About 13 of NF1's
+  remaining checklist signs (tall stature, overgrowth, coarse face, hypertelorism, large hands, long foot, joint
+  hypermobility and others) come from the microdeletion syndromes the checklist merges in (ORPHA:97685, OMIM:613675,
+  ORPHA:137634, DECIPHER:15) and follow from losing NF1's neighbours (SUZ12 and others), not NF1. Options: a hand step
+  "17q11.2 contiguous gene deletion" (as Smith-Magenis has one for 17p11.2), or leave the checklist as it is and accept
+  the ceiling. Recommendation: the step, if a SUZ12 overgrowth sentence exists. `docs/g3-joins.md`, "G3.43-c-a-d".
+- **G3.43-c-a-d-c NF1: hypertension and brain imaging abnormality want steps the skeleton lacks** (small, later; from
+  G3.43-c-a-d). Hypertension: an NF1 vasculopathy step (renal artery stenosis); brain imaging abnormality: the T2
+  hyperintensities (myelin vacuolation). Headache, aqueductal stenosis and ataxia might hang off Glioma or Optic
+  Pathway Glioma, as G3.43-c-a-d hung the vision signs; no search run. `docs/g3-joins.md`, "G3.43-c-a-d".
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its
   S1PR1 quote says "low levels", a comparison; needs a plain positive sentence, e.g. CD45 or S1PR1 without a contrast), short lived plasma cell (CD19 barred by D9, plasma cell's HuBMAP marker; HLA-DR rejected, plasma cell is MHC
@@ -332,10 +349,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-c-a-c NF1: firm the one-paper and general joins** (tiny, optional; from G3.43-c-a). Intellectual disability
   and one glioma quote are general sentences; recurrent fractures rests on "fracture reoccurrence" in tibial
   pseudarthrosis; spinal neurofibroma on "para-spinal neurofibroma". A second, NF1-specific paper each would firm them.
-- **G3.43-c-a-d NF1: the 45 unplaced checklist signs** (small; from G3.43-c-a). Mostly facial, growth and non-specific
-  signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
-  mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
-  Lisch nodules (G3.43-c-c) are tracked there.
 - **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).

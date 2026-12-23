@@ -29464,3 +29464,93 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/chronic_granulomatous_disease.tsv
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-c-a-d: neurofibromatosis type 1, signs a tumour gives by where it grows (symptoms 13 -> 16 of 76, steps 9 -> 11 of 12)
+
+**Neurofibromatosis type 1 symptoms 13 to 16 of 76 (17.1 to 21.1 percent), still its lowest share: abnormality of
+vision, proptosis and lower limb muscle weakness join. Steps 9 to 11 of 12:** steps 3 (PI3K-AKT-mTOR) and 10 (optic
+glioma mTOR maintenance) now count, because their sound chain to optic pathway glioma (a skeleton sign off the filtered
+checklist) now goes on to two checklist signs. Step 8 (MPNST progression) is the one left. Paid cost about $1.95
+(seeds-only run $1.16, Opus recheck of the 31 new quotes $0.79); the searches are free.
+
+**Triage of the unplaced signs.** Of the 49 kept checklist terms no link reached, 6 are skeleton signs tracked elsewhere
+(macrocephaly, pheochromocytoma, Lisch nodules: G3.43-c-b, c; scoliosis, plexiform neurofibroma and specific learning
+disability join through skeleton links) and 5 are the broad terms G3.43-c-a dropped. Of the other 38:
+
+- **A tumour sign by place (6, placed here):** abnormality of vision and proptosis off Optic Pathway Glioma (a skeleton
+  sign); proptosis also off Plexiform Neurofibromas (orbital and eyelid tumours); paraparesis, lower limb muscle
+  weakness and paresthesia off Spinal neurofibroma (a placed sign that joins). `HAND` rows with a sign as the agent
+  (G3.30a's rule), so no new step.
+- **17q11.2 microdeletion signs (about 13):** tall stature, proportionate tall stature, overgrowth, coarse facial
+  features, hypertelorism, long philtrum, broad neck, downslanted palpebral fissures, large hands, long foot, abnormal
+  facial shape, joint hypermobility, hearing impairment. The checklist merges NF1 with the microdeletion syndromes
+  (ORPHA:97685, OMIM:613675, ORPHA:137634, DECIPHER:15); these come from deleting NF1's neighbours too (SUZ12,
+  RNF135, CRLF3), which no NF1-loss step can carry. Wants a deletion step or a checklist decision (G3.43-c-a-d-b).
+- **Wants a step the skeleton lacks:** hypertension (NF1 vasculopathy, renal artery stenosis; pheochromocytoma is
+  G3.43-c-b); brain imaging abnormality (T2 hyperintensities, myelin vacuolation); meningioma, parathyroid adenoma.
+- **No lead, left:** cryptorchidism, delayed puberty, ataxia, headache, hypsarrhythmia, aqueductal stenosis, spina
+  bifida, abnormal speech pattern, speech articulation difficulties, heterochromia iridis, melanocytic nevus,
+  hypopigmented macule, multiple lipomas, subcutaneous nodule (describes a neurofibroma, does not follow from one),
+  hearing abnormality, abnormal heart morphology.
+
+**Searches** (`sentence_search.py search`, open access, NF1 in title or abstract, a causal word): proptosis or
+exophthalmos with a glioma or plexiform word (59 sentences in 47 of 128 papers); paraparesis, paresthesia or leg
+weakness with a tumour word (23 in 23 of about 300); optic glioma with "abnormal vision" or "visual abnormality" (none in
+7), then with "vision problems", "visual disturbance" or "visual dysfunction" (5 in 49). 23 sentences in 20 papers
+seeded on the 6 links (`seed --from`); proptosis also kept the 5 earlier quoted papers the script caches.
+
+| link | sound (Haiku) | sound (Opus) | after the lead's read |
+|---|---:|---:|---|
+| optic pathway glioma -> proptosis | 13 | 13 | 13, in 8 papers |
+| plexiform neurofibromas -> proptosis | 4 | 4 | 4, in 3 papers |
+| optic pathway glioma -> abnormality of vision | 5 | 5 | 4, in 4 papers |
+| spinal neurofibroma -> lower limb muscle weakness | 0 | 1 | 1: 35140902 |
+| spinal neurofibroma -> paraparesis | 1 | 0 | 0 |
+| spinal neurofibroma -> paresthesia | 0 | 0 | 0 |
+
+- **Joined.** Proptosis: 40274012, "optic pathway gliomas can cause proptosis and vision loss if located along the
+  optic nerve"; 32014052 (French NF1 guidelines), "OPG can cause a rapid onset of proptosis"; 40551856, "PN ... can
+  cause ptosis, strabismus, proptosis"; 41069021, "Exophthalmos is frequently caused by an intraorbital mass formed by
+  plexiform neurofibroma or glioma" (on both links). Abnormality of vision: 40331046, optic pathway gliomas "often
+  leading to vision problems"; 38804352, "they can cause visual disturbances"; 41971934, "vision problems due to OPG";
+  27923908, "visual dysfunction secondary to OPG". Lower limb muscle weakness: 35140902, "lower extremity weakness ...
+  often because of a deformed spine or a paravertebral neurofibroma compressing the spinal canal and nerve roots".
+- **Turned down by the lead** (Opus sound; `symptoms-rejected.tsv`): 38804352's "a range of visual deficits" reads as
+  visual impairment, a child of abnormality of vision (narrower). The paper keeps its "visual disturbances" quote.
+- **Turned down by Opus:** paraparesis, 23812910's "non-malignant spinal tumours" (broader than neurofibroma; Haiku had
+  passed it) and 42548028's "paraparesis due to neurofibroma" (not said to be spinal); paresthesia and leg weakness,
+  37217995's "spinal tumor leads to ... paresthesias" (an NF2 sentence) and 35251852's (the tumour is an MPNST).
+- **Cautions.** HPO's exact synonyms for abnormality of vision are "vision issue" and "abnormality of sight" (the
+  placement's name list missed them); "vision problems" is close to the first, and "visual disturbances" and "visual
+  dysfunction" were taken as plain wordings of it, not a narrower sign. 41069021 says only "glioma" (an intraorbital
+  one, in practice an optic nerve glioma); the link has 7 other papers. 35140902 gives a deformed spine or the
+  neurofibroma as the cause, and says paravertebral, read as spinal (G3.43-c-a read para-spinal the same way); it is
+  the only paper for that join. No person has checked the marks.
+- **Other-disease reads (G3.15s).** 9 rows added to `other_disease_reads.tsv`; all 16 new rows (link and paper) are about NF1.
+
+Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1
+    # the 6 new meanings rewritten by hand (the tumour, where it grows)
+    NF='(TITLE:"neurofibromatosis" OR ABSTRACT:"neurofibromatosis type 1" OR TITLE:NF1 OR TITLE:neurofibromin)'
+    CAUS='caus|lead|result|driv|induc|produc|due to|because|underl|contribut|compress|resulting|secondary to|attribut'
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (proptosis OR exophthalmos) AND OPEN_ACCESS:y" \
+        --n 300 --term 'proptosis|exophthalm' --term 'glioma|plexiform|neurofibroma|OPG|PN' --term "$CAUS" --out $S/proptosis.tsv
+    # likewise cord.tsv (paraparesis|paresthes|weakness with neurofibroma|tumour) and vision2.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id <link> --from $S/seed_<x>.tsv
+    IDS=<the 6 new link ids>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+    # the 31 new rows of $D/symptoms/marks.tsv into $D/symptoms-opus-g3.43-c-a-d/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $D/symptoms-opus-g3.43-c-a-d/all-quotes.tsv --out $D/symptoms-opus-g3.43-c-a-d --checker-model opus \
+        --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; 1 row into symptoms-rejected.tsv; then
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
