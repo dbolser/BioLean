@@ -176,4 +176,52 @@ def st_spinalNeurofibroma_lowerLimbMuscleWeakness : Statement where
     { pmid := 35140902, year := 2022, kind := .observational, polarity := .supports, note := "In addition to deformity affecting appearance and movement, symptoms such as pain, lower extremity numbness, lower extremity weakness, and urinary disturbance cauda equina compression are also the reasons why patients are seen, often because of a deformed spine or a paravertebral neurofibroma compressing the spinal canal and nerve roots inward [6]." }
   ]
 
+def st_contiguousGeneDeletionAt17q112_tallStature : Statement where
+  id := "st_contiguousGeneDeletionAt17q112_tallStature"
+  text := "contiguous-gene deletion at 17q11.2 raises tall stature"
+  claim := .effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_tallStature)
+  evidence := [
+    { pmid := 17632510, year := 2007, kind := .observational, polarity := .supports, note := "17q11 microdeletions that encompass NF1 cause 5%-10% of cases of neurofibromatosis type 1, and individuals with microdeletions are typically taller than individuals with intragenic NF1 mutations, suggesting that deletion of a neighboring gene might promote human growth." },
+    { pmid := 28213670, year := 2017, kind := .review, polarity := .supports, note := "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)." },
+    { pmid := 31652930, year := 2019, kind := .other, polarity := .supports, note := "RNF135 loss-of-function mutations, as well as an NF1-REPa to NF1-REPb deletion including this gene, have been implicated in an overgrowth syndrome which includes tall stature, macrocephaly, dysmorphic features, and variable additional features, including learning disability [39]." },
+    { pmid := 34566848, year := 2021, kind := .review, polarity := .supports, note := "In addition, both loss-of-function mutations of ring finger protein 135 (RNF135) and microdeletion of NF1-REPa to REPb including RNF135 contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features, and variable additional features in NF1 patients (38)." }
+  ]
+
+def st_contiguousGeneDeletionAt17q112_largeHands : Statement where
+  id := "st_contiguousGeneDeletionAt17q112_largeHands"
+  text := "contiguous-gene deletion at 17q11.2 raises large hands"
+  claim := .effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_largeHands)
+  evidence := [
+    { pmid := 38448973, year := 2024, kind := .observational, polarity := .supports, note := "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]." }
+  ]
+
+def st_contiguousGeneDeletionAt17q112_jointHypermobility : Statement where
+  id := "st_contiguousGeneDeletionAt17q112_jointHypermobility"
+  text := "contiguous-gene deletion at 17q11.2 raises joint hypermobility"
+  claim := .effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_jointHypermobility)
+  evidence := [
+    { pmid := 38448973, year := 2024, kind := .observational, polarity := .supports, note := "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]." }
+  ]
+
+def st_contiguousGeneDeletionAt17q112_overgrowth : Statement where
+  id := "st_contiguousGeneDeletionAt17q112_overgrowth"
+  text := "contiguous-gene deletion at 17q11.2 raises overgrowth"
+  claim := .effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_overgrowth)
+  evidence := [
+    { pmid := 28213670, year := 2017, kind := .review, polarity := .supports, note := "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)." },
+    { pmid := 34535841, year := 2021, kind := .review, polarity := .supports, note := "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene." },
+    { pmid := 34681033, year := 2021, kind := .review, polarity := .supports, note := "Thus, it may be inferred that the heterozygous loss of SUZ12 resulting in SUZ12 haploinsufficiency is likely to contribute to the overgrowth phenotype observed in patients with type 1 NF1 microdeletions." },
+    { pmid := 38448973, year := 2024, kind := .observational, polarity := .supports, note := "Altogether, SUZ12 haploinsufficiency can more certainly be at least in part responsible for the learning disabilities and the overgrowth phenotype observed in some NF1-deleted patients." }
+  ]
+
+def st_contiguousGeneDeletionAt17q112_abnormalFacialShape : Statement where
+  id := "st_contiguousGeneDeletionAt17q112_abnormalFacialShape"
+  text := "contiguous-gene deletion at 17q11.2 raises abnormal facial shape"
+  claim := .effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_abnormalFacialShape)
+  evidence := [
+    { pmid := 28213670, year := 2017, kind := .review, polarity := .supports, note := "A dysmorphic facial appearance is the most commonly observed feature in patients with NF1 microdeletions (Table 1) and is probably caused by haploinsufficiency for a gene or genes located within the deletion interval." },
+    { pmid := 34535841, year := 2021, kind := .review, polarity := .supports, note := "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene." },
+    { pmid := 34681033, year := 2021, kind := .review, polarity := .supports, note := "Hemizygosity of SUZ12 is likely to contribute to the facial dysmorphic features of patients with type 1 NF1 deletions." }
+  ]
+
 end BioLean.Diseases.NeurofibromatosisType1

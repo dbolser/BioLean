@@ -29737,6 +29737,96 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts:
     # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
     # other_disease_quotes.py --write (3 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
 
+## G3.43-c-a-d-b: neurofibromatosis type 1, the 17q11.2 microdeletion signs off a deletion node (symptoms 18 -> 23 of 76)
+
+**Neurofibromatosis type 1 symptoms 18 to 23 of 76 (23.7 to 30.3 percent), still its lowest share: overgrowth, tall
+stature, abnormal facial shape (facial dysmorphism), large hands and joint hypermobility join** off a new root node,
+"Contiguous-Gene Deletion at 17q11.2". The checklist merges NF1 with the 17q11.2 microdeletion syndromes (ORPHA:97685,
+OMIM:613675, ORPHA:137634, DECIPHER:15); these signs come from the genes the deletion removes beside NF1 (SUZ12,
+RNF135), which no NF1-loss step can carry. Genes, treatments and steps (11 of 12) do not move. Paid cost about $1.99
+(seeds-only run $1.26, Opus recheck of the 23 new quotes $0.73); the searches are free.
+
+**The node.** Smith-Magenis syndrome has the matching DisMech step ("Contiguous-Gene Deletion at 17p11.2"); NF1's
+DisMech file does not, and the generated skeleton is not edited by hand. So the deletion is a hand root,
+`symptom_placement.HAND_ROOT` (new): a local id, `BIOLEAN:neurofibromatosis_type_1.contiguous_gene_deletion_17q11_2`,
+written as a `.variant` entity (`v_contiguousGeneDeletionAt17q112` in `SymptomEntities.lean`), which five `HAND` entries
+name as their agent. It is a variant, not a phenotype, on purpose: g3.py drops a chain that starts at a phenotype
+nothing reaches (`drop_unreached_sign_branches`, G3.23-b-b), and a `HAND_NODE` phenotype here counted nothing. The
+deletion is a cause, so its chains start a derivation as a gene's would. It is not linked to step 1 (NF1 Tumor
+Suppressor Loss): the deletion does remove NF1, but no sign here needs that link.
+
+**Searches** (`sentence_search.py search`, free): open-access full texts naming SUZ12 with NF1, 17q11 or a
+microdeletion, or naming an NF1 / 17q11.2 microdeletion (87 sentences in 45 of 444 papers with a deletion word, a sign
+word and a causal word); then titles and abstracts, any access, the same names plus RNF135 (13 sentences in 11 of
+1,000). 16 sentences in 9 papers seeded on the 5 links (`seed --from`).
+
+| link (deletion ->) | quotes | sound (Haiku) | sound (Opus) | after the lead's read |
+|---|---:|---:|---:|---|
+| overgrowth | 8 | 5 | 6 | 6, in 4 papers |
+| tall stature | 4 | 1 | 4 | 4, in 4 papers |
+| abnormal facial shape | 8 | 7 | 8 (1 against) | 5, in 3 papers |
+| large hands | 2 | 1 | 2 | 1: 38448973 |
+| joint hypermobility | 1 | 1 | 1 | 1: 38448973 |
+
+- **Joined.** Overgrowth: 34535841, "the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic
+  features, overgrowth ... in patients with type-1 NF1 deletions"; 34681033, "SUZ12 haploinsufficiency is likely to
+  contribute to the overgrowth phenotype observed in patients with type 1 NF1 microdeletions"; 38448973, "SUZ12
+  haploinsufficiency can more certainly be at least in part responsible for ... the overgrowth phenotype"; 28213670,
+  "haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth
+  phenotype". Tall stature: 28213670, "total loss of the NF1 gene plus flanking genes often results in tall-for-age
+  stature"; 17632510 (the RNF135 paper), microdeletion carriers "are typically taller ..., suggesting that deletion of
+  a neighboring gene might promote human growth"; 34566848 and 31652930, the NF1-REPa to REPb deletion including RNF135
+  contributes to "an overgrowth syndrome including tall stature". Abnormal facial shape: 34535841 and 34681033 (SUZ12
+  hemizygosity contributes to the facial dysmorphism); 28213670, "a dysmorphic facial appearance ... is probably caused
+  by haploinsufficiency for a gene or genes located within the deletion interval". Large hands and joint hypermobility:
+  38448973, "a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency:
+  large hands and feet, hyperlaxity, ...".
+- **Turned down by the lead** (Opus sound; `symptoms-rejected.tsv`): large hands, 35885913 (NF1 whole-gene deletion
+  "causes severe form of the disease, characterized by ... large hands and feet": a feature list, the case the meaning
+  names as not the link); abnormal facial shape, 28981936 ("the de novo 17q11.2 microdeletion probably underlies the
+  facial abnormalities": abnormality of the face, broader, D5) and 28213670's against-quote ("RNF135 haploinsufficiency
+  cannot be held responsible for the dysmorphic facial features" in deletions that spare RNF135: against one gene, not
+  the deletion; the same paper's supporting quote stands).
+- **Turned down by Opus:** overgrowth, 17632510's "contributes to the phenotype of NF1 microdeletion cases" (broader
+  than overgrowth) and 34681033's RNF135 loss "has been suggested to be associated with" overgrowth (hedged association).
+- **No sound sentence, left:** coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral
+  fissures, long foot ("large feet" is not long foot), proportionate tall stature and hearing impairment. The papers
+  name these only as features of the deletion syndrome, or blame "facial dysmorphism" as a whole.
+- **Cautions.** Large hands and joint hypermobility rest on one sentence about one patient (reported elsewhere, ref. 30
+  of 38448973) whose 17q11.2 deletion removes SUZ12 but not NF1; its other-disease read (G3.15s) is "general" (what the
+  co-deleted SUZ12 adds), not "this", and taking it as "other" would drop both signs (23 to 21). "Hyperlaxity" was read
+  as joint hyperlaxity, an exact synonym of joint hypermobility. Most joins are reviews by one group (Kehrer-Sawatzki
+  and colleagues: 28213670, 34535841, 34681033) that infer the cause from atypical-deletion genotype-phenotype
+  comparisons, and say "likely" or "probably". No person has checked the marks.
+- **Other-disease reads (G3.15s).** 10 rows added to `other_disease_reads.tsv`: 8 "this" (patients with NF1
+  microdeletions; the text check missed them because they say "NF1 deletions", not neurofibromatosis), 2 "general"
+  (38448973's SUZ12-only patient, on large hands and joint hypermobility).
+
+Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; O=$D/symptoms-opus-g3.43-c-a-d-b
+    CAUS='caus|lead|result|driv|induc|due to|because|underl|contribut|respons|attribut|consequen|haploinsuffic|loss|explain|account'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(SUZ12 AND (NF1 OR "17q11" OR microdeletion)) AND OPEN_ACCESS:y' \
+        --query '("NF1 microdeletion" OR "NF1 microdeletions" OR "17q11.2 microdeletion" OR "17q11.2 deletion" OR "type-1 NF1 deletion" OR "NF1 deletion syndrome") AND OPEN_ACCESS:y' \
+        --n 300 --term 'SUZ12|deletion|deleted|microdeletion|contiguous|hemizyg|haploinsuffic|co-deleted|codeleted|neighbo' \
+        --term 'overgrowth|tall|stature|height|large hands|large feet|hands and feet|dysmorph|facial|face|hypertelor|hypermobil|philtrum|macrocephal' \
+        --term "$CAUS" --out $S/s1.tsv
+    # likewise s2.tsv: --no-full-text, --n 1000, the same names plus SUZ12 and RNF135, any access
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1   # the 5 HAND entries and HAND_ROOT
+    # the 5 new meanings rewritten by hand (the deletion, its co-deleted genes); then, per link,
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id <link> --from $S/seed_<x>.tsv
+    IDS=contiguousGeneDeletionAt17q112__overgrowth,contiguousGeneDeletionAt17q112__tallStature,contiguousGeneDeletionAt17q112__abnormalFacialShape,contiguousGeneDeletionAt17q112__largeHands,contiguousGeneDeletionAt17q112__jointHypermobility
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+    # the 23 new rows of $D/symptoms/marks.tsv into $O/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; 4 rows into symptoms-rejected.tsv; then review,
+    # skeleton_chains.py, other_disease_quotes.py --write (10 rows read into other_disease_reads.tsv) and
+    # g3.py --write-figures, as G3.43-c-a-d
+
 ## G3.17g-a-next-2-ms-treatments-b: multiple sclerosis, the 3 interferons join on their EAE / lesion primaries (treatments 19 -> 22 of 27)
 
 **Multiple sclerosis treatments 19 -> 22 of 27 (70.4 -> 81.5 percent); MS's lowest share is unchanged at 53.3 percent,
