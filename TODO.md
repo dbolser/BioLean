@@ -56,8 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-hemophilia-next-b Hemophilia A: the "stable fibrin clot ... leading to" phrase for named bleeds** (Claude
-  Opus 5.5, thread 3b80c77d sub-agent, branch `t3/hemophilia-a-stable-clot-phrase`, 2026-12-23).
 - **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (Claude Opus 5.5,
@@ -65,6 +63,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (Claude Opus 5.5, thread 3b80c77d
   sub-agent, branch `t3/ald-hypogonadism-gonadal-step`, 2026-12-23).
 ## Ready
+- **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (small; from
+  G3.30a-hemophilia-next-b). Symptoms are 9 of 24 (floor). Intramuscular hematoma: the skeleton link's meaning says
+  "muscle bleeds or intramuscular haematomas", broader than HP:0012233 (Carbon F1); narrow it to hematomas, then one
+  sentence search for "hematoma" with a clot word (35873216's muscle-bleeding quote was turned down on it, D5).
+  Menorrhagia, post-partum hemorrhage, epistaxis, gingival and oral cavity bleeding: one search in hemophilia carriers
+  and women ("heavy menstrual bleeding", "postpartum") with a clot or fibrinolysis word; mucosal fibrinolysis
+  sentences need care (G3.30a-hemophilia-next-a turned down saliva's fibrinolysis as not the hemophilic clot). Skip
+  if Dan picks option (b) of the hemophilia item under Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next-b".
+- **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
+  G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
+  acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
+  (or add the FVIII names) and check the hemophilia A rows it reclassifies.
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
   IL2RA and PTPN22** are not yet linked; PTPN22's sign is contested (it is a negative T cell regulator, but the T1D risk
@@ -1924,6 +1934,9 @@ Any time:
   prolonged bleeding, i.e. abnormal bleeding; symptoms 5 -> 6 of 24, 25.0 percent, steps 3 -> 4 of 6): "impairs the
   formation of a stable fibrin clot, leading to prolonged bleeding" (41080604). The other 17 bleeds still have none;
   for them papers write "the inability of blood to clot properly, which leads to [bleed]", which the checker turns down.
+  **G3.30a-hemophilia-next-b, 2026-12-23:** a sentence search for clot words beside named bleeds joined bruising,
+  bleeding with minor or no trauma and muscle hemorrhage (symptoms 6 -> 9 of 24, 37.5 percent); 12 bleeds still have
+  no clot-level quote.
   **Coordinator, 2026-12-17:** the same wall now holds colorectal at its lowest share (symptoms 5.6 percent; abdominal
   pain and fatigue are only ever stated as presenting symptoms, G3.21a-j) and slows Alzheimer's symptoms. Option (b),
   as one general rule (a disease-level "presents with" link counts a checklist symptom when no mechanistic link joins
