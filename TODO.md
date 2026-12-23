@@ -56,7 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-c Parkinson's: sound links in for its 10 unlinked covered steps** (Fable 5.2, branch t3/pd-links-in, 2026-12-23; the first Opus try stopped on a safety-classifier block before any search).
 - **G3.21a-d-i-t-d-c-d-a-a-b `check_marks_current` skips task-suffixed recheck folders** (Opus 5.5, branch t3/check-marks-task-folders, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn mice** (Opus 5.5, branch t3/friedreich-conditional-fxn, 2026-12-23).
-- **G1.9i-f Unhedged universals the Valonia case breaks** (Opus 5.5, branch t3/g1-9i-f-valonia, 2026-12-23).
 - **G3.21a-d-i-t-d-b-b-b-c Chain renderers: lone links and mapped end steps elsewhere** (Opus 5.5, branch t3/renderer-lone-links, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-b Sound links in for the unlinked steps that hold aHUS and cystic fibrosis at 90**
@@ -1037,12 +1036,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A-level revisions carry none. Enter Avery 1944 and Hershey and Chase 1952 (DNA), Koshland 1958 (induced fit), each
   once, on the side it bears on, with quotes checked; then `settledBy` gives the year each revision was borne out, and
   the G1.9l-a rivalry (DNA against protein) its verdicts by year.
-- **G1.9i-f Unhedged universals the Valonia case breaks (3.3.1-1 q, 3.3.2-1 a, b)** (small; from G1.9i-c, Carbon review
-  of PR 599). `aqa-3.3.2-1.a` and `.b` say every single-celled organism has a large surface area to volume ratio and a short
-  diffusion distance, and `aqa-3.3.1-1.q` reads "most large multicellular organism is lower than every cell". A giant
-  single cell such as *Valonia* (a 4 cm sphere, about 150 per metre) is lower than a flat tapeworm (about 2,000 per
-  metre). Put `.quant .most` on 3.3.2-1.a and .b and move `.q` to small cells (`BLN:small_cell`, G1.9i-c); rejudge
-  3.3.1-1, 3.3.2-1 and whatever selected them (3 Haiku draws each).
+- **G1.9i-g The second "every" in size comparisons (3.3.1-2.b, 3.3.1-3.l, m)** (small; from G1.9i-f, Carbon F1).
+  `.quant .most (.less @large_organism @small_organism q)` reads "most large multicellular organism is lower than every
+  very small or single-celled organism": the hedge weakens only the first "every", so a giant single cell such as
+  *Valonia* is still in the second (its ratio, about 150 per metre, is above a human's, about 30, but maybe not a
+  tree's with its leaves; heat loss and metabolic rate per mass of a mostly-vacuole cell are low). The `text` of `.l`,
+  `.m` says "animal", the claims say organism. Decide per claim: compare with small cells or `BLN:small_organism`
+  narrowed, or say "animal"; rejudge 3.3.1-1, -2, -3 (3 Haiku draws each).
+- **G1.9i-h Prokaryotes are not all smaller than eukaryotes (3.2.1.2-1.a)** (small; from G1.9i-f, Carbon F2).
+  `aqa-3.2.1.2-1.a` reads "every prokaryotic cell is lower than every eukaryotic cell in size"; *Thiomargarita* (up to
+  about 0.75 mm, some longer) and *Epulopiscium* are larger than many eukaryotic cells (*Ostreococcus* is about 1
+  micrometre). Hedge with `.quant .most` and rejudge 3.2.1.2-1. The textbook R2/R3 claims with fixed size ranges
+  (`cell-structure-and-function-m45429-44` to `-46`, `-61`) have the same problem but are not A-level claims.
+- **G1.9i-i 3.3.1-1 and 3.3.2-1 whole only on the Opus tie-break** (low value; from G1.9i-f). Haiku 1 of 3 each since
+  the true hedges went in; the in-part draws read "in most cases" as weaker than the row. Only worth a try if the
+  judge prompt is changed for hedges in general (3.2.1.1-1 and 3.8.2.3-1 have the same objection, G1.13v, G1.13q-a).
 - **G1.9i-e 3.3.1-3 whole only on the Opus tie-break** (small; from G1.9i-c). The selector added `aqa-3.3.1-1.y` there;
   Haiku 2 of 3 (3 of 3 before). The in-part draw says F3 (SA:V and metabolic rate per mass in
   endotherms) is stated only for mammals and birds, not endotherms in general. A claim on endotherms, or nothing:
