@@ -166,7 +166,40 @@
    "effect": "raises",
    "target": "Juvenile-Onset Brain Morphometric Divergence",
    "meaning": "In Huntington disease, juvenile-range cag expansion leads to juvenile-onset brain morphometric divergence. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40563832",
+    "34636452",
+    "30971481",
+    "21412977",
+    "41306818",
+    "29926145",
+    "29036832",
+    "33204383",
+    "36712421",
+    "39367695",
+    "32784364",
+    "36334065",
+    "7484624"
+   ],
+   "seed_sentences": {
+    "40563832": [
+     "However, given our previous analysis of JoHD in which the cortex was relatively spared, it makes intuitive sense that the same process of early cortical enlargement is also occurring, even with very large repeats."
+    ],
+    "34636452": [
+     "33 Neostriatal volume loss is generally more severe in JHD brains when compared with AHD brains and follows a linear correlation with CAG repeat length (see Table 1 and Fig. 1).",
+     "63 Tereshchenko and others replicated this finding in a sample of 19 JHD patients (CAG repeat range 54 to 96) and revealed more pronounced white matter volume decrease in JHD patients with longer repeats, suggesting a CAG‐dependent relation."
+    ],
+    "30971481": [
+     "Linear regression was used to evaluate the relationships between brain structure (volumes) and clinical variables (CAG repeat length, duration of disease, UHDRS score, and JOHD-UHDRS hypokinesia score).",
+     "In addition, our group has previously published regarding the effect of CAG repeat in HTT's effect on normal brain development.27 In children with CAG repeats below disease threshold (<35), the greater the number of CAG repeats is predictive of smaller putamen and larger cerebellum volumes (this effect was particularly strong in males)."
+    ],
+    "21412977": [
+     "This unusual case demonstrates that very early onset JHD due to large CAG expansions should be considered in cases of global developmental delay associated with reduced cerebellar volume, including cases without known HD family history."
+    ],
+    "41306818": [
+     "While the disease produces profound atrophy of the caudate and putamen,208,209 the thalamus remains relatively preserved, with some studies reporting no significant volume loss208 and others noting only modest reductions.209 The case involving 92 CAG repeats cited above190 suggests that the extent of genetic expansion—and the resulting burden of brain atrophy—may influence whether consciousness is ultimately lost."
+    ]
+   },
    "lean": {
     "name": "st_juvenileRangeCAGExpansion_juvenileOnsetBrainMorphometricDivergence",
     "text": "juvenile-range cag expansion raises juvenile-onset brain morphometric divergence",
@@ -219,8 +252,25 @@
    "target": "Highly Expanded Pediatric HD Cerebral Hypometabolic State",
    "meaning": "In Huntington disease, juvenile-range cag expansion leads to highly expanded pediatric hd cerebral hypometabolic state. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "37898095"
+    "37898095",
+    "40908995",
+    "39367695",
+    "33392046",
+    "37979315",
+    "42819037",
+    "38669553",
+    "2967038",
+    "2532511"
    ],
+   "seed_sentences": {
+    "40908995": [
+     "Dysregulated glucose metabolism within the basal ganglia—particularly the caudate and putamen—appears to play a central role in driving both neurodegeneration and clinical manifestations in pediatric-onset Huntington’s disease (PHD)."
+    ],
+    "39367695": [
+     "Hybrid FDG-PET/MRI highlighted a variable regional brain dysfunction in vivo, as a biological consequence of highly expanded CAG repeats.",
+     "Consistent with a significantly lower striatal volume, striatal glucose metabolism was significantly lower in POHD versus AOHD at baseline, whereas FDG uptake was highly variable in POHD cortical regions, with significantly higher and lower uptake observed, compared to AOHD, depending on region."
+    ]
+   },
    "lean": {
     "name": "st_juvenileRangeCAGExpansion_highlyExpandedPediatricHDCerebralHypometabolicState",
     "text": "juvenile-range cag expansion lowers D-glucose transmembrane transport",
@@ -234,7 +284,14 @@
    "effect": "raises",
    "target": "Medium Spiny Neuron Degeneration",
    "meaning": "In Huntington disease, juvenile-onset brain morphometric divergence leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "30971481",
+    "29036832",
+    "36334065",
+    "34636452",
+    "29926145",
+    "33204383"
+   ],
    "lean": {
     "name": "st_juvenileOnsetBrainMorphometricDivergence_mediumSpinyNeuronDegeneration",
     "text": "juvenile-onset brain morphometric divergence raises medium spiny neuron degeneration",
@@ -249,8 +306,45 @@
    "target": "Developmental Regression and Delay",
    "meaning": "Cerebral (frontal cortical) glucose hypometabolism in juvenile Huntington disease with a highly expanded repeat and so causes developmental regression or delay in Huntington disease. The quote must name developmental regression or delay itself and say that cerebral glucose hypometabolism, reduced brain glucose uptake or a cortical hypometabolic state causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
    "seed_pmids": [
-    "37898095"
+    "37898095",
+    "41274961",
+    "16217704",
+    "11136715",
+    "33619078",
+    "40365712",
+    "40405536",
+    "40290041",
+    "21384913",
+    "37979315",
+    "39644245",
+    "38669553"
    ],
+   "seed_sentences": {
+    "41274961": [
+     "Glucose transporter type 1 (GLUT1) deficiency results in deficient glucose transport over the blood-brain barrier due to mutations in the SLC2A1 gene, leading to reduced glucose availability in the brain and thus causing movement disorders, cognitive impairment, DD, and early onset epilepsy.83 In the absence of glucose in the brain, ketones serve as the only alternative energy source."
+    ],
+    "16217704": [
+     "Background GLUT1 deficiency syndrome is caused by impaired glucose transport into the brain resulting in an epileptic encephalopathy, developmental delay, and a complex motor disorder."
+    ],
+    "11136715": [
+     "Impaired glucose transport across brain tissue barriers is reflected by hypoglycorrhachia and results in an epileptic encephalopathy with developmental delay and motor disorders."
+    ],
+    "33619078": [
+     "The most striking example of this is seen in GLUT1 deficiency, where mutations in the SLC2A1 gene, which encodes a glucose transporter in the blood brain barrier (GLUT1), lead to low glucose in the cerebrospinal fluid, resulting in seizures and developmental delay (Seidner et al., 1998)."
+    ],
+    "40365712": [
+     "Disorders such as glucose transporter 1 (GLUT1) deficiency syndrome highlight the consequences of impaired glucose transport across the blood–brain barrier (BBB), leading to developmental delay and epileptic encephalopathy [5]."
+    ],
+    "40405536": [
+     "In 1991, Darryl De Vivo described the defective glucose transport across the blood–brain barrier (BBB) as a cause of persistent hypoglycorrhachia, seizures, and developmental delay, a condition now recognized as Glut1 Deficiency Syndrome (Glut1DS) [1]."
+    ],
+    "40290041": [
+     "The resulting energy deficit can lead to seizures, developmental delays, and movement disorders [38]."
+    ],
+    "21384913": [
+     "Any one of several mutations in GLUT1 results in GLUT1 Deficiency Syndrome (GLUT1DS) in which reduced glucose transport into the brain leads to developmental defects and seizures (6)."
+    ]
+   },
    "lean": {
     "name": "st_highlyExpandedPediatricHDCerebralHypometabolicState_developmentalRegressionAndDelay",
     "text": "D-glucose transmembrane transport lowers developmental regression",
@@ -265,8 +359,69 @@
    "target": "Seizures",
    "meaning": "Cerebral (frontal cortical) glucose hypometabolism in juvenile Huntington disease with a highly expanded repeat and so causes seizures in Huntington disease. The quote must name seizures (epilepsy) itself and say that cerebral glucose hypometabolism, reduced brain glucose uptake or a cortical hypometabolic state causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
    "seed_pmids": [
-    "37898095"
+    "37898095",
+    "41274961",
+    "16217704",
+    "11136715",
+    "33619078",
+    "34169513",
+    "40365712",
+    "34295297",
+    "24924701",
+    "40405536",
+    "28116237",
+    "21384913",
+    "37317106",
+    "37652706",
+    "32699773",
+    "37979315",
+    "42651201"
    ],
+   "seed_sentences": {
+    "41274961": [
+     "Glucose transporter type 1 (GLUT1) deficiency results in deficient glucose transport over the blood-brain barrier due to mutations in the SLC2A1 gene, leading to reduced glucose availability in the brain and thus causing movement disorders, cognitive impairment, DD, and early onset epilepsy.83 In the absence of glucose in the brain, ketones serve as the only alternative energy source."
+    ],
+    "16217704": [
+     "Background GLUT1 deficiency syndrome is caused by impaired glucose transport into the brain resulting in an epileptic encephalopathy, developmental delay, and a complex motor disorder."
+    ],
+    "11136715": [
+     "Impaired glucose transport across brain tissue barriers is reflected by hypoglycorrhachia and results in an epileptic encephalopathy with developmental delay and motor disorders."
+    ],
+    "33619078": [
+     "The most striking example of this is seen in GLUT1 deficiency, where mutations in the SLC2A1 gene, which encodes a glucose transporter in the blood brain barrier (GLUT1), lead to low glucose in the cerebrospinal fluid, resulting in seizures and developmental delay (Seidner et al., 1998)."
+    ],
+    "34169513": [
+     "Energy deficits can lead to disruption of ion gradients, which can trigger neuronal depolarization and generation of seizures.",
+     "Key Points In epileptogenic brain areas, energy metabolism can be impaired, and fuels other than glucose and independent from PDH activity are indicated to provide energyMCTs provide medium chain fatty acids (MCFAs) and ketones as auxiliary brain energy and can reduce seizures in rodent seizure models, and dogs and humans with epilepsyAlso, MCFAs and ketones improve brain mitochondrial functions and antioxidant defenseWith some promising results in multiple studies in canine epilepsy, larger clinical trials of MCTs are needed in people to determine the level of efficacy in epilepsyFurther research will help determine the compositions and doses of MCTs, as well as the types of epilepsy in children, adults, and dogs that respond best",
+     "In epileptogenic brain areas, energy metabolism can be impaired, and fuels other than glucose and independent from PDH activity are indicated to provide energyMCTs provide medium chain fatty acids (MCFAs) and ketones as auxiliary brain energy and can reduce seizures in rodent seizure models, and dogs and humans with epilepsyAlso, MCFAs and ketones improve brain mitochondrial functions and antioxidant defenseWith some promising results in multiple studies in canine epilepsy, larger clinical trials of MCTs are needed in people to determine the level of efficacy in epilepsyFurther research will help determine the compositions and doses of MCTs, as well as the types of epilepsy in children, adults, and dogs that respond best",
+     "We recently summarized findings regarding oxidative energy metabolism in epilepsy (Figure 2).20 In several rodent chronic epilepsy models, there were shortages of glucose‐derived intermediates and metabolites of the TCA cycle,21, 22, 23, 24, 25, 26 which correlated with reduced PDH activity in extracts from hippocampal tissue from mice with spontaneous seizures.26, 27 This is likely to result in deficits in the production of ATP via oxidative phosphorylation and a decreased ability for amino acid and lipid turnover, including glutamate–glutamine shuttling.20, 28 In addition, in people with epilepsy, impaired oxidative glucose metabolism, mitochondrial dysfunction, and mutations within mitochondrial constituents have been described,29, 30, 31, 32, 33 which can also add to energetic imbalances contributing to seizures.",
+     "Thus, it is likely that energy deficits will reduce the activity of the sodium potassium pump and/or other important homeostatic transporters, such as glutamate transporters, which can contribute to neuronal hyperexcitability and subsequent seizure generation.",
+     "This is corroborated by the finding that chronic inhibition of brain glycolysis (“chronic hypometabolism”) using 2‐desoxyglucose induced epileptiform activity in rats.42 Also, many genetic metabolic disorders are associated with epileptic seizures,43 including in people with deficiency of the main glucose transporter 1 (GLUT1), the transporter responsible for glucose uptake into the brain.44 Finally, data demonstrating the successful management of epilepsy in people, dogs, and rodents by using nutritional approaches, such as diets resulting in ketone body production, such as ketogenic and MCT diets, indicate that certain types of epilepsy may be caused by dysfunctions in energy metabolism."
+    ],
+    "40365712": [
+     "Disorders such as glucose transporter 1 (GLUT1) deficiency syndrome highlight the consequences of impaired glucose transport across the blood–brain barrier (BBB), leading to developmental delay and epileptic encephalopathy [5]."
+    ],
+    "34295297": [
+     "Glucose is the main energy source for the brain; therefore, diseases that cause hypoglycemia (e.g., fatty acid oxidation defects) or impair brain glucose transport [e.g., glucose transporter type 1 (GLUT-1) deficiency] can cause brain energy deficiency leading to seizures.",
+     "Energy deficiency can cause seizures in various metabolic disorders including mitochondrial diseases, glucose transporter type 1 (GLUT-1) deficiency, guanidinoacetate methyltransferase (GAMT) deficiency, and disorders causing hypoglycemia including fatty acid oxidation defects, disorders of gluconeogenesis, and glycogen storage disorders (Table 1)."
+    ],
+    "24924701": [
+     "Here we discuss various metabolic disorders implicated in epilepsy focusing on energy deficiency due to genetic and environmental causes.",
+     "We argue that low, uncompensated brain glucose levels can precipitate seizures."
+    ],
+    "40405536": [
+     "In 1991, Darryl De Vivo described the defective glucose transport across the blood–brain barrier (BBB) as a cause of persistent hypoglycorrhachia, seizures, and developmental delay, a condition now recognized as Glut1 Deficiency Syndrome (Glut1DS) [1]."
+    ],
+    "28116237": [
+     "A chronic metabolic disturbance caused by lowered glucose transport is considered to be responsible for generalized epileptiform activities and epilepsy in patients with GLUT1 deficiency (Pascual et al., 2002, Seidner et al., 1998)."
+    ],
+    "21384913": [
+     "Any one of several mutations in GLUT1 results in GLUT1 Deficiency Syndrome (GLUT1DS) in which reduced glucose transport into the brain leads to developmental defects and seizures (6)."
+    ],
+    "37317106": [
+     "Impaired cerebral glucose uptake due to glucose transporter type 1 deficiency has been reported to result in clinical symptoms such as seizures, movement disorders, and cognitive impairments [109]."
+    ]
+   },
    "lean": {
     "name": "st_highlyExpandedPediatricHDCerebralHypometabolicState_seizures",
     "text": "D-glucose transmembrane transport lowers seizure",
