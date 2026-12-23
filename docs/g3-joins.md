@@ -17427,10 +17427,13 @@ the lead's D5 read, `review`, `skeleton_chains.py`. Cost $0.22 search and Haiku,
 ## G3.30a-alpha-mannosidosis-next-b: general sentences for cerebellar atrophy; chronic otitis media stays on one CVID sentence
 
 **Alpha-mannosidosis symptoms stay 30 of 92 (32.6 percent); under the line proposed in G3.15s (Blocked on Dan) 14 to
-16 of 92 (15.2 to 17.4 percent).** Cerebellar atrophy now holds two general sentences besides its NCL one, so it and
-dysarthria (whose kept quotes include two general ones, 40191983 and 42033631) would stay. Nystagmus still rests only
-on other-disease sentences (SAMD9L, SCA13), and chronic otitis media still on one CVID sentence, so they, hearing
-impairment and delayed speech and language development would still drop. Gene, treatment and steps as before; 33
+15 of 92 (15.2 to 16.3 percent).** Cerebellar atrophy now holds two general sentences (39932116, 42924413) besides
+four about other diseases, so it would stay. Dysarthria would now drop: the review found that its two "general"
+quotes (40191983, 42033631) are about the hereditary (spinocerebellar) ataxias, a named group that does not hold
+alpha-mannosidosis, so under the G3.15s rule ("a class of diseases that holds this one") they are other, as the
+Huntington row already read 42033631. Nystagmus still rests only on other-disease sentences (SAMD9L, SCA13), and
+chronic otitis media still on one CVID sentence, so they, hearing impairment and delayed speech and language
+development would still drop. Gene, treatment and steps as before; 33
 chains as before.
 
 **Meaning decision: loss of one neuron type is neurodegeneration.** The link meaning
@@ -17460,7 +17463,7 @@ search and Haiku, $0.25 Opus recheck: about $0.78.
 | 35628533 "Neuronal loss ... leading to ... cerebellar atrophy" | sound | sound | other (NCL) |
 | 39932116 "the cerebellum decreases in size due to neuronal loss" | no | sound | general |
 | 42924413 "cerebellar atrophy is traditionally attributed to neuronal degeneration" (new) | - | sound | general |
-| 42512530 "polyglutamine causes degeneration of Purkinje cells, resulting in ... cerebellar atrophy" | no | sound | general (polyglutamine SCAs as a class, as 42033631 was read) |
+| 42512530 "polyglutamine causes degeneration of Purkinje cells, resulting in ... cerebellar atrophy" | no | sound | other (polyglutamine SCAs, a group without alpha-mannosidosis) |
 | 42358771 "In mutant mice, cerebellar atrophy resulting from Purkinje cell degeneration" | no | sound | other (AGTPBP1 mice) |
 | 41465794 "In MSS, severe cerebellar atrophy ... primarily due to the loss of Purkinje and granule cells" | no | sound | other (Marinesco-Sjögren) |
 | 36576693 "neurodegeneration manifested by cerebral and cerebellar atrophy" | no | sound; lead rejects | other (CLN3) |
@@ -17471,7 +17474,9 @@ search and Haiku, $0.25 Opus recheck: about $0.78.
   lead keeps the earlier ruling (`symptoms-rejected.tsv`).
 - **Haiku** turned down 42512530 (motor coordination loss is beside the atrophy, not its cause); Opus kept it on
   Purkinje-cell degeneration, and the lead agrees.
-- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows, 3 general, 2 other.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 new rows, 2 general, 3 other; and 2 rows from
+  G3.30a-alpha-mannosidosis-next reread from general to other (40191983, 42033631 on dysarthria), after the Gemini
+  Carbon review of the PR.
 - **Checks.** `stamp_link_hash.py --only data/evidence/alpha_mannosidosis`: 0 stale. `paper_versions.py --check` and
   `check_marks_current.py`: clean. `lake.sh build BioLean.Lib.Diseases.AlphaMannosidosis.Chains`: built.
   `uv run pytest`: 851 passed, 6 skipped.

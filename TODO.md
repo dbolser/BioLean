@@ -57,11 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: a general sentence for nystagmus off cerebellar atrophy**
-  (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy and dysarthria now hold general
-  sentences (16 of 92 under the G3.15s line); nystagmus's two quotes are SAMD9L and SCA13, so it would still drop. Most
-  nystagmus sentences name downbeat or gaze-evoked nystagmus (narrower, D5); look for "cerebellar ... nystagmus" in
-  general (a cerebellar syndrome or ataxia class). Chronic otitis media (CVID only) was searched in -b with no general
+- **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: general sentences for nystagmus and dysarthria off
+  cerebellar atrophy** (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy now holds general
+  sentences (15 of 92 under the G3.15s line); nystagmus's quotes are SAMD9L and SCA13, and dysarthria's are all other
+  diseases (its two SCA rows reread as other), so both would drop. Most nystagmus sentences name downbeat or gaze-evoked
+  nystagmus (narrower, D5); look for cerebellar atrophy or a cerebellar syndrome or cerebellar ataxia in general, not
+  the hereditary ataxias (SCAs), which do not hold alpha-mannosidosis. Chronic otitis media (CVID only) was searched in -b with no general
   cause sentence found; don't repeat it. `docs/g3-joins.md`, "G3.30a-alpha-mannosidosis-next-b".
 - **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
   ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
