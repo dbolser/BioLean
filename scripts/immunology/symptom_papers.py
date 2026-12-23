@@ -144,8 +144,9 @@ def candidates(a):
         papers = []
         for p in sd[d]:
             hit = epmc.paper(p)
-            if hit: papers.append({'pmid': p, 'year': hit.get('pubYear', ''), 'title': le.plain(hit.get('title', '')),
-                                   'abstract': le.plain(hit.get('abstractText', ''))})
+            if hit and hit.get('abstractText'):  # the picker reads abstracts; `paper()` also admits PMC papers without one
+                papers.append({'pmid': p, 'year': hit.get('pubYear', ''), 'title': le.plain(hit.get('title', '')),
+                               'abstract': le.plain(hit.get('abstractText', ''))})
         out.append({'row': r['id'], 'gene': r['hgnc_symbol'] or r['gene'], 'omim': d, 'disease': x['name'],
                     'candidates': [{'hpo_id': t, 'label': labels[t], 'from': sorted(x['terms'][t]),
                                     'definition': defs.get(t, '')} for t in sorted(x['terms'])],

@@ -54,6 +54,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.43-d-a-a-a Rerun the links whose seed papers had no abstract** (small, study; from G3.43-d-a-a). Since
+  G3.43-d-a-a `paper()` reads a PMC paper with no abstract; before, such a seed was dropped without a mark. Seeds in PMC
+  with a body, on links still short of 2 sound papers (seeds-only Opus run, `--ids` the link, `--max-papers 0`):
+  CGD `30312704` (splenomegaly, lymphadenopathy, recurrent pneumonia); Huntington `36334065` (juvenile CAG ->
+  brain morphometric divergence, divergence -> medium spiny neuron loss) and `37979315` (juvenile CAG -> hypometabolic
+  state); rheumatoid arthritis `39070924`, `40290798` (S-nodule); type 1 diabetes `39314969` (enteroviral infection);
+  IEI `31987846` (ITPKB); immune cells `38903088` (CL_0000779-function); Gaucher `42175618` (depression; a congress
+  abstract book, likely nothing). Cost about $0.5 a link. `docs/g3-joins.md`, "G3.43-d-a-a".
 - **G3.43-d-a-b Smith-Magenis: the RAI1 gene and tasimelteon join a step that reaches no sign** (tiny, study; from
   G3.43-d-a). Both join step 3 (clock dysregulation), and no sound sentence takes step 3 to the melatonin rhythm. Since
   G3.43-d-a the rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1). Check whether the checklist and ChEMBL

@@ -25777,7 +25777,7 @@ from NCBI by hand.
 - **The primary paper is not in the marks.** Boone 2011 (`21739587`, PMC3140606) documents "an inverted circadian
   rhythm of melatonin in a child and an adult who each harbor a RAI1 mutation". It has no abstract, and
   `EuropePMC.search` asks `HAS_ABSTRACT:Y`, so `link_evidence.py` reports "paper not found in Europe PMC" for it, as
-  a seed and as a hand-proposed quote. G3.43-d-a-a (Ready).
+  a seed and as a hand-proposed quote. Read since G3.43-d-a-a (below).
 - **Light input: hedged, no step added.** Four papers point to it, all by inference from the melatonin rhythm
   itself: `31330985` (the melanopsin ganglion cells or photoreceptors "could be partly involved"), `28548639` (the
   sleep and melatonin findings "strongly suggest impaired non-visual light perception"), `39765625` (RAI1 loss in
@@ -25825,6 +25825,10 @@ Prompts for papers with an abstract are unchanged, so cached answers stand.
   "altered", not "inverted"). The third (the urinary aMT6s pattern was inverted) is not sound: it names the
   metabolite, not melatonin. The link now stands on 4 papers, 5 sound quotes (3 papers before), and the primary paper
   is the first evidence row in `Statements.lean`.
+- **Other seeds without an abstract.** Of 4,630 seed papers in the links files, 52 have no abstract; 22 are in PMC
+  and 13 of those serve a body there. Before this fix each was dropped as a seed without a mark. Those on links still
+  short of 2 sound papers are G3.43-d-a-a-a (Ready). The 4 papers marked "paper not found in Europe PMC" in the marks
+  gain nothing: 3 are not in PMC and 42327194 has no body there.
 - **Cautions.** Two patients; the paper's own design. No person has checked the marks.
 
 **Cost about $0.10** of new Opus calls (the run summary's $0.48 counts cached calls again).
