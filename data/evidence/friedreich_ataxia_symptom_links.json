@@ -1,5 +1,5 @@
 {
- "_about": "30 links from a step of Friedreich ataxia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "32 links from a step of Friedreich ataxia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Friedreich ataxia",
  "lean": {
   "imports": [
@@ -233,8 +233,18 @@
     "42888503",
     "42850823",
     "30692261",
-    "43089109"
+    "43089109",
+    "34416478",
+    "33321938"
    ],
+   "seed_sentences": {
+    "34416478": [
+     "Hence, mitochondrial dysfunction and bioenergetic deficits due to frataxin-deficiency could directly cause an early induction of Drp1-mediated mitochondrial fission and potentiate cardiomyopathy in FA (Fig. 8B)."
+    ],
+    "33321938": [
+     "In FRDA, progressive cardiomyopathy (the main cause of death in these patients) is, in part, produced by iron-catalyzed mitochondrial damage followed by muscle fiber necrosis and chronic reactive myocarditis."
+    ]
+   },
    "lean": {
     "name": "st_cardiomyocyteMitochondrialInjury_cardiomyopathy",
     "text": "cardiomyocyte mitochondrial injury raises cardiomyopathy",
@@ -267,8 +277,66 @@
     "42331777",
     "38129330",
     "42887212",
-    "35788564"
+    "35788564",
+    "39363102",
+    "42736305",
+    "37628705",
+    "40501183",
+    "38724625",
+    "35668433",
+    "29257745",
+    "25228883",
+    "41372402",
+    "30705738",
+    "41655698",
+    "39125833",
+    "31118567",
+    "11175786",
+    "38038720"
    ],
+   "seed_sentences": {
+    "39363102": [
+     "In this study, we aimed to characterize a recently developed Fxnflox/null::MCK-Cre mouse model of FA where animals progress rapidly towards severe cardiomyopathy and die prematurely due to FXN loss in the heart.",
+     "It was previously reported that Fxn-cKO animals with the conditional deletion of mouse Fxn at exon 4 die prematurely due to severe cardiomyopathy with a median of 78.5 days of survival and overall lifespan of 76 ± 10 days15,18."
+    ],
+    "42736305": [
+     "Friedreich's ataxia (FA) is a mitochondrial disease caused by frataxin deficiency that leads to progressive neurodegeneration and cardiomyopathy."
+    ],
+    "37628705": [
+     "Puccio and coworkers in 2001 [22] developed the MCK-Cre cardiac mouse model expressing the Cre recombinase under the muscle creatine kinase (MCK) promoter permitting to knock out the FNX gene leading to cardiomyopathy after 5 weeks of age [23]."
+    ],
+    "40501183": [
+     "32 Due to the complete KO of FXN in cardiac myocytes, these mice develop severe cardiomyopathy early in their life and have a shortened lifespan of around 10 to 12 weeks.",
+     "12 , 13 , 14 We, therefore, designed a study to investigate the effect of omaveloxolone and another Nrf2 inducer DMF on cardiac function in a mouse model of FA, which develops severe cardiomyopathy as a result of the excision of the Fxn gene in the cardiac muscle (FXN‐cKO)."
+    ],
+    "38724625": [
+     "Mice with conditional deletion of Fxn heart and skeletal muscle develop a severe fatal mitochondrial cardiomyopathy (Puccio et al, 2001), but HFD fails to extend the survival of cardiac-specific Fxn KO male mice and had only a small, albeit statistically significant, life extension effect in females."
+    ],
+    "35668433": [
+     "FRDAkd mice with Fxn knocked down have decreased survival and muscle strength and develop cardiomyopathy [42]."
+    ],
+    "29257745": [
+     "Together, these observations indicate that the transgenic mice exhibit progressive cardiomyopathy due to reduced level of Fxn, supporting the utilization of Tg + mice for examining the molecular mechanisms downstream of Fxn deficiency responsible for cardiac defects."
+    ],
+    "25228883": [
+     "Decreased heart function following pressure overload is also reported for the case of CypD−/− (Elrod et al., 2010), whereas frataxin deficiency is characterized by early stage cardiomyopathy (Puccio et al., 2001)."
+    ],
+    "41372402": [
+     "This strain is heterozygous for doxycycline-inducible short-hairpin RNA (shRNA) against frataxin (shFxn) and following doxycycline treatment develops neurological defects and cardiomyopathy41."
+    ],
+    "30705738": [
+     "Mice with a conditional knockout of frataxin in cardiac muscle show progressive and severe cardiomyopathy characterized by systolic dysfunction and increased left ventricular mass."
+    ],
+    "41655698": [
+     "Another autosomal recessive disease is Friedreich ataxia, in which reduced mitochondrial levels of frataxin, a Fe-S assembly protein, impair ATP production and cause degeneration of spinal cord tissue and cardiomyopathy (231)."
+    ],
+    "39125833": [
+     "In mice, in which neuro- and cardiodegenerative Friedreich ataxia was induced by conditional cardiac frataxin KO, fatal cardiomyopathy (cardiac hypertrophy, interstitial fibrosis, and myofibrillar disarray) and enhanced cardiac oxidative stress were detected."
+    ],
+    "31118567": [
+     "A lack of frataxin in this patient population leads to degeneration of dorsal root ganglia, neurons, cardiac myocytes, and pancreatic beta cells, causing the three main symptoms of Friedreich’s ataxia, namely ataxia, cardiomyopathy, and diabetes.14 Moreover, recent in vitro work suggests that the mechanism of action of omaveloxolone is directly applicable to the pathophysiology of Friedreich’s ataxia.15 Indeed, encouraging results, in the form of improved neurological and mitochondrial function, and increases in Nrf2 biomarkers (eg, ferritin), were observed in the first part of a Phase II clinical trial in Friedreich’s ataxia patients.16"
+    ]
+   },
    "lean": {
     "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy",
     "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises cardiomyopathy",
@@ -858,6 +926,64 @@
     "name": "st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination",
     "text": "ataxia raises poor fine motor coordination",
     "claim": ".effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_poorFineMotorCoordination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "frataxinDeficiencyAndIronSulfurClusterAssemblyDefect__abnormalEKG",
+   "agent": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "effect": "raises",
+   "target": "Abnormal EKG",
+   "checklist": "symptoms",
+   "item_id": "HP:0003115",
+   "placed_by": "hand (G3.12m): mice with too little frataxin have an abnormal ECG",
+   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to abnormal EKG (or: Abnormal electrocardiogram, EKG abnormality). \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal EKG itself (or an exact synonym), not a broader, narrower or neighbouring sign. A mouse sentence counts (G3.21a-d-i-t-d-c-d-b): frataxin lowered or deleted (knockdown or conditional knockout) and the ECG named as abnormal, or an ECG that becomes normal when frataxin is restored. A named ECG feature alone (a long QT or PR interval, absent P waves) is a narrower sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29257745",
+    "15028670"
+   ],
+   "seed_sentences": {
+    "29257745": [
+     "However, rescue animals (Tg ±) 12 weeks after dox removal showed a normal ECG, demonstrating that by restoring FXN levels, the prolonged QT interval can recover (p<0.05, two-way ANOVA; Figure 3b,e).",
+     "During Fxn knockdown, FRDAkd mice initially exhibited a long QT interval at 12 weeks during electrocardiographic analyses, followed by the absence of P-waves and increased ventricular wall thickness at 24 weeks."
+    ]
+   },
+   "lean": {
+    "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalEKG",
+    "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises abnormal ekg",
+    "claim": ".effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_abnormalEKG)"
+   },
+   "need": 1
+  },
+  {
+   "id": "frataxinDeficiencyAndIronSulfurClusterAssemblyDefect__abnormalityOfPeripheralNerveConduction",
+   "agent": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "effect": "raises",
+   "target": "Abnormality of peripheral nerve conduction",
+   "checklist": "symptoms",
+   "item_id": "HP:0003134",
+   "placed_by": "hand (G3.12m): nerves of mice with too little frataxin conduct abnormally",
+   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to abnormality of peripheral nerve conduction (or: Sensory and motor nerve conduction abnormalities). \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of peripheral nerve conduction itself (or an exact synonym), not a broader, narrower or neighbouring sign. Abnormal nerve conduction is peripheral (sensory or motor) nerve conduction, or the nerves' evoked compound potentials, named as abnormal, impaired or deficient. A mouse sentence counts (G3.21a-d-i-t-d-c-d-b), and so does one in which restoring frataxin restores nerve conduction. A slowed conduction velocity or a small sensory action potential alone is a narrower sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "28009062",
+    "11175786"
+   ],
+   "seed_sentences": {
+    "28009062": [
+     "Improvements in peripheral nerve conduction positively correlated with cytokine-induced increases in frataxin expression, providing a link between increases in frataxin and neurophysiological function.",
+     "However, duration of the sensory compound nerve potential in untreated YG8R mice was significantly longer than that of WT controls, signifying temporal dispersion of the nerve impulses evoked by the stimulation."
+    ]
+   },
+   "lean": {
+    "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalityOfPeripheralNerveConduction",
+    "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises abnormality of peripheral nerve conduction",
+    "claim": ".effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_abnormalityOfPeripheralNerveConduction)"
    },
    "need": 1
   }

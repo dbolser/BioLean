@@ -53,13 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn mice** (Opus 5.5, branch t3/friedreich-conditional-fxn, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-a-a-b-a `review` blanks a row's link binding when an agreeing recheck lacks it** (Sol, t3/preserve-recheck-link-binding, 2026-12-23;
   CodeRabbit on PR 604). `link_evidence.apply_recheck` rewrites a row whose recheck has the same verdict but another
   reason, and copies `statement` and `link_hash` from the recheck row, blank when it has none. A whole-folder
   `review --recheck` can so strip a stamped row's binding, and neither `check_marks_current` nor `stamp_link_hash` then
   flags it. Fix: keep the row's binding when the recheck row has none and the verdict does not change; add a test.
   `scripts/evidence/link_evidence.py:1237`.
+  **Next step:** Triage bot reviews and confirm CI on PR 607, then merge, delete its branch, and close this claim on main.
 ## Ready
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-b Sound links in for the unlinked steps that hold aHUS and cystic fibrosis at 90**
   (small; from G3.21a-d-i-t-d-a-a-c-a-a-a). Worth doing whichever way Dan decides the item above: atypical HUS #7
@@ -127,12 +127,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (11152661, 11494364, 25609071). Same route, but per PR 590 the seed papers are mostly abstract-only and gave
   no kept quotes: search the gene's later open literature that restates the mouse result.
   Conditional Htt deletions add seed papers for both since G3.21a-d-i-t-d-c-d (PR 593): 11062468, 27623015.
-- **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn
-  mice** (tiny; from G3.21a-d-i-t-d-c-d, PR 593). New seeds in `mouse_sign_seeds.tsv` (`conditional` = yes):
-  abnormality of peripheral nerve conduction (unplaced; neuron deletion, Eno2-cre, 11175786), cardiomyopathy and
-  abnormal EKG (placed; muscle deletion, Ckmm-cre, 11175786, 15028670, 38038720). Per PR 590 the seed papers are
-  mostly abstract-only: search the later open literature that restates the mouse result (`CITES:`). G3.30a-friedreich-next
-  found abnormal EKG's human quotes to be prevalence or diagnosis only; the mouse papers are a different route.
+- **G3.21a-d-i-t-d-c-d-b-a Friedreich ataxia: abnormal nerve conduction, the sign left from the conditional Fxn mice**
+  (tiny; from G3.21a-d-i-t-d-c-d-b, PR 606). HP:0003134 is placed under step 2 (frataxin deficiency) but has no sound
+  quote: no open paper reports nerve conduction in the neuron-deletion (NSE) mice, and the YG8R sentences (28009062)
+  give a correlation. Two routes left: the Pvalb-cKO mice (proprioceptive deletion; Piguet 2018 and its citers) for
+  a sentence that frataxin loss makes nerve conduction abnormal, or a sign-to-sign link from the joined sensory
+  neuropathy (HP:0000763) if a sentence says the neuropathy gives abnormal nerve conduction (not only small SNAPs,
+  which already count). One sentence search each, seeds-only run, Opus recheck; a join moves symptoms 21 -> 22 of 57.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b".
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
@@ -1660,6 +1662,11 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.21a-d-i-t-d-c-d-b-b The rescue-ECG reading PR 606 used for Friedreich ataxia's abnormal EKG** (tiny, decision;
+  from G3.21a-d-i-t-d-c-d-b). Abnormal EKG joins off frataxin deficiency on one quote (29257745): FRDAkd mice's ECG
+  "showed a normal ECG" once frataxin was restored, so the meaning takes the sentence to name the abnormal ECG itself,
+  though the only feature it names is a long QT interval (a narrower sign, turned down alone). Keep it (recommended:
+  the reading is stated in the link's meaning and in `docs/g3-joins.md`; symptoms 21 of 57) or drop it (20 of 57).
 - **G3.21a-d-i-t-d-c-d-a-a-c Two readings PR 601 used: a mouse nasal bone as the nasal bridge, and a gene -> sign
   link with no step** (tiny, decision; from G3.21a-d-i-t-d-c-d-a-a). (1) Achondroplasia's short nasal bridge joins on
   a meaning that lets a shortened nasal bone in a mouse name the sign, since uPheno files MP:0004471 and HP:0003194 in
