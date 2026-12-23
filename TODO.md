@@ -56,17 +56,29 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-c-a-d NF1: the 45 unplaced checklist signs** (small; from G3.43-c-a). Claimed: Opus 5.5, branch t3/nf1-unplaced-checklist-signs, 2026-12-23. Mostly facial, growth and non-specific
-  signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
-  mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
-  Lisch nodules (G3.43-c-c) are tracked there.
 ## Ready
 - **C-step-out Import HPOA to pre-seed "unplaced checklist signs"?** (study, step-out; coordinator 2026-12-23). The
   "N unplaced checklist signs" grind recurs per disease (NF1 G3.43-c-a-d, CGD G3.43-b-a-b-c, Smith-Magenis G3.43-d-c-a,
   colorectal). HPO's `phenotype.hpoa` gives disease->HPO-term annotations with provenance (PMID/OMIM). It cannot meet
   the 2-sound-quote bar on its own, but it could rank which signs a disease *has* and attach a starter PMID per sign,
   so the hand step is quote-reading not sign-hunting. Check whether `scripts/` already ingests HPOA; if not, scope a
-  one-disease pilot (NF1) before generalising.
+  one-disease pilot (NF1) before generalising. G3.43-c-a-d: it does, in part. `symptom_placement.kept_terms` reads the
+  checklist's HPOA rows (`hpoa_pmids` column of `data/diseases/joins/symptom_placement.tsv`) and seeds each placed
+  link with them; most NF1 signs have none (36 of 49 unplaced had no PMID), and the ones cited are lists or cases.
+- **G3.43-c-a-d-a NF1: paraparesis and paresthesia, a sentence naming a spinal neurofibroma** (tiny; from G3.43-c-a-d).
+  Both are placed off Spinal neurofibroma; the only causal sentences found name "non-malignant spinal tumours" (23812910,
+  broader), a plain "neurofibroma" (42548028) or an NF2 or MPNST tumour. Try the citers of a familial spinal NF paper
+  (OMIM:162210, e.g. `CITES:<pmid>_MED`) or "cord compression" with neurofibroma. `docs/g3-joins.md`, "G3.43-c-a-d".
+- **G3.43-c-a-d-b NF1: the 17q11.2 microdeletion signs** (tiny, decision; from G3.43-c-a-d). About 13 of NF1's
+  remaining checklist signs (tall stature, overgrowth, coarse face, hypertelorism, large hands, long foot, joint
+  hypermobility and others) come from the microdeletion syndromes the checklist merges in (ORPHA:97685, OMIM:613675,
+  ORPHA:137634, DECIPHER:15) and follow from losing NF1's neighbours (SUZ12 and others), not NF1. Options: a hand step
+  "17q11.2 contiguous gene deletion" (as Smith-Magenis has one for 17p11.2), or leave the checklist as it is and accept
+  the ceiling. Recommendation: the step, if a SUZ12 overgrowth sentence exists. `docs/g3-joins.md`, "G3.43-c-a-d".
+- **G3.43-c-a-d-c NF1: hypertension and brain imaging abnormality want steps the skeleton lacks** (small, later; from
+  G3.43-c-a-d). Hypertension: an NF1 vasculopathy step (renal artery stenosis); brain imaging abnormality: the T2
+  hyperintensities (myelin vacuolation). Headache, aqueductal stenosis and ataxia might hang off Glioma or Optic
+  Pathway Glioma, as G3.43-c-a-d hung the vision signs; no search run. `docs/g3-joins.md`, "G3.43-c-a-d".
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its
   S1PR1 quote says "low levels", a comparison; needs a plain positive sentence, e.g. CD45 or S1PR1 without a contrast), short lived plasma cell (CD19 barred by D9, plasma cell's HuBMAP marker; HLA-DR rejected, plasma cell is MHC
