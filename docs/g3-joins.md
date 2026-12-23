@@ -17190,39 +17190,40 @@ and the foot signs: 120 sentences in 82 of 198 papers. Spasticity or hereditary 
 
 **Friedreich ataxia symptoms 23 -> 24 of 57 (40.4 -> 42.1 percent).** Muscle weakness (HP:0001324, on the checklist,
 mapped but not covered) now joins by a hand link (`"hand": true`) off Corticospinal Tract Degeneration in
-`friedreich_ataxia_links.json`, `st_corticospinalTractDegeneration_muscleWeakness`. Five of its six sound quotes are
-about Friedreich ataxia, so it stays joined under the G3.15s line (21 of 57 under it, 20 before).
+`friedreich_ataxia_links.json`, `st_corticospinalTractDegeneration_muscleWeakness`. All three sound quotes are about
+Friedreich ataxia, so it stays joined under the G3.15s line (21 of 57 under it, 20 before).
 
 **Step out (TODO rule 4).** No import gives this link; DisMech links muscle weakness only from the mitochondrial step.
 
-**Meaning (by hand).** The step is annotated with the Betz upper motor neuron (CL:4023052) and the corticospinal tract
-(UBERON:0002707). A quote names the step if it names degeneration, loss, lesion or damage of the corticospinal or
-pyramidal tract or of the upper motor neurons. It does not if it names only "upper motor neuron signs" (symptoms) or
-a vague "issue" or "involvement". The target is muscle weakness itself (or muscular weakness, paresis, weakness of
-named muscles or limbs), not fatigue, spasticity or loss of dexterity.
+**Meaning (by hand, tightened after review).** The step is annotated with the Betz upper motor neuron (CL:4023052) and
+the corticospinal tract (UBERON:0002707). A quote names it if it names degeneration, loss, atrophy or axonopathy of
+the corticospinal (pyramidal) tract or of the corticospinal upper motor neurons, or damage to the tract in a
+degenerative disease. An acute or static insult (stroke, trauma, cerebral palsy) is not degeneration (as Opus ruled
+for the spasticity link), and "upper motor neuron signs", "upper motor neuron disease", an unqualified "upper motor
+neuron lesion" (upper motor neurons include corticobulbar ones) or "issues" do not name it. D5: the quote names muscle
+weakness or muscular weakness; bare "weakness" (an HPO synonym of asthenia, not of muscle weakness) and a sign
+limited to a body part (lower extremity weakness, HP:0007340) do not count. The first draft admitted all of these;
+Gemini Carbon's review caught it, and 3 of its 6 sound quotes fell.
 
 **Search.** One PMC full-text sentence search (`sentence_search.py`): 131 sentences in 109 of 595 papers. The
 Friedreich ataxia sentences that name the tract's degeneration as the cause of weakness were cut to seeds with the
-DisMech seed 41447358 and one general sentence (cerebral palsy), 8 sentences in 8 papers.
+DisMech seed 41447358 and one other-disease sentence (cerebral palsy), 8 sentences in 8 papers.
 
-**Read.** Seeds-only `run --max-papers 0` (Opus extractor, Haiku checker), then the Opus `check`. Haiku and Opus agree
-on every quote: 6 sound of 8.
+**Read.** Seeds-only `run --max-papers 0` (Opus extractor, Haiku checker), then the Opus `check`, under the tightened
+meaning. Haiku and Opus agree on every quote: 3 sound of 8.
 
 | PMID | sentence (short) | Opus |
 |---|---|---|
 | 24348400 | "Progressive pyramidal degeneration is a common feature in FA, leading to muscular weakness" | sound |
 | 32722309 | "The progressive degeneration of pyramidal tracts leads to muscular weakness and hypotonia" (FRDA review) | sound |
 | 41070559 | "damage to the corticospinal tracts contributes to spasticity, urinary disturbances, and muscle weakness" (EFACTS) | sound |
-| 35911978 | "Degeneration of the pyramidal tracts becomes prominent in advanced disease, causing weakness and spasticity" | sound |
-| 33238751 | "progressive spasticity, weakness, and bradykinesia due to damage of the corticospinal tracts" | sound |
-| 39359619 | "In spastic CP, neurological injury to corticospinal tract results in ... muscle weakness" (other disease) | sound |
+| 35911978 | "Degeneration of the pyramidal tracts becomes prominent in advanced disease, causing weakness and spasticity" | not sound: bare "weakness" |
+| 33238751 | "progressive spasticity, weakness, and bradykinesia due to damage of the corticospinal tracts" | not sound: bare "weakness" |
+| 39359619 | "In spastic CP, neurological injury to corticospinal tract results in ... muscle weakness" | not sound: static injury, not degeneration |
 | 41447358 | "most weakness is related to upper motor neuron issues in FRDA" | not sound: "issues" names no degeneration |
-| 34234452 | "Corticospinal motor systems, leading to lower extremity weakness" | not sound: names the systems, not their degeneration |
+| 34234452 | "Corticospinal motor systems, leading to lower extremity weakness" | not sound: no degeneration; a limb-limited sign |
 
-**D5 audit (lead).** Two sound quotes say bare "weakness" (35911978, 33238751); in a neurological sentence beside
-spasticity it means muscle weakness, but the join does not rest on them: three Friedreich papers say "muscle" or
-"muscular weakness" outright (24348400, 32722309, 41070559). The cerebral palsy quote is read "other" in
-`other_disease_reads.tsv`. Cost: $0.20 run, $0.22 Opus check.
+Cost: $0.42 for the first read, $5.73 for the reread ($1.52 run, $4.21 Opus check).
 
 **Checks.** `scripts/dev/lake.sh build`: passed. `uv run pytest`: 851 passed, 6 skipped.
 
