@@ -27050,7 +27050,6 @@ seeded primaries read seeds-only, not from a sentence search), so the pipeline i
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
-||||||| parent of 23d46b0a (G3.30a-hemophilia-next-a: hemophilia A abnormal bleeding joins off the unstable clot (symptoms 5 -> 6 of 24))
 
 ## G3.30a-hemophilia-next-a: hemophilia A, a clot-level sentence search; abnormal bleeding joins (symptoms 5 -> 6 of 24)
 
