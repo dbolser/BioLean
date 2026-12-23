@@ -25836,10 +25836,11 @@ Prompts for papers with an abstract are unchanged, so cached answers stand.
 ## G3.43-d-a-a-a: the links whose seed papers had no abstract, rerun (no G3 figure moves)
 
 **No G3 figure moves.** Each link G3.43-d-a-a listed was rerun on its seeds only (Opus searcher and extractor, Haiku
-check, then an Opus recheck of the new rows, each disease's own folders). Of the 9 seeds, 8 serve a short body from PMC
-(4 to 15 paragraphs); Gaucher's `42175618` is a congress abstract book (4,361 paragraphs). `39314969` (type 1
-diabetes) and `38903088` (immune cells) do have an abstract in Europe PMC, so they were read before; neither gives a
-quote now either.
+check, then an Opus recheck of the new rows, each disease's own folders). Of the 9 seeds, 6 serve a short body from
+PMC (7 to 15 paragraphs); `39314969` (type 1 diabetes) and `38903088` (immune cells) serve 37 paragraphs each, and
+Gaucher's `42175618` is a congress abstract book (4,361 paragraphs). Those two carry an abstract on their Europe PMC
+record but no `HAS_ABSTRACT:Y` hit, so they too went unread before (type 1 diabetes: 0 of 1 seed read; the cell
+link: 3 of 4); both are read now and give no quote, so nothing is committed for either.
 
 | disease | seed | links | new quotes | sound (Opus) | what moves |
 |---|---|---|---:|---:|---|

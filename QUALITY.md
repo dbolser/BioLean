@@ -65,6 +65,12 @@ One line each: what is wrong, the fix, and where it was found.
 
 ## scripts/evidence/link_evidence.py (`plain`)
 
+- A `--max-papers 0` rerun of a searched link keeps the earlier search quotes but overwrites the link's `papers_read`
+  and `cost_searcher_usd` in `summary.json` with the seed rerun's (RA `S-nodule` 69 -> 7). Fix: keep the larger
+  `papers_read` and add the costs, as `--keep-earlier` keeps quotes. Found in G3.43-d-a-a-a (Carbon F1).
+- `EuropePMC.search(..., abstract=True)` asks `HAS_ABSTRACT:Y`, which misses papers whose record has `abstractText`
+  (39314969, 38903088); since G3.43-d-a-a only those in PMC are rescued. Fix: keep a no-filter hit that carries
+  `abstractText`. Found in G3.43-d-a-a-a (Carbon F2).
 - `plain` strips tags before `html.unescape`, so entity-escaped tags in Europe PMC titles (`&lt;sup&gt;+&lt;/sup&gt;`,
   PMID 39369473) survive as literal `<sup>+</sup>`. Fix: unescape first, then strip. Found in the G2.17b pull request.
 - `run` writes `summary.json` totals (`cost_*_usd`) for the links run this time only, while per-link records keep
