@@ -63,6 +63,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lacks, then do the cheapest one or two.
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
+- **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence; then the 15 unjoined symptoms** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/achondroplasia-nasal-bridge-symptoms`, 2026-12-23). List the 15 by what each
+  lacks, then do the cheapest one or two.
 ## Ready
 - **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (small;
   from G3.30a-gaucher-next-d). Symptoms 70 of 147 (47.6 percent). These links ran (13 to 26 papers, their imported
@@ -178,12 +181,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
   Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
   *Thiomargarita* and *Ostreococcus*. Chosen for no A-level row now; hedge only if one starts to rely on them.
-- **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence** (tiny; from
-  G3.21a-d-i-t-d-c-d-a-a, PR 601). The join rests on one restating quote (31371388). Wang 1999 (10200283, PMC16353)
-  reports the G374R mice's short nasal bones beside wild-type skulls (Fig. 4), but PMC serves no XML for it, so the
-  pipeline read only the abstract. Cut its sentence by hand into a seed TSV (as CDKN1A's `cdkn1a.cut.tsv`, PR 589),
-  `sentence_search.py seed --from`, seeds-only run, Opus recheck. Moves no figure. `docs/g3-joins.md`,
-  "G3.21a-d-i-t-d-c-d-a-a".
 - **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
   `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
   guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most
