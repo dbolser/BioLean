@@ -56,6 +56,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t-e-b-a-a-a-a Alzheimer's: genes 35 of 51, CASS4 and TSPAN14 wait on papers** (small, later; from
+  G3.21a-d-i-t-e-b-a-a-a, PR 566). Genes 35 of 51 (68.6) are still the floor. Mapped but uncovered: CASS4, CTSH
+  (Dan, G3.21a-d-i-q-a), SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. CASS4 has one primary (`42944718`) and no citer;
+  TSPAN14's 9 citers of `40715455` never name it. Next step: rerun `CITES:42944718_MED` and `CITES:40715455_MED`
+  in late January 2027; if a TSPAN14 phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link
+  may replace the cytokine one. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a".
+  Claimed by Opus 5.5 (branch t3/g3-alzheimers-cass4-tspan14-joins), 2026-12-23.
 ## Ready
 - **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
   ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
@@ -268,12 +275,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   broad terms (CD226 on type 1
   diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
   only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.
-- **G3.21a-d-i-t-e-b-a-a-a-a Alzheimer's: genes 35 of 51, CASS4 and TSPAN14 wait on papers** (small, later; from
-  G3.21a-d-i-t-e-b-a-a-a, PR 566). Genes 35 of 51 (68.6) are still the floor. Mapped but uncovered: CASS4, CTSH
-  (Dan, G3.21a-d-i-q-a), SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. CASS4 has one primary (`42944718`) and no citer;
-  TSPAN14's 9 citers of `40715455` never name it. Next step: rerun `CITES:42944718_MED` and `CITES:40715455_MED`
-  in late January 2027; if a TSPAN14 phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link
-  may replace the cytokine one. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a".
 - **G3.21a-d-i-t-d-a-b CAD: 2 TCF7L2 rows against the link but marked for** (tiny; from G3.21a-d-i-t-d-a). 22719219's
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
