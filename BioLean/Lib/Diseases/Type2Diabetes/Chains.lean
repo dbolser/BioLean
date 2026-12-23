@@ -9,6 +9,8 @@ of stated links that ends at a symptom. -/
 namespace BioLean.Diseases.Type2Diabetes
 open Derivation
 
+def chain_st_betaCellDysfunction_hyperglycemia :=
+  lit st_betaCellDysfunction_hyperglycemia
 def chain_gene_GCK_insulinSecretion_st_betaCellDysfunction_hyperglycemia :=
   viaProcess (lit gene_GCK_insulinSecretion) (lit st_betaCellDysfunction_hyperglycemia)
 def chain_gene_ABCC8_insulinSecretion_st_betaCellDysfunction_hyperglycemia :=
@@ -95,6 +97,8 @@ def chain_drug_linagliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfu
   viaPhenotype (lit drug_linagliptin_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit st_betaCellDysfunction_hyperglycemia))
 def chain_drug_alogliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfunction_st_betaCellDysfunction_hyperglycemia :=
   viaPhenotype (lit drug_alogliptin_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit st_betaCellDysfunction_hyperglycemia))
+def chain_st_hepaticGlucoseOverproduction_hyperglycemia :=
+  lit st_hepaticGlucoseOverproduction_hyperglycemia
 def chain_drug_metformin_gluconeogenesis_st_hepaticGlucoseOverproduction_hyperglycemia :=
   viaProcess (lit drug_metformin_gluconeogenesis) (lit st_hepaticGlucoseOverproduction_hyperglycemia)
 def chain_st_insulinResistance_hepaticGlucoseOverproduction_st_hepaticGlucoseOverproduction_hyperglycemia :=
@@ -129,6 +133,8 @@ def chain_st_ceramideAccumulation_insulinResistance_st_insulinResistance_hepatic
   viaProcess (lit st_ceramideAccumulation_insulinResistance) (viaProcess (lit st_insulinResistance_hepaticGlucoseOverproduction) (lit st_hepaticGlucoseOverproduction_hyperglycemia))
 def chain_st_diacylglycerolAccumulation_insulinResistance_st_insulinResistance_hepaticGlucoseOverproduction_st_hepaticGlucoseOverproduction_hyperglycemia :=
   viaProcess (lit st_diacylglycerolAccumulation_insulinResistance) (viaProcess (lit st_insulinResistance_hepaticGlucoseOverproduction) (lit st_hepaticGlucoseOverproduction_hyperglycemia))
+def chain_st_chronicHyperglycemia_diabeticRetinopathy :=
+  lit st_chronicHyperglycemia_diabeticRetinopathy
 def chain_gene_FGFR4_glucoseHomeostasis_st_chronicHyperglycemia_diabeticRetinopathy :=
   viaPhenotype (lit gene_FGFR4_glucoseHomeostasis) (lit st_chronicHyperglycemia_diabeticRetinopathy)
 def chain_gene_GCKR_glucoseHomeostasis_st_chronicHyperglycemia_diabeticRetinopathy :=
@@ -161,6 +167,8 @@ def chain_drug_bromocriptine_glucoseHomeostasis_st_chronicHyperglycemia_diabetic
   viaPhenotype (lit drug_bromocriptine_glucoseHomeostasis) (lit st_chronicHyperglycemia_diabeticRetinopathy)
 def chain_drug_colesevelam_glucoseHomeostasis_st_chronicHyperglycemia_diabeticRetinopathy :=
   viaPhenotype (lit drug_colesevelam_glucoseHomeostasis) (lit st_chronicHyperglycemia_diabeticRetinopathy)
+def chain_st_chronicHyperglycemia_peripheralNeuropathy :=
+  lit st_chronicHyperglycemia_peripheralNeuropathy
 def chain_gene_FGFR4_glucoseHomeostasis_st_chronicHyperglycemia_peripheralNeuropathy :=
   viaPhenotype (lit gene_FGFR4_glucoseHomeostasis) (lit st_chronicHyperglycemia_peripheralNeuropathy)
 def chain_gene_GCKR_glucoseHomeostasis_st_chronicHyperglycemia_peripheralNeuropathy :=
@@ -193,6 +201,8 @@ def chain_drug_bromocriptine_glucoseHomeostasis_st_chronicHyperglycemia_peripher
   viaPhenotype (lit drug_bromocriptine_glucoseHomeostasis) (lit st_chronicHyperglycemia_peripheralNeuropathy)
 def chain_drug_colesevelam_glucoseHomeostasis_st_chronicHyperglycemia_peripheralNeuropathy :=
   viaPhenotype (lit drug_colesevelam_glucoseHomeostasis) (lit st_chronicHyperglycemia_peripheralNeuropathy)
+def chain_insulinSignalling_insulinResistance :=
+  lit insulinSignalling_insulinResistance
 def chain_gene_AKT2_insulinSignalling_insulinSignalling_insulinResistance :=
   viaProcess (lit gene_AKT2_insulinSignalling) (lit insulinSignalling_insulinResistance)
 def chain_gene_ENPP1_insulinSignalling_insulinSignalling_insulinResistance :=
@@ -223,6 +233,8 @@ def chain_st_ceramideAccumulation_insulinResistance_insulinSignalling_insulinRes
   viaProcess (lit st_ceramideAccumulation_insulinResistance) (lit insulinSignalling_insulinResistance)
 def chain_st_diacylglycerolAccumulation_insulinResistance_insulinSignalling_insulinResistance :=
   viaProcess (lit st_diacylglycerolAccumulation_insulinResistance) (lit insulinSignalling_insulinResistance)
+def chain_insulinSecretion_type2Diabetes :=
+  lit insulinSecretion_type2Diabetes
 def chain_gene_GCK_insulinSecretion_insulinSecretion_type2Diabetes :=
   viaProcess (lit gene_GCK_insulinSecretion) (lit insulinSecretion_type2Diabetes)
 def chain_gene_ABCC8_insulinSecretion_insulinSecretion_type2Diabetes :=
@@ -309,6 +321,8 @@ def chain_drug_linagliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfu
   viaPhenotype (lit drug_linagliptin_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_drug_alogliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaPhenotype (lit drug_alogliptin_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_insulinSignalling_type2Diabetes :=
+  lit insulinSignalling_type2Diabetes
 def chain_gene_AKT2_insulinSignalling_insulinSignalling_type2Diabetes :=
   viaProcess (lit gene_AKT2_insulinSignalling) (lit insulinSignalling_type2Diabetes)
 def chain_gene_ENPP1_insulinSignalling_insulinSignalling_type2Diabetes :=

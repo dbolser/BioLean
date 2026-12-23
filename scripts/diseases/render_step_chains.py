@@ -30,6 +30,10 @@ end the chains, while their other links are the steps. `--symptoms` adds hand-wr
 disease's mapping file names as a checklist symptom ends chains as well (G3.21a-d-i-t-d-b-b-b: T1D's ketoacidosis is
 its DKA step, which no link leads on from).
 
+A symptom link alone is a derivation too (a sound link off a step with no sound link in). It is written here unless a
+module beside `--out` already derives it alone (`def ... := lit NAME`, as `render_joins.py` writes a symptoms file's
+joins: RA's and Parkinson's `SymptomJoins.lean`), so each is derived exactly once (G3.21a-d-i-t-d-b-b-b-c).
+
 Usage:
     uv run python scripts/diseases/render_step_chains.py \\
         --steps data/evidence/rheumatoid_arthritis_step_links.json BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean \\
@@ -83,6 +87,12 @@ def mapped_steps(mapping: Path) -> set[str]:
                 if r["checklist"] == "symptoms" and r["lean_entity"].startswith("s_")}  # fmt: skip
 
 
+def derived_alone(out: Path) -> set[str]:
+    """Statements a module beside `out` already derives alone (`render_joins.py`: `def join_x : ... := lit x`)."""
+    return {name for p in sorted(out.parent.glob("*.lean")) if p.resolve() != out.resolve()
+            for name in re.findall(r"(?m):= lit (\w+)\s*$", p.read_text(encoding="utf-8"))}  # fmt: skip
+
+
 def paths(steps: list[Stated], end: Stated) -> list[list[Stated]]:
     """Every path of stated step links (0 or more, in order) that ends at `end`'s agent; no step twice."""
     found: list[list[Stated]] = [[]]
@@ -108,23 +118,23 @@ def term(chain: list[Stated]) -> str:
 
 def render(steps: list[Stated], symptoms: list[Stated], genes: list[Stated], imports: list[str], ns: str,
            source: str, treatments: list[Stated] = (), through: set[str] | None = None,
-           alone: set[str] = frozenset()) -> tuple[str, dict[str, int]]:  # fmt: skip
+           elsewhere: set[str] = frozenset()) -> tuple[str, dict[str, int]]:  # fmt: skip
+    """`elsewhere`: end links another module already derives alone, so no `chain_<end> := lit <end>` is written."""
     out = [*(f"import {m}" for m in imports), "",
            f"/-! Rendered by `scripts/diseases/render_step_chains.py` from {source}. Do not edit by hand.",
            "Step-to-step statements (task G3.10c) chained onto the symptom and gene joins: one derivation per path",
            "of stated links that ends at a symptom. -/", "",
            f"namespace {ns}", "open Derivation", ""]  # fmt: skip
     seen: set[str] = set()
-    counts = {"step_chains": 0, "gene_chains": 0, "gene_chains_through_a_step_link": 0}
+    counts = {"step_chains": 0, "symptom_links_alone": 0, "gene_chains": 0, "gene_chains_through_a_step_link": 0}
     if treatments:
         counts |= {"treatment_chains": 0, "treatments_reaching_a_symptom": 0}
     reached: set[str] = set()
     for end in symptoms:
         for path in paths(steps, end):
             starts = [path[0].agent if path else end.agent]
-            # a symptom link alone is a derivation already rendered with the joins, except a new one (`through`) and a
-            # link into a step that stands for a symptom (`alone`), which no joins file renders
-            heads = [[]] if path or end.name in alone or (through is not None and end.name in through) else []
+            # a symptom link alone is a derivation once: here, unless another module derives it alone (`elsewhere`)
+            heads = [[]] if path or end.name not in elsewhere else []
             heads += [[g] for g in [*genes, *treatments] if g.target in starts]
             for head in heads:
                 chain = [*head, *path, end]
@@ -141,8 +151,10 @@ def render(steps: list[Stated], symptoms: list[Stated], genes: list[Stated], imp
                 elif head:
                     counts["gene_chains"] += 1
                     counts["gene_chains_through_a_step_link"] += bool(path)
-                else:
+                elif path:
                     counts["step_chains"] += 1
+                else:
+                    counts["symptom_links_alone"] += 1
     if treatments:
         counts["treatments_reaching_a_symptom"] = len(reached)
     if not seen:
@@ -193,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     causes = {e.agent for e in ends}
     step_links += [e for e in ends if e.target in causes and e not in step_links]
     text, counts = render(step_links, ends, stated(jl, js, "genes"), imports, ns, source, treatments,
-                          through, {e.name for e in ends if e.target in symptom_steps})  # fmt: skip
+                          through, derived_alone(Path(a.out)))  # fmt: skip
     Path(a.out).write_text(text, encoding="utf-8")
     print(f"{a.out}: {json.dumps(counts)}")
     return 0

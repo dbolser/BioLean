@@ -10,6 +10,8 @@ of stated links that ends at a symptom. -/
 namespace BioLean.Diseases.Asthma
 open Derivation
 
+def chain_st_bronchoconstriction_chestTightness :=
+  lit st_bronchoconstriction_chestTightness
 def chain_gene_ADORA1_bronchoconstriction_st_bronchoconstriction_chestTightness :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit st_bronchoconstriction_chestTightness)
 def chain_drug_albuterol_bronchoconstriction_st_bronchoconstriction_chestTightness :=
@@ -140,6 +142,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit st_bronchoconstriction_chestTightness))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_st_bronchoconstriction_chestTightness :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit st_bronchoconstriction_chestTightness)
+def chain_st_bronchoconstriction_reducedExerciseTolerance :=
+  lit st_bronchoconstriction_reducedExerciseTolerance
 def chain_gene_ADORA1_bronchoconstriction_st_bronchoconstriction_reducedExerciseTolerance :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit st_bronchoconstriction_reducedExerciseTolerance)
 def chain_drug_albuterol_bronchoconstriction_st_bronchoconstriction_reducedExerciseTolerance :=
@@ -270,6 +274,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit st_bronchoconstriction_reducedExerciseTolerance))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_st_bronchoconstriction_reducedExerciseTolerance :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit st_bronchoconstriction_reducedExerciseTolerance)
+def chain_sy_wheezeBronchoconstriction :=
+  lit sy_wheezeBronchoconstriction
 def chain_gene_ADORA1_bronchoconstriction_sy_wheezeBronchoconstriction :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit sy_wheezeBronchoconstriction)
 def chain_drug_albuterol_bronchoconstriction_sy_wheezeBronchoconstriction :=
@@ -400,6 +406,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit sy_wheezeBronchoconstriction))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_sy_wheezeBronchoconstriction :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit sy_wheezeBronchoconstriction)
+def chain_sy_coughMucus :=
+  lit sy_coughMucus
 def chain_gene_ALOX15_mucusOverproduction_sy_coughMucus :=
   viaProcess (lit gene_ALOX15_mucusOverproduction) (lit sy_coughMucus)
 def chain_st_type2ImmuneResponseTh2Signaling_mucusOverproduction_sy_coughMucus :=
@@ -476,6 +484,8 @@ def chain_gene_IRF1_rhinovirusWheeze_st_earlyLifeRhinovirusWheezingIllnessAndAst
   viaPhenotype (lit gene_IRF1_rhinovirusWheeze) (viaPhenotype (lit st_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception_type2ImmuneResponseTh2Signaling) (viaProcess (lit st_type2ImmuneResponseTh2Signaling_mucusOverproduction) (lit sy_coughMucus)))
 def chain_gene_TRAF3_rhinovirusWheeze_st_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception_type2ImmuneResponseTh2Signaling_st_type2ImmuneResponseTh2Signaling_mucusOverproduction_sy_coughMucus :=
   viaPhenotype (lit gene_TRAF3_rhinovirusWheeze) (viaPhenotype (lit st_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception_type2ImmuneResponseTh2Signaling) (viaProcess (lit st_type2ImmuneResponseTh2Signaling_mucusOverproduction) (lit sy_coughMucus)))
+def chain_sy_coughBronchoconstriction :=
+  lit sy_coughBronchoconstriction
 def chain_gene_ADORA1_bronchoconstriction_sy_coughBronchoconstriction :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit sy_coughBronchoconstriction)
 def chain_drug_albuterol_bronchoconstriction_sy_coughBronchoconstriction :=
@@ -606,6 +616,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit sy_coughBronchoconstriction))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_sy_coughBronchoconstriction :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit sy_coughBronchoconstriction)
+def chain_sy_sleepNocturnal :=
+  lit sy_sleepNocturnal
 def chain_gene_ADORA1_bronchoconstriction_sy_sleepNocturnal :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit sy_sleepNocturnal)
 def chain_drug_albuterol_bronchoconstriction_sy_sleepNocturnal :=
@@ -736,6 +748,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit sy_sleepNocturnal))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_sy_sleepNocturnal :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit sy_sleepNocturnal)
+def chain_sy_chestTightness :=
+  lit sy_chestTightness
 def chain_gene_ADORA1_bronchoconstriction_sy_chestTightness :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit sy_chestTightness)
 def chain_drug_albuterol_bronchoconstriction_sy_chestTightness :=
@@ -866,6 +880,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit sy_chestTightness))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_sy_chestTightness :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit sy_chestTightness)
+def chain_sy_exerciseLimitation :=
+  lit sy_exerciseLimitation
 def chain_gene_ADORA1_bronchoconstriction_sy_exerciseLimitation :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit sy_exerciseLimitation)
 def chain_drug_albuterol_bronchoconstriction_sy_exerciseLimitation :=
@@ -996,6 +1012,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit sy_exerciseLimitation))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_sy_exerciseLimitation :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit sy_exerciseLimitation)
+def chain_sy_hyperventilation :=
+  lit sy_hyperventilation
 def chain_gene_ADORA1_bronchoconstriction_sy_hyperventilation :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit sy_hyperventilation)
 def chain_drug_albuterol_bronchoconstriction_sy_hyperventilation :=
@@ -1126,6 +1144,8 @@ def chain_st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_a
   viaProcess (lit st_reducedClubCellSecretoglobinCC16SCGB1A1AntiInflammatoryProtection_airwayRemodeling) (viaProcess (lit st_airwayRemodeling_bronchoconstriction) (lit sy_hyperventilation))
 def chain_st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction_sy_hyperventilation :=
   viaProcess (lit st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchoconstriction) (lit sy_hyperventilation)
+def chain_sy_respiratoryDistress :=
+  lit sy_respiratoryDistress
 def chain_gene_ADORA1_bronchoconstriction_sy_respiratoryDistress :=
   viaProcess (lit gene_ADORA1_bronchoconstriction) (lit sy_respiratoryDistress)
 def chain_drug_albuterol_bronchoconstriction_sy_respiratoryDistress :=
