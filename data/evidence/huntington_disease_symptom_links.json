@@ -1,0 +1,513 @@
+{
+ "_about": "12 links from a step of Huntington disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "Huntington disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.HuntingtonDisease.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.HuntingtonDisease"
+ },
+ "links": [
+  {
+   "id": "transcriptionalDysregulation__behaviouralDisturbanceMimickingNeurodevelopmentalDisorder",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Atypical behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000708",
+   "placed_by": "is_a: HP:0000718 Aggressive behavior (child); HP:0000722 Compulsive behaviors (child); HP:0000734 Disinhibition (child); HP:0031845 Abnormal libido (child)",
+   "meaning": "In Huntington disease, transcriptional dysregulation leads to atypical behavior (or: Behavioral symptoms, Behavioural abnormality, Behavioural changes, Behavioural disorders, Behavioural disturbances, Behavioural problems, Behavioural symptoms). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name atypical behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42413168",
+     "40123457",
+     "41933422",
+     "30971481",
+     "41306818",
+     "37898095"
+    ]
+   },
+   "seed_pmids": [
+    "42413168",
+    "40123457",
+    "41933422",
+    "30971481",
+    "41306818",
+    "37898095"
+   ],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_behaviouralDisturbanceMimickingNeurodevelopmentalDisorder",
+    "text": "transcriptional dysregulation raises atypical behavior",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_behaviouralDisturbanceMimickingNeurodevelopmentalDisorder)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__dementia",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Dementia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000726",
+   "placed_by": "is_a: HP:0001268 Mental deterioration (parent)",
+   "meaning": "In Huntington disease, medium spiny neuron degeneration leads to dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41104576",
+     "42386504",
+     "41619301",
+     "36671323",
+     "42550254",
+     "41472887"
+    ]
+   },
+   "seed_pmids": [
+    "41104576",
+    "42386504",
+    "41619301",
+    "36671323",
+    "42550254",
+    "41472887",
+    "40928618",
+    "38544341"
+   ],
+   "seed_sentences": {
+    "40928618": [
+     "Such behavioural abnormalities are consistent with previous reports (Kumar et al. 2006; Suganya and Sumathi 2017; Saad et al. 2021), which could be explained by severe neurodegeneration of intrinsic striatal neurons following 3-NP intoxication, leading to progressive dementia and involuntary abnormal choreiform movements (Borlongan et al. 1997)."
+    ],
+    "38544341": [
+     "Huntington's disease (HD) associates a progressive cognitive decline that has historically been considered prototypical of a subcortical dementia due to the characteristic pattern of striatal atrophy of the disease."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_dementia",
+    "text": "medium spiny neuron degeneration raises dementia",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_dementia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mutantHuntingtinProteinAggregation__dementia",
+   "agent": "Mutant Huntingtin Protein Aggregation",
+   "effect": "raises",
+   "target": "Dementia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000726",
+   "placed_by": "hand (G3.12m): mutant huntingtin aggregating in striatum and cortex gives dementia",
+   "meaning": "In Huntington disease, mutant huntingtin protein aggregation leads to dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "25766616",
+     "19951898",
+     "42872064",
+     "42642835",
+     "42587819",
+     "38203614"
+    ]
+   },
+   "seed_pmids": [
+    "25766616",
+    "19951898",
+    "42872064",
+    "42642835",
+    "42587819",
+    "38203614",
+    "40537007"
+   ],
+   "seed_sentences": {
+    "40537007": [
+     "This mutation leads to the aggregation of misfolded mutant huntingtin protein in the striatum and cortex, causing a range of symptoms, including dystonia, involuntary movements, dementia, cognitive impairment, personality changes, and behavioral issues."
+    ]
+   },
+   "lean": {
+    "name": "st_mutantHuntingtinProteinAggregation_dementia",
+    "text": "mutant huntingtin protein aggregation raises dementia",
+    "claim": ".effect s_mutantHuntingtinProteinAggregation .pos (.phenotype p_dementia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__personalityChanges",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Personality changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0000751",
+   "placed_by": "hand (G3.12m): loss of striatal neurons in the fronto-striatal circuits gives personality change",
+   "meaning": "In Huntington disease, medium spiny neuron degeneration leads to personality changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name personality changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41104576",
+     "24032090",
+     "34110097",
+     "36901907",
+     "29036832",
+     "34295297"
+    ]
+   },
+   "seed_pmids": [
+    "41104576",
+    "24032090",
+    "34110097",
+    "36901907",
+    "29036832",
+    "34295297",
+    "38779559",
+    "32219094"
+   ],
+   "seed_sentences": {
+    "38779559": [
+     "It leads to neurons death and manifest as uncontrolled movement, abnormal behaviour, changes in personality and emotions (Huntington’s disease)."
+    ],
+    "32219094": [
+     "The neurodegeneration leads to a wide-range of clinical features including personality changes, motor impairment, subcortical dementia and weight loss."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_personalityChanges",
+    "text": "medium spiny neuron degeneration raises personality changes",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_personalityChanges)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mutantHuntingtinProteinAggregation__personalityChanges",
+   "agent": "Mutant Huntingtin Protein Aggregation",
+   "effect": "raises",
+   "target": "Personality changes",
+   "checklist": "symptoms",
+   "item_id": "HP:0000751",
+   "placed_by": "hand (G3.12m): mutant huntingtin aggregating in striatum and cortex gives personality change",
+   "meaning": "In Huntington disease, mutant huntingtin protein aggregation leads to personality changes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name personality changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29036832",
+     "34295297",
+     "41104576",
+     "23602910",
+     "29867384",
+     "24032090"
+    ]
+   },
+   "seed_pmids": [
+    "29036832",
+    "34295297",
+    "41104576",
+    "23602910",
+    "29867384",
+    "24032090",
+    "40537007"
+   ],
+   "seed_sentences": {
+    "40537007": [
+     "This mutation leads to the aggregation of misfolded mutant huntingtin protein in the striatum and cortex, causing a range of symptoms, including dystonia, involuntary movements, dementia, cognitive impairment, personality changes, and behavioral issues."
+    ]
+   },
+   "lean": {
+    "name": "st_mutantHuntingtinProteinAggregation_personalityChanges",
+    "text": "mutant huntingtin protein aggregation raises personality changes",
+    "claim": ".effect s_mutantHuntingtinProteinAggregation .pos (.phenotype p_personalityChanges)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__rigidity",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Rigidity",
+   "checklist": "symptoms",
+   "item_id": "HP:0002063",
+   "placed_by": "hand (G3.12m): late loss of direct-pathway (D1) MSNs as well as indirect ones gives rigidity and a hypokinetic state",
+   "meaning": "In Huntington disease, medium spiny neuron degeneration leads to rigidity. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name rigidity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21907094",
+     "1972318",
+     "42550254",
+     "41094130",
+     "39946413",
+     "22937345"
+    ]
+   },
+   "seed_pmids": [
+    "21907094",
+    "1972318",
+    "42550254",
+    "41094130",
+    "39946413",
+    "22937345",
+    "42644714",
+    "40123457",
+    "39500579",
+    "35651462",
+    "35095429",
+    "33642998"
+   ],
+   "seed_sentences": {
+    "42644714": [
+     "However, D1R‐MSNs decline follows the initial D2R MSNs degeneration, impacting the GPi within the direct pathway and resulting in akinetic movements and rigidity that replaces the initial chorea [1, 13]."
+    ],
+    "40123457": [
+     "The dysfunction and death of striatal neurons serve as the primary causes of the motor disorders associated with HD, including dystonia, chorea, bradykinesia, loss of postural reflexes, and rigidity."
+    ],
+    "39500579": [
+     "At late stages of the disease, MSNs of the direct pathway which primarily express the D1 dopamine receptor (D1 MSNs) also degenerate, which ultimately leads to rigidity and a hypokinetic state (Thompson et al., 1988)."
+    ],
+    "35651462": [
+     "As Huntington’s disease progresses to Grade Four, there is a near-complete loss of all the direct and indirect medium-sized densely spiny neurons in the striatum which causes a complete loss of voluntary movement control, rigidity, dysarthria, and dysphagia [11].",
+     "The neurons of the indirect pathway are targeted initially, which leads to hyperkinetic chorea, and eventually, the degradation of all neurons in the striatum causing akinesia, rigidity, dysarthria, and dysphagia."
+    ],
+    "35095429": [
+     "At late stages of the disease, MSNs of the direct pathway which primarily express the D1 dopamine receptor (D1-MSNs) also degenerate leading to rigidity and hypokinesia (Thompson et al., 1988)."
+    ],
+    "33642998": [
+     "Nevertheless, in the latest stages, GPi-targeting MSNs of the direct pathway undergo marked decline, resulting in akinetic movements and rigidity (Deng et al., 2004; Lanciego et al., 2012)."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_rigidity",
+    "text": "medium spiny neuron degeneration raises rigidity",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_rigidity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__gaitAtaxia",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Gait ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002066",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Huntington disease, medium spiny neuron degeneration leads to gait ataxia (or: Ataxia of gait, Ataxic gait). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34034831",
+     "42651201",
+     "42865012",
+     "41097020",
+     "21171977"
+    ]
+   },
+   "seed_pmids": [
+    "34034831",
+    "42651201",
+    "42865012",
+    "41097020",
+    "21171977"
+   ],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_gaitAtaxia",
+    "text": "medium spiny neuron degeneration raises gait ataxia",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__broadBasedGait",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Broad-based gait",
+   "checklist": "symptoms",
+   "item_id": "HP:0002136",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Huntington disease, medium spiny neuron degeneration leads to broad-based gait (or: Broad based gait, Wide based gait, Wide-based gait). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name broad-based gait itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651201",
+     "36712421"
+    ]
+   },
+   "seed_pmids": [
+    "42651201",
+    "36712421"
+   ],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_broadBasedGait",
+    "text": "medium spiny neuron degeneration raises broad-based gait",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_broadBasedGait)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chorea__broadBasedGait",
+   "agent": "Chorea",
+   "effect": "raises",
+   "target": "Broad-based gait",
+   "checklist": "symptoms",
+   "item_id": "HP:0002136",
+   "placed_by": "hand (G3.12m): choreic movements of trunk and legs widen the base of the gait",
+   "meaning": "In Huntington disease, chorea leads to broad-based gait (or: Broad based gait, Wide based gait, Wide-based gait). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name broad-based gait itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651201",
+     "36712421"
+    ]
+   },
+   "seed_pmids": [
+    "42651201",
+    "36712421",
+    "29670796"
+   ],
+   "seed_sentences": {
+    "29670796": [
+     "The wide-based gait observed is a classical presentation of chorea in HD, but it is also similar to the one caused by cerebellar ataxia [14]."
+    ]
+   },
+   "lean": {
+    "name": "st_chorea_broadBasedGait",
+    "text": "chorea raises broad-based gait",
+    "claim": ".effect p_chorea .pos (.phenotype p_broadBasedGait)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__abnormalCerebralWhiteMatterMorphology",
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Abnormal cerebral white matter morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0002500",
+   "placed_by": "hand (G3.12m): the expanded CAG repeat leads to white matter degeneration and demyelination",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to abnormal cerebral white matter morphology (or: Abnormality of subcortical white matter, Abnormality of the cerebral white matter, Cerebral white matter abnormalities, Leukoaraiosis, White matter abnormalities, White matter alterations). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal cerebral white matter morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42186428",
+     "41306818",
+     "34295297",
+     "23602910",
+     "32410944"
+    ]
+   },
+   "seed_pmids": [
+    "42186428",
+    "41306818",
+    "34295297",
+    "23602910",
+    "32410944",
+    "43016791",
+    "41294873",
+    "40748199",
+    "38905054",
+    "39310519",
+    "39682723",
+    "40007760"
+   ],
+   "seed_sentences": {
+    "43016791": [
+     "Mechanistically, they demonstrate that mHTT produces cell-intrinsic defects in human glial differentiation and myelination and that glial dysfunction can non-cell-autonomously influence neuronal pathology."
+    ],
+    "41294873": [
+     "HD, caused by an expanded CAG repeat within the Htt gene, leads to mutant huntingtin (mHTT) protein formation, neuronal toxicity, and widespread neurodegeneration, notably affecting the functions of GABAergic medium spiny neurons (MSNs) and white matter [52,53,54,55,56]."
+    ],
+    "40748199": [
+     "Huntington's disease (HD) is a progressive neurodegenerative disorder caused by cytosine-adenine-guanine repeat expansion in the huntingtin (HTT) gene, leading to widespread brain atrophy and white matter degeneration."
+    ],
+    "38905054": [
+     "The above studies indicated that white matter changes in HD may attribute to impaired myelination due to mHTT deposition in oligodendrocytes and axonal damage secondary to neuronal loss."
+    ],
+    "39310519": [
+     "The mechanisms behind these changes may involve direct effects of the mutant huntingtin protein on white matter, neuronal loss in connected cortical regions, or secondary effects due to inflammation or metabolic changes."
+    ],
+    "39682723": [
+     "Mutant huntingtin is expressed in OLs, reducing myelin gene expression and causing an age-dependent demyelination and symptoms in HD mice [126]."
+    ],
+    "40007760": [
+     "Osipovitch et al. (2019) demonstrated that glial progenitor cells derived from human embryonic stem cells (hESCs) expressing mHTT show an altered maturation, leading to dysfunctional astrocytes and demyelination in vivo."
+    ]
+   },
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_abnormalCerebralWhiteMatterMorphology",
+    "text": "htt cag repeat expansion raises abnormal cerebral white matter morphology",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.phenotype p_abnormalCerebralWhiteMatterMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__abnormalCerebralWhiteMatterMorphology",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Abnormal cerebral white matter morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0002500",
+   "placed_by": "hand (G3.12m): mutant huntingtin binds MYRF and lowers myelin gene transcription in oligodendrocytes, so myelin and white matter are lost",
+   "meaning": "In Huntington disease, transcriptional dysregulation leads to abnormal cerebral white matter morphology (or: Abnormality of subcortical white matter, Abnormality of the cerebral white matter, Cerebral white matter abnormalities, Leukoaraiosis, White matter abnormalities, White matter alterations). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal cerebral white matter morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23602910",
+     "42186428",
+     "41306818",
+     "34295297",
+     "32410944"
+    ]
+   },
+   "seed_pmids": [
+    "23602910",
+    "42186428",
+    "41306818",
+    "34295297",
+    "32410944",
+    "40772422",
+    "42221032",
+    "41294873",
+    "36359783",
+    "39682723"
+   ],
+   "seed_sentences": {
+    "40772422": [
+     "Key oligodendroglial transcriptional regulators such as MYRF and TCF7L2 are compromised in HD, leading to defective myelination and reduced metabolic support for neurons.",
+     "44 The demyelination in PLP-150Q mice was attributed to mHTT's abnormal binding to MYRF, affecting its transcriptional activity and reducing the transcription of myelin genes, including MBP, 2′,3′-Cyclic nucleotide 3′-phosphodiesterase (CNP), myelin-associated oligodendrocyte basic protein (MOBP), and myelin oligodendrocyte glycoprotein (MOG)."
+    ],
+    "42221032": [
+     "Mutant huntingtin (mHTT) disrupts transcriptional programs in OPCs and mature OLs, inhibiting the expression of myelin-related genes such as OLIG2 and SOX10, and compromising myelin integrity. mHTT directly inhibits OPC differentiation into mature OLs, leading to reduced myelin production and unstable myelin sheaths, further affecting axonal structural and functional stability (Li X. et al., 2025).",
+     "We propose a unified mechanistic model to explain the heterogeneous OL pathologies across AD/PD/HD: (1) Core trigger: AD (Aβ/tau), PD (α-syn), HD (mHTT); (2) Regulatory hub: AD (cholesterol metabolism), PD (GPR37-IL-6 inflammatory axis), HD (transcriptional inhibition); (3) Final common pathway: myelin damage + axonal metabolic failure + inflammatory amplification (Festa et al., 2024); (4) Phenotype specificity: determined by the interaction between pathogenic proteins and OL-intrinsic signaling pathways."
+    ],
+    "41294873": [
+     "Mutant huntingtin protein enhances the activity of the polycomb repressive complex 2 (PRC2), causing delayed oligodendrocyte maturation and myelination deficits [157]."
+    ],
+    "36359783": [
+     "They also found that the abnormal transcription of synaptic genes and metabolic disturbance may drive white matter loss in premanifest HD [36].",
+     "Our earlier study shows that mHTT binds to nMYRF and affects its transcription activity by altering its association with DNAs, resulting in reduced myelin gene expression and oligodendrocyte dysfunction [53]."
+    ],
+    "39682723": [
+     "Mutant huntingtin is expressed in OLs, reducing myelin gene expression and causing an age-dependent demyelination and symptoms in HD mice [126]."
+    ]
+   },
+   "lean": {
+    "name": "st_transcriptionalDysregulation_abnormalCerebralWhiteMatterMorphology",
+    "text": "transcriptional dysregulation raises abnormal cerebral white matter morphology",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_abnormalCerebralWhiteMatterMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__abnormalInvoluntaryEyeMovements",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Abnormal involuntary eye movements",
+   "checklist": "symptoms",
+   "item_id": "HP:0012547",
+   "placed_by": "is_a: HP:0000496 Abnormality of eye movement (parent)",
+   "meaning": "In Huntington disease, medium spiny neuron degeneration leads to abnormal involuntary eye movements. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal involuntary eye movements itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "28649493"
+   ],
+   "seed_sentences": {
+    "28649493": [
+     "According to an influential basal ganglia model (DeLong, 1990), the inhibitory anti-saccade deficits in HD patients could be attributed to the degeneration of the striatal medium spiny neurons in the indirect-pathway through the basal ganglia arising from the putamen and caudate nuclei (Albin et al., 1990, DeLong, 1990).",
+     "An influential basal ganglia model initially suggested that atrophy in the indirect-pathway (mainly the caudate nucleus) in HD, leads to a tonic over-activation in the neural network controlling saccadic eye movements (Albin et al., 1990, Anderson and MacAskill, 2013, DeLong, 1990, Ross and Tabrizi, 2011, Sharp and Ross, 1996)."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_abnormalInvoluntaryEyeMovements",
+    "text": "medium spiny neuron degeneration raises abnormal involuntary eye movements",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_abnormalInvoluntaryEyeMovements)"
+   },
+   "need": 1
+  }
+ ]
+}

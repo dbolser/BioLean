@@ -26208,3 +26208,92 @@ Rerun (cached):
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/fabry_disease.tsv \
         $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
+## G3.41-b: Huntington disease, the 12 checklist symptoms not in the model placed (symptoms 25 -> 32 of 47)
+
+**Huntington disease's lowest share 53.2 to 68.1 percent; symptoms (25 to 32 of 47) still set it.** Genes, treatments
+and steps unchanged (1 of 1, 1 of 1, 17 of 21). Symptoms in the model 37 to 46 of 47.
+
+**Placement.** `symptom_placement.py measure huntington_disease` found 14 terms with no link; hyperactivity and gliosis
+already join through the skeleton links file's hand links (G3.21a-d-i-t-d-c-c), so `hand_reached` now counts a sign a
+hand link reaches whose entity is in `HandEntities.lean` (`hand_entities`); without it they were placed again and
+`p_hyperactivity` defined twice. That leaves 12. HPO's is_a places 5: dementia, gait ataxia, broad-based gait and
+abnormal involuntary eye movements under medium spiny neuron degeneration, atypical behaviour (the skeleton's
+"Behavioural Disturbance Mimicking Neurodevelopmental Disorder", which no link reached) under transcriptional
+dysregulation. A mapping file (`data/diseases/mappings/huntington_disease.tsv`, new) makes neuronal loss in the basal
+ganglia (HP:0200147) and neuronal loss in the central nervous system (HP:0002529) step 9 itself: medium spiny neuron
+degeneration is the loss of caudate and putamen projection neurons, a kind of both, as cystic fibrosis's small-airway
+obstruction is a kind of airway obstruction. Both join with no search, step 9 being reached by sound links. Seven links
+by hand (`HAND["huntington_disease"]`), each where an HD sentence search names the mechanism: rigidity off medium spiny
+neuron degeneration (late loss of direct-pathway D1 MSNs), personality changes off that step and off mutant huntingtin
+aggregation, dementia also off aggregation, broad-based gait off chorea (a sign-to-sign link), abnormal cerebral white
+matter morphology off the HTT CAG repeat expansion and off transcriptional dysregulation (mHTT on MYRF). Left unplaced:
+ataxia (a skeleton symptom DisMech lists for juvenile HD with no cause) and oral motor hypotonia. Eight free Europe PMC
+sentence searches found no HD sentence giving either a cause, only lists. 12 links for 7 symptoms
+(`data/evidence/huntington_disease_symptom_links.json`).
+
+**Seeds.** Earlier quoted papers that name the symptom (the script's own seeding), then the sentence-search hits cut by
+hand and spliced in with `seed --from` for 9 links. Read seeds-only (`--max-papers 0 --paragraphs 20`), Opus extracting,
+Haiku checking, then an Opus recheck of all 39 quotes.
+
+| | quotes sound | links with a sound quote |
+|---|---|---|
+| Haiku | 9 of 39 | 5 |
+| Opus recheck | 12 of 39 | 6 (5 new symptoms) |
+| after the lead's read | 12 (none turned down) | 6 |
+
+- **Joined (5, plus the 2 mapped):** rigidity on 7 papers ("At late stages of the disease, MSNs of the direct pathway
+  ... also degenerate, which ultimately leads to rigidity and a hypokinetic state", 39500579; 35095429, 33642998,
+  42644714, 35651462, 40123457, and the 1990 rigid-HD neuron counts, 1972318); dementia and personality changes off
+  mutant huntingtin aggregation, one sentence ("the aggregation of misfolded mutant huntingtin protein in the striatum
+  and cortex, causing a range of symptoms, including ... dementia, ... personality changes", 40537007); abnormal cerebral
+  white matter morphology off the CAG expansion ("leading to widespread brain atrophy and white matter degeneration",
+  40748199) and off transcriptional dysregulation ("transcriptional and epigenetic dysregulation. These disruptions
+  impair the expression of myelin genes, leading to early white matter abnormalities", 40772422); broad-based gait off
+  chorea ("The wide-based gait observed is a classical presentation of chorea in HD", 29670796, an HD case report).
+- **No sound quote (6 links):** atypical behaviour, gait ataxia (seeds only list it), eye movements (28649493 names
+  anti-saccade errors, a neighbouring sign, and "atrophy", not MSN loss), and dementia and personality changes off
+  medium spiny neuron degeneration (the agents named are "striatal atrophy", generic "neurodegeneration" or "neurons
+  death"). The white matter quotes that name demyelination, myelination deficits or "white matter loss" were turned down
+  as neighbouring or narrower signs (D5), as the striatal-gliosis quotes were in G3.21a-d-i-t-d-c-c.
+- **Cautions.** Opus kept "dysfunction and death of striatal neurons" (40123457) for rigidity but turned down "the
+  degradation of all neurons in the striatum" (35651462's second sentence); the two say the same, and rigidity has 6
+  other papers, so nothing moves. "White matter degeneration" passed as the sign and "white matter loss" did not (a volume
+  loss, HPO's child Reduced cerebral white matter volume). The broad-based gait sentence says the gait is how chorea
+  shows, not in a causal verb. 10 of the 12 kept quotes are from reviews or background sentences. No person has checked
+  the marks.
+
+**Cost.** Seeds-only run $4.15, Opus recheck $1.17. The searches cost nothing.
+
+Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/HuntingtonDisease; SS=scripts/evidence/sentence_search.py`:
+
+    uv run python scripts/diseases/symptom_placement.py links huntington_disease
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|driv\w*|produc\w*|contribut\w*|give\w*|trigger\w*|induc\w*'
+    HD="(\"Huntington's disease\" OR \"Huntington disease\" OR huntingtin)"
+    uv run python $SS search --n 200 --query "$HD AND (rigidity OR rigid) AND (striatal OR \"medium spiny\" OR \"direct pathway\" OR \"indirect pathway\") AND OPEN_ACCESS:y" \
+        --term 'rigid\w*' --term 'striat\w*|medium spiny|MSN\w*|direct pathway|indirect pathway|D1|caudate|putamen' --term "$C" --out rig.tsv
+    uv run python $SS search --n 200 --query "$HD AND ataxia AND OPEN_ACCESS:y" \
+        --term 'ataxi\w*' --term 'striat\w*|medium spiny|cerebell\w*|Purkinje|CAG|huntingtin|neuron\w* loss|degenerat\w*|atroph\w*' --term "$C" --out atx.tsv
+    uv run python $SS search --n 200 --query "$HD AND (\"personality change\" OR \"personality changes\" OR \"change in personality\" OR \"changes in personality\") AND OPEN_ACCESS:y" \
+        --term 'personality' --term 'striat\w*|medium spiny|transcript\w*|neurodegenerat\w*|neuron\w*|huntingtin|CAG|frontal|circuit\w*' --term "$C" --out pers.tsv
+    uv run python $SS search --n 200 --query "$HD AND (\"white matter\" OR myelin OR myelination) AND OPEN_ACCESS:y" \
+        --term 'white matter|myelin\w*|demyelin\w*|hypomyelin\w*|oligodendrocyt\w*' --term 'huntingtin|mHTT|mutant HTT|CAG|transcript\w*|MYRF|gene expression' --term "$C" --out wm.tsv
+    uv run python $SS search --n 150 --query "$HD AND hypotonia AND OPEN_ACCESS:y" --term 'hypoton\w*' --term 'oral|orofacial|bulbar|tongue|facial|muscle|motor' --out hyp.tsv
+    uv run python $SS search --n 200 --query "$HD AND (dementia) AND (striatal OR \"medium spiny\" OR caudate OR \"fronto-striatal\" OR corticostriatal) AND OPEN_ACCESS:y" \
+        --term 'dementia|demented' --term 'striat\w*|medium spiny|caudate|putamen|basal ganglia' --term "$C" --out dem.tsv
+    uv run python $SS search --n 200 --query "$HD AND (\"eye movement\" OR saccad* OR oculomotor) AND (striatal OR caudate OR \"basal ganglia\" OR \"medium spiny\") AND OPEN_ACCESS:y" \
+        --term 'saccad\w*|eye movement\w*|oculomotor|gaze|nystagm\w*' --term 'striat\w*|medium spiny|caudate|putamen|basal ganglia' --term "$C" --out eye.tsv
+    uv run python $SS search --n 200 --query "$HD AND (\"wide-based\" OR \"broad-based\" OR \"gait ataxia\" OR \"ataxic gait\") AND OPEN_ACCESS:y" \
+        --term 'wide[- ]based|broad[- ]based|gait ataxia|ataxic gait' --term 'striat\w*|medium spiny|caudate|putamen|basal ganglia|cerebell\w*|neurodegenerat\w*|degenerat\w*' --out gait.tsv
+    # per link: cut the TSV to the chosen sentences (the seed_sentences in the links file), then
+    uv run python $SS seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --quotes $D/symptoms/marks.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean \
+        $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
