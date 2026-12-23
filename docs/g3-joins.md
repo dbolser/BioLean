@@ -28620,3 +28620,54 @@ Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.41-a-b-a: Huntington disease, agitation off cortical neuron loss; delusion, libido and hallucinations stay unjoined (symptoms 34 -> 35 of 47)
+
+**Huntington disease symptoms 34 to 35 of 47 (72.3 to 74.5 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1 and steps 17 of 21 as before. Nine free Europe PMC sentence searches, one hand link, a seeds-only run.
+
+**Agitation joins** on a hand link (`"hand": true`) off the cortical neuron degeneration node (G3.41-a-a-b), so no new
+node. Its one sound paper is an Alzheimer disease review: "AD is also associated with degeneration in cholinergic
+neuron-rich regions, such as the nucleus basalis of Meynert, frontal cortex, and anterior and posterior cingulate
+cortex, which can lead to the symptoms of memory impairment and agitation" (37784171). Haiku turned it down as about
+Alzheimer disease; Opus passed it, since the meaning allows a general cause. The meaning asks for agitation itself
+(psychomotor agitation is a narrower HPO term and not this sign) and for loss of cortical neurons or of named cortical
+regions, not a focal lesion.
+
+- **The lead's D5 read** kept it, with cautions: one paper; hedged ("can lead to"); about another disease, so under
+  the strict G3.15s line (Blocked on Dan) agitation would drop again (35 to 34 of 47; `other_disease_reads.tsv` row
+  added, `other_disease_quotes.py` lists it as the one Huntington join lost); and the sentence frames the regions as
+  cholinergic, with the nucleus basalis (not cortex) listed first.
+
+**Left unjoined, with the reason:**
+
+| sign | what the searches found | why no join |
+|---|---|---|
+| hallucinations (HP:0000738) | Parkinson's dementia review 25888551 (loss of cholinergic input to cortex "could underlie" hallucinations; frontal breakdown "may play a contributory role"); 34099005 "Visual hallucinations are mainly caused by atrophy ... in the occipital lobe"; 26106326 DRD2 "dysfunction leads to hallucinations" (a postoperative delirium review) | cholinergic deafferentation is not cortical neuron loss, and every hedge is double; visual hallucinations is a narrower HPO term (D5); DRD2 "dysfunction" is unsigned, and dopamine blockers relieve hallucinations, so loss of D2 medium spiny neurons would not raise them |
+| delusion (HP:0000746) | 32532978: delusions from "hyperdopaminergic, over-driven striosomes", and somatic and misidentification delusions from right frontal lesions; 23805107 cingulate and parietal "dysfunctions ... may mediate" delusions of control; 29467603 schizophrenia efference copy | striosome over-activity is not a model step (HD loses striosomes); the frontal sentences name lesions and delusion subtypes (D5); the rest are about schizophrenia circuits, not neuron loss |
+| abnormal libido (HP:0031845) | HD papers say the cause is unknown (29883458, "the underlying mechanisms are not known"; 39117301 blames "behavioral symptoms" in general); general sentences name hypersexuality or sexual disinhibition from frontal lesions (29977520, 18030335, 26014671 in Alzheimer disease) or reduced libido from raised prolactin (29601486) | none names abnormal libido itself; hypersexuality, sexual disinhibition and reduced libido are narrower or other signs (D5); the frontal causes are lesions; the model has no prolactin step |
+| agitation, other routes | irritability: 30 sentences in 25 papers name both, but as a list or a definition (DSM-5: agitation "accompanied by increased tension and irritability", 34624057); HD agitation papers (13 sentences) give drug causes or none | no sentence says irritability leads to agitation; stays off irritability |
+
+**Cost $0.07:** Opus extraction on the seed $0.04, Haiku check $0.002, Opus check $0.03. The sentence searches are free.
+
+    S=<scratch>; D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/HuntingtonDisease
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc|give rise|account|trigger'
+    B='loss|degenerat|neurodegen|patholog|atroph|damage|dysfunction|lesion'
+    uv run python scripts/evidence/sentence_search.py search --query 'agitation AND (frontal OR cortical OR cortex) AND
+        (neurodegeneration OR atrophy OR "neuronal loss" OR lesion OR damage) AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' \
+        --term '\bagitat' --term 'cortic|cortex|frontal|temporal|neocort|orbitofrontal|cingulate' --term "$B" --term "$C" --out $S/agitG.tsv
+    # likewise (hallucinations OR delusions) with neurodegeneration and a cortical word (CITED desc, 500); hallucinations
+    # with cortical pathology; delusions with neurodegeneration; agitation AND irritability; libido, hypersexuality or
+    # sexual disinhibition with a frontal, cortical or striatal word; HD with agitation, sexual words, psychotic signs
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id corticalNeuronDegeneration__agitation --from $S/agit-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids corticalNeuronDegeneration__agitation \
+        --out $D/links --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier --rejected $D/rejected.tsv
+    # append the new row to $D/all-quotes.tsv, then Opus check, review, chains, other-disease sort, figures
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids corticalNeuronDegeneration__agitation \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
