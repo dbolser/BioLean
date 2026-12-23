@@ -55,7 +55,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (Opus 5.5, branch t3/upheno-new-seed-joins, 2026-12-23).
 - **G3.21a-d-i-t-d-b-b-a T1D: a second paper for insulin deficiency -> impaired glucose utilization** (Opus 5.5, branch t3/t1d-step9-second-paper, 2026-12-23).
-- **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (Neon, branch t3/mouse-seed-readable, 2026-12-23).
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (Opus 5.5, branch t3/g1-9i-c-sa-v-f4, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
@@ -95,13 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is a rule for every disease, not one link. Also #6 -> medium spiny neuron degeneration runs against the papers
   (atrophy is read as the result of neuron loss); under DisMech's edge #6 can only light as an end step. Write both
   up for Dan under "Blocked on Dan"; no more searching.
-- **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
-  G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv` (87
-  once PR 593 merges: conditional genotypes),
-  27 are in PMC and 6 are open access (achondroplasia's bowing and all five adrenoleukodystrophy signs have none), and
-  `link_evidence.py` reads PMC full text only. Add a PMC id, open-access and abstract-names-the-sign column (Europe PMC)
-  to `mouse_phenotypes.py signs`, so a hand task starts only from seeds it can read and otherwise goes straight to the
-  citers of the seed (`CITES:`). Moves no figure. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-b, G3.15p-achondroplasia-next-l".
 - **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
   `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
   guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most
