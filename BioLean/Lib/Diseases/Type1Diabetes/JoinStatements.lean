@@ -257,4 +257,15 @@ def gene_INS_hyperglycemia : Statement where
     { pmid := 39104009, year := 2025, kind := .mechanistic, polarity := .supports, note := "The C96Y mutation in Ins2 reported in Akita mice, which is inherited as an autosomal dominant trait, is known to cause hyperglycemia and severe diabetes in homozygous and heterozygous mice." }
   ]
 
+def gene_IL2RA_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_IL2RA_autoimmuneDestructionOfBetaCells"
+  text := "IL2RA lowers autoimmune destruction of beta cells"
+  claim := .effect g_il2ra .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 30888520, year := 2019, kind := .review, polarity := .supports, note := "Individuals with recessively inherited IL2RA mutations develop immunodeficiency 31C syndrome [35], which is similar to IPEX syndrome (enteropathy, hypothyroidism and severe eczema) and can include neonatal-onset autoimmune diabetes [36]." },
+    { pmid := 40804870, year := 2025, kind := .review, polarity := .supports, note := "But when IL-2 or IL2RA function is disrupted, Tregs are unable to perform their function properly, leading to the autoimmune destruction of pancreatic β cells, suggesting that improving IL-2 signaling might help restore immune balance and slow disease progression [61]." }
+  ]
+
+-- gene_BACH2_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
+
 end BioLean.Diseases.Type1Diabetes
