@@ -62,6 +62,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-c-placed-links`, 2026-12-23).
+- **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (Claude Opus 4.8,
+  thread 3b80c77d sub-agent, branch `t3/ms-genes-mgi-eae-seeds`, 2026-12-23).
 ## Ready
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
@@ -98,11 +100,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   mimicry gives demyelination, so a hand link mimicry -> demyelination would likely join. Step 6 (semaphorin-impaired
   precursor recruitment -> demyelination): papers say remyelination fails (39384784, 35822550); decide whether the
   meaning admits lesions that stay demyelinated. Step 11 (microglial NLRP3): no sentence found; a new search or dark.
-- **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (small, import; from
-  G3.17g-a-next-2-ms-genes). `mouse_phenotype_seeds.tsv` has no MS rows. MGI annotates knockouts with increased or
-  decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
-  route for MS's unjoined genes (TNFSF14, GATA3, CD86, IL2RA, RGS1, TNFRSF1A, BACH2). Caveat: the step-4 meaning turns
-  down susceptibility alone, so the papers must also name a Th1/Th17 or CNS inflammation readout.
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
