@@ -58,8 +58,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/make-links-rerun-idempotent`, 2026-12-23).
-- **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/hemophilia-a-hematoma-mucosal-bleeds`, 2026-12-23).
 - **G3.30a-gaucher-next-d Gaucher: hypometric horizontal saccades and the seizure links off neuronal dysfunction and
   loss** (Claude Opus 5.5, thread 3b80c77d sub-agent, branch `t3/gaucher-saccades-seizure-links`, 2026-12-23).
 - **G3.17h-steps T1D: steps set the floor (5 of 13, 38.5 percent)** (Claude Fable 5.2,
@@ -1947,6 +1945,10 @@ Any time:
   **G3.30a-hemophilia-next-b, 2026-12-23:** a sentence search for clot words beside named bleeds joined bruising,
   bleeding with minor or no trauma and muscle hemorrhage (symptoms 6 -> 9 of 24, 37.5 percent); 12 bleeds still have
   no clot-level quote.
+  **G3.30a-hemophilia-next-c, 2026-12-23:** hematoma and mucosal/obstetric searches (309, 398 and 749 papers; 132
+  sentences) found no clot-level quote for intramuscular hematoma, menorrhagia, post-partum hemorrhage, epistaxis,
+  gingival or oral bleeding, so symptoms stay 9 of 24. Under (a) the clot-level route is spent for the 12 dark bleeds:
+  each named bleed has now had a clot-word sentence search. Further gains need (b).
   **Coordinator, 2026-12-17:** the same wall now holds colorectal at its lowest share (symptoms 5.6 percent; abdominal
   pain and fatigue are only ever stated as presenting symptoms, G3.21a-j) and slows Alzheimer's symptoms. Option (b),
   as one general rule (a disease-level "presents with" link counts a checklist symptom when no mechanistic link joins
