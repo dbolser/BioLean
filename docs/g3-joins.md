@@ -26147,4 +26147,5 @@ Rerun (cached):
         --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
-    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/fabry_disease.tsv \
+        $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
