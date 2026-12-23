@@ -153,13 +153,7 @@ def cytokines_esr : Statement where
 
 -- jakStat_esr: no sound quote, no statement.
 
-def autoimmune_polyarthritis : Statement where
-  id := "autoimmune_polyarthritis"
-  text := "the autoimmune response raises polyarticular arthritis"
-  claim := .effect s_autoimmuneResponse .pos (.phenotype polyarticularArthritis)
-  evidence := [
-    { pmid := 42806674, year := 2026, kind := .observational, polarity := .supports, note := "Autoimmunity is most likely to account for symmetric, progressive polyarthritis." }
-  ]
+-- autoimmune_polyarthritis: no sound quote, no statement.
 
 def autoimmune_synovitis : Statement where
   id := "autoimmune_synovitis"

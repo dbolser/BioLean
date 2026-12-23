@@ -1532,34 +1532,41 @@ Rerun (cached, so free):
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
 
-## G3.10j-b: rheumatoid arthritis, the last three unjoined symptoms by sentence search (one enters the model, none joins)
+## G3.10j-b: rheumatoid arthritis, the last three unjoined symptoms re-searched (none joins)
 
 **The three.** Polyarticular arthritis, interphalangeal (IP) joint erosions and digital flexor tenosynovitis: the three
 checklist signs G3.10j found no causal sentence for (150 to 200 papers each). The task was to try a sign-to-sign route
 from synovitis or joint destruction before searching again; the searches below are new (not the ones logged in
 "G3.10j"). Route as before: `sentence_search.py search` over open-access PMC full texts, `seed --from`, a seeds-only
 Opus run (`--max-papers 0`, read the seed papers only, no new search), Haiku checks, an Opus recheck of each
-Haiku-sound quote.
+Haiku-sound quote, then the Carbon D5 read on the one quote that survived. **Outcome: none joins, and no sentence
+survives the D5 read, so no statement is rendered and nothing in the model changes.**
 
 | symptom | link | searched (new queries) | sentences | outcome |
 |---|---|---|---|---|
-| polyarticular arthritis | `S-polyarthritis` (autoimmune response, step 1) | polyarthritis/polyarticular with autoimmunity or autoreactive cells (4 searches, ~900 papers) | 13 + 8 + 10 + 11 | **1 sound paper** (one short): 42806674 (Opus-confirmed), "Autoimmunity is most likely to account for symmetric, progressive polyarthritis". Every other causal hit is a definition ("RA is an autoimmune disease characterized by symmetric polyarthritis"), which the meaning bars. Statement rendered on one paper; not at the 2-paper bar. |
+| polyarticular arthritis | `S-polyarthritis` (autoimmune response, step 1) | polyarthritis/polyarticular with autoimmunity or autoreactive cells (4 searches, ~900 papers) | 13 + 8 + 10 + 11 | one quote passed Haiku and Opus (42806674, "Autoimmunity is most likely to account for symmetric, progressive polyarthritis") but **fails the D5 read** (see below) and is in `rejected.tsv`. Every other causal hit is a definition ("RA is an autoimmune disease characterized by symmetric polyarthritis"), which the meaning bars. No sound paper. |
 | IP joint erosions | `S-ipErosions` (synovial hyperplasia, step 6) | pannus/joint destruction + erosion + finger/interphalangeal/MCP (2 searches, ~400 papers) | 22 + 24 | none sound: the pannus-invades-bone sentences name the wrists, metacarpophalangeal and metatarsophalangeal joints (41477154), not the interphalangeal joints HP:0006252 is of; the one IP-specific hit (42624616) says synovitis was "associated with" erosive development, no causal word. |
 | digital flexor tenosynovitis | `S-tenosynovitis` (synovial hyperplasia, step 6) | synovitis/pannus/synovial hyperplasia + tenosynovitis (3 searches, ~550 papers) | 32 + 24 + 24 | none sound: the best hits (42860987, 41409891) name synovial hyperplasia as a *component* of RA tenosynovitis ("shares similar pathophysiologic mechanisms ... including synovial lining hyperplasia"; "histopathological manifestations ... encompass synovial hyperplasia"), not as its cause. Rheumatoid flexor tenosynovitis is itself tendon-sheath synovitis, so the literature phrases hyperplasia as composition, never causation. |
 
-**What this changed.** Polyarthritis now has a statement in the model on one paper (`autoimmune_polyarthritis`,
-SymptomStatements.lean), so RA statements go 142 to 143 and gene chains gain 20 (the autoimmune-response genes now
-chain to polyarthritis by `viaPhenotype`). It does not join: the 2-paper bar is unmet, symptoms stay **28 of 36**
-(77.8 percent), and genes (55 of 72, 76.4) still set RA's lowest share. No G3 figure moves. Seeds and the one sound
-quote are recorded in the links JSON and marks.tsv, so a future rerun starts from one paper for polyarthritis.
+**The D5 read on 42806674 (the one Opus-sound quote, rejected).** The paper, PMC13728528 ("Old disease, new twist."),
+is a clinical problem-solving case of an 81-year-old on atezolizumab/tiragolumab whose diagnosis turns out to be
+ICI-associated sarcoidosis, not RA. The sentence is a pre-biopsy differential-diagnosis heuristic — its own next line
+is "Initial considerations would be rheumatoid arthritis, systemic lupus erythematosus, psoriatic arthritis,
+sarcoidosis, and irAE". That is a hedged guess about one non-RA patient, not an RA finding, and under `S-polyarthritis`'s
+RA-specific meaning (no "of any origin" clause) it does not count. Caught by the Carbon review of PR 672; it had slipped
+Haiku and the Opus recheck, which also (inconsistently) rejected the sibling quote `S-polyarthritis-08` from the same
+paragraph for being "about polyarthritis in general". It is in `rejected.tsv` so a rerun stays consistent.
 
-- **Cautions.** The polyarthritis quote is a one-line etiology statement in a case report's discussion, about
-  polyarthritis in general ("most likely to account for"), not a primary RA finding. No person has checked the mark.
-- **Cost:** about $0.22 of CLI calls ($0.17 the Opus run and Haiku checks, $0.05 the Opus recheck).
+**What this changed.** Nothing in the model: no statement, no chain, no figure. Symptoms stay **28 of 36** (77.8
+percent); genes (55 of 72, 76.4) set RA's lowest share. The search records (marks.tsv, rejected.tsv) and the seeds on
+the three links are kept so a future rerun is cached.
+
+- **Cost:** about $0.27 of CLI calls (the Opus run, Haiku checks, Opus recheck, plus the Carbon review).
 - **Ceiling now.** Of the 8 symptoms still unjoined: 2 blocked on Dan (the disease term, autoimmunity; "G3.10e"), 3
-  Felty ENT infections (chronic otitis media, rhinitis, recurrent pharyngitis; thin causal literature), polyarthritis
-  (one paper short), and IP erosions and tenosynovitis (no sound causal sentence; likely need a textbook-style source
-  outside open-access PMC, or a ruling that composition counts as causation for a sign that *is* its mechanism).
+  Felty ENT infections (chronic otitis media, rhinitis, recurrent pharyngitis; thin causal literature), and 3 with no
+  sound causal sentence (polyarthritis — needs a non-differential, RA-specific or explicitly-general etiology sentence;
+  IP erosions and tenosynovitis — likely need a textbook-style source outside open-access PMC, or a ruling that
+  composition counts as causation for a sign that *is* its mechanism).
 
 Rerun (cached, so free):
 
@@ -1576,7 +1583,8 @@ Rerun (cached, so free):
         --checker-model opus --ids S-polyarthritis,S-tenosynovitis,S-ipErosions
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.10j-b --rejected $D/rejected.tsv \
         --lean $R/SymptomStatements.lean
-    # then render_step_chains.py as under "G3.10c", and g3.py --write-figures
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
+    # (42806674 is in rejected.tsv, so the review step keeps it out and no statement is rendered)
 
 
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
