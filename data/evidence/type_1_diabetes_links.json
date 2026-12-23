@@ -217,8 +217,44 @@
    "agent": "Gut-Pancreas Lymph Node Crosstalk",
    "effect": "raises",
    "target": "Autoimmune Destruction of Beta Cells",
-   "meaning": "In type 1 diabetes mellitus, gut-pancreas lymph node crosstalk leads to autoimmune destruction of beta cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "meaning": "In type 1 diabetes mellitus, gut-pancreas lymph node crosstalk raises the autoimmune destruction of beta cells: gut-derived signals reaching the pancreatic immune compartment drive the immune attack that destroys the insulin-producing beta cells. The agent (gut-pancreas crosstalk) is named by gut-derived microbes, microbiota, microbial antigens or metabolites, dietary macromolecules, or loss of intestinal barrier function acting on the pancreas through one of: immune activation or antigen presentation in the pancreatic, mesenteric or pancreatic-draining lymph nodes; the gut-pancreas (gut-islet) axis; cross-talk between the gut (its bacteria or immune system) and the islet or pancreatic immune compartment; or gut-primed islet-reactive / diabetogenic T cells reaching the pancreas. The effect (autoimmune destruction of beta cells) is named by autoimmune or immune-mediated attack, destruction, killing or loss of beta cells or islets, or by diabetogenic / islet-autoreactive cytotoxic (CD8+) T cells attacking the islets (insulitis counts only when such a beta-cell-destroying attack is named, not immune infiltration on its own). The quote must name both ends and say that the first causes, triggers, drives, contributes to or leads to the second (in this disease or in general). The gut microbiome merely associated with type 1 diabetes as a whole, a protection-direction sentence, an effect that stops at \"initiation of a beta-cell immune response\" or at insulitis / immune infiltration without destruction, and transcript or cell-frequency measurements with no stated causal chain to destruction, are not the link. A hedged mechanism (may, could) is allowed when it states the causal chain to beta-cell destruction.",
+   "seed_pmids": [
+    "42278319",
+    "42356291",
+    "41676974",
+    "41480350",
+    "40607421",
+    "41884636"
+   ],
+   "seed_sentences": {
+    "42278319": [
+     "These changes may enhance exposure of mucosal immune cells to dietary or microbial antigens, thereby linking epithelial barrier disruption to local immune activation and downstream β-cell–directed autoimmune responses.",
+     "Chronic exposure to these microbial components can sustain a proinflammatory milieu characterized by the production of cytokines such as IL-6, TNF-α, and IFN-γ, thereby amplifying autoreactive T cell proliferation and perpetuating β-cell destruction [106,107,108].",
+     "The combined immunomodulatory effects of these microbial metabolites resulted in a substantial reduction in pathogenic T-cell responses and provided protection against autoimmune β-cell destruction [15]."
+    ],
+    "42356291": [
+     "Type 1 Diabetes (T1D) is a complex autoimmune disorder characterized by immune-mediated destruction of pancreatic β cells, driven by genetic susceptibility and modulated by environmental factors, notably the gut microbiome.",
+     "In contrast, alterations in gut microbiota composition may result in insufficient immune education, potentially leading to the destruction of insulin-producing beta cells and the development of T1D in genetically susceptible individuals [49,50].",
+     "Translocation of these elements into systemic circulation may induce systemic inflammation and facilitate autoimmune processes through direct damage to pancreatic beta cells [91].",
+     "Alternatively, microbial components may be taken up by antigen-presenting cells (APCs), which process and present these antigens to autoreactive T cells, ultimately leading to the destruction of islet beta cells [92].",
+     "Certain microbial antigens share structural similarities with islet self-antigens, which may induce T cell cross-reactivity and autoimmune attack on beta cells [93].",
+     "This narrative review highlights the indispensable role of the intestinal microbiota in the pathogenesis of T1D, a multifaceted autoimmune disorder characterized by the selective destruction of pancreatic β cells.",
+     "These microbial alterations may contribute to impaired intestinal barrier integrity, thereby facilitating the translocation of microbial components and luminal antigens that can activate islet-reactive T cells and promote autoimmune responses involved in β-cell destruction."
+    ],
+    "41676974": [
+     "Some microbial antigens share structural similarities with pancreatic islet antigens, leading to β-cell destruction through cross-reactive T lymphocytes [38]."
+    ],
+    "41480350": [
+     "The combined activation of CD4+ and CD8+ T cells in the pancreatic lymph nodes prepares these cells for the subsequent migration into the pancreas, where they ultimately destroy the β cells."
+    ],
+    "40607421": [
+     "These alterations in gut integrity led to a higher presence of bacterial 16S DNA in the pancreatic-draining lymph nodes, suggesting a ‘leaky’ gut that may exacerbate T1D onset and development by activating dendritic cells and promoting autoreactive, cytotoxic T-cell responses in the pancreatic islets.",
+     "MAIT cell changes may be driven by gut microbiome dysbiosis in individuals with T1D, or by pancreatic inflammation arising from the autoreactive T cell destruction of insulin-producing β-cells."
+    ],
+    "41884636": [
+     "Some bacteria increase mucin degradation, results in reduced integrity and increased permeability of the intestinal mucosa, allowing bacterial translocation and stimulating the immune system to produce antibodies that cross-link with pancreatic islet β-cell surface antigens, thereby destroying the cells and leading to T1D (40)."
+    ]
+   },
    "lean": {
     "name": "st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells",
     "text": "gut-pancreas lymph node crosstalk raises autoimmune destruction of beta cells",

@@ -116,16 +116,20 @@
   {
    "link": "gutPancreasLymphNodeCrosstalk__autoimmuneDestructionOfBetaCells",
    "statement": "Gut-Pancreas Lymph Node Crosstalk raises Autoimmune Destruction of Beta Cells",
-   "papers_read": 24,
-   "quotes_proposed": 13,
-   "quotes_found_in_paper": 13,
-   "sound_supports": 0,
+   "papers_read": 6,
+   "quotes_proposed": 29,
+   "quotes_found_in_paper": 29,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.028234,
-   "cost_checker_usd": 0.01456,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.179868,
+   "cost_checker_usd": 0.049244,
+   "cost_per_sound_quote_usd": 0.076371,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells",
@@ -406,12 +410,12 @@
    "cost_per_sound_quote_usd": 0.082276
   }
  ],
- "cost_searcher_usd": 0.126392,
- "cost_checker_usd": 0.033563,
+ "cost_searcher_usd": 0.179868,
+ "cost_checker_usd": 0.049244,
  "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 93,
- "cost_total_usd": 0.159955,
+ "sound_quotes": 96,
+ "cost_total_usd": 0.229112,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

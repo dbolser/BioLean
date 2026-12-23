@@ -55,7 +55,15 @@ def st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellRespo
     { pmid := 41053097, year := 2025, kind := .inVitro, polarity := .supports, note := "In line with previous reports11,57,58, infection of human islets with CVB3 and CVB4 induced a strong type I interferon response, evidenced by the upregulation of IFN-β (IFNB1) mRNA and the consequent production of of interferon-stimulated genes (ISGs), including CXCL10 and OAS1 (Figure S7G–I)." }
   ]
 
--- st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
+def st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells : Statement where
+  id := "st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells"
+  text := "gut-pancreas lymph node crosstalk raises autoimmune destruction of beta cells"
+  claim := .effect s_gutPancreasLymphNodeCrosstalk .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 30158926, year := 2018, kind := .review, polarity := .supports, note := "Macromolecules derived from diet and microbial antigens are able to pass through the epithelial barrier and consequently trigger intestinal inflammation that could lead to pancreatic beta cell attack (95)." },
+    { pmid := 40607421, year := 2025, kind := .review, polarity := .supports, note := "These alterations in gut integrity led to a higher presence of bacterial 16S DNA in the pancreatic-draining lymph nodes, suggesting a ‘leaky’ gut that may exacerbate T1D onset and development by activating dendritic cells and promoting autoreactive, cytotoxic T-cell responses in the pancreatic islets." },
+    { pmid := 42356291, year := 2026, kind := .review, polarity := .supports, note := "These microbial alterations may contribute to impaired intestinal barrier integrity, thereby facilitating the translocation of microbial components and luminal antigens that can activate islet-reactive T cells and promote autoimmune responses involved in β-cell destruction." }
+  ]
 
 def st_interferonDrivenBetaCellResponse_autoimmuneDestructionOfBetaCells : Statement where
   id := "st_interferonDrivenBetaCellResponse_autoimmuneDestructionOfBetaCells"
