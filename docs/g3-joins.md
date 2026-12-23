@@ -25807,6 +25807,7 @@ sentence searches are free.
     # add the 2 rows to rejected.tsv, run the same command again, then
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.21a-d-i-t-d-c-d-b-a: Friedreich ataxia, abnormal nerve conduction finds no sound quote on either route (symptoms stay 21 of 57)
 
 **No join; Friedreich ataxia symptoms stay 21 of 57 (36.8 percent).** Abnormality of peripheral nerve conduction
