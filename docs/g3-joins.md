@@ -16106,13 +16106,15 @@ Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, 
 - **Myoclonic.** "EEG-patterns ... in comatose survivors of CPR with generalized myoclonus probably reflect different
   forms of dysfunction of severely damaged neocortical neurons" (16026615): the dysfunction explains the EEG, and the
   myoclonus only names the patients. Both readers turned it down.
-- **Checks.** `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
-  `check_marks_current.py`: every folder current. `uv run pytest`: 821 passed.
+- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale (`--only gaucher_disease`, as earlier
+  write-ups give it, matches no file). `paper_versions.py --check`: clean. `check_marks_current.py`: every folder
+  current. `uv run pytest`: 821 passed.
 - **Next.** These three links are spent for general sentences; a Gaucher type 3 paper that puts the saccade or seizure
   signs on neuron loss would be needed. Microcephaly (3 links, 2 seeds each), esotropia (1 seed) and fetal growth
-  restriction off hydrops fetalis (2 seeds) have seeds but no rows in `symptoms/marks.tsv`: check whether they were
-  ever run.
+  restriction off hydrops fetalis (2 seeds) have no rows in `symptoms/marks.tsv`: they were run (13 to 26 papers read,
+  their seeds included) and the extractor proposed no quote, but none has had a sentence search.
 
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
     W=<scratch>; S=scripts/evidence; C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from|reflect|indicat|consequen|underl|produc|generat|give rise|trigger|respons'
     uv run python $S/sentence_search.py search \
         --query '(Gaucher OR neuronopathic) AND (saccade OR saccadic) AND OPEN_ACCESS:y' \
@@ -16137,8 +16139,12 @@ Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, 
     uv run python $S/sentence_search.py search \
         --query '("generalized myoclonic" OR "generalised myoclonic" OR "generalized epileptic myoclonus") AND (neuron OR neurodegeneration) AND OPEN_ACCESS:y' \
         --n 400 --term 'generali[sz]ed (epileptic )?myoclon' --term 'neuron|neurodegenerat|cell loss|cell death|Purkinje' --out $W/myo2.tsv
-    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`; then the
-    # run / check / review / skeleton_chains.py --mapping / other_disease_quotes.py steps of "G3.30a-gaucher-next-c" with
+    # cut to the chosen rows, then `sentence_search.py seed --links $L --id <link> --from <cut tsv>`:
+    #   saccades: sac2.tsv rows 38617403 ("Saccades in PSP are markedly hypometric ...") and 34316601 ("The
+    #     characteristic ocular abnormalities ..."); tonic-clonic: gtc.tsv rows 41766754 and 37298649;
+    #   myoclonic: myo2.tsv row 16026615 ("Different EEG-patterns ...").
+    # Then the run / check / review / skeleton_chains.py --mapping / other_disease_quotes.py steps of
+    # "G3.30a-gaucher-next-c" with
     IDS=neuronalDysfunctionAndLoss__hypometricHorizontalSaccades,neuronalDysfunctionAndLoss__bilateralTonicClonicSeizure,neuronalDysfunctionAndLoss__generalizedMyoclonicSeizure
 
 ## G3.30a-gaucher-next-c: supranuclear gaze palsy, cerebral atrophy and raised immunoglobulin join on sentence-search seeds
