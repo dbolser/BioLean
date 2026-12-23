@@ -164,8 +164,56 @@
    "agent": "Insulin Deficiency",
    "effect": "raises",
    "target": "Impaired Glucose Utilization",
-   "meaning": "In type 1 diabetes mellitus, insulin deficiency leads to impaired glucose utilization. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "meaning": "In type 1 diabetes mellitus, insulin deficiency leads to impaired glucose utilization: without insulin, insulin-sensitive tissues such as skeletal muscle and fat take up and use less glucose. Insulin deficiency is named by lack, loss or absence of insulin, hypoinsulinaemia or insulinopenia, or insulin-deficient (including streptozotocin or alloxan) diabetes; insulin resistance or reduced insulin action alone is not. Impaired glucose utilization is named by reduced or impaired glucose uptake, transport, disposal, use, utilization, oxidation or glycolysis in cells or tissues, reduced GLUT4 translocation, or cells unable to take up or use glucose. Raised blood glucose, glucose intolerance or disturbed glucose homeostasis alone is not the step, nor is hepatic glucose output. The quote must name both and say that the first causes, impairs, reduces or leads to the second (in this disease, in another insulin-deficient diabetes or model, or in general). A finding that insulin raises glucose uptake in cells given insulin is not the link, nor is a sentence that names the two together with no cause, nor a treatment's effect alone.",
+   "seed_pmids": [
+    "42627054",
+    "42124340",
+    "40461763",
+    "40700575",
+    "41154746",
+    "41149695",
+    "41614828",
+    "43041405",
+    "42737831",
+    "42798428",
+    "41883449"
+   ],
+   "seed_sentences": {
+    "42627054": [
+     "Insulin deficiency reduces glucose uptake and suppresses glycolysis, resulting in decreased ATP production in osteoblasts (153)."
+    ],
+    "42124340": [
+     "BACKGROUND Insulin deficiency can cause hypothermia by preventing glucose uptake into cells, and acidosis can impair metabolic rate.",
+     "DKA-associated hypothermia results from insulin deficiency-induced impairment of cellular glucose uptake, causing substrate deficiency for thermogenesis [2]."
+    ],
+    "40461763": [
+     "Insulin deficiency impairs glucose uptake and glycolysis."
+    ],
+    "40700575": [
+     "Nonetheless, the hypoinsulinemia of fasting reduces GLUT4 in myocyte plasma membranes of resting skeletal muscle (59), effectively driving a reduction in glucose uptake."
+    ],
+    "41154746": [
+     "Insulin deficiency impairs glucose uptake in skeletal muscles, contributing to hyperglycemia."
+    ],
+    "41149695": [
+     "According to their findings, certain metabolic abnormalities observed in diabetes—such as increased lipolysis, enhanced proteolysis, and impaired glucose utilization—are directly linked to insulin deficiency."
+    ],
+    "41614828": [
+     "Insulinopenia leads to decreased glucose uptake by muscle and adipose tissues, reduction in glycogen synthesis, and diminished lipogenesis [6]."
+    ],
+    "43041405": [
+     "On one hand, insulin deficiency in the body or reduced insulin sensitivity in tissues and organs can lead to impaired glucose uptake and utilization and exacerbate lipolysis, leading to excessive ketogenesis (46), thereby inducing DKA."
+    ],
+    "42737831": [
+     "These symptoms arise as complications of insulin deficiency, which reduces peripheral glucose uptake and causes subsequent glucosuria-driven diuresis [7]."
+    ],
+    "42798428": [
+     "However, in the context of diabetes, where insulin deficiency hampers glucose utilization, fatty acids become the predominant energy substrate and undergo extensive oxidation in the liver, resulting in increased ketone body production."
+    ],
+    "41883449": [
+     "Insulin deficiency results in excess hepatic glucose output (from increased gluconeogenesis and glycogenolysis) along with impaired glucose uptake by skeletal muscle and adipose tissue associated with symptomatic hyperglycemia (polydipsia and polyurea) seen in DKA[2]."
+    ]
+   },
    "lean": {
     "name": "st_insulinDeficiency_impairedGlucoseUtilization",
     "text": "insulin deficiency raises impaired glucose utilization",

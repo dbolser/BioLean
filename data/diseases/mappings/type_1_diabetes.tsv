@@ -1,2 +1,3 @@
 checklist	item_id	item_label	lean_entity	lean_curie	note
 symptoms	HP:0003074	Hyperglycemia	s_hyperglycemia		G3.21a-d-i-t-d-b-a; the checklist symptom is the DisMech step "Hyperglycemia" itself (step and symptom share the name; the step has a local id, not the HPO term), so it joins when a sound link reaches the step (g3.step_symptom_reached), as cystic fibrosis's bronchiectasis
+symptoms	HP:0001993	Ketoacidosis	s_diabeticKetoacidosisDKA		G3.21a-d-i-t-d-b-b-b; the checklist symptom is the DisMech step "Diabetic Ketoacidosis (DKA)" (a local id, not the HPO term; HPO defines ketoacidosis as acidosis from ketone body accumulation, which in this disease is DKA), so it joins when a sound link reaches the step (g3.step_symptom_reached), as hyperglycemia

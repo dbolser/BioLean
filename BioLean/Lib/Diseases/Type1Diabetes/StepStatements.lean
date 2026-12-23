@@ -62,7 +62,17 @@ def st_insulinDeficiency_impairedGlucoseUtilization : Statement where
   text := "insulin deficiency raises impaired glucose utilization"
   claim := .effect s_insulinDeficiency .pos (.phenotype s_impairedGlucoseUtilization)
   evidence := [
-    { pmid := 42368513, year := 2026, kind := .mechanistic, polarity := .supports, note := "Administration of STZ at 50 mg/kg is known to induce experimental diabetes primarily through selective damage to pancreatic β-cells, resulting in insulin deficiency and hyperglycemia. This in turn impairs glucose metabolism in peripheral tissues and enhances protein catabolism, ultimately contributing to weight loss." }
+    { pmid := 40461763, year := 2025, kind := .mechanistic, polarity := .supports, note := "Insulin deficiency impairs glucose uptake and glycolysis." },
+    { pmid := 40700575, year := 2025, kind := .review, polarity := .supports, note := "Nonetheless, the hypoinsulinemia of fasting reduces GLUT4 in myocyte plasma membranes of resting skeletal muscle (59), effectively driving a reduction in glucose uptake." },
+    { pmid := 41154746, year := 2025, kind := .mechanistic, polarity := .supports, note := "Insulin deficiency impairs glucose uptake in skeletal muscles, contributing to hyperglycemia." },
+    { pmid := 41614828, year := 2025, kind := .review, polarity := .supports, note := "Insulinopenia leads to decreased glucose uptake by muscle and adipose tissues, reduction in glycogen synthesis, and diminished lipogenesis [6]." },
+    { pmid := 41883449, year := 2026, kind := .observational, polarity := .supports, note := "Insulin deficiency results in excess hepatic glucose output (from increased gluconeogenesis and glycogenolysis) along with impaired glucose uptake by skeletal muscle and adipose tissue associated with symptomatic hyperglycemia (polydipsia and polyurea) seen in DKA[2]." },
+    { pmid := 42124340, year := 2026, kind := .observational, polarity := .supports, note := "BACKGROUND Insulin deficiency can cause hypothermia by preventing glucose uptake into cells, and acidosis can impair metabolic rate." },
+    { pmid := 42368513, year := 2026, kind := .mechanistic, polarity := .supports, note := "Insulin-deficient diabetes develops primarily through immune-mediated destruction of pancreatic β-cells, resulting in absolute insulin deficiency. This leads to reduced glucose uptake and persistent hyperglycemia, ultimately disrupting normal glucose homeostasis." },
+    { pmid := 42627054, year := 2026, kind := .review, polarity := .supports, note := "Insulin deficiency reduces glucose uptake and suppresses glycolysis, resulting in decreased ATP production in osteoblasts (153)." },
+    { pmid := 42737831, year := 2026, kind := .mechanistic, polarity := .supports, note := "These symptoms arise as complications of insulin deficiency, which reduces peripheral glucose uptake and causes subsequent glucosuria-driven diuresis [7]." },
+    { pmid := 42798428, year := 2026, kind := .observational, polarity := .supports, note := "However, in the context of diabetes, where insulin deficiency hampers glucose utilization, fatty acids become the predominant energy substrate and undergo extensive oxidation in the liver, resulting in increased ketone body production." },
+    { pmid := 43041405, year := 2026, kind := .observational, polarity := .supports, note := "On one hand, insulin deficiency in the body or reduced insulin sensitivity in tissues and organs can lead to impaired glucose uptake and utilization and exacerbate lipolysis, leading to excessive ketogenesis (46), thereby inducing DKA." }
   ]
 
 def st_insulinDeficiency_increasedLipolysis : Statement where

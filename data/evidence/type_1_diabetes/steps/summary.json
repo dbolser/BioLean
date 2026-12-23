@@ -3,7 +3,7 @@
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
  "extractor_model": "opus",
- "checker_model": "opus",
+ "checker_model": "haiku",
  "links": [
   {
    "link": "geneticSusceptibility__autoimmuneDestructionOfBetaCells",
@@ -168,16 +168,20 @@
   {
    "link": "insulinDeficiency__impairedGlucoseUtilization",
    "statement": "Insulin Deficiency raises Impaired Glucose Utilization",
-   "papers_read": 24,
-   "quotes_proposed": 10,
-   "quotes_found_in_paper": 10,
-   "sound_supports": 1,
+   "papers_read": 11,
+   "quotes_proposed": 26,
+   "quotes_found_in_paper": 26,
+   "sound_supports": 17,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.029021,
-   "cost_checker_usd": 0.011884,
-   "cost_per_sound_quote_usd": 0.040905
+   "papers_with_sound_support": 11,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.346837,
+   "cost_checker_usd": 0.039261,
+   "cost_per_sound_quote_usd": 0.022712,
+   "seed_pmids": 11,
+   "seed_papers_read": 11,
+   "seed_papers_with_sound_support": 10,
+   "settled_by_seeds": true
   },
   {
    "link": "insulinDeficiency__increasedLipolysis",
@@ -390,12 +394,12 @@
    "cost_per_sound_quote_usd": 0.082276
   }
  ],
- "cost_searcher_usd": 0.420729,
- "cost_checker_usd": 0.237482,
+ "cost_searcher_usd": 0.346837,
+ "cost_checker_usd": 0.039261,
  "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 45,
- "cost_total_usd": 0.658211,
+ "sound_quotes": 61,
+ "cost_total_usd": 0.386098,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
