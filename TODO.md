@@ -57,6 +57,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
+  ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
+  misses them and `--no-merged` lists them as if open. Four local branches are also locked by orphaned worktree
+  registrations under `~/.t3/worktrees/BioLean/` whose dirs are gone or belong to settled zombie threads (duchenne,
+  g2-18b, alzheimers-cass4, huntington). Safe recipe: for each `t3/*` branch, look up its PR state with `gh pr list
+  --head <branch> --state all`; delete local+remote only where the PR is merged or closed. Prune orphaned worktrees
+  (`git worktree prune`, or `git worktree remove --force` for ones whose thread is settled). Do NOT batch-delete by
+  `--no-merged`. Leave branches with an open PR or no PR and unmerged commits.
 - **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
   from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
   its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
