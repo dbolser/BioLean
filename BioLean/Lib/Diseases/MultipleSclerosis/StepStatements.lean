@@ -80,7 +80,13 @@ def st_demyelination_ataxia : Statement where
     { pmid := 43014403, year := 2026, kind := .observational, polarity := .supports, note := "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia." }
   ]
 
--- st_demyelination_intentionTremor: no sound quote, no statement.
+def st_demyelination_intentionTremor : Statement where
+  id := "st_demyelination_intentionTremor"
+  text := "demyelination raises intention tremor"
+  claim := .effect s_demyelination .pos (.phenotype p_intentionTremor)
+  evidence := [
+    { pmid := 35095448, year := 2021, kind := .observational, polarity := .supports, note := "MS tremor is complex, in that it contains a postural and kinetic tremor as in essential tremor (ET) and an additional ataxic intentional tremor component of cerebellar dysfunction in many cases (Koch et al., 2007), which is likely due to the involvement of the cerebellum and cerebellar outflow pathways by MS plaques (Alusi et al., 2001)." }
+  ]
 
 def st_demyelination_spasticity : Statement where
   id := "st_demyelination_spasticity"
@@ -396,6 +402,22 @@ def st_axonalDamage_muscleWeakness : Statement where
   evidence := [
     { pmid := 40565860, year := 2025, kind := .review, polarity := .supports, note := "Declines in ambulation are strongly correlated with the progression of spinal cord atrophy and axonal loss, which contribute to weakness, spasticity, and impaired coordination [2]." },
     { pmid := 41537160, year := 2026, kind := .review, polarity := .supports, note := "1 The hallmark clinical features, due to axonal degeneration of the longest descending motor pathways, are progressive lower limb spasticity, muscle weakness, and hyperreflexia, often accompanied by bladder dysfunction and gait abnormalities." }
+  ]
+
+def st_internuclearOphthalmoplegia_diplopia : Statement where
+  id := "st_internuclearOphthalmoplegia_diplopia"
+  text := "internuclear ophthalmoplegia raises diplopia"
+  claim := .effect p_internuclearOphthalmoplegia .pos (.phenotype p_diplopia)
+  evidence := [
+    { pmid := 16175046, year := 2005, kind := .review, polarity := .supports, note := "Ocular motor deficits in multiple sclerosis include internuclear ophthalmoplegia and nystagmus, resulting in diplopia, oscillopsia, blurred visual, loss of stereopsis, and reading fatigue." },
+    { pmid := 19673449, year := 2009, kind := .observational, polarity := .supports, note := "INO is a common cause for diplopia in clinical practice." },
+    { pmid := 26588496, year := 2016, kind := .observational, polarity := .supports, note := "On long-term follow-up, his only identifiable deficit was diplopia due to an internuclear ophthalmoplegia." },
+    { pmid := 28347678, year := 2017, kind := .observational, polarity := .supports, note := "She experienced diplopia on right horizontal gaze due to a left internuclear ophthalmoplegia (INO) with an associated left conjugate horizontal gaze palsy, collectively described as a left one-and-a-half syndrome." },
+    { pmid := 34069538, year := 2021, kind := .review, polarity := .supports, note := "Symptoms can include painless diplopia due to internuclear ophthalmoplegia (or sixth nerve palsy), cerebellar syndrome, facial numbness, partial transverse myelitis (i.e., Lhermitte sign), urge incontinence, and most notably unilateral optic neuritis [1,9]." },
+    { pmid := 36017545, year := 2022, kind := .observational, polarity := .supports, note := "Demyelination in the brainstem can result in internuclear ophthalmoplegia causing binocular horizontal diplopia." },
+    { pmid := 36420121, year := 2022, kind := .observational, polarity := .supports, note := "Patients with INO typically present with exophoria (X) or exotropia (XT), which increases when attempting to look in the direction of action of the affected medial rectus and results in symptoms of horizontal diplopia and oscillopsia (Nathan & Donahue, 2012)." },
+    { pmid := 37859931, year := 2023, kind := .review, polarity := .supports, note := "Clinical syndromes typical for multiple sclerosis are unilateral optic neuritis, diplopia (due to internuclear ophthalmoplegia), facial sensory loss or trigeminal neuralgia, cerebellar syndromes (ataxia and nystagmus), sensory impairment, or motor weakness." },
+    { pmid := 38711693, year := 2024, kind := .review, polarity := .supports, note := "Some of the most common presentations of MS include optic neuritis, resulting in gradual unilateral vision loss; transverse myelitis, resulting in progressive pain, weakness, and sensory changes below the level of the lesion; internuclear ophthalmoplegia, resulting in diplopia; and gradual onset sensory loss or motor weakness on one side of the face [1]." }
   ]
 
 end BioLean.Diseases.MultipleSclerosis
