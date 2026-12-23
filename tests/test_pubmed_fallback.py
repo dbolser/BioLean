@@ -110,6 +110,9 @@ def test_paper_lookup_by_pmid_falls_back() -> None:
     assert epmc.paper("111")["title"] == "First paper"
     term = urllib.parse.parse_qs(urllib.parse.urlparse(web.calls[1]).query)["term"][0]
     assert term == "(111[uid]) AND hasabstract"
+    epmc.search("EXT_ID:111", 1, abstract=False)  # the second ask for a paper with no abstract (G3.43-d-a-a)
+    term = urllib.parse.parse_qs(urllib.parse.urlparse(web.calls[-2]).query)["term"][0]
+    assert term == "(111[uid])"
 
 
 def test_a_404_or_400_is_not_a_fallback() -> None:
