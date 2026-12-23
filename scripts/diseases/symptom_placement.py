@@ -21,8 +21,11 @@ entities (`BioLean/Lib/Diseases/<Module>/SymptomEntities.lean`). Seed papers nee
 up to 6 of the papers the disease's earlier searches quoted whose title, abstract or open full text names the symptom
 (its HPO label or an exact synonym), those quoted for the placing step's own links first. `link_evidence.py` reads
 seeds before it searches and stops when they give the bar's sound papers; with `--max-papers 0` it reads the seeds
-and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does, and its seeds and `seed_sentences`
-(`scripts/evidence/links_file.py`), so a seed `sentence_search.py seed` spliced into the file survives (G3.28-b).
+and never searches. A rerun keeps the file's link order (a new link goes at the end), each link's `meaning`, as `skeleton_links.py`
+does, its seeds, cached papers and `seed_sentences` (`scripts/evidence/links_file.py`), so a seed `sentence_search.py
+seed` spliced into the file survives (G3.28-b) and the papers later searches quote add none, and the file's `_notes`;
+a link a person turned down (`DROPPED`) is not written back. So a rerun that changes nothing rewrites nothing
+(G3.43-b-a-d). To give a link fresh cached seeds, delete it from the file and rerun.
 `links --ids a,b` rewrites only those links and keeps every other link as the file has it; a rewritten link keeps its
 seeds and gains only its new `HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28). With `--new-meaning`
 the named links' meanings are written again (after a change to the names a meaning lists). A meaning lists the label
@@ -1120,6 +1123,28 @@ HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
 HAND_STEP_AGENT: set[tuple[str, str]] = {("cystic_fibrosis", "CF-Related Diabetes"),
                                          ("phenylketonuria", "Hyperphenylalaninemia"),
                                          ("type_1_diabetes", "Hyperglycemia")}
+# G3.43-b-a-d: placements a person turned down, by link id, so a plain `links` rerun does not write them back; all are
+# a broad grouping term placed only because a step links to its child. A term none of whose links is left gets no
+# entity.
+DROPPED: dict[str, set[str]] = {
+    # G3.42-a: the mapping file already counts muscle weakness and cardiomyopathy through the skeleton signs below them.
+    "duchenne_muscular_dystrophy": {"progressiveMuscleDegeneration__muscleWeakness", "myocardialFibrosis__cardiomyopathy_2"},
+    # G3.43-c-a: "9 too-broad is_a links dropped".
+    "neurofibromatosis_type_1": {
+        "melanocytePigmentationProgramActivation__abnormalityOfTheEye", "melanocytePigmentationProgramActivation__macule",
+        "schwannCellNeurofibromaInitiation__abnormalityOfTheNervousSystem",
+        "mastCellRichNeurofibromaMicroenvironment__abnormalityOfTheNervousSystem",
+        "neurodevelopmentalGABAergicPlasticityDefect__abnormalityOfTheNervousSystem",
+        "opticGliomaMTORDependentMaintenance__abnormalityOfTheNervousSystem",
+        "osteoblastOsteoclastRemodelingDefect__abnormalityOfTheSkeletalSystem",
+        "schwannCellNeurofibromaInitiation__neoplasmOfTheSkin", "mastCellRichNeurofibromaMicroenvironment__neoplasmOfTheSkin"},
+    # G3.43-d: left out of the first file.
+    "smith_magenis_syndrome": {
+        "rai1Haploinsufficiency__atypicalBehavior", "hypothalamicSatietyDysregulationAndHyperphagia__atypicalBehavior",
+        "rai1Haploinsufficiency__abnormalityOfTheThyroidGland", "contiguousGeneDeletionAt17p112__abnormalityOfTheImmuneSystem",
+        "contiguousGeneDeletionAt17p112__abnormalMiddleEarMorphology",
+        "contiguousGeneDeletionAt17p112__abnormalCardiovascularSystemMorphology"},
+}
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
 # by hand (G3.12n). Every link's hand seeds go after its other seeds.
@@ -1766,8 +1791,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         if not steps:
             continue
         ident = own.get(r["hpo_id"]) or node_ident.get(r["hpo_id"]) or names.fresh("p_" + camel(r["label"]))
-        if r["hpo_id"] not in own:
-            entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
+        before = len(links)
         term_names = node_names.get(r["hpo_id"]) or hp.names(r["hpo_id"])
         named_in = naming(term_names, texts)
         for step_name, route in steps.items():
@@ -1778,6 +1802,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
             # proteostasis ... causes or raises the second"), so "raises" (G3.15p-gaucher-next-j).
             named = "lowers" if sl.named_for_function(step) and step.name not in wording else "raises"
             link_id = names.fresh(f"{step.ident[2:]}__{ident[2:]}")
+            if link_id in DROPPED.get(slug, ()):  # after `fresh`, so the other links keep their ids
+                continue
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
             links.append(lf.keep_seeds({
@@ -1804,6 +1830,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                 },
                 "need": sl.need(slug),
             }, old.get(link_id)))
+        if len(links) > before and r["hpo_id"] not in own:
+            entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
     module, ns = f"BioLean.Lib.Diseases.{module_name(slug)}", f"BioLean.Diseases.{module_name(slug)}"
     data = {
         "_about": f"{len(links)} links from a step of {disease}'s DisMech skeleton to a checklist symptom DisMech "
@@ -1828,46 +1856,66 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     return data, lean
 
 
-def only(old: list[dict], new: list[dict], ids: list[str], hand: dict[str, list[str]]) -> list[dict]:
-    """`old` with the links named in `ids` taken from `new` (a named link `old` lacks goes at the end, in `new`'s
-    order): what `links --ids` writes. A named link `old` has keeps its seeds and cached papers and gains only its new
-    `hand` seeds (`HAND_SEEDS[slug]`), so a drift in the cached "earlier quoted papers" neither drops a seed already
-    read nor adds one nobody chose."""
+def only(old: list[dict], new: list[dict], ids: list[str] | None, hand: dict[str, list[str]]) -> list[dict]:
+    """What `links` writes: `old` (the file's links, in its order) with the links named in `ids` taken from `new`,
+    and a named link `old` lacks at the end, in `new`'s order. With `ids` None (a plain rerun) every link of `new` is
+    named and a link `new` no longer places is dropped. A named link `old` has keeps its seeds and cached papers and
+    gains only its new `hand` seeds (`HAND_SEEDS[slug]`), so a drift in the cached "earlier quoted papers" (the
+    disease's marks grow with every search) neither drops a seed already read nor adds one nobody chose, and a rerun
+    that changes nothing rewrites the file byte for byte (G3.43-b-a-d)."""
     fresh = {x["id"]: x for x in new}
-    if missing := [i for i in ids if i not in fresh]:
+    if missing := [i for i in ids or () if i not in fresh]:
         raise SystemExit(f"no placement gives link(s) {', '.join(missing)}")
+    named = set(fresh) if ids is None else set(ids)
     known = {x["id"]: x for x in old}
 
     def kept(link: dict) -> dict:
         if (was := known.get(link["id"])) is None:
             return link
-        seeds = list(dict.fromkeys(was["seed_pmids"] + hand.get(link["id"], [])))
-        return dict(link, imported_pmids=was["imported_pmids"], seed_pmids=seeds)
+        return lf.keep_seeds(dict(link, imported_pmids=was["imported_pmids"], seed_pmids=hand.get(link["id"], [])), was)
 
-    return [kept(fresh[x["id"]]) if x["id"] in ids else x for x in old] + [
-        x for x in new if x["id"] in ids and x["id"] not in known]
+    return [kept(fresh[x["id"]]) if x["id"] in named else x for x in old if ids is not None or x["id"] in fresh] + [
+        x for x in new if x["id"] in named and x["id"] not in known]
+
+
+def links_path(slug: str) -> Path:
+    return sl.EVIDENCE_DIR / f"{slug}_symptom_links.json"
+
+
+def entities_path(slug: str) -> Path:
+    return LEAN_DIR / module_name(slug) / "SymptomEntities.lean"
+
+
+def rerun(sk: Skeleton, slug: str, hp: Obo, uberon: Obo, texts: dict[str, str], for_step: dict[str, set[str]],
+          ids: list[str] | None = None, new_meaning: bool = False) -> tuple[dict, str]:
+    """The links file and entities module `links` writes for `slug`, from the links file it has now (`only`)."""
+    out = links_path(slug)
+    old = lf.read(out)
+    top = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    # --new-meaning: the named links forget their meaning, so `symptom_meaning` writes it again (G3.12r-l).
+    was = {k: {f: v for f, v in x.items() if f != "meaning"} if new_meaning and k in (ids or ()) else x
+           for k, x in old.items()}
+    data, lean = placed_links(sk, slug, placements(sk, slug, hp, uberon), hp, texts, for_step, was)
+    data["links"] = only(list(old.values()), data["links"], ids, HAND_SEEDS.get(slug, {}))
+    # The count `placed_links` wrote is of every placement, not of the links kept (G3.30a: hemophilia A's first file
+    # kept 3 of 10).
+    data["_about"] = re.sub(r"^\d+ links", f"{len(data['links'])} links", data["_about"])
+    if top.get("_notes"):  # what later tasks did to the file, kept as `skeleton_links.py` keeps it (G3.28-d)
+        data = {"_about": data.pop("_about"), "_notes": top["_notes"], **data}
+    return data, lean
 
 
 def cmd_links(a: argparse.Namespace) -> None:
     hp, uberon = ontologies(a.cache_dir)
     sk = sl.load(a.slug, a.cache_dir)
-    out = sl.EVIDENCE_DIR / f"{a.slug}_symptom_links.json"
-    old = lf.read(out)
     pmids, for_step = quoted_papers(a.slug)
     texts = paper_texts(pmids, le.EuropePMC(le.Cache(Path(a.cache))))
     ids = [x for x in a.ids.split(",") if x]
     if a.new_meaning and not ids:
         raise SystemExit("--new-meaning needs --ids")
-    # --new-meaning: the named links forget their meaning, so `symptom_meaning` writes it again (G3.12r-l).
-    was = {k: {f: v for f, v in x.items() if f != "meaning"} if a.new_meaning and k in ids else x for k, x in old.items()}
-    data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, was)
-    if ids:
-        data["links"] = only(list(old.values()), data["links"], ids, HAND_SEEDS.get(a.slug, {}))
-        # The count `placed_links` wrote is of every placement, not of the links kept (G3.30a: hemophilia A's first
-        # file kept 3 of 10).
-        data["_about"] = re.sub(r"^\d+ links", f"{len(data['links'])} links", data["_about"])
+    data, lean = rerun(sk, a.slug, hp, uberon, texts, for_step, ids or None, a.new_meaning)
+    out, lean_path = links_path(a.slug), entities_path(a.slug)
     lf.write(out, data)
-    lean_path = LEAN_DIR / module_name(a.slug) / "SymptomEntities.lean"
     lean_path.parent.mkdir(parents=True, exist_ok=True)
     lean_path.write_text(lean, encoding="utf-8")
     seeded = {x["item_id"] for x in data["links"] if x["seed_pmids"]}

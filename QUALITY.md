@@ -123,9 +123,6 @@ One line each: what is wrong, the fix, and where it was found.
 - `quoted_papers()` reads only the `links` and `joins` folders, so a disease's `steps/` and direct `*-opus/` marks
   (type 1 diabetes: `steps`, `joins-opus`) never give earlier quoted papers as seeds. Fix: read every marks folder
   `check_marks_current.marks_folders()` lists. Found in G3.21a-d-i-t-d-b-b (Gemini Carbon review).
-- `only` (`links --ids`) merges `was["seed_pmids"] + hand` itself, and keeps `seed_sentences` and `query_filter` only
-  because `placed_links` already ran `links_file.keep_seeds`. Fix: build the named link with `keep_seeds` and drop the
-  merge. Found in G3.28-b (Carbon F2).
 
 - `cached = cached or HAND_SEEDS...` files hand-found papers under `imported_pmids` "earlier quoted papers that name
   the symptom" when a link has none, mixing two sources. Give hand seeds their own key. Found in G3.15q-next (Carbon F3).
