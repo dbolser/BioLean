@@ -1339,7 +1339,18 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "41766754",
+    "37298649"
+   ],
+   "seed_sentences": {
+    "41766754": [
+     "Clinical seizures in patients with AD are usually (∼65%) focal, often presenting with impaired awareness, while progression of focal to bilateral tonic-clonic seizures is infrequent, usually seen only as neurodegeneration advances.4,8,13,16 Seizures primarily originate from temporal and frontal regions, often left-sided."
+    ],
+    "37298649": [
+     "Selective knockout of complex I specifically within GABAergic inhibitory cells was sufficient to cause the development of early-onset tonic-clonic seizures in mice [32], highlighting the importance of intact mitochondrial function within the inhibitory neurons, which are critical for the regulation of neuronal networks."
+    ]
+   },
    "lean": {
     "name": "st_neuronalDysfunctionAndLoss_bilateralTonicClonicSeizure",
     "text": "neuronal dysfunction and loss raises bilateral tonic-clonic seizure",
@@ -1362,8 +1373,14 @@
     ]
    },
    "seed_pmids": [
-    "41146229"
+    "41146229",
+    "16026615"
    ],
+   "seed_sentences": {
+    "16026615": [
+     "Different EEG-patterns and EEG-sequences in comatose survivors of CPR with generalized myoclonus probably reflect different forms of dysfunction of severely damaged neocortical neurons, and occurring at different stages of a dynamic process, finally leading to severe neuronal loss."
+    ]
+   },
    "lean": {
     "name": "st_neuronalDysfunctionAndLoss_generalizedMyoclonicSeizure",
     "text": "neuronal dysfunction and loss raises generalized myoclonic seizure",
@@ -2249,7 +2266,9 @@
    },
    "seed_pmids": [
     "28690585",
-    "30353137"
+    "30353137",
+    "38617403",
+    "34316601"
    ],
    "seed_sentences": {
     "28690585": [
@@ -2257,6 +2276,12 @@
     ],
     "30353137": [
      "Isolated dysfunction (slowing ±hypometria) of horizontal saccades is due to pontine lesion of the PPRF, e.g., bleeding/glioma/Gaucher disease type 3."
+    ],
+    "38617403": [
+     "Saccades in PSP are markedly hypometric which can also be attributed to the decreased firing of excitatory burst neurones in the brainstem.76,77 Some reports have presented a “zig-zag” or “saw tooth” pattern where hypometric vertical saccades had a horizontal component, alike round the houses.78,79 This pattern could be the combination of square wave jerks and hypometric vertical saccades pointing towards increased disease as a major compensatory mechanism employing more horizontal saccades and impairment of inhibitory burst neurones.80 Volitional and memory guided saccade function are less reported in PSP."
+    ],
+    "34316601": [
+     "The characteristic ocular abnormalities in PSP include saccadic hypometria, prolonged saccade latencies and impaired smooth pursuit preferentially affecting vertical EMs first, followed by horizontal EMs when the pathological process also involves burst neurons for horizontal saccades."
     ]
    },
    "lean": {
