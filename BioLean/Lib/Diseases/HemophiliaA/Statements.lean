@@ -58,7 +58,14 @@ def st_defectiveTAFIActivationAndPrematureFibrinolysis_hemarthrosis : Statement 
 
 -- st_intrinsicTenaseDysfunction_impairedThrombinGeneration: no sound quote, no statement.
 
--- st_unstableFibrinClotFormation_hemarthrosis: no sound quote, no statement.
+def st_unstableFibrinClotFormation_hemarthrosis : Statement where
+  id := "st_unstableFibrinClotFormation_hemarthrosis"
+  text := "blood coagulation, fibrin clot formation lowers joint hemorrhage"
+  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_hemarthrosis)
+  evidence := [
+    { pmid := 35873216, year := 2022, kind := .observational, polarity := .supports, note := "Since these plasma glycoproteins have an essential role in coagulation, their defects will cause defects in clot formation, resulting in hemorrhagic diathesis, affecting mucosa, soft tissue, vital organs, joints, and muscles and even fatal intracranial hemorrhage." },
+    { pmid := 40203231, year := 2025, kind := .other, polarity := .supports, note := "Decreased FVIII expression or activity results in reduced thrombin generation and fibrin clot formation leading to bleeding episodes, most commonly into the joints (hemarthrosis), which in turn leads to chronic pain, joint deformity, reduced mobility, and increased mortality." }
+  ]
 
 def st_unstableFibrinClotFormation_prolongedBleeding : Statement where
   id := "st_unstableFibrinClotFormation_prolongedBleeding"
@@ -70,15 +77,33 @@ def st_unstableFibrinClotFormation_prolongedBleeding : Statement where
     { pmid := 41080604, year := 2025, kind := .inVitro, polarity := .supports, note := "The deficiency or dysfunction of FVIII impairs the formation of a stable fibrin clot, leading to prolonged bleeding episodes." }
   ]
 
--- st_unstableFibrinClotFormation_easyBruising: no sound quote, no statement.
+def st_unstableFibrinClotFormation_easyBruising : Statement where
+  id := "st_unstableFibrinClotFormation_easyBruising"
+  text := "blood coagulation, fibrin clot formation lowers bruising susceptibility"
+  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_easyBruising)
+  evidence := [
+    { pmid := 39171054, year := 2024, kind := .observational, polarity := .supports, note := "Clotting factor deficiency impairs this cascade leading to excessive bleeding or bruising due to insufficient clot formation." }
+  ]
 
--- st_unstableFibrinClotFormation_muscleHematomas: no sound quote, no statement.
+def st_unstableFibrinClotFormation_muscleHematomas : Statement where
+  id := "st_unstableFibrinClotFormation_muscleHematomas"
+  text := "blood coagulation, fibrin clot formation lowers intramuscular hematoma"
+  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_muscleHematomas)
+  evidence := [
+    { pmid := 35873216, year := 2022, kind := .observational, polarity := .supports, note := "Since these plasma glycoproteins have an essential role in coagulation, their defects will cause defects in clot formation, resulting in hemorrhagic diathesis, affecting mucosa, soft tissue, vital organs, joints, and muscles and even fatal intracranial hemorrhage." }
+  ]
 
 -- st_unstableFibrinClotFormation_prolongedBleedingAfterDentalExtraction: no sound quote, no statement.
 
 -- st_unstableFibrinClotFormation_prolongedBleedingAfterSurgery: no sound quote, no statement.
 
--- st_unstableFibrinClotFormation_intracranialHemorrhage: no sound quote, no statement.
+def st_unstableFibrinClotFormation_intracranialHemorrhage : Statement where
+  id := "st_unstableFibrinClotFormation_intracranialHemorrhage"
+  text := "blood coagulation, fibrin clot formation lowers intracranial hemorrhage"
+  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_intracranialHemorrhage)
+  evidence := [
+    { pmid := 35873216, year := 2022, kind := .observational, polarity := .supports, note := "Since these plasma glycoproteins have an essential role in coagulation, their defects will cause defects in clot formation, resulting in hemorrhagic diathesis, affecting mucosa, soft tissue, vital organs, joints, and muscles and even fatal intracranial hemorrhage." }
+  ]
 
 -- st_unstableFibrinClotFormation_oralCavityBleeding: no sound quote, no statement.
 

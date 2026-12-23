@@ -27197,3 +27197,84 @@ about hemophilia A, or general). The lead seeded sentences from 12 papers onto 6
         --max-papers 0 --keep-earlier --paragraphs 20 --batch 3 --full-text pmc --link-workers 2 --workers 2 --recheck $D/opus
     # the lead's rows in rejected.tsv and symptoms-rejected.tsv, then `review` for each file (as the runs, without
     # the run-only flags), `skeleton_chains.py` as in G3.30a-hemophilia-next, `other_disease_quotes.py --write`
+
+## G3.30a-hemophilia-next-b: hemophilia A, the poorly formed clot named beside named bleeds (symptoms 6 -> 10 of 24)
+
+**Hemophilia A: symptoms 6 to 10 of 24 (25.0 to 41.7 percent, still its lowest share).** Genes 1 of 1, treatments
+17 of 19 and steps 4 of 6 as before. G3.30a-hemophilia-next-a found that papers name the poorly formed clot as the
+cause of bleeding in general, not of a named bleed. This search asked for the clot words ("stable clot", "clot
+stability", "fibrin clot", "clot formation") beside a named bleed, and found four papers that write the clot-level
+cause for bruising, spontaneous bleeding, and bleeding into muscles and joints. Joined: bruising susceptibility
+(HP:0000978), bleeding with minor or no trauma (HP:0011889), intramuscular hematoma (HP:0012233) and muscle
+hemorrhage (HP:0040242, a new symptom link). Hemarthrosis (already covered as joint hemorrhage, through the TAFI link)
+gains 2 papers; intracranial hemorrhage (not on the filtered checklist) gains 1. The shape question under Blocked on
+Dan is not decided; this works within G3.12i's clot-level rule.
+
+**Step out (TODO rule 4).** As in G3.30a-hemophilia-next-a: no import holds a clot-level cause for a named bleed, so
+one PMC full-text sentence search (`sentence_search.py`), seeds by `seed --from`, then a seeds-only Opus run.
+
+**Search (free).** One query, 746 papers (741 with full text), 48 kept sentences in 38 papers: each names a clot word,
+a named bleed and a causal word. Most are about other bleeding disorders (factor X, XIII and fibrinogen deficiency,
+platelet disorders), tranexamic acid, trauma or stroke; on G3.12f's standard (a quote must be about hemophilia A, or
+general) the lead seeded 5 sentences from 4 papers. Afibrinogenemia's "Due to the inability to form blood clots,
+minor injuries can result in excessive bleeding or bruising" (38496148) was not seeded: it is about that disease.
+
+**Seeds-only read** (Opus extractor and checker, `--max-papers 0 --keep-earlier --paragraphs 20 --batch 3`):
+
+| link (all off unstable fibrin clot formation) | file | seeds this round | Opus sound (papers) | checklist term |
+|---|---|---|---|---|
+| easy bruising | skeleton | 39171054 | 2 (1) | HP:0000978: **joins** |
+| muscle hematomas | skeleton | 35873216 | 1 (1) | HP:0012233: **joins** |
+| muscle hemorrhage (new) | symptom | 35873216 | 1 (1) | HP:0040242: **joins** |
+| bleeding with minor or no trauma | symptom | 41153417 | 1 (1) | HP:0011889: **joins** |
+| hemarthrosis | skeleton | 40203231, 35873216 | 2 (2), 3 papers with the earlier one | HP:0005261, covered before |
+| intracranial hemorrhage | skeleton | 35873216 | 1 (1) | not on the filtered checklist |
+
+- **The quotes.** "Since these plasma glycoproteins [FVIII and FIX, named in the sentence before] have an essential
+  role in coagulation, their defects will cause defects in clot formation, resulting in hemorrhagic diathesis,
+  affecting mucosa, soft tissue, vital organs, joints, and muscles and even fatal intracranial hemorrhage" (35873216,
+  hemophilia; muscle hematomas, muscle hemorrhage, hemarthrosis, intracranial hemorrhage). "Clotting factor deficiency
+  impairs this cascade leading to excessive bleeding or bruising due to insufficient clot formation" (39171054, a
+  factor X case report; the sentence is about clotting factor deficiency in general, read as general in
+  `other_disease_reads.tsv`). "The defective or insufficient clotting factors in hemophilia disrupt the normal
+  formation of thrombin and stable fibrin clots, leading to prolonged or spontaneous bleeding episodes" (41153417,
+  hemophilia A and B). "Decreased FVIII expression or activity results in reduced thrombin generation and fibrin clot
+  formation leading to bleeding episodes, most commonly into the joints (hemarthrosis)" (40203231, read as this
+  disease). All four are background sentences, not results.
+- **Muscle hemorrhage, a new link.** G3.30a-hemophilia-next dropped it because the skeleton link to muscle hematomas
+  names "muscle bleeds or intramuscular haematomas". But that link covers only HP:0012233, and 35873216 names bleeding
+  into muscles, which is muscle hemorrhage itself. Written by `symptom_placement.py links hemophilia_a --ids
+  unstableFibrinClotFormation__muscleHemorrhage` (is_a, under abnormal bleeding), meaning rewritten by hand to the
+  clot-level form of the other 17 clot -> bleed links.
+- **Lead read.** Agrees with Opus on every quote. Two are thin. 35873216 says "defects in clot formation", not
+  fibrin or unstable; the link's meaning admits impaired clot formation. 41153417 puts thrombin and the stable fibrin
+  clot side by side before "leading to"; Opus turned down 36798897's "leading to an unstable clot and excessive
+  bleeding" in G3.30a-hemophilia-next-a, where the clot and the bleeding were two results of thrombin, but here the
+  clot is the cause of the bleeding, so it stands. The muscle hematomas join rests on "bleeding ... affecting
+  muscles", which its meaning ("muscle bleeds") allows but which names no hematoma; the muscle hemorrhage link is its
+  exact home.
+- **Not joined (11 in the model).** Menorrhagia, post-partum hemorrhage, epistaxis, gingival and oral cavity bleeding,
+  subcutaneous hemorrhage, spontaneous hematomas, and the four trauma and procedure bleeds. 35873216's "mucosa" and
+  "soft tissue" are broader than any of them (D5). None of the kept sentences names a clot cause for them in
+  hemophilia.
+- **Checks.** `stamp_link_hash.py --only data/evidence/hemophilia_a`: 0 stale. `check_marks_current.py`: clean.
+  `Chains.lean`: 16 derivations (7 before). `lake build` of the hemophilia A modules and `uv run pytest` pass. Cost
+  $0.81 in Opus calls; the search is free.
+
+    S=<scratch>; D=data/evidence/hemophilia_a; M=BioLean/Lib/Diseases/HemophiliaA; U=unstableFibrinClotFormation
+    CAUSE='caus\w*|result\w*|lead\w*|led to|due to|because|secondary to|attribut\w*|responsib\w*|consequen\w*|contribut\w*|explain\w*|predispos\w*|underl\w*|owing to|thereby|so that|susceptib\w*|prone|manifest\w*'
+    CLOT='stable (fibrin )?clots?|clot (stability|strength|structure|formation|firmness)|stability of the (fibrin )?clot|fibrin clot\w*|fibrin (formation|network|mesh\w*|structure|stability)|clots?\b (\w+ ){0,3}(unstable|weak|fragile|porous|loose)|(unstable|weak|fragile|porous|loose|friable|poor|inadequate|ineffective|insufficient|impaired|defective) (\w+ ){0,2}(clot|clots|fibrin|haemostatic plug|hemostatic plug)\b|form(ing|ation of)? (a |an )?(\w+ ){0,2}clots?\b'
+    BLEED='h(a)?emarthros\w*|joint (bleed\w*|h(a)?emorrhag\w*)|muscle (bleed\w*|h(a)?ematoma\w*|h(a)?emorrhag\w*)|intramuscular|h(a)?ematoma\w*|epistaxis|nose ?bleed\w*|brui\w*|ecchymos\w*|menorrhag\w*|heavy menstrual|post-?partum (h(a)?emorrhag|bleed)\w*|gingival|gum bleed\w*|oral (cavity |mucosal )?bleed\w*|mouth bleed\w*|(dental|tooth) extraction\w*|mucosal bleed\w*|mucocutaneous|intracranial|cerebral h(a)?emorrhag\w*|gastrointestinal|subcutaneous|spontaneous (bleed|h(a)?emorrhag)\w*|minor (trauma|injur)\w*'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(hemophilia OR haemophilia) AND ("stable clot" OR "clot stability" OR "fibrin clot" OR "clot formation" OR "clot strength" OR "unstable clot" OR "weak clot") AND (hemarthrosis OR haemarthrosis OR "joint bleed" OR "joint bleeding" OR "muscle bleed" OR hematoma OR haematoma OR epistaxis OR bruising OR menorrhagia OR "heavy menstrual bleeding" OR "postpartum hemorrhage" OR gingival OR "dental extraction" OR "oral bleeding" OR "mucosal bleeding" OR intracranial OR gastrointestinal) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 1000 --term "$CLOT" --term "$BLEED" --term "$CAUSE" --out $S/named.tsv
+    uv run python scripts/diseases/symptom_placement.py links hemophilia_a --ids ${U}__muscleHemorrhage   # meaning then edited by hand
+    sentence_search.py seed --links ${D}_links.json --id ${U}__muscleHematomas --from $S/named.tsv 35873216
+    #   likewise easyBruising 39171054, intracranialHemorrhage 35873216, hemarthrosis 40203231 35873216 (skeleton file),
+    #   bleedingWithMinorOrNoTrauma 41153417 and muscleHemorrhage 35873216 (symptom file)
+    uv run python scripts/evidence/link_evidence.py run --links <file> --ids <its links> --out <$D/links or $D/symptoms> \
+        --lean <$M/Statements.lean or $M/SymptomStatements.lean> --searcher-model opus --extractor-model opus \
+        --checker-model opus --rejected <$D/rejected.tsv or $D/symptoms-rejected.tsv> --max-papers 0 --keep-earlier \
+        --paragraphs 20 --batch 3 --full-text pmc --link-workers 2 --workers 2 --recheck <$D/opus or $D/symptoms-opus>
+    # then `review` for each file, `skeleton_chains.py` as in G3.30a-hemophilia-next, two `other_disease_reads.tsv`
+    # rows (39171054 general, 40203231 this), `other_disease_quotes.py --write`, `g3.py --write-figures`

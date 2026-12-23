@@ -39,8 +39,22 @@ def st_hemarthrosis_arthralgia : Statement where
 
 -- st_unstableFibrinClotFormation_spontaneousHematomas: no sound quote, no statement.
 
--- st_unstableFibrinClotFormation_bleedingWithMinorOrNoTrauma: no sound quote, no statement.
+def st_unstableFibrinClotFormation_bleedingWithMinorOrNoTrauma : Statement where
+  id := "st_unstableFibrinClotFormation_bleedingWithMinorOrNoTrauma"
+  text := "blood coagulation, fibrin clot formation lowers bleeding with minor or no trauma"
+  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_bleedingWithMinorOrNoTrauma)
+  evidence := [
+    { pmid := 41153417, year := 2025, kind := .review, polarity := .supports, note := "The defective or insufficient clotting factors in hemophilia disrupt the normal formation of thrombin and stable fibrin clots, leading to prolonged or spontaneous bleeding episodes." }
+  ]
 
 -- st_unstableFibrinClotFormation_prolongedBleedingFollowingProcedure: no sound quote, no statement.
+
+def st_unstableFibrinClotFormation_muscleHemorrhage : Statement where
+  id := "st_unstableFibrinClotFormation_muscleHemorrhage"
+  text := "blood coagulation, fibrin clot formation lowers muscle hemorrhage"
+  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_muscleHemorrhage)
+  evidence := [
+    { pmid := 35873216, year := 2022, kind := .observational, polarity := .supports, note := "Since these plasma glycoproteins have an essential role in coagulation, their defects will cause defects in clot formation, resulting in hemorrhagic diathesis, affecting mucosa, soft tissue, vital organs, joints, and muscles and even fatal intracranial hemorrhage." }
+  ]
 
 end BioLean.Diseases.HemophiliaA

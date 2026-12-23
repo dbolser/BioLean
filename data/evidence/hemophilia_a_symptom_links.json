@@ -1,5 +1,5 @@
 {
- "_about": "9 links from a step of hemophilia A's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "10 links from a step of hemophilia A's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "hemophilia A",
  "lean": {
   "imports": [
@@ -219,11 +219,15 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "38397876"
+    "38397876",
+    "41153417"
    ],
    "seed_sentences": {
     "38397876": [
      "In individuals with deficiencies or abnormalities in coagulation factors, the blood may not clot properly, leading to prolonged bleeding or spontaneous bleeding, even without an injury."
+    ],
+    "41153417": [
+     "The defective or insufficient clotting factors in hemophilia disrupt the normal formation of thrombin and stable fibrin clots, leading to prolonged or spontaneous bleeding episodes."
     ]
    },
    "lean": {
@@ -261,6 +265,37 @@
     "name": "st_unstableFibrinClotFormation_prolongedBleedingFollowingProcedure",
     "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding following procedure",
     "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleedingFollowingProcedure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "unstableFibrinClotFormation__muscleHemorrhage",
+   "agent": "Unstable Fibrin Clot Formation",
+   "effect": "raises",
+   "target": "Muscle hemorrhage",
+   "checklist": "symptoms",
+   "item_id": "HP:0040242",
+   "placed_by": "is_a: HP:0001892 Abnormal bleeding (parent)",
+   "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of muscle hemorrhage (bleeding into muscle; muscle bleeds). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by muscle bleeds — a disease-level or hallmark statement that does not name the clot — does NOT count (G3.12i's clot-level meaning, G3.30a-hemophilia-next). The quote must name muscle hemorrhage itself (or an exact synonym such as muscle bleeding or intramuscular haemorrhage), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42505587"
+    ]
+   },
+   "seed_pmids": [
+    "8259143",
+    "42505587",
+    "35873216"
+   ],
+   "seed_sentences": {
+    "35873216": [
+     "Since these plasma glycoproteins have an essential role in coagulation, their defects will cause defects in clot formation, resulting in hemorrhagic diathesis, affecting mucosa, soft tissue, vital organs, joints, and muscles and even fatal intracranial hemorrhage."
+    ]
+   },
+   "lean": {
+    "name": "st_unstableFibrinClotFormation_muscleHemorrhage",
+    "text": "blood coagulation, fibrin clot formation lowers muscle hemorrhage",
+    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_muscleHemorrhage)"
    },
    "need": 1
   }
