@@ -12,7 +12,16 @@ def st_geneticSusceptibility_autoimmuneDestructionOfBetaCells : Statement where
   text := "genetic susceptibility raises autoimmune destruction of beta cells"
   claim := .effect s_geneticSusceptibility .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
   evidence := [
-    { pmid := 42496430, year := 2026, kind := .review, polarity := .supports, note := "Certain HLA variants significantly increase the risk of T1DM by making the immune system more likely to mistakenly attack the body’s own pancreatic β-cells." }
+    { pmid := 39859479, year := 2025, kind := .review, polarity := .supports, note := "The genetic predisposition to DM1, particularly through MHC loci like HLA class I and II alleles, further compounds the autoimmune response by presenting autoantigens to T cells, driving the destruction of beta cells [23]." },
+    { pmid := 41081710, year := 2025, kind := .review, polarity := .supports, note := "Both MHC/HLA class I and II variants interactively contribute to T1D by respectively driving autoreactive CD8 and CD4 T cell responses that cooperatively destroy insulin-producing pancreatic β cells." },
+    { pmid := 41696098, year := 2026, kind := .review, polarity := .supports, note := "The peptide-binding properties of HLA-DQ2 and HLA-DQ8 enhance autoreactive T-cell activation, promoting β-cell destruction." },
+    { pmid := 41767434, year := 2026, kind := .review, polarity := .supports, note := "Particularly HLA class II alleles, such as HLA-DR3-DQ2 and HLA-DR4-DQ8, increase susceptibility to autoimmune β-cell destruction [4]." },
+    { pmid := 41930083, year := 2026, kind := .observational, polarity := .supports, note := "Type 1 diabetes is characterized by autoimmune destruction of pancreatic β-cells, driven by a combination of genetic susceptibility and environmental triggers." },
+    { pmid := 42050914, year := 2026, kind := .review, polarity := .supports, note := "The pathophysiology of T1D involves a complex interplay between genetic susceptibility and environmental triggers, culminating in T cell– and B cell–mediated autoimmune destruction of β-cells." },
+    { pmid := 42233023, year := 2026, kind := .observational, polarity := .supports, note := "Type 1 diabetes (T1D) is a chronic autoimmune disorder arising from the interaction of genetic predisposition and environmental influences, ultimately resulting in immune-mediated destruction of pancreatic β cells (1, 2)." },
+    { pmid := 42356291, year := 2026, kind := .review, polarity := .supports, note := "Type 1 Diabetes (T1D) is a complex autoimmune disorder characterized by immune-mediated destruction of pancreatic β cells, driven by genetic susceptibility and modulated by environmental factors, notably the gut microbiome." },
+    { pmid := 42496430, year := 2026, kind := .review, polarity := .supports, note := "Certain HLA variants significantly increase the risk of T1DM by making the immune system more likely to mistakenly attack the body’s own pancreatic β-cells." },
+    { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "The HLA region on chromosome 6p21 accounts for approximately 50% of T1D genetic risk, with HLA-DR3/DQ2 and HLA-DR4/DQ8 haplotypes predisposing and HLA-DR15/DQ6 protecting against autoimmune beta-cell destruction84,85." }
   ]
 
 -- st_environmentalTriggers_interferonDrivenBetaCellResponse: no sound quote, no statement.
@@ -21,7 +30,21 @@ def st_geneticSusceptibility_autoimmuneDestructionOfBetaCells : Statement where
 
 -- st_environmentalTriggers_gutPancreasLymphNodeCrosstalk: no sound quote, no statement.
 
--- st_environmentalTriggers_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
+def st_environmentalTriggers_autoimmuneDestructionOfBetaCells : Statement where
+  id := "st_environmentalTriggers_autoimmuneDestructionOfBetaCells"
+  text := "environmental triggers raises autoimmune destruction of beta cells"
+  claim := .effect s_environmentalTriggers .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 33599437, year := 2021, kind := .review, polarity := .supports, note := "Type 1 diabetes develops in people who are genetically predisposed for it, after specific autoimmune destruction of pancreatic β cells is induced by environmental factors." },
+    { pmid := 38628629, year := 2024, kind := .review, polarity := .supports, note := "These results provide consistent evidence that enteroviruses trigger the autoimmune response against pancreatic islets resulting in inflammation, destruction of β-cells, and initiation of T1DM (20,25)." },
+    { pmid := 40352233, year := 2025, kind := .observational, polarity := .supports, note := "Environmental triggers, including viral infections (e.g., enteroviruses) and advanced glycation end-products (AGEs), exacerbate β-cell destruction by activating the immune system [18,19]." },
+    { pmid := 41373764, year := 2025, kind := .review, polarity := .supports, note := "This review synthesizes compelling evidence that environmental factors are pivotal drivers in the pathogenesis and progression of Type 1 Diabetes (T1D), interacting with genetic susceptibility to trigger and modulate the autoimmune destruction of pancreatic β-cells [1,2,99]." },
+    { pmid := 41915459, year := 2026, kind := .review, polarity := .supports, note := "Type 1 diabetes arises from the interplay of genetic susceptibility and environmental exposures, leading to autoimmune β-cell destruction." },
+    { pmid := 41930083, year := 2026, kind := .observational, polarity := .supports, note := "Type 1 diabetes is characterized by autoimmune destruction of pancreatic β-cells, driven by a combination of genetic susceptibility and environmental triggers." },
+    { pmid := 42050914, year := 2026, kind := .review, polarity := .supports, note := "The pathophysiology of T1D involves a complex interplay between genetic susceptibility and environmental triggers, culminating in T cell– and B cell–mediated autoimmune destruction of β-cells." },
+    { pmid := 42233023, year := 2026, kind := .observational, polarity := .supports, note := "Type 1 diabetes (T1D) is a chronic autoimmune disorder arising from the interaction of genetic predisposition and environmental influences, ultimately resulting in immune-mediated destruction of pancreatic β cells (1, 2)." },
+    { pmid := 42714681, year := 2026, kind := .review, polarity := .supports, note := "Type 1 Diabetes (T1D) is an autoimmune disorder where a combination of genetic predisposition and environmental factors trigger the immune system to destroy the pancreatic β-cells, resulting in a severe and absolute insulin deficiency." }
+  ]
 
 -- st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellResponse: no sound quote, no statement.
 
