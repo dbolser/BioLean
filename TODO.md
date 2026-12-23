@@ -53,14 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-c-d-a-a-b-a `review` blanks a row's link binding when an agreeing recheck lacks it** (Sol, t3/preserve-recheck-link-binding, 2026-12-23;
-  CodeRabbit on PR 604). `link_evidence.apply_recheck` rewrites a row whose recheck has the same verdict but another
-  reason, and copies `statement` and `link_hash` from the recheck row, blank when it has none. A whole-folder
-  `review --recheck` can so strip a stamped row's binding, and neither `check_marks_current` nor `stamp_link_hash` then
-  flags it. Fix: keep the row's binding when the recheck row has none and the verdict does not change; add a test.
-  `scripts/evidence/link_evidence.py:1237`.
-  **Next step:** Triage bot reviews and confirm CI on PR 607, then merge, delete its branch, and close this claim on main.
 ## Ready
+- **G3.21a-d-i-t-d-c-d-a-a-b-a-a Preserve matching partial link bindings in rechecks** (small; from PR 607).
+  An agreeing recheck with a matching hash and no statement can still clear the saved statement on a reason update.
+  Test preserving the missing field when the supplied field matches, and keep replacing the binding when it moves.
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-b Sound links in for the unlinked steps that hold aHUS and cystic fibrosis at 90**
   (small; from G3.21a-d-i-t-d-a-a-c-a-a-a). Worth doing whichever way Dan decides the item above: atypical HUS #7
   (systemic TMA and extrarenal organ involvement) and #8 (renal microvascular thrombosis), each from #6 platelet
