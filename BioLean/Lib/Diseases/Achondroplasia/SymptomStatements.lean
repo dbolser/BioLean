@@ -277,4 +277,6 @@ def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortNasa
     { pmid := 31371388, year := 2019, kind := .mechanistic, polarity := .supports, note := "Mice with activating FGFR3 mutations have a smaller body size, kinky tails, dorsal kyphosis, a dome-shaped skull, shorter long bones encompassing disorganized chondrocyte columns in growth plates, shortening of the nasal and frontal bones of the skull, misaligned closure of the upper/lower incisors, and delayed formation of secondary ossification centers (Wang et al., 1999), traits seen in the quadruple TIMP knockouts." }
   ]
 
+-- st_craniofacialAndUpperAirwayRestriction_malarFlattening: no sound quote, no statement.
+
 end BioLean.Diseases.Achondroplasia

@@ -5,6 +5,7 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.Achondroplasia
 
+def p_malarFlattening : Entity .phenotype := ⟨"HP:0000272", "Malar flattening"⟩
 def p_abnormalMidfaceMorphology : Entity .phenotype := ⟨"HP:0000309", "Abnormal midface morphology"⟩
 def p_hearingImpairment : Entity .phenotype := ⟨"HP:0000365", "Hearing impairment"⟩
 def p_recurrentOtitisMedia : Entity .phenotype := ⟨"HP:0000403", "Recurrent otitis media"⟩

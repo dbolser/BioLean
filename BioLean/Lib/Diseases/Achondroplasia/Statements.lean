@@ -128,7 +128,13 @@ def st_reducedLongitudinalGrowthOfEndochondralBones_disproportionateShortStature
 
 -- st_reducedLongitudinalGrowthOfEndochondralBones_shortMiddlePhalanxOfFinger: no sound quote, no statement.
 
--- st_reducedLongitudinalGrowthOfEndochondralBones_shortProximalPhalanxOfFinger: no sound quote, no statement.
+def st_reducedLongitudinalGrowthOfEndochondralBones_shortProximalPhalanxOfFinger : Statement where
+  id := "st_reducedLongitudinalGrowthOfEndochondralBones_shortProximalPhalanxOfFinger"
+  text := "reduced longitudinal growth of endochondral bones raises short proximal phalanx of finger"
+  claim := .effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_shortProximalPhalanxOfFinger)
+  evidence := [
+    { pmid := 24790341, year := 2007, kind := .observational, polarity := .supports, note := "In some bones cone-shaped epiphyses were not clear, while longitudinal elongation was also disturbed and, as a result, they showed a shortening of the bones (II metacarpal, I and III proximal phalanges)." }
+  ]
 
 -- st_reducedLongitudinalGrowthOfEndochondralBones_delayedGrossMotorDevelopment: no sound quote, no statement.
 

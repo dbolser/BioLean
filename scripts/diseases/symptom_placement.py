@@ -854,6 +854,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # metaphysis and femoral bowing off the mutation itself ("the femurs were short, curved, and thick with ...
         # flared metaphyses in FGFR3ACH mice", 28230213, a human G380R knock-in), femoral bowing keeping its is_a
         # placement.
+        # G3.21a-d-i-t-d-c-d-a-a-a: malar flattening off the small midface, from a sentence search (G3.28): "flat
+        # cheekbones attributed to mild mid-facial hypoplasia" (36457643, a case report).
+        "HP:0000272": [("Craniofacial and upper-airway restriction", "a hypoplastic midface leaves the cheekbones "
+                                                                     "flat")],
         "HP:0000452": [("Craniofacial and upper-airway restriction", "a hypoplastic midface narrows the nasal passages "
                                                                      "and choanae"),
                        ("Depressed nasal bridge", "a depressed nasal bridge narrows the nasal passages and choanae")],
