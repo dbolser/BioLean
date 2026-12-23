@@ -39,7 +39,8 @@
         "32760600",
         "41126242",
         "39726027",
-        "37894114"
+        "37894114",
+        "25829233"
       ],
       "seed_sentences": {
         "41126242": [
@@ -50,6 +51,9 @@
         ],
         "37894114": [
           "Cblb is a Cbl family E3 ubiquitin ligase that restrains pathogenic Th17 cells generation and Th17-related autoimmunity by suppressing macrophages’ IL-6 secretion [92]."
+        ],
+        "25829233": [
+          "In the vehicle-treated mice, we found an enhancement of EAE in Cbl-b−/− mice compared to WT mice (Mann-Whitney test: ***p<0.0004, Figure 7) as previously reported by other investigators [5, 16]."
         ]
       },
       "need": 2
@@ -88,7 +92,24 @@
         "text": "CD5 raises autoreactive T cell activation that drives demyelination",
         "claim": ".effect g_cd5 .pos (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "17142752",
+        "22904299",
+        "15322150"
+      ],
+      "seed_sentences": {
+        "17142752": [
+          "CD5-CK2 binding/activation-deficient mice are resistant to experimental autoimmune encephalomyelitis: protection is associated with diminished populations of IL-17-expressing T cells in the central nervous system."
+        ],
+        "22904299": [
+          "Similarly, the CNS of CD5-CK2 signaling deficient mice with EAE also contained fewer IL-17 expressing Th Cells but not Th1 than that is CD5WT mice."
+        ],
+        "15322150": [
+          "We report here that mice lacking CD5, an important modulator of T cell activation, exhibit significantly delayed onset and decreased severity of EAE.",
+          "The resistance to EAE in CD5(-/-) mice was not due to the inability of T cells to respond efficiently to stimulation with MOG(35-55) but was associated with the presence of elevated frequency of apoptotic activated T cells in spleens and DLN."
+        ]
+      }
     },
     {
       "id": "G-CD86",
@@ -193,7 +214,19 @@
         "text": "IL2RA lowers autoreactive T cell activation that drives demyelination",
         "claim": ".effect g_il2ra .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "15236747",
+        "14734610"
+      ],
+      "seed_sentences": {
+        "15236747": [
+          "Anti-CD25 enhanced EAE to the same degree as anti-CD8 when given before the first immunization, but anti-CD25 was even more effective in enhancing EAE when given before the second immunization."
+        ],
+        "14734610": [
+          "Treatment with anti-CD25 antibody following immunization resulted in a significant enhancement of EAE disease severity and mortality."
+        ]
+      }
     },
     {
       "id": "G-IL7R",
@@ -238,6 +271,14 @@
         "23895517",
         "30713765"
       ],
+      "seed_sentences": {
+        "12070288": [
+          "Functional analysis of the phenotype of LIGHT−/− mice indicates an essential costimulatory role for LIGHT in supporting T cell activation."
+        ],
+        "11748260": [
+          "Collectively, these findings establish a crucial role for this T cell-derived costimulatory ligand in T cell activation and expansion; moreover, the dysregulation of T cell-derived LIGHT leads to altered T cell homeostasis and autoimmune disease."
+        ]
+      },
       "need": 2
     },
     {

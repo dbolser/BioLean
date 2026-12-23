@@ -1549,6 +1549,11 @@ Days 6 to 10:
   diseases with genes and steps: asthma 32 of 124 genes reach a step (19 with a seed paper), coronary artery disease 37
   of 154 (27), type 1 diabetes 5 of 31, multiple sclerosis 9 of 15, COPD 5 of 29 (`gene_steps_summary.tsv`). Write
   their gene links from it as G3.8d did for RA, seeds from the `pmids` column.
+  - **MS done (G3.8g-ms, PR TBD): no lift, genes stay 1 of 15 (6.7 percent).** MS's 9 placed links were already
+    written and searched by G3.17g-a (IL7R joined). The untried plain sentence-search route (G3.21a-d-i-t-b-a-a-a)
+    was run for CBLB, TNFSF14, CD5, IL2RA with an Opus recheck: 0 new sound supports. The strict step meaning rejects
+    the primary EAE knockout papers (they name "EAE" or a neighbouring Th17 count, not "autoreactive T cell activation
+    that drives demyelination"). The lever for MS genes is now a rule decision (see Blocked on Dan), not more search.
 - **G3.8h RA treatments still short after trial seeds** (small; from G3.8d). One paper short: oxaprozin, ibuprofen,
   piroxicam, tolmetin, ketoprofen, diflunisal. Trial abstracts say "pain", the link's meaning asks for joint pain, and
   Opus turned down 4 such quotes. Either loosen the NSAID meaning to "pain in patients with RA" (a measure question for
@@ -1657,6 +1662,18 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.8g-ms-a MS gene links: a rule decision is the only lever left** (decision; from G3.8g-ms, PR TBD). MS genes are
+  stuck at 1 of 15 (6.7 percent, IL7R) across three search passes (G3.17g-a, -next-3, and now the plain sentence
+  search). The field's primary EAE knockout/overexpression papers for CBLB, CD5, TNFSF14, IL2RA are all turned down
+  because the step meaning asks the quote to name "autoreactive T cell activation that drives demyelination", and they
+  name only "EAE" (the disease) or a neighbouring target (Th17 cell count, neuronal damage). Two choices for Dan:
+  (a) loosen the demyelination step meaning to accept disease-level EAE loss/gain-of-function evidence, or treat
+  "generation of pathogenic Th17 cells" as naming the step (it is already accepted for CBLB 36185364, so the bar is
+  inconsistent) — this would join several genes at once; or (b) keep the strict meaning and accept MS genes top out
+  near 1-2 of 15. Separately, two links look **mis-signed**: GATA3 is placed *raises* but EAE overexpression studies
+  say it *lowers* demyelination (`24463292`, `37794975`), and CD86 is placed *raises* but anti-CD86 *worsens* EAE
+  (`7593605`, `32140047`); flipping either to *lowers* (a G3.8t-style ruling) would let its EAE evidence count. Detail
+  in `docs/g3-joins.md`, "G3.8g-ms".
 - **G3.21a-d-i-t-d-c-d-b-b The rescue-ECG reading PR 606 used for Friedreich ataxia's abnormal EKG** (tiny, decision;
   from G3.21a-d-i-t-d-c-d-b). Abnormal EKG joins off frataxin deficiency on one quote (29257745): FRDAkd mice's ECG
   "showed a normal ECG" once frataxin was restored, so the meaning takes the sentence to name the abnormal ECG itself,
