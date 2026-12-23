@@ -26,7 +26,9 @@ new symptom link is then a derivation on its own.
 
 A DisMech skeleton's links file holds both kinds (G3.8n, asthma): the steps files' links to a symptom (a `p_` entity)
 end the chains, while their other links are the steps. `--symptoms` adds hand-written symptom links beside them
-(G3.8p: asthma's DisMech symptom links and `asthma_symptom_links.json` both end chains).
+(G3.8p: asthma's DisMech symptom links and `asthma_symptom_links.json` both end chains). With `--mapping`, a step the
+disease's mapping file names as a checklist symptom ends chains as well (G3.21a-d-i-t-d-b-b-b: T1D's ketoacidosis is
+its DKA step, which no link leads on from).
 
 Usage:
     uv run python scripts/diseases/render_step_chains.py \\
@@ -38,6 +40,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 from dataclasses import dataclass
@@ -71,6 +74,13 @@ def stated(links_path: Path, statements_path: Path, checklist: str | None = None
         if name in names:
             out.append(Stated(name, *m.groups()))
     return out
+
+
+def mapped_steps(mapping: Path) -> set[str]:
+    """The step entities a disease's mapping file names as checklist symptoms (T1D: ketoacidosis is the step DKA)."""
+    with mapping.open(encoding="utf-8", newline="") as f:
+        return {r["lean_entity"] for r in csv.DictReader(f, delimiter="\t")
+                if r["checklist"] == "symptoms" and r["lean_entity"].startswith("s_")}  # fmt: skip
 
 
 def paths(steps: list[Stated], end: Stated) -> list[list[Stated]]:
@@ -154,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--through", help="links file: keep only chains using one of its links (G3.16a)")
     ap.add_argument("--treatments", action="store_true",
                     help="also chain the joins file's treatment links (read-outs; G3.8i)")
+    ap.add_argument("--mapping", help="the disease's mapping TSV: a step it names as a checklist symptom ends chains "
+                                      "too, as a symptom link does (G3.21a-d-i-t-d-b-b-b)")
     a = ap.parse_args(argv)
     steps = [(Path(x), Path(y)) for x, y in a.steps]
     symptoms = [(Path(x), Path(y)) for x, y in a.symptoms or []]
@@ -167,7 +179,11 @@ def main(argv: list[str] | None = None) -> int:
     imports = list(dict.fromkeys(module(p) for _, p in [*steps, *symptoms, (jl, js)]))
     source = ", ".join(f"`{p}`" for p in dict.fromkeys(str(x) for x, _ in [*steps, *symptoms, (jl, js)]))
     step_links = [s for lp, sp in steps for s in stated(lp, sp)]
-    ends = [s for s in step_links if s.target.startswith("p_")]
+    # G3.21a-d-i-t-d-b-b-b: a step the mapping names as a checklist symptom (T1D: ketoacidosis is the step DKA) ends
+    # chains too, so a link into it is on a derivation even when no link leads on (g3.step_symptom_reached joins the
+    # symptom when a sound link reaches the step). It stays a step, so chains through it (hyperglycemia) are kept.
+    symptom_steps = mapped_steps(Path(a.mapping)) if a.mapping else set()
+    ends = [s for s in step_links if s.target.startswith("p_") or s.target in symptom_steps]
     step_links = [s for s in step_links if not s.target.startswith("p_")]
     ends += [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)]
     ends = list(dict.fromkeys(ends))  # a file given as both --steps and --symptoms ends each chain once
