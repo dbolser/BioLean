@@ -55,6 +55,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-c-a Parkinson's: a second sound paper for the two brain-to-gut links in (#15, #16)** (Fable 5.2, branch t3/parkinsons-second-sound-paper, 2026-12-23).
 ## Ready
+- **G1.9i-j The second "every" in A-level comparisons beyond size (3.4.1-1.c, 3.4.1-3.g, h and 20 more)**
+  (small; from G1.9i-h, PR 608). `aqa-3.4.1-1.c`, `aqa-3.4.1-3.g` and `.h` read "most prokaryotic (mitochondrial,
+  chloroplast) DNA is shorter than every eukaryotic nuclear DNA": false (yeast chromosome I about 230 kb, ciliate
+  nanochromosomes a few kb; some plant mitochondrial genomes over 10 Mb). 23 claims in all have a single hedge on a
+  comparison (`grep -P '^[^\t]+\t[^\t]+\t\.quant \.most \(\.less' data/alevel/written/*.tsv`), so they read "most
+  A is lower than every B"; 3 of them are G1.9i-g. Per claim, check the second end; where it fails, nest a second
+  `.quant .most` as G1.9i-h did for 3.2.1.2-1.a (`docs/g1-judge.md`, "G1.9i-h") and rejudge the rows (3 Haiku draws).
+  Low value for G1 unless a row flips.
+- **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
+  Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
+  *Thiomargarita* and *Ostreococcus*. Chosen for no A-level row now; hedge only if one starts to rely on them.
 - **G3.21a-d-i-t-d-c-d-a-a-b-a-a Preserve matching partial link bindings in rechecks** (small; from PR 607).
   An agreeing recheck with a matching hash and no statement can still clear the saved statement on a reason update.
   Test preserving the missing field when the supplied field matches, and keep replacing the binding when it moves.
@@ -1025,12 +1036,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   *Valonia* is still in the second (its ratio, about 150 per metre, is above a human's, about 30, but maybe not a
   tree's with its leaves; heat loss and metabolic rate per mass of a mostly-vacuole cell are low). The `text` of `.l`,
   `.m` says "animal", the claims say organism. Decide per claim: compare with small cells or `BLN:small_organism`
-  narrowed, or say "animal"; rejudge 3.3.1-1, -2, -3 (3 Haiku draws each).
-- **G1.9i-h Prokaryotes are not all smaller than eukaryotes (3.2.1.2-1.a)** (small; from G1.9i-f, Carbon F2).
-  `aqa-3.2.1.2-1.a` reads "every prokaryotic cell is lower than every eukaryotic cell in size"; *Thiomargarita* (up to
-  about 0.75 mm, some longer) and *Epulopiscium* are larger than many eukaryotic cells (*Ostreococcus* is about 1
-  micrometre). Hedge with `.quant .most` and rejudge 3.2.1.2-1. The textbook R2/R3 claims with fixed size ranges
-  (`cell-structure-and-function-m45429-44` to `-46`, `-61`) have the same problem but are not A-level claims.
+  narrowed, or say "animal"; rejudge 3.3.1-1, -2, -3 (3 Haiku draws each). A second nested `.quant .most`
+  weakens the second "every" too (G1.9i-h, PR 608).
 - **G1.9i-i 3.3.1-1 and 3.3.2-1 whole only on the Opus tie-break** (low value; from G1.9i-f). Haiku 1 of 3 each since
   the true hedges went in; the in-part draws read "in most cases" as weaker than the row. Only worth a try if the
   judge prompt is changed for hedges in general (3.2.1.1-1 and 3.8.2.3-1 have the same objection, G1.13v, G1.13q-a).
