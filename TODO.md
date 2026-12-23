@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-d-a Smith-Magenis: the clock to melatonin link (step 3 -> 4)** (small, study; from G3.43-d, PR 549). Opus
+  found no sound sentence that the dysregulated clock inverts the melatonin rhythm, and 31330985 says the clock-gene
+  evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
+  Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
+  wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
+  In progress: Fable 5.2, t3/smith-magenis-clock-melatonin-link, 2026-12-23.
 ## Ready
 - **G1.9i-j The second "every" in A-level comparisons beyond size (3.4.1-1.c, 3.4.1-3.g, h and 20 more)**
   (small; from G1.9i-h, PR 608). `aqa-3.4.1-1.c`, `aqa-3.4.1-3.g` and `.h` read "most prokaryotic (mitochondrial,
@@ -179,11 +185,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
   while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
-- **G3.43-d-a Smith-Magenis: the clock to melatonin link (step 3 -> 4)** (small, study; from G3.43-d, PR 549). Opus
-  found no sound sentence that the dysregulated clock inverts the melatonin rhythm, and 31330985 says the clock-gene
-  evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
-  Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
-  wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
 - **G3.43-d-c-a Smith-Magenis: the 61 signs still unplaced** (small, later; from G3.43-d-c). No craniofacial step:
   Tahir 2014's Xenopus face defects are only "accompanied with" the neural crest defect, and no sentence takes a neural
   crest node to a named sign. Rule 4 places none (is_a only via the dropped broad terms; other diseases' links sit on
