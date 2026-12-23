@@ -56,6 +56,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.30a-alpha-mannosidosis-next-b Alpha-mannosidosis: a second cause sentence for cerebellar atrophy and chronic
+  otitis media** (tiny, optional; from G3.30a-alpha-mannosidosis-next). Each joins on one other-disease sentence
+  (35628533, NCL; 33661975, CVID), and nystagmus, dysarthria and hearing impairment hang off them (and delayed speech
+  and language development off hearing impairment, G3.30a-alpha-mannosidosis-next-a), so the G3.15s line would take six
+  joins off (14 of 92 under it). A general or alpha-mannosidosis sentence would keep them: the Opus
+  checker turned down sentences naming one cell type's loss (Purkinje or granule cells) as not "neurodegeneration";
+  decide whether the meaning admits that, then reread 42358771, 42512530, 41465794 from the cache.
+  Claimed: Opus 5.5, branch t3/alpha-mannosidosis-cause-sentence, 2026-12-23.
 ## Ready
 - **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
   ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
@@ -89,13 +97,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
   or a shared step to place it under; otherwise leave it.
-- **G3.30a-alpha-mannosidosis-next-b Alpha-mannosidosis: a second cause sentence for cerebellar atrophy and chronic
-  otitis media** (tiny, optional; from G3.30a-alpha-mannosidosis-next). Each joins on one other-disease sentence
-  (35628533, NCL; 33661975, CVID), and nystagmus, dysarthria and hearing impairment hang off them (and delayed speech
-  and language development off hearing impairment, G3.30a-alpha-mannosidosis-next-a), so the G3.15s line would take six
-  joins off (14 of 92 under it). A general or alpha-mannosidosis sentence would keep them: the Opus
-  checker turned down sentences naming one cell type's loss (Purkinje or granule cells) as not "neurodegeneration";
-  decide whether the meaning admits that, then reread 42358771, 42512530, 41465794 from the cache.
 - **G3.30a-hemophilia-next-e `other_disease_quotes.py` misses some factor VIII phrasings** (tiny, optional; from
   G3.30a-hemophilia-next-d, Gemini Carbon C3, C4). `_FVIII_DEFICIENCY` misses "factor VIII (FVIII) deficiency" and
   "deficiency of coagulation factor VIII", and blanking "hemophilia B" drops the shared noun in "hemophilia B and A".
