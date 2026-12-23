@@ -111,13 +111,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   parietal bossing, severe platyspondyly, megalencephaly, and (G3.21a-d-i-t-d-c-d-a-a-a-a) polyhydramnios, so
   premature rupture of membranes too: searched and empty, stop. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
-- **G3.17h-steps-a T1D step #5: interferon-driven beta cell response -> autoimmune destruction** (small; from
-  G3.17h-steps, PR 644). 0 sound of 12 quotes; the default meaning asks for the words "beta cell response". Write a
-  hand meaning (type I interferon signalling in beta cells: HLA class I hyperexpression, CXCL10, raising their
-  recognition and killing by CD8 T cells), then read the search already written down (200 sentences in 100 papers;
-  e.g. 42974164) and run seeds-only. Joins step #5 (steps 7 -> 8 of 13); lighting #5 also opens #3 enteroviral
-  infection -> #5, whose papers so far report association only. No lowest-share move: genes (12 of 31, 38.7) set
-  T1D's floor, so **G3.17h-a-next-2-genes-a is the item that moves T1D**. `docs/g3-joins.md`, "G3.17h-steps".
+- **G3.17h-steps-a-next T1D step #3: enteroviral infection -> interferon-driven beta cell response** (small; from
+  G3.17h-steps-a). Step #5 is now lit (steps 8 of 13), so a sound #3 -> #5 link would light step #3 too. The step #5
+  search (`ifn.tsv`, cached) already holds causal candidate sentences, read but not seeded: 38446892 ("CVB infection
+  triggers a type I IFN response ... induce the secondary HLA-I hyperexpression ... in islets of patients with T1D"),
+  40090995 (the link's own seed: enterovirus "could trigger IFN responses, leading to ... the hyperexpression of HLA-I
+  molecules") and 32635205 (enterovirus-infected β-cells "synthesize IFN-α/β"). Write a hand meaning (enterovirus /
+  coxsackievirus infection of beta cells induces a type I IFN response: HLA-I hyperexpression, CXCL10, ISGs) and run
+  seeds-only. No floor move (genes, 13 of 31, set it). `docs/g3-joins.md`, "G3.17h-steps-a".
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
   review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351
