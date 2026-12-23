@@ -14,16 +14,16 @@
       "checklist": "genes",
       "item_id": "HGNC:1542",
       "item_label": "CBLB",
-      "dismech_step": "1",
+      "dismech_step": "4",
       "agent": "CBLB (E3 ubiquitin-protein ligase CBL-B)",
       "effect": "lowers",
-      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
-      "meaning": "CBLB (E3 ubiquitin-protein ligase CBL-B): its normal product lowers autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
-      "basis": "GO places it on step 1 by negative regulation of T cell activation (GO:0050868) (IDA; IEA); sign from GO",
+      "target": "Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation)",
+      "meaning": "CBLB (E3 ubiquitin-protein ligase CBL-B): its normal product lowers Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation). Cbl-b is an E3 ubiquitin ligase that restrains T cell and macrophage activation; Cblb knockout mice develop a heightened pathogenic Th17 and GM-CSF response and more T cell infiltration of the CNS in EAE. Here the step is the encephalitogenic Th1 or Th17 response in multiple sclerosis or its animal model, experimental autoimmune encephalomyelitis (EAE): the generation, expansion or central nervous system infiltration of myelin-reactive Th1 or Th17 cells, their interferon-gamma, IL-17 or GM-CSF output, or the central nervous system inflammation they cause. The quote must name that response or central nervous system inflammation in multiple sclerosis or EAE; a change in EAE incidence or clinical score alone, or T cell function outside multiple sclerosis and EAE, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "placed by hand (G3.17g-a-next-2-ms-genes decision): re-anchored from step 1 (Demyelination), where GO put it by negative regulation of T cell activation; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_CBLB_demyelination",
-        "text": "CBLB lowers autoreactive T cell activation that drives demyelination",
-        "claim": ".effect g_cblb .neg (.phenotype s_demyelination)"
+        "name": "gene_CBLB_th1Th17MediatedNeuroinflammation",
+        "text": "CBLB lowers Th1/Th17-mediated neuroinflammation",
+        "claim": ".effect g_cblb .neg (.phenotype s_th1Th17MediatedNeuroinflammation)"
       },
       "seed_pmids": [
         "40101708",
@@ -40,7 +40,9 @@
         "41126242",
         "39726027",
         "37894114",
-        "25829233"
+        "25829233",
+        "36185364",
+        "30349541"
       ],
       "seed_sentences": {
         "41126242": [
@@ -54,6 +56,13 @@
         ],
         "25829233": [
           "In the vehicle-treated mice, we found an enhancement of EAE in Cbl-b−/− mice compared to WT mice (Mann-Whitney test: ***p<0.0004, Figure 7) as previously reported by other investigators [5, 16]."
+        ],
+        "36185364": [
+          "We found that mice deficient for Cbl-b in macrophages, but not T cells and dendritic cells (DCs), develop severe EAE and a heightened pathogenic Th17 response, and that this is possibly achieved by aberrant IL-6 production by macrophages via CARD9-dependent CLR pathways, which facilitates the generation of pathogenic IL-17-producing CD4+ T cells.",
+          "Several previous studies showed that Cblb−/− mice develop severe EAE (Chiang et al., 2000; Gruber et al., 2009) which is accompanied by a heightened Th17 response (Gruber et al., 2009)."
+        ],
+        "30349541": [
+          "In this study, we show that Cblb knockout mice demonstrated significantly exacerbated severity of experimental autoimmune encephalomyelitis (EAE), augmented T cell infiltration into the central nervous system (CNS) and strongly increased production of GM-CSF in T cells in vitro and in vivo .GM-CSF neutralization demonstrated that the increased susceptibility of Cblb -/- mice to EAE was dependent on GM-CSF."
         ]
       },
       "need": 2
@@ -63,40 +72,65 @@
       "checklist": "genes",
       "item_id": "HGNC:11919",
       "item_label": "CD40",
-      "dismech_step": "3",
+      "dismech_step": "4",
       "agent": "CD40 (Tumor necrosis factor receptor superfamily member 5)",
       "effect": "raises",
-      "target": "Autoreactive B cell activation (EBNA1-GlialCAM molecular mimicry) (the step EBNA1-GlialCAM Molecular Mimicry)",
-      "meaning": "CD40 (Tumor necrosis factor receptor superfamily member 5): its normal product raises autoreactive B cell activation (EBNA1-GlialCAM molecular mimicry) (the step EBNA1-GlialCAM Molecular Mimicry). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
-      "basis": "GO places it on step 3 by B cell proliferation (GO:0042100); B cell activation (GO:0042113) (IBA; IEA; NAS); sign from GO",
+      "target": "Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation)",
+      "meaning": "CD40 (Tumor necrosis factor receptor superfamily member 5): its normal product raises Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation). CD40 on antigen-presenting cells and microglia, engaged by CD40L on T cells, primes and sustains the encephalitogenic T cell response; CD40 deficiency or CD40-CD40L blockade lowers leukocyte infiltration and CNS inflammation in EAE. Here the step is the encephalitogenic Th1 or Th17 response in multiple sclerosis or its animal model, experimental autoimmune encephalomyelitis (EAE): the generation, expansion or central nervous system infiltration of myelin-reactive Th1 or Th17 cells, their interferon-gamma, IL-17 or GM-CSF output, or the central nervous system inflammation they cause. The quote must name that response or central nervous system inflammation in multiple sclerosis or EAE; a change in EAE incidence or clinical score alone, or T cell function outside multiple sclerosis and EAE, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "placed by hand (G3.17g-a-next-2-ms-genes decision): re-anchored from step 3 (EBNA1-GlialCAM Molecular Mimicry), where GO put it by B cell activation and no paper was found; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_CD40_ebna1GlialCAMMolecularMimicry",
-        "text": "CD40 raises autoreactive B cell activation (EBNA1-GlialCAM molecular mimicry)",
-        "claim": ".effect g_cd40 .pos (.phenotype s_ebna1GlialCAMMolecularMimicry)"
+        "name": "gene_CD40_th1Th17MediatedNeuroinflammation",
+        "text": "CD40 raises Th1/Th17-mediated neuroinflammation",
+        "claim": ".effect g_cd40 .pos (.phenotype s_th1Th17MediatedNeuroinflammation)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41479156",
+        "40462656",
+        "30471110",
+        "29312317"
+      ],
+      "seed_sentences": {
+        "41479156": [
+          "Studies in animal models of experimental autoimmune encephalomyelitis have shown that blocking the CD40-CD40L pathway leads to attenuation of CNS inflammation and demyelination32, indicating the mechanistic relevance of this pathway to immune activation."
+        ],
+        "40462656": [
+          "The small‐molecule inhibitor 6877002 specifically blocks CD40‐TRAF6 interactions in experimental autoimmune encephalomyelitis (EAE) animal models, effectively alleviating neuroinflammation without inducing significant immunosuppression (Aarts et al. 2017)."
+        ],
+        "30471110": [
+          "This myeloid-specific deletion of CD40 resulted in a significant reduction in EAE severity, reduced CNS inflammation and demyelination.",
+          "Analysis of the CNS (cerebellum and spinal cord) shows that the number of total leukocytes (CD45+ cells), macrophages (Mac3+ cells) and T cells (CD3+ cells) that infiltrated the CNS was significantly reduced in MHCII–CD40–T6 −/− and CD40 −/− mice compared with WT mice subjected to EAE (Figure 3A,B)."
+        ],
+        "29312317": [
+          "By using bone marrow (BM) chimeric mice, Becher et al. showed that lack of expression of CD40 on CNS-resident microglia also diminishes EAE severity and reduces the amount of leukocyte infiltration into the CNS (91).",
+          "As treatment of EAE-induced mice with anti-CD40L mAb effectively blocked clinical disease progression and CNS inflammation (15, 17, 18), CD40L–CD40 interaction inhibiting experiments were extrapolated to non-human primate models of EAE.",
+          "Simultaneous knock-down of CD40 and the p19 subunit of IL-23 expression on bone marrow-derived DCs (BMDCs) by injection of double-transduced CD40+p19LV− BMDCs in EAE mice resulted in reduced clinical scores, significant decreased production of IL-17 and an increase in IL-10 compared with EAE mice treated with control lentiviral vector-DCs-(p19LV-DCs and CD40LV-DCs) (103)."
+        ]
+      }
     },
     {
       "id": "G-CD5",
       "checklist": "genes",
       "item_id": "HGNC:1685",
       "item_label": "CD5",
-      "dismech_step": "1",
+      "dismech_step": "4",
       "agent": "CD5 (T-cell surface glycoprotein CD5)",
       "effect": "raises",
-      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
-      "meaning": "CD5 (T-cell surface glycoprotein CD5): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
-      "basis": "GO places it on step 1 by T cell costimulation (GO:0031295) (IBA); sign from GO",
+      "target": "Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation)",
+      "meaning": "CD5 (T-cell surface glycoprotein CD5): its normal product raises Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation). CD5 signalling through casein kinase 2 supports the survival and Th17 differentiation of activated T cells; mice whose CD5 cannot activate CK2 have fewer IL-17-producing T cells in the CNS in EAE. Here the step is the encephalitogenic Th1 or Th17 response in multiple sclerosis or its animal model, experimental autoimmune encephalomyelitis (EAE): the generation, expansion or central nervous system infiltration of myelin-reactive Th1 or Th17 cells, their interferon-gamma, IL-17 or GM-CSF output, or the central nervous system inflammation they cause. The quote must name that response or central nervous system inflammation in multiple sclerosis or EAE; a change in EAE incidence or clinical score alone, or T cell function outside multiple sclerosis and EAE, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "placed by hand (G3.17g-a-next-2-ms-genes decision): re-anchored from step 1 (Demyelination), where GO put it by T cell costimulation; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_CD5_demyelination",
-        "text": "CD5 raises autoreactive T cell activation that drives demyelination",
-        "claim": ".effect g_cd5 .pos (.phenotype s_demyelination)"
+        "name": "gene_CD5_th1Th17MediatedNeuroinflammation",
+        "text": "CD5 raises Th1/Th17-mediated neuroinflammation",
+        "claim": ".effect g_cd5 .pos (.phenotype s_th1Th17MediatedNeuroinflammation)"
       },
       "need": 2,
       "seed_pmids": [
         "17142752",
         "22904299",
-        "15322150"
+        "15322150",
+        "23483035",
+        "28030587"
       ],
       "seed_sentences": {
         "17142752": [
@@ -108,6 +142,12 @@
         "15322150": [
           "We report here that mice lacking CD5, an important modulator of T cell activation, exhibit significantly delayed onset and decreased severity of EAE.",
           "The resistance to EAE in CD5(-/-) mice was not due to the inability of T cells to respond efficiently to stimulation with MOG(35-55) but was associated with the presence of elevated frequency of apoptotic activated T cells in spleens and DLN."
+        ],
+        "23483035": [
+          "In particular, Cd5-Ck2 double-deficient mice, which are resistance to experimental autoimmune encephalomyelitis (EAE), exhibit a reduced TH17 cell compartment.39 Of note, CD5 co-stimulation can also induce stable TH17 development by promoting the expression of the interleukin (IL)-23 receptor and sustained STAT3 activation.40,41"
+        ],
+        "28030587": [
+          "We previously reported that ablation of the ability of CD5 to engage and activate CK2 in peripheral T cells attenuated EAE disease severity by enhancing T cell death and hampering differentiation to encephalitogenic Th17 cells [10, 20]."
         ]
       }
     },
@@ -181,21 +221,32 @@
       "checklist": "genes",
       "item_id": "HGNC:5969",
       "item_label": "IL12A",
-      "dismech_step": "1",
+      "dismech_step": "4",
       "agent": "IL12A (Interleukin-12 subunit alpha)",
-      "effect": "raises",
-      "target": "Autoreactive T cell activation that drives demyelination (the step Demyelination)",
-      "meaning": "IL12A (Interleukin-12 subunit alpha): its normal product raises autoreactive T cell activation that drives demyelination (the step Demyelination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
-      "basis": "GO places it on step 1 by positive regulation of T cell proliferation (GO:0042102); positive regulation of NK T cell activation (GO:0051135); positive regulation of NK T cell proliferation (GO:0051142) (IDA); sign from GO",
+      "effect": "lowers",
+      "target": "Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation)",
+      "meaning": "IL12A (Interleukin-12 subunit alpha): its normal product lowers Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation). IL12A is the p35 chain of IL-12 (and, with EBI3, of IL-35). Mice lacking p35 have no Th1 cells yet develop EAE as severe or worse, and p35 given to mice inhibits neuroinflammation, so on the step as a whole the normal product lowers it. Evidence about the shared p40 chain or IL-23 alone is not the link. Here the step is the encephalitogenic Th1 or Th17 response in multiple sclerosis or its animal model, experimental autoimmune encephalomyelitis (EAE): the generation, expansion or central nervous system infiltration of myelin-reactive Th1 or Th17 cells, their interferon-gamma, IL-17 or GM-CSF output, or the central nervous system inflammation they cause. The quote must name that response or central nervous system inflammation in multiple sclerosis or EAE; a change in EAE incidence or clinical score alone, or T cell function outside multiple sclerosis and EAE, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "placed by hand (G3.17g-a-next-2-ms-genes decision): re-anchored from step 1 (Demyelination), sign raises from GO (positive regulation of T cell proliferation), where its 2 sound quotes spoke against; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_IL12A_demyelination",
-        "text": "IL12A raises autoreactive T cell activation that drives demyelination",
-        "claim": ".effect g_il12a .pos (.phenotype s_demyelination)"
+        "name": "gene_IL12A_th1Th17MediatedNeuroinflammation",
+        "text": "IL12A lowers Th1/Th17-mediated neuroinflammation",
+        "claim": ".effect g_il12a .neg (.phenotype s_th1Th17MediatedNeuroinflammation)"
       },
       "seed_pmids": [
         "11114383",
-        "19088061"
+        "19088061",
+        "29051763",
+        "35005590"
       ],
+      "seed_sentences": {
+        "29051763": [
+          "IL-12p35 Inhibits Neuroinflammation and Ameliorates Autoimmune Encephalomyelitis.",
+          "The observation that p35 can inhibit EAE induced by active immunization with MOG peptide/CFA was interesting, however, for targeted therapy, it was important to determine whether the capacity of encephalitogenic T cells to induce EAE is compromised in mice treated with p35."
+        ],
+        "35005590": [
+          "In p35−/− mice lacking Th1-cells, EAE revealed an aggravated course, while p19−/− and p40−/− mice, both lacking Th17-cells, were resistant to induction of EAE."
+        ]
+      },
       "need": 2
     },
     {
@@ -280,6 +331,45 @@
         ]
       },
       "need": 2
+    },
+    {
+      "id": "G-TAGAP",
+      "checklist": "genes",
+      "item_id": "HGNC:15669",
+      "item_label": "TAGAP",
+      "dismech_step": "4",
+      "agent": "TAGAP (T-cell activation Rho GTPase-activating protein)",
+      "effect": "raises",
+      "target": "Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation)",
+      "meaning": "TAGAP (T-cell activation Rho GTPase-activating protein): its normal product raises Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation). TAGAP is needed for Th17 cell differentiation; TAGAP-deficient mice have a lower Th17 response and milder EAE. Here the step is the encephalitogenic Th1 or Th17 response in multiple sclerosis or its animal model, experimental autoimmune encephalomyelitis (EAE): the generation, expansion or central nervous system infiltration of myelin-reactive Th1 or Th17 cells, their interferon-gamma, IL-17 or GM-CSF output, or the central nervous system inflammation they cause. The quote must name that response or central nervous system inflammation in multiple sclerosis or EAE; a change in EAE incidence or clinical score alone, or T cell function outside multiple sclerosis and EAE, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "placed by hand (G3.17g-a-next-2-ms-genes decision): GO places it on no step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_TAGAP_th1Th17MediatedNeuroinflammation",
+        "text": "TAGAP raises Th1/Th17-mediated neuroinflammation",
+        "claim": ".effect g_tagap .pos (.phenotype s_th1Th17MediatedNeuroinflammation)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "41058702",
+        "42048163",
+        "32312989",
+        "29904389"
+      ],
+      "seed_sentences": {
+        "41058702": [
+          "While previous studies have reported that TAGAP interference reduces Th17-related inflammation in collagen-induced arthritis CIA (7) and that TAGAP deficiency diminishes EAE severity by modulating Th17 responses (11, 12), our findings revealed a more pronounced Th17 induction in the SI of TAGAP KO mice."
+        ],
+        "42048163": [
+          "Knockout mouse studies similarly demonstrated that TAGAP is required for Th17 cell differentiation and that TAGAP depletion ameliorates the pathological features of experimental autoimmune encephalomyelitis and rheumatoid arthritis (25, 26)."
+        ],
+        "32312989": [
+          "Interestingly, one study found that TAGAP-deficient CD4+ T cells had an intrinsic defect in Th17 polarization, and TAGAP-KO mice were less susceptible to EAE23.",
+          "We got the same phenotype in terms of EAE severity of TAGAP-KO mice, however we did not find the in vitro Th17 differentiation defect in TAGAP-deficient CD4+ T cells, and this was further confirmed by EAE model on Rag2-deficient mice transferred with CD4+ T cells from control or TAGAP-deficient mice (Fig. 5e and Supplementary Fig. 7)."
+        ],
+        "29904389": [
+          "Moreover, T-cells expressing a constitutively active RhoA (V14RhoA) have been shown to be hyperresponsive in the context of TCR-induced proliferation (37), and a study using mice knock-out for TAGAP, a T-cell-specific RhoA-activating protein, demonstrated that RhoA activation enhances TCR-mediated Th17 differentiation, thereby contributing to EAE pathogenesis (38)."
+        ]
+      }
     },
     {
       "id": "T-alemtuzumab",

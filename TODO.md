@@ -54,6 +54,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
+  G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
+  (`29051763`); it needs a second that names the Th1/Th17 response or CNS inflammation in p35-deficient or p35-treated
+  mice (the knockout papers found say only "susceptible"). BACH2 has no link: write one on step 4, lowers, seeds
+  `40887501` ("loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells") and `41540890`, plus
+  the primaries they cite. TNFRSF1A has no link: DisMech lists it on step 7 (Inflammatory Lesions), raises; the search
+  found only disease-level sentences, so seed the TNFR1 knockout EAE primaries by title. Commands in
+  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes". About $2 a gene.
+- **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (small, import; from
+  G3.17g-a-next-2-ms-genes). `mouse_phenotype_seeds.tsv` has no MS rows. MGI annotates knockouts with increased or
+  decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
+  route for MS's unjoined genes (TNFSF14, GATA3, CD86, IL2RA, RGS1, TNFRSF1A, BACH2). Caveat: the step-4 meaning turns
+  down susceptibility alone, so the papers must also name a Th1/Th17 or CNS inflammation readout.
+- **G3.17g-a-next-2-ms-genes-c MS steps are now its floor (1 of 13, 7.7 percent)** (small; from
+  G3.17g-a-next-2-ms-genes). Genes are 5 of 15. Four genes now join step 4, which has no sound link onward: its link
+  to Inflammatory Lesions has no seed. A sound step 4 -> Inflammatory Lesions (or -> Demyelination) link would light
+  step 4 and let the four genes reach symptoms. See also G3.17g-a-next-2 lever (a).
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
@@ -748,6 +765,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   MS treatments one short — alemtuzumab, monomethyl fumarate, ponesimod, prednisone — a full-text rerun may reach the
   bar; (c) MS's one-short/no-quote genes are the actual floor (see the full-text rerun above). See `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-steps".
+  **Lever (c) done (G3.17g-a-next-2-ms-genes): MS genes 1 -> 5 of 15; lowest 6.7 -> 7.7 percent, now set by steps.**
+  CBLB, CD5, CD40 and TAGAP join on step 4 (Th1/Th17-Mediated Neuroinflammation); the per-gene table and what is left
+  are in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes", and the -a, -b, -c tasks above.
   **Gene full-text rerun done (G3.17g-a-next-2 genes, PR 307): no lift.** MS CBLB/GATA3/TNFSF14 and T1D CTSH/IL10/PTPN2
   reread with PMC full text (`--full-text pmc`, 24 papers, Opus recheck); each still one sound support (PTPN2 0), none
   reaching the 2-paper bar, so MS genes stay 1 of 15 and T1D genes 2 of 31 (both lowest shares unchanged). The
@@ -1636,6 +1656,14 @@ Any time:
   "strongly suggest", 39765625 "likely", 19530184 "suggests"); none measures light response in a patient with the
   inverted rhythm. G3.43-d-a instead linked RAI1 loss straight to the inverted rhythm (3 papers), naming no route. Revisit if
   a study measures light response in patients or in the Rai1+/- grass rat. `docs/g3-joins.md`, "G3.43-d-a".
+- **G3.17g-a-next-2-ms-genes-d MS: a regulatory T cell step and a vitamin D step?** (decision; from
+  G3.17g-a-next-2-ms-genes). Three checklist genes have no step they could join. CD58 (no mouse ortholog; its one
+  mechanism is that the protective allele raises CD58 and so regulatory T cell FoxP3) and IL2RA (regulatory T cell
+  side) need a regulatory T cell step; CYP24A1 (breaks down active vitamin D) needs a vitamin D step. Neither is in
+  DisMech's 13 steps. Recommendation: add the regulatory T cell step as a hand step (it would host 2 or 3 genes); leave
+  vitamin D (1 gene, no causal sentence found). RGS1 has no causal sentence at all; leave it.
+- **G3.8g-ms-a, partly overtaken (2026-12-23):** G3.17g-a-next-2-ms-genes joined CBLB, CD5, CD40 and TAGAP by moving
+  them to step 4 instead of loosening step 1's meaning (genes 5 of 15). Still Dan's: the GATA3 and CD86 signs below.
 - **G3.8g-ms-a MS gene links: a rule decision is the only lever left** (decision; from G3.8g-ms, PR 611). MS genes are
   stuck at 1 of 15 (6.7 percent, IL7R) across three search passes (G3.17g-a, -next-3, and now the plain sentence
   search). The field's primary EAE knockout/overexpression papers for CBLB, CD5, TNFSF14, IL2RA are all turned down

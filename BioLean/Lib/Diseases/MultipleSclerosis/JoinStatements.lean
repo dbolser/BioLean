@@ -7,17 +7,37 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.MultipleSclerosis
 
-def gene_CBLB_demyelination : Statement where
-  id := "gene_CBLB_demyelination"
-  text := "CBLB lowers autoreactive T cell activation that drives demyelination"
-  claim := .effect g_cblb .neg (.phenotype s_demyelination)
+def gene_CBLB_th1Th17MediatedNeuroinflammation : Statement where
+  id := "gene_CBLB_th1Th17MediatedNeuroinflammation"
+  text := "CBLB lowers Th1/Th17-mediated neuroinflammation"
+  claim := .effect g_cblb .neg (.phenotype s_th1Th17MediatedNeuroinflammation)
   evidence := [
-    { pmid := 36185364, year := 2022, kind := .mechanistic, polarity := .supports, note := "Cbl-b expression in macrophages, but not T cells or dendritic cells (DCs), restrains the generation of pathogenic Th17 cells and the development of EAE." }
+    { pmid := 30349541, year := 2018, kind := .mechanistic, polarity := .supports, note := "Cblb knockout mice demonstrated significantly exacerbated severity of experimental autoimmune encephalomyelitis (EAE), augmented T cell infiltration into the central nervous system (CNS) and strongly increased production of GM-CSF in T cells in vitro and in vivo." },
+    { pmid := 36185364, year := 2022, kind := .mechanistic, polarity := .supports, note := "Cbl-b expression in macrophages, but not T cells or dendritic cells (DCs), restrains the generation of pathogenic Th17 cells and the development of EAE." },
+    { pmid := 39726027, year := 2025, kind := .mechanistic, polarity := .supports, note := "Finally, flow cytometry and immunofluorescence staining showed that overexpression of CBL or Cbl-b decreased the proportion of Th17 cells in the spinal cord of EAE mice, ultimately reducing neuronal damage." },
+    { pmid := 41126242, year := 2025, kind := .mechanistic, polarity := .supports, note := "Cbl-b, a Cbl family E3 ubiquitin ligase, also acts in monocyte-derived macrophages, but not microglia, to inhibit IL-6 production and Th17 differentiation, thus limiting EAE progression [89, 91]." }
   ]
 
--- gene_CD40_ebna1GlialCAMMolecularMimicry: no sound quote, no statement.
+def gene_CD40_th1Th17MediatedNeuroinflammation : Statement where
+  id := "gene_CD40_th1Th17MediatedNeuroinflammation"
+  text := "CD40 raises Th1/Th17-mediated neuroinflammation"
+  claim := .effect g_cd40 .pos (.phenotype s_th1Th17MediatedNeuroinflammation)
+  evidence := [
+    { pmid := 29312317, year := 2017, kind := .review, polarity := .supports, note := "By using bone marrow (BM) chimeric mice, Becher et al. showed that lack of expression of CD40 on CNS-resident microglia also diminishes EAE severity and reduces the amount of leukocyte infiltration into the CNS (91)." },
+    { pmid := 30471110, year := 2019, kind := .mechanistic, polarity := .supports, note := "This myeloid-specific deletion of CD40 resulted in a significant reduction in EAE severity, reduced CNS inflammation and demyelination." },
+    { pmid := 40462656, year := 2025, kind := .mechanistic, polarity := .supports, note := "The small‐molecule inhibitor 6877002 specifically blocks CD40‐TRAF6 interactions in experimental autoimmune encephalomyelitis (EAE) animal models, effectively alleviating neuroinflammation without inducing significant immunosuppression (Aarts et al. 2017)." },
+    { pmid := 41479156, year := 2025, kind := .observational, polarity := .supports, note := "Studies in animal models of experimental autoimmune encephalomyelitis have shown that blocking the CD40-CD40L pathway leads to attenuation of CNS inflammation and demyelination32, indicating the mechanistic relevance of this pathway to immune activation." }
+  ]
 
--- gene_CD5_demyelination: no sound quote, no statement.
+def gene_CD5_th1Th17MediatedNeuroinflammation : Statement where
+  id := "gene_CD5_th1Th17MediatedNeuroinflammation"
+  text := "CD5 raises Th1/Th17-mediated neuroinflammation"
+  claim := .effect g_cd5 .pos (.phenotype s_th1Th17MediatedNeuroinflammation)
+  evidence := [
+    { pmid := 22904299, year := 2012, kind := .mechanistic, polarity := .supports, note := "Similarly, the CNS of CD5-CK2 signaling deficient mice with EAE also contained fewer IL-17 expressing Th Cells but not Th1 than that is CD5WT mice." },
+    { pmid := 23483035, year := 2013, kind := .review, polarity := .supports, note := "In particular, Cd5-Ck2 double-deficient mice, which are resistance to experimental autoimmune encephalomyelitis (EAE), exhibit a reduced TH17 cell compartment.39 Of note, CD5 co-stimulation can also induce stable TH17 development by promoting the expression of the interleukin (IL)-23 receptor and sustained STAT3 activation.40,41" },
+    { pmid := 28030587, year := 2016, kind := .mechanistic, polarity := .supports, note := "We previously reported that ablation of the ability of CD5 to engage and activate CK2 in peripheral T cells attenuated EAE disease severity by enhancing T cell death and hampering differentiation to encephalitogenic Th17 cells [10, 20]." }
+  ]
 
 -- gene_CD86_demyelination: no sound quote, no statement.
 
@@ -30,13 +50,12 @@ def gene_GATA3_demyelination : Statement where
     { pmid := 37449212, year := 2023, kind := .mechanistic, polarity := .supports, note := "Early deletion of Gata3 in three complimentary conditional knockout models by Cre-ERT2, hCd2 Cre and Tbx21 Cre, respectively, limited the pathogenicity of Th17 cells during EAE, which was correlated with a defect in generating pathogenic T-bet-expressing Th17 cells." }
   ]
 
-def gene_IL12A_demyelination : Statement where
-  id := "gene_IL12A_demyelination"
-  text := "IL12A raises autoreactive T cell activation that drives demyelination"
-  claim := .effect g_il12a .pos (.phenotype s_demyelination)
+def gene_IL12A_th1Th17MediatedNeuroinflammation : Statement where
+  id := "gene_IL12A_th1Th17MediatedNeuroinflammation"
+  text := "IL12A lowers Th1/Th17-mediated neuroinflammation"
+  claim := .effect g_il12a .neg (.phenotype s_th1Th17MediatedNeuroinflammation)
   evidence := [
-    { pmid := 12471147, year := 2002, kind := .mechanistic, polarity := .refutes, note := "Typical spinal cord mononuclear cell infiltration and demyelination were observed in wild-type and IL-12p35(-/-) mice, whereas IL-12p40(-/-) mice had normal spinal cords." },
-    { pmid := 29051763, year := 2017, kind := .mechanistic, polarity := .refutes, note := "We further show that IL-12p35 conferred protection from neuropathy by inhibiting the expansion of pathogenic Th17 and Th1 cells and inhibiting trafficking of inflammatory cells into the brain and spinal cord." }
+    { pmid := 29051763, year := 2017, kind := .mechanistic, polarity := .supports, note := "We further show that IL-12p35 conferred protection from neuropathy by inhibiting the expansion of pathogenic Th17 and Th1 cells and inhibiting trafficking of inflammatory cells into the brain and spinal cord." }
   ]
 
 -- gene_IL2RA_demyelination: no sound quote, no statement.
@@ -57,6 +76,16 @@ def gene_TNFSF14_demyelination : Statement where
   claim := .effect g_tnfsf14 .pos (.phenotype s_demyelination)
   evidence := [
     { pmid := 23720813, year := 2013, kind := .mechanistic, polarity := .supports, note := "However, myelin oligodendrocyte glycoprotein peptide-specific CD4(+) T cells from LIGHT-deficient mice showed reduced IFN-γ and IL-17 production and migration." }
+  ]
+
+def gene_TAGAP_th1Th17MediatedNeuroinflammation : Statement where
+  id := "gene_TAGAP_th1Th17MediatedNeuroinflammation"
+  text := "TAGAP raises Th1/Th17-mediated neuroinflammation"
+  claim := .effect g_tagap .pos (.phenotype s_th1Th17MediatedNeuroinflammation)
+  evidence := [
+    { pmid := 29904389, year := 2018, kind := .mechanistic, polarity := .supports, note := "Moreover, T-cells expressing a constitutively active RhoA (V14RhoA) have been shown to be hyperresponsive in the context of TCR-induced proliferation (37), and a study using mice knock-out for TAGAP, a T-cell-specific RhoA-activating protein, demonstrated that RhoA activation enhances TCR-mediated Th17 differentiation, thereby contributing to EAE pathogenesis (38)." },
+    { pmid := 41058702, year := 2025, kind := .mechanistic, polarity := .supports, note := "While previous studies have reported that TAGAP interference reduces Th17-related inflammation in collagen-induced arthritis CIA (7) and that TAGAP deficiency diminishes EAE severity by modulating Th17 responses (11, 12), our findings revealed a more pronounced Th17 induction in the SI of TAGAP KO mice." },
+    { pmid := 42048163, year := 2026, kind := .mechanistic, polarity := .supports, note := "Knockout mouse studies similarly demonstrated that TAGAP is required for Th17 cell differentiation and that TAGAP depletion ameliorates the pathological features of experimental autoimmune encephalomyelitis and rheumatoid arthritis (25, 26)." }
   ]
 
 def drug_alemtuzumab_demyelination : Statement where
