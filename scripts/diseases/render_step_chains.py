@@ -83,14 +83,22 @@ def stated(links_path: Path, statements_path: Path, checklist: str | None = None
 def mapped_steps(mapping: Path) -> set[str]:
     """The step entities a disease's mapping file names as checklist symptoms (T1D: ketoacidosis is the step DKA)."""
     with mapping.open(encoding="utf-8", newline="") as f:
-        return {r["lean_entity"] for r in csv.DictReader(f, delimiter="\t")
-                if r["checklist"] == "symptoms" and r["lean_entity"].startswith("s_")}  # fmt: skip
+        rows = [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f, delimiter="\t")]
+    return {r["lean_entity"] for r in rows if r["checklist"] == "symptoms" and r["lean_entity"].startswith("s_")}
+
+
+ALONE = re.compile(r"(?m)^def \w+[^\n]*:=\s*lit (\w+)\s*$")  # `def x : T := lit y` or `def x :=\n  lit y`
+
+
+def lone_derivations(lean: str) -> list[str]:
+    """The statements a Lean module derives alone, outside comments."""
+    return ALONE.findall(re.sub(r"(?m)--.*$", "", re.sub(r"(?s)/-.*?-/", "", lean)))
 
 
 def derived_alone(out: Path) -> set[str]:
     """Statements a module beside `out` already derives alone (`render_joins.py`: `def join_x : ... := lit x`)."""
     return {name for p in sorted(out.parent.glob("*.lean")) if p.resolve() != out.resolve()
-            for name in re.findall(r"(?m):= lit (\w+)\s*$", p.read_text(encoding="utf-8"))}  # fmt: skip
+            for name in lone_derivations(p.read_text(encoding="utf-8"))}  # fmt: skip
 
 
 def paths(steps: list[Stated], end: Stated) -> list[list[Stated]]:

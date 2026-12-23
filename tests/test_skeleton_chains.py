@@ -62,8 +62,13 @@ RENDERED = sorted(p.relative_to(REPO) for p in REPO.glob("BioLean/Lib/Diseases/*
                   if "scripts/diseases/skeleton_chains.py" in p.read_text(encoding="utf-8").split("Do not edit")[0])
 
 
-def test_every_skeleton_chains_file_is_found():
-    assert len(RENDERED) >= 24
+def test_every_chains_file_names_its_renderer():
+    """Each committed disease Chains.lean is rendered by this script (re-rendered below) or by render_step_chains.py
+    (re-rendered in test_disease_joins.py), so none goes unchecked."""
+    step = {p.relative_to(REPO) for p in REPO.glob("BioLean/Lib/Diseases/*/Chains.lean")
+            if "scripts/diseases/render_step_chains.py" in p.read_text(encoding="utf-8").split("Do not edit")[0]}
+    assert RENDERED and not step & set(RENDERED)
+    assert step | set(RENDERED) == {p.relative_to(REPO) for p in REPO.glob("BioLean/Lib/Diseases/*/Chains.lean")}
 
 
 @pytest.mark.parametrize("chains", RENDERED, ids=lambda p: p.parent.name)

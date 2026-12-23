@@ -386,6 +386,12 @@ def test_render_step_chains_lone_symptom_link_once(tmp_path: Path) -> None:
     assert main(args) == 0
     text = out.read_text(encoding="utf-8")
     assert "chain_c_w :=" not in text and "def chain_b_u :=\n  lit b_u" in text
+    # A sibling's multi-line lone derivation counts; a commented-out one does not.
+    (tmp_path / "SymptomJoins.lean").write_text(
+        "def other_b_u :=\n  lit b_u\n-- def join_c_w := lit c_w\n/- def join_c_w := lit c_w -/\n", encoding="utf-8")
+    assert main(args) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "chain_b_u :=" not in text and "def chain_c_w :=\n  lit c_w" in text
 
 
 DISEASE_DIRS = sorted({p.parent for p in [*REPO_ROOT.glob("BioLean/Lib/Diseases/*/Chains.lean"),
@@ -395,10 +401,12 @@ DISEASE_DIRS = sorted({p.parent for p in [*REPO_ROOT.glob("BioLean/Lib/Diseases/
 @pytest.mark.parametrize("folder", DISEASE_DIRS, ids=lambda p: p.name)
 def test_no_statement_is_derived_alone_twice(folder: Path) -> None:
     # Each link alone is one derivation per disease model (G3.21a-d-i-t-d-b-b-b-c): `render_joins.py`'s or a chain's.
-    import re
     from collections import Counter
 
-    alone = Counter(n for p in folder.glob("*.lean") for n in re.findall(r"(?m):=\s*lit (\w+)\s*$", p.read_text("utf-8")))
+    from render_step_chains import lone_derivations
+
+    alone = Counter(n for p in folder.glob("*.lean") for n in lone_derivations(p.read_text("utf-8")))
+    assert alone, folder  # the scan finds something in every model
     assert [n for n, k in alone.items() if k > 1] == []
 
 
@@ -442,18 +450,19 @@ def test_every_step_chains_file_is_listed() -> None:
 @pytest.mark.parametrize("name", sorted(STEP_CHAINS))
 def test_committed_step_chains_are_rendered(name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     # No stale Chains.lean (T2D, asthma and Parkinson's were, before G3.21a-d-i-t-d-b-b-b-c): rendering it again from
-    # main's own inputs gives the committed file. Rendered beside the committed one so its siblings are the same.
+    # main's own inputs gives the committed file. Its sibling modules are copied beside a fresh output, so the lone
+    # derivations they hold are seen as in the checkout.
+    import shutil
+
     from render_step_chains import main
 
     monkeypatch.chdir(REPO_ROOT)  # the header names repo-relative paths
     folder = Path("BioLean/Stress/Parkinsons" if name == "Parkinsons" else f"{D}/{name}")
-    out = folder / "Chains.lean"
-    fresh = folder / f".Chains.{tmp_path.name}.lean.tmp"  # not *.lean, so no sibling reads it
-    try:
-        assert main([*STEP_CHAINS[name].split(), "--out", str(fresh)]) == 0
-        assert fresh.read_text("utf-8") == out.read_text("utf-8")
-    finally:
-        fresh.unlink(missing_ok=True)
+    for p in folder.glob("*.lean"):
+        if p.name != "Chains.lean":
+            shutil.copy(p, tmp_path / p.name)
+    assert main([*STEP_CHAINS[name].split(), "--out", str(tmp_path / "Chains.lean")]) == 0
+    assert (tmp_path / "Chains.lean").read_text("utf-8") == (folder / "Chains.lean").read_text("utf-8")
 
 
 def test_render_step_chains_one_skeleton_file(tmp_path: Path) -> None:
