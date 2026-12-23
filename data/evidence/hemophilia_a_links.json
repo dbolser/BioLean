@@ -211,7 +211,7 @@
       "agent": "Unstable Fibrin Clot Formation",
       "effect": "raises",
       "target": "Muscle Hematomas",
-      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of muscle bleeds or intramuscular haematomas. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by muscle bleeds or intramuscular haematomas — a disease-level or hallmark statement that does not name the clot — does NOT count.",
+      "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of intramuscular haematomas (a collection of blood within a muscle). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by intramuscular haematomas — a disease-level or hallmark statement that does not name the clot — does NOT count. The quote must name an intramuscular haematoma (or a muscle haematoma) itself, not muscle bleeding or another broader or neighbouring sign (D5; HP:0012233, narrowed in G3.30a-hemophilia-next-c).",
       "seed_pmids": [
         "35873216"
       ],

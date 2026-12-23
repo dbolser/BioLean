@@ -191,8 +191,8 @@
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.024895,
-   "cost_checker_usd": 0.028315,
+   "cost_searcher_usd": 0.023205,
+   "cost_checker_usd": 0.026794,
    "cost_per_sound_quote_usd": null,
    "seed_pmids": 1,
    "seed_papers_read": 1,
@@ -328,12 +328,12 @@
    "cost_per_sound_quote_usd": null
   }
  ],
- "cost_searcher_usd": 0.191739,
- "cost_checker_usd": 0.272848,
- "links_not_run": 15,
+ "cost_searcher_usd": 0.023205,
+ "cost_checker_usd": 0.026794,
+ "links_not_run": 18,
  "links_waiting": 0,
  "sound_quotes": 17,
- "cost_total_usd": 0.464587,
+ "cost_total_usd": 0.049999,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
