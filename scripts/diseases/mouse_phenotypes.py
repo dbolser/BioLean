@@ -11,11 +11,11 @@ row is a gene-to-sign seed (a mouse paper), not a join.
 - **Knockouts.** `MGI_GenePheno.rpt` (genotypes of one marker, conditional genotypes left out by MGI) whose every
   allele has the `Null/knockout` attribute in `MGI_PhenotypicAllele.rpt`. MGI publishes no dated copies of these
   reports: they are pinned by sha256 at the day of download (2026-12-22); a new download needs new pins.
-- **MP to HPO.** Exact cross-species matches only: uPheno's `upheno-cross-species.sssom.tsv` (logical and lexical) and
-  MGI's hand-curated `skos:exactMatch` rows (`mp_hp_mgi_all.sssom.tsv`, Mouse-Human Mapping Initiative).
-- **Hit.** A knockout's MP term M shows checklist symptom H when M, or an MP ancestor of M, matches an HPO term at or
-  below H (M is a kind of its ancestor, which equals an HPO term, which is a kind of H: every step is subsumption).
-  `hit_exact` counts only the direct match of M, with no MP climb.
+- **MP to HPO.** Use exact cross-species matches from uPheno and MGI. Also use MP and HPO terms that uPheno maps
+  to the same species-neutral class, after review and exclusions. Both modes give each row a `mapping_source`
+  of `exact`, `shared_upheno`, or `exact|shared_upheno` when both supply support.
+- **Hit.** An MP term M or an MP ancestor of M must map to an HPO term at or below the checklist symptom.
+  `exact` and the summary's `*_hit_exact` count only support from the exact cross-species files with no MP climb.
 
 Symptoms are the checklist as `g3.py` counts it (HPO rows with a frequent or no frequency).
 
@@ -56,7 +56,8 @@ import argparse
 import json
 import sys
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -64,13 +65,16 @@ import gene_steps as gs  # noqa: E402
 import target_steps as ts  # noqa: E402
 
 MGI = "https://www.informatics.jax.org/downloads/reports"
+UPHENO_MAPPINGS = ("https://raw.githubusercontent.com/obophenotype/upheno-dev/"
+                   "715fb94a42b61c10a4b34ce7aa0ebbece992dcea/src/mappings")
 PINS = {
     "genepheno": (f"{MGI}/MGI_GenePheno.rpt", "84659769df59c9e3d8e852b80d1bf4f3dbabf9f332df3bcfc8542d782c4a1f7e"),
     "alleles": (f"{MGI}/MGI_PhenotypicAllele.rpt", "ba61d423a497ac16ee4654d0390b6563abdc64a4fc20ade94ebdfb975afb45e6"),
     "phenogeno": (f"{MGI}/MGI_PhenoGenoMP.rpt", "168a4a58ae4fb10970fc4207df5d9c2698e84832a6759db4fcf876db0f864364"),
-    "upheno": ("https://raw.githubusercontent.com/obophenotype/upheno-dev/715fb94a42b61c10a4b34ce7aa0ebbece992dcea/"
-               "src/mappings/upheno-cross-species.sssom.tsv",
+    "upheno": (f"{UPHENO_MAPPINGS}/upheno-cross-species.sssom.tsv",
                "0841cfcf50a6ebc255452a12b602e644b177d249aa279b986ec3dc76ca14b0ad"),
+    "upheno_shared": (f"{UPHENO_MAPPINGS}/upheno-species-independent.sssom.tsv",
+                      "f7f9727eb8b1d424688d9926920aa6e75f0b47a8c8223b151fc11fede04c6144"),
     "mgi_map": ("https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/"
                 "fd29f919bf314b8dfc08f8b5130ccf019ff13f35/mappings/mp_hp_mgi_all.sssom.tsv",
                 "6b23131d80d596a8a5d5a5e6c3a3e94a63c83229059bc6b346888d6b9fd7a5de"),
@@ -80,14 +84,38 @@ PINS = {
     "hp": ("https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-12-09/hp-base.obo",
            "30cd8b254d3bd7a957b13de732de96f15c0b9278470e7bf330b60b456f98b2ea"),
 }
+# Pairs rejected on review of the 314 additions at this pin. The reasons refer to the pinned MP and HPO definitions.
+UPHENO_SHARED_DENY = frozenset({
+    ("MP:0000001", "HP:0000118"),  # MP root includes normal phenotypes.
+    ("MP:0000547", "HP:0008873"),  # Short limbs alone do not establish disproportionate stature.
+    ("MP:0001186", "HP:0001000"),  # Pigmentation in any tissue does not establish skin involvement.
+    ("MP:0001242", "HP:0007543"),  # Obsolete HPO term.
+    ("MP:0004993", "HP:0002797"),  # Decreased bone resorption is opposite to osteolysis.
+    ("MP:0005370", "HP:0001392"),  # A biliary phenotype need not affect the liver.
+    ("MP:0005371", "HP:0040064"),  # A tail phenotype need not affect the limbs.
+    ("MP:0005375", "HP:0009124"),  # Adipose physiology need not affect morphology.
+    ("MP:0005386", "HP:0000708"),  # Neurological abnormalities need not affect voluntary behavior.
+    ("MP:0005476", "HP:0032209"),  # Total T3 does not establish free T3.
+    ("MP:0005477", "HP:0008247"),  # Elevated T4 does not establish a euthyroid state.
+    ("MP:0005479", "HP:0032210"),  # Decreased total T3 does not establish decreased free T3.
+    ("MP:0005480", "HP:0011788"),  # Increased total T3 does not establish increased free T3.
+    ("MP:0005564", "HP:0001900"),  # Total hemoglobin content does not establish concentration.
+    ("MP:0009171", "HP:0004510"),  # Islet enlargement does not establish hyperplasia.
+    ("MP:0010923", "HP:0006514"),  # Alveolar calcification need not be nodular.
+    ("MP:0011410", "HP:0000028"),  # Ectopic testis need not be in the inguinal canal.
+    ("MP:0030168", "HP:0000219"),  # Reduced lip soft tissue does not establish reduced vermilion height.
+    ("MP:0030608", "HP:0009804"),  # Fewer teeth need not be congenital.
+    ("MP:0030865", "HP:0005262"),  # A joint cavity abnormality need not affect the synovial membrane.
+})
 SEED_COLUMNS = ["slug", "gene", "ortholog_mgi", "one_to_one", "placement", "hpo_id", "hpo_label", "symptom_joined",
-                "exact", "mp_ids", "pmids"]  # fmt: skip
+                "exact", "mp_ids", "pmids", "mapping_source"]  # fmt: skip
 SUMMARY = ["slug", "genes", "unjoined", "unjoined_with_ortholog", "unjoined_with_knockout", "unjoined_hit",
            "unjoined_hit_exact", "unplaced", "unplaced_hit", "symptoms", "symptoms_hit", "symptoms_unjoined",
            "symptoms_unjoined_hit", "pairs", "pairs_unjoined_symptom"]  # fmt: skip
 SIGN_COLUMNS = ["slug", "hpo_id", "hpo_label", "placement", "gene", "ortholog_mgi", "one_to_one", "exact", "mp_ids",
-                "genotype", "composition", "alleles", "allele_attributes", "conditional", "pmids"]  # fmt: skip
+                "genotype", "composition", "alleles", "allele_attributes", "conditional", "pmids", "mapping_source"]  # fmt: skip
 Genotype = tuple[str, str, frozenset[str]]  # MGI genotype id, allelic composition, allele ids
+SymptomMatch = Callable[[str, set[str], bool], set[str]]
 SIGN_SUMMARY = ["slug", "joined_genes", "joined_with_ortholog", "joined_with_model", "symptoms", "symptoms_placed",
                 "symptoms_unplaced", "unplaced_hit", "unplaced_hit_exact", "unplaced_hit_conditional_only",
                 "placed_hit", "placed_hit_exact", "placed_hit_conditional_only", "rows", "pmids_unplaced"]  # fmt: skip
@@ -115,6 +143,32 @@ def mp_to_hp(paths: Iterable[Path]) -> dict[str, set[str]]:
                 s, o = o, s
             if s.startswith("MP:") and o.startswith("HP:"):
                 out[s].add(o)
+    return out
+
+
+def mp_to_hp_shared(path: Path, exact: dict[str, set[str]]) -> dict[str, set[str]]:
+    """Additional MP -> HP pairs whose terms map to the same species-neutral uPheno class."""
+    mp_classes: dict[str, set[str]] = defaultdict(set)
+    hp_classes: dict[str, set[str]] = defaultdict(set)
+    for row in sssom_rows(path):
+        if row["predicate_id"] != "semapv:crossSpeciesExactMatch":
+            continue
+        term, neutral = row["subject_id"], row["object_id"]
+        if term.startswith("UPHENO:"):
+            term, neutral = neutral, term
+        if not neutral.startswith("UPHENO:"):
+            continue
+        if term.startswith("MP:"):
+            mp_classes[neutral].add(term)
+        elif term.startswith("HP:"):
+            hp_classes[neutral].add(term)
+
+    out: dict[str, set[str]] = defaultdict(set)
+    for neutral in mp_classes.keys() & hp_classes.keys():
+        for mp in mp_classes[neutral]:
+            for hp in hp_classes[neutral] - exact.get(mp, set()):
+                if (mp, hp) not in UPHENO_SHARED_DENY:
+                    out[mp].add(hp)
     return out
 
 
@@ -252,22 +306,36 @@ def one_to_one(mgis: set[str], hgnc: str, named_by: dict[str, set[str]]) -> bool
     return len(mgis) == 1 and named_by[next(iter(mgis))] == {hgnc}
 
 
-def hits(entries: Iterable[tuple[str, object, set[str]]], checklist: set[str], match) -> dict[
-        tuple[str, object], tuple[set[str], set[str], bool]]:
-    """(symptom, key) -> (MP ids, PMIDs, whether a direct match) over (MP id, key, PMIDs) entries; `key` keeps apart
+@dataclass
+class Hit:
+    mp_ids: set[str] = field(default_factory=set)
+    pmids: set[str] = field(default_factory=set)
+    sources: set[str] = field(default_factory=set)
+    exact: bool = False
+
+
+def hits(entries: Iterable[tuple[str, object, set[str]]], checklist: set[str], match: SymptomMatch,
+         match_shared: SymptomMatch | None = None) -> dict[tuple[str, object], Hit]:
+    """Collect support over (MP id, key, PMIDs) entries; `key` keeps apart
     what a row must not merge (the MGI marker and genotype in `signs`)."""
-    out: dict[tuple[str, object], tuple[set[str], set[str], bool]] = {}
+    out: dict[tuple[str, object], Hit] = defaultdict(Hit)
     for mp, key, pmids in entries:
         exact = match(mp, checklist, False)
-        for h in match(mp, checklist, True):
-            mps, pms, ex = out.setdefault((h, key), (set(), set(), False))
-            mps.add(mp)
-            pms.update(pmids)
-            out[h, key] = (mps, pms, ex or h in exact)
+        matches = {"exact": match(mp, checklist, True)}
+        if match_shared is not None:
+            matches["shared_upheno"] = match_shared(mp, checklist, True)
+        for source, symptoms in matches.items():
+            for h in symptoms:
+                hit = out[h, key]
+                hit.mp_ids.add(mp)
+                hit.pmids.update(pmids)
+                hit.sources.add(source)
+                hit.exact |= h in exact
     return out
 
 
-def gene_seeds(work, orth, named_by, ko, match) -> tuple[list[dict], list[dict]]:
+def gene_seeds(work, orth, named_by, ko, match: SymptomMatch,
+               match_shared: SymptomMatch | None = None) -> tuple[list[dict], list[dict]]:
     """Rows and per-disease summary of the `genes` mode: unjoined genes whose knockout shows a checklist symptom."""
     rows, summary = [], []
     for slug, w in work.items():
@@ -281,19 +349,20 @@ def gene_seeds(work, orth, named_by, ko, match) -> tuple[list[dict], list[dict]]
             with_orth += bool(mgis)
             with_ko += any(m in ko for m in mgis)
             entries = ((mp, None, pmids) for m in mgis for mp, pmids in ko.get(m, {}).items())
-            pairs = {h: v for (h, _), v in hits(entries, checklist, match).items()}
+            pairs = {h: v for (h, _), v in hits(entries, checklist, match, match_shared).items()}
             if pairs:
                 hit_genes.add(gene)
-            if any(ex for _, _, ex in pairs.values()):
+            if any(hit.exact for hit in pairs.values()):
                 exact_genes.add(gene)
-            for h, (mps, pms, ex) in sorted(pairs.items()):
+            for h, hit in sorted(pairs.items()):
                 d_rows.append({"slug": slug, "gene": gene, "ortholog_mgi": "|".join(sorted(mgis)),
                                "one_to_one": "yes" if one_to_one(mgis, hgnc, named_by) else "no",
                                "placement": "unplaced" if gene in unplaced else "placed",
                                "hpo_id": h, "hpo_label": symptoms[h],
                                "symptom_joined": "yes" if h in joined_sym else "no",
-                               "exact": "yes" if ex else "no", "mp_ids": "|".join(sorted(mps)),
-                               "pmids": "|".join(sorted(pms, key=int))})  # fmt: skip
+                               "exact": "yes" if hit.exact else "no", "mp_ids": "|".join(sorted(hit.mp_ids)),
+                               "mapping_source": "|".join(sorted(hit.sources)),
+                               "pmids": "|".join(sorted(hit.pmids, key=int))})  # fmt: skip
         rows += d_rows
         hit_sym = {r["hpo_id"] for r in d_rows}
         summary.append({"slug": slug, "genes": w["n_genes"], "unjoined": len(unjoined),
@@ -307,8 +376,9 @@ def gene_seeds(work, orth, named_by, ko, match) -> tuple[list[dict], list[dict]]
     return rows, summary
 
 
-def sign_seeds(work, orth, named_by, models, alleles, match,
-               conditional: frozenset[str] | set[str] = frozenset()) -> tuple[list[dict], list[dict]]:
+def sign_seeds(work, orth, named_by, models, alleles, match: SymptomMatch,
+               conditional: frozenset[str] | set[str] = frozenset(), *,
+               match_shared: SymptomMatch | None = None) -> tuple[list[dict], list[dict]]:
     """Rows and per-disease summary of the `signs` mode: checklist symptoms not yet joined that a mouse model (any
     allele) of a joined gene shows; one row per symptom, gene and MGI genotype, so papers stay with their
     model. `conditional` holds the MGI ids of the conditional genotypes."""
@@ -324,18 +394,19 @@ def sign_seeds(work, orth, named_by, models, alleles, match,
             with_model += any(m in models for m in mgis)
             entries = ((mp, (m, g), pmids) for m in mgis for mp, by in models.get(m, {}).items()
                        for g, pmids in by.items())
-            for (h, (m, (gid, composition, als))), (mps, pms, ex) in hits(entries, open_signs, match).items():
+            for (h, (m, (gid, composition, als))), support in hits(entries, open_signs, match, match_shared).items():
                 names = sorted(alleles.get(a, (a, []))[0] for a in als)
                 attrs = sorted({x for a in als for x in alleles.get(a, ("", []))[1]})
                 d_rows.append({"slug": slug, "hpo_id": h, "hpo_label": symptoms[h],
                                "placement": "placed" if h in placed_sym else "unplaced", "gene": gene,
                                "ortholog_mgi": m,
                                "one_to_one": "yes" if one_to_one(mgis, hgnc, named_by) else "no",
-                               "exact": "yes" if ex else "no", "mp_ids": "|".join(sorted(mps)),
+                               "exact": "yes" if support.exact else "no", "mp_ids": "|".join(sorted(support.mp_ids)),
+                               "mapping_source": "|".join(sorted(support.sources)),
                                "genotype": gid, "composition": composition,
                                "alleles": "|".join(names), "allele_attributes": "|".join(attrs),
                                "conditional": "yes" if gid in conditional else "no",
-                               "pmids": "|".join(sorted(pms, key=int))})  # fmt: skip
+                               "pmids": "|".join(sorted(support.pmids, key=int))})  # fmt: skip
         d_rows.sort(key=lambda r: (r["placement"] != "unplaced", r["hpo_id"], r["gene"], r["genotype"]))
         rows += d_rows
 
@@ -404,10 +475,14 @@ def main(argv: list[str] | None = None) -> int:
                                         import_cl.fetch(*import_iei.PINS["hgnc"]))
     markers = {m for ms in orth.values() for m in ms}
     mapping = mp_to_hp([path["upheno"], path["mgi_map"]])
+    shared = mp_to_hp_shared(path["upheno_shared"], mapping)
     mp_up, hp_up = closure(obo_is_a(path["mp"])), closure(obo_is_a(path["hp"]))
 
     def match(mp: str, checklist: set[str], climb: bool) -> set[str]:
         return shown_symptoms(mp, checklist, mp_up, hp_up, mapping, climb=climb)
+
+    def match_shared(mp: str, checklist: set[str], climb: bool) -> set[str]:
+        return shown_symptoms(mp, checklist, mp_up, hp_up, shared, climb=climb)
 
     if args.mode == "signs":
         alleles = allele_info(path["alleles"])
@@ -419,11 +494,11 @@ def main(argv: list[str] | None = None) -> int:
             for mp, by in by_mp.items():
                 models[m][mp].update(by)
                 conditional.update(g[0] for g in by)
-        rows, summary = sign_seeds(work, orth, named_by, models, alleles, match, conditional)
+        rows, summary = sign_seeds(work, orth, named_by, models, alleles, match, conditional, match_shared=match_shared)
         names, columns, header = ("mouse_sign_seeds.tsv", "mouse_sign_seeds_summary.tsv"), SIGN_COLUMNS, SIGN_SUMMARY
     else:
         ko = knockout_phenotypes(path["genepheno"], knockout_alleles(path["alleles"]), markers)
-        rows, summary = gene_seeds(work, orth, named_by, ko, match)
+        rows, summary = gene_seeds(work, orth, named_by, ko, match, match_shared)
         names = ("mouse_phenotype_seeds.tsv", "mouse_phenotype_seeds_summary.tsv")
         columns, header = SEED_COLUMNS, SUMMARY
     summary = [{k: str(v) for k, v in s.items()} for s in summary]

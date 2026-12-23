@@ -27,6 +27,17 @@ def test_mapping_keeps_exact_matches_either_direction(tmp_path: Path) -> None:
     assert mp.mp_to_hp([upheno, mgi]) == {"MP:1": {"HP:1"}, "MP:2": {"HP:2"}, "MP:3": {"HP:3"}}
 
 
+def test_shared_upheno_pairs_exclude_exact_denied_and_non_equivalent_pairs(tmp_path: Path) -> None:
+    exact = "semapv:crossSpeciesExactMatch"
+    source = write(tmp_path / "shared.tsv", "subject_id\tpredicate_id\tobject_id\n"
+                   f"MP:1\t{exact}\tUPHENO:1\nUPHENO:1\t{exact}\tHP:1\nHP:2\t{exact}\tUPHENO:1\n"
+                   "HP:3\tsemapv:crossSpeciesBroadMatch\tUPHENO:1\n"
+                   f"HP:4\t{exact}\tUPHENO:2\n"
+                   f"MP:2\t{exact}\tZP:1\nHP:5\t{exact}\tZP:1\n"
+                   f"MP:0004993\t{exact}\tUPHENO:3\nHP:0002797\t{exact}\tUPHENO:3\n")
+    assert mp.mp_to_hp_shared(source, {"MP:1": {"HP:1"}}) == {"MP:1": {"HP:2"}}
+
+
 def test_only_all_knockout_genotypes_count(tmp_path: Path) -> None:
     alleles = write(tmp_path / "a.rpt", "MGI:a1\tx\tx\tTargeted\tNull/knockout|Reporter\n"
                     "MGI:a2\tx\tx\tTargeted\tConditional ready\n")  # fmt: skip
@@ -45,6 +56,25 @@ def test_a_hit_is_subsumption_all_the_way() -> None:
     assert mp.shown_symptoms("MP:leaf", {"HP:sign"}, mp_up, hp_up, mapping) == {"HP:sign"}
     assert mp.shown_symptoms("MP:leaf", {"HP:sign"}, mp_up, hp_up, mapping, climb=False) == set()
     assert mp.shown_symptoms("MP:root", {"HP:sign"}, mp_up, hp_up, mapping) == set()
+
+
+def test_shared_class_support_keeps_its_provenance_and_never_counts_as_exact() -> None:
+    mp_up = mp.closure({"MP:leaf": ["MP:shared"]})
+    hp_up = mp.closure({})
+    exact = {"MP:exact": {"HP:sign"}}
+    shared = {"MP:shared": {"HP:sign"}}
+
+    def match(term, checklist, climb):
+        return mp.shown_symptoms(term, checklist, mp_up, hp_up, exact, climb=climb)
+
+    def match_shared(term, checklist, climb):
+        return mp.shown_symptoms(term, checklist, mp_up, hp_up, shared, climb=climb)
+
+    entries = [("MP:shared", "shared only", {"1"}), ("MP:leaf", "mixed", {"2"}), ("MP:exact", "mixed", {"3"})]
+    assert mp.hits(entries, {"HP:sign"}, match, match_shared) == {
+        ("HP:sign", "shared only"): mp.Hit({"MP:shared"}, {"1"}, {"shared_upheno"}, False),
+        ("HP:sign", "mixed"): mp.Hit({"MP:leaf", "MP:exact"}, {"2", "3"}, {"exact", "shared_upheno"}, True),
+    }
 
 
 def test_committed_counts_are_nested_and_match_rows() -> None:

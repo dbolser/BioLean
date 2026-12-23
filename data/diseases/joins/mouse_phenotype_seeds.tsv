@@ -1,28 +1,28 @@
-slug	gene	ortholog_mgi	one_to_one	placement	hpo_id	hpo_label	symptom_joined	exact	mp_ids	pmids
-alzheimers	RBCK1	MGI:1344372	yes	unplaced	HP:0000734	Disinhibition	yes	yes	MP:0001399	
-type_2_diabetes	TP53INP1	MGI:1926609	yes	unplaced	HP:0000855	Insulin resistance	yes	yes	MP:0005331	25828351
-type_1_diabetes	FTO	MGI:1347093	yes	unplaced	HP:0002591	Polyphagia	no	yes	MP:0001433	19234441
-rheumatoid_arthritis	AFF3	MGI:106927	yes	unplaced	HP:0001367	Abnormal joint morphology	yes	no	MP:0004613	
-rheumatoid_arthritis	CLNK	MGI:1351468	yes	placed	HP:0001744	Splenomegaly	yes	yes	MP:0000691	
-rheumatoid_arthritis	ERAP1	MGI:1933403	yes	unplaced	HP:0001744	Splenomegaly	yes	yes	MP:0000691	
-rheumatoid_arthritis	SYNGR1	MGI:1328323	yes	unplaced	HP:0002716	Lymphadenopathy	yes	yes	MP:0000702	
-asthma	CYP26B1	MGI:2176159	yes	unplaced	HP:0002098	Respiratory distress	no	yes	MP:0001954	15030763|17584971
-coronary_artery_disease	PHB1	MGI:97572	yes	placed	HP:0002155	Hypertriglyceridemia	yes	yes	MP:0001552	
-colorectal_cancer	ATM	MGI:107202	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001393|MP:0001402|MP:0001405|MP:0001407|MP:0002757|MP:0002804|MP:0011939	8689683|10716718|25683718|26310626
-colorectal_cancer	BRCA2	MGI:109337	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0002066	10942534
-colorectal_cancer	CCND2	MGI:88314	yes	unplaced	HP:0000708	Atypical behavior	no	yes	MP:0001399|MP:0001512	
-colorectal_cancer	CLPTM1L	MGI:2442892	yes	unplaced	HP:0000708	Atypical behavior	no	yes	MP:0001399|MP:0001402|MP:0001417|MP:0002574|MP:0003313|MP:0010053|MP:0013189	
-colorectal_cancer	DMD	MGI:94909	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0010053	29187645|30854433|32988972
-colorectal_cancer	DMD	MGI:94909	yes	unplaced	HP:0002910	Elevated circulating hepatic transaminase concentration	yes	yes	MP:0002941|MP:0005343	
-colorectal_cancer	EPCAM	MGI:106653	yes	unplaced	HP:0002239	Gastrointestinal hemorrhage	yes	yes	MP:0031154	22819673
-colorectal_cancer	EPCAM	MGI:106653	yes	unplaced	HP:0002584	Intestinal bleeding	yes	yes	MP:0031154	22819673
-colorectal_cancer	MPRIP	MGI:1349438	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001392|MP:0001515|MP:0001529|MP:0010053	
-colorectal_cancer	NRAS	MGI:97376	yes	placed	HP:0001541	Ascites	yes	yes	MP:0012080	20179099
-colorectal_cancer	POU2AF3	MGI:2685530	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001489	
-colorectal_cancer	PREX1	MGI:3040696	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001360|MP:0001441|MP:0001469|MP:0002063|MP:0012307|MP:0020351	26621702
-colorectal_cancer	PTGER4	MGI:104311	yes	placed	HP:0000708	Atypical behavior	no	no	MP:0005202	9600059
-colorectal_cancer	SIL1	MGI:1932040	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001393|MP:0001504	16116427|19801575
-colorectal_cancer	TOX2	MGI:3611233	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001402|MP:0001406|MP:0001417|MP:0003313	
-copd	SCNN1A	MGI:101782	yes	unplaced	HP:0002094	Dyspnea	yes	yes	MP:0001954	8589728
-copd	SCNN1A	MGI:101782	yes	unplaced	HP:0002795	Abnormal respiratory system physiology	no	yes	MP:0001954	8589728
-copd	SCNN1G	MGI:104695	yes	unplaced	HP:0002795	Abnormal respiratory system physiology	no	no	MP:0014182	9788978
+slug	gene	ortholog_mgi	one_to_one	placement	hpo_id	hpo_label	symptom_joined	exact	mp_ids	pmids	mapping_source
+alzheimers	RBCK1	MGI:1344372	yes	unplaced	HP:0000734	Disinhibition	yes	yes	MP:0001399		exact
+type_2_diabetes	TP53INP1	MGI:1926609	yes	unplaced	HP:0000855	Insulin resistance	yes	yes	MP:0005331	25828351	exact
+type_1_diabetes	FTO	MGI:1347093	yes	unplaced	HP:0002591	Polyphagia	no	yes	MP:0001433	19234441	exact
+rheumatoid_arthritis	AFF3	MGI:106927	yes	unplaced	HP:0001367	Abnormal joint morphology	yes	no	MP:0004613		exact
+rheumatoid_arthritis	CLNK	MGI:1351468	yes	placed	HP:0001744	Splenomegaly	yes	yes	MP:0000691		exact
+rheumatoid_arthritis	ERAP1	MGI:1933403	yes	unplaced	HP:0001744	Splenomegaly	yes	yes	MP:0000691		exact
+rheumatoid_arthritis	SYNGR1	MGI:1328323	yes	unplaced	HP:0002716	Lymphadenopathy	yes	yes	MP:0000702		exact
+asthma	CYP26B1	MGI:2176159	yes	unplaced	HP:0002098	Respiratory distress	no	yes	MP:0001954	15030763|17584971	exact
+coronary_artery_disease	PHB1	MGI:97572	yes	placed	HP:0002155	Hypertriglyceridemia	yes	yes	MP:0001552		exact
+colorectal_cancer	ATM	MGI:107202	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001393|MP:0001402|MP:0001405|MP:0001407|MP:0002757|MP:0002804|MP:0011939	8689683|10716718|25683718|26310626	exact
+colorectal_cancer	BRCA2	MGI:109337	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0002066	10942534	exact
+colorectal_cancer	CCND2	MGI:88314	yes	unplaced	HP:0000708	Atypical behavior	no	yes	MP:0001399|MP:0001512		exact
+colorectal_cancer	CLPTM1L	MGI:2442892	yes	unplaced	HP:0000708	Atypical behavior	no	yes	MP:0001399|MP:0001402|MP:0001417|MP:0002574|MP:0003313|MP:0010053|MP:0013189		exact
+colorectal_cancer	DMD	MGI:94909	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0010053	29187645|30854433|32988972	exact
+colorectal_cancer	DMD	MGI:94909	yes	unplaced	HP:0002910	Elevated circulating hepatic transaminase concentration	yes	yes	MP:0002941|MP:0005343		exact
+colorectal_cancer	EPCAM	MGI:106653	yes	unplaced	HP:0002239	Gastrointestinal hemorrhage	yes	yes	MP:0031154	22819673	exact
+colorectal_cancer	EPCAM	MGI:106653	yes	unplaced	HP:0002584	Intestinal bleeding	yes	yes	MP:0031154	22819673	exact
+colorectal_cancer	MPRIP	MGI:1349438	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001392|MP:0001515|MP:0001529|MP:0010053		exact
+colorectal_cancer	NRAS	MGI:97376	yes	placed	HP:0001541	Ascites	yes	yes	MP:0012080	20179099	exact
+colorectal_cancer	POU2AF3	MGI:2685530	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001489		exact
+colorectal_cancer	PREX1	MGI:3040696	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001360|MP:0001441|MP:0001469|MP:0002063|MP:0012307|MP:0020351	26621702	exact
+colorectal_cancer	PTGER4	MGI:104311	yes	placed	HP:0000708	Atypical behavior	no	no	MP:0005202	9600059	exact
+colorectal_cancer	SIL1	MGI:1932040	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001393|MP:0001504	16116427|19801575	exact
+colorectal_cancer	TOX2	MGI:3611233	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001402|MP:0001406|MP:0001417|MP:0003313		exact
+copd	SCNN1A	MGI:101782	yes	unplaced	HP:0002094	Dyspnea	yes	yes	MP:0001954	8589728	exact
+copd	SCNN1A	MGI:101782	yes	unplaced	HP:0002795	Abnormal respiratory system physiology	no	yes	MP:0001954	8589728	exact
+copd	SCNN1G	MGI:104695	yes	unplaced	HP:0002795	Abnormal respiratory system physiology	no	no	MP:0014182	9788978	exact
