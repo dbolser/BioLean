@@ -93,9 +93,9 @@ aqa-3.3.4.1-3.d	3.3.4.1-3	.effect @o2_affinity .pos (.process @o2_loading)	Highe
 aqa-3.3.4.1-3.e	3.3.4.1-3	.effect @o2_affinity .pos (.process (@o2_loading.inCtx { condition := some (.environment @low_po2) }))	Higher affinity lets haemoglobin load oxygen where there is little of it
 aqa-3.3.4.1-3.f	3.3.4.1-3;3.3.4.1-2	.effect @o2_affinity .neg (.process @o2_unloading)	Higher affinity unloads less oxygen to the tissues
 aqa-3.3.4.1-3.g	3.3.4.1-3	.rel #isa @low_o2_animal @metazoa	Some animals live where oxygen is scarce
-aqa-3.3.4.1-3.h	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @high_o2_animal }) (@hemoglobin.inCtx { taxon := @low_o2_animal }) @o2_affinity)	Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful
+aqa-3.3.4.1-3.h	3.3.4.1-3	.quant .most (.quant .most (.less (@hemoglobin.inCtx { taxon := @high_o2_animal }) (@hemoglobin.inCtx { taxon := @low_o2_animal }) @o2_affinity))	Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful
 aqa-3.3.4.1-3.i	3.3.4.1-3	.rel #isa @active_animal @metazoa	Some animals have a high metabolic rate
-aqa-3.3.4.1-3.j	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @active_animal }) (@hemoglobin.inCtx { taxon := @inactive_animal }) @o2_affinity)	Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues
+aqa-3.3.4.1-3.j	3.3.4.1-3	.quant .most (.quant .most (.less (@hemoglobin.inCtx { taxon := @active_animal }) (@hemoglobin.inCtx { taxon := @inactive_animal }) @o2_affinity))	Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues
 aqa-3.3.1-1.a	3.3.1-1	.effect @surface_area .pos (.phenotype @sa_v_ratio)	More surface area raises the ratio	.equationEffect (.lit $aqa-3.3.1-1.r)
 aqa-3.3.1-1.b	3.3.1-1	.effect @volume .neg (.phenotype @sa_v_ratio)	More volume lowers the ratio	.equationEffect (.lit $aqa-3.3.1-1.r)
 aqa-3.3.1-1.c	3.3.1-1	.effect @size .pos (.phenotype @surface_area)	A larger object has more surface area

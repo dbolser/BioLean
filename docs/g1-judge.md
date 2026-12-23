@@ -2301,3 +2301,60 @@ uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.2.
 # model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.9i-j: the second "every" in A-level comparisons beyond size
+
+**Answer: one row lost, not to the change.** G1 98.7 to 98.3 percent (297 to 296 of 301). 14 claims now carry a
+second `.quant .most`; every touched row is whole on 3 of 3 Haiku draws except 3.6.2.2-3, whose draws split (whole,
+whole, in part) and whose Opus tie-break says in part on F6: the row's fact says one impulse at a neuromuscular junction
+*always* gives a muscle action potential, and the claims say it *usually* needs no summation (`aqa-3.6.2.2-3.f24`, true:
+transmission fails in fatigue and myasthenia). That claim was not touched; 3.6.2.2-3 was 3 of 3 before only because no
+draw raised it. The in-part draw also left out F7 (more receptors and acetylcholinesterase at the junction), which
+`.f28`'s second hedge may have weakened; Opus counts F7 stated. Not tuned back: the hedge is true. 3.6.1.1-5 and
+3.6.2.2-1, which split before, are now whole on 3 of 3 draws, so 27 rows split on whole (28 before).
+
+**The claims.** `.quant .most (.less a b q)` reads "most a is lower than every b". Each of the 20 such claims outside
+G1.9i-g was checked at the second end, by hand and by three independent Opus judges (a biologist, an examiner and an
+adversary, blind to the first reading); the call below follows the majority and a concrete counterexample.
+
+| id | second "every" | counterexample |
+|---|---|---|
+| `aqa-3.3.4.1-3.h`, `.j` | fails: nested | haemoglobin affinity tracks body size and taxon as much as oxygen or activity: highland deer mice have P50 about 33 mmHg, above horse (24) and most fish; a cat (inactive) about 36 |
+| `aqa-3.4.1-1.c` | fails: nested | yeast chromosome I about 230 kb, *Oxytricha* nanochromosomes about 3 kb, against 2 to 6 Mb bacterial chromosomes |
+| `aqa-3.4.1-3.g`, `.h` | fail: nested | ciliate nanochromosomes (about 3 kb) are shorter than animal mitochondrial DNA (16 kb) and chloroplast DNA (120 to 160 kb) |
+| `aqa-3.4.4-8.k33`, `.k34` | fail: nested | an average-weight newborn with anencephaly or bilateral renal agenesis, against most very light (85 to 90 percent survive) and very heavy newborns |
+| `aqa-3.6.1.1-5.f28` | fails: nested | an express saccade or a sprint start (80 to 120 ms) beats the pupil reflex (about 200 ms) and slow-pain withdrawal |
+| `aqa-3.6.2.2-3.f28` | fails: nested | endplate acetylcholinesterase deficiency (COLQ) leaves a junction with none |
+| `aqa-3.6.3-6.f49` to `.f53` | fail: nested | fast oxidative (IIa) fibres overlap slow fibres in mitochondria, capillaries, fatigue resistance and colour; slow fibres of myoglobin-knockout mice and icefish have no myoglobin and are pale |
+| `aqa-3.3.1-1.q` | holds: left | a small cell has a ratio of at least 3/r, far above any large organism's |
+| `aqa-3.3.1-1.v` | holds: left | no large organism is smaller than most cells |
+| `aqa-3.6.2.2-3.f27` | holds: left | even a myasthenic endplate keeps receptors in numbers far above an interneuronal synapse |
+| `aqa-3.7.1-6.k40` | holds: left | within a population males show the trait at q, females at about q squared; a counterexample needs two populations, an artefact of the reading |
+| `aqa-3.8.3-2.d`, `aqa-3.8.3-3.e` | holds: left | no bacterium's proteome is harder to read from its genome than most complex organisms' (no splicing on their scale) |
+
+Two calls were not unanimous among the three judges: `.f52` (fatigue: two said holds, with low confidence; nested,
+as fast fatigue-resistant units overlap slow ones) and `3.6.1.1-5.f28` (two of three fail). The `text` of 9 claims
+now says "usually" (and the DNA exceptions) to match.
+
+**G1.9i-g left alone.** `aqa-3.3.1-2.b`, `aqa-3.3.1-3.l` and `.m` have the same second "every" (a giant single cell
+such as *Valonia*), but G1.9i-g also weighs comparing with small cells or saying "animal" (the `text` of `.l`, `.m`
+does), a different fix; nesting would not settle that.
+
+**Selector.** Every row kept its choice; 3.4.1-2 was selected again (its input changed; same claims), and 7 rows'
+candidate lists changed order.
+
+**Route.** Subagents only ($0 API): 1 Haiku selector call, 27 Haiku judge draws (9 rows: 3.3.4.1-3, 3.4.1-1, -2, -3,
+3.4.4-8, 3.6.1.1-5, 3.6.2.2-1, -3, 3.6.3-6), 1 Opus tie-break, and the Opus second judge on the same 9 rows
+(`written-3.3-opus.tsv`, `-3.4-`, `-3.6-`; 8 calls, as 3.6.2.2-3's prompt is the tie-break's, so its answer is the same
+cached one, not a second opinion): all whole but 3.6.2.2-3. `spec_verbatim.tsv` rebuilt from the boards' PDFs
+(`spec.tsv` unchanged).
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku --pending P/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending P/jh.json
+# model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait (the Opus tie-break comes in the same file)
+uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.4.1-1,3.4.1-2,3.4.1-3,3.4.4-8 --draws 1 \
+    --out data/alevel/judge/written-3.4-opus.tsv --pending P/jo3.4.json   # and 3.3, 3.6 with their rows
+uv run python scripts/coverage/g1.py
+```
