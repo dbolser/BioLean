@@ -3,56 +3,14 @@
  "query_filter": "PUB_TYPE:review",
  "links": [
   {
-   "id": "CL_0002678-marker",
-   "kind": "cell",
-   "agent": "memory regulatory T cell",
-   "effect": "marker",
-   "targets": [
-    "CD44 molecule",
-    "inducible T-cell costimulator (CD278)"
-   ],
-   "need": 1,
-   "meaning": "A CD4-positive, CD25-positive alpha-beta regulatory T cell that has encountered antigen.",
-   "seed_pmids": [],
-   "cell": "CL:0002678",
-   "objects": {
-    "CD44 molecule": {
-     "rel": "RO:0002292",
-     "curie": "PR:000001307"
-    },
-    "inducible T-cell costimulator (CD278)": {
-     "rel": "RO:0002292",
-     "curie": "PR:000001860"
-    }
-   }
-  },
-  {
-   "id": "CL_1000699-marker",
-   "kind": "cell",
-   "agent": "kidney resident dendritic cell",
-   "effect": "marker",
-   "targets": [
-    "CX3C chemokine receptor 1"
-   ],
-   "need": 1,
-   "meaning": "A resident-dendritic cell that is part of a kidney.",
-   "seed_pmids": [],
-   "cell": "CL:1000699",
-   "objects": {
-    "CX3C chemokine receptor 1": {
-     "rel": "RO:0002292",
-     "curie": "PR:000001206"
-    }
-   }
-  },
-  {
    "id": "CL_2000054-marker",
    "kind": "cell",
    "agent": "hepatic pit cell",
    "effect": "marker",
    "targets": [
     "granzyme B",
-    "T-cell surface glycoprotein CD8 alpha chain (CD8a)"
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)",
+    "PRF1"
    ],
    "need": 1,
    "meaning": "A large, granular, liver specific natural killer cell that adheres to the endothelial cells of the hepatic sinusoid.",
@@ -66,6 +24,10 @@
     "T-cell surface glycoprotein CD8 alpha chain (CD8a)": {
      "rel": "RO:0002292",
      "curie": "PR:000001084"
+    },
+    "PRF1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:9360"
     }
    }
   },
