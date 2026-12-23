@@ -26305,8 +26305,8 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
 ## G3.41-b-a: Huntington disease, a cerebellar node for ataxia, gait ataxia and broad-based gait (symptoms 31 -> 34 of 47)
 
 **Huntington disease's lowest share 66.0 to 72.3 percent; symptoms (31 to 34 of 47) still set it.** Genes, treatments
-and steps unchanged (1 of 1, 1 of 1, 17 of 21). The link from the CAG expansion into the node is contested: 5 papers
-for, 5 against (below). All three signs rest on it.
+and steps unchanged (1 of 1, 1 of 1, 17 of 21). The link from the CAG expansion into the node is contested: 3 papers
+for (all mouse), 5 against (below). All three signs rest on it.
 
 **Step out (rule 4).** No import gives the cause: DisMech and Orphanet list ataxia for juvenile HD with no mechanism, and
 HPO's is_a puts the gait signs under the striatal step, where no quote exists (G3.41-b). HPO does hold the term the
@@ -26331,27 +26331,34 @@ cerebellum is spared in carriers is against. Hedged causal claims pass (as G3.16
 
 Read seeds-only (`--max-papers 0 --paragraphs 20`), Opus extracting, Haiku checking, then an Opus recheck of all 48 quotes.
 
-| link | quotes | Haiku sound | Opus sound | after the lead's read | papers for / against |
+| link | quotes | Haiku sound | Opus sound | after the lead's read and the Carbon review | papers for / against |
 |---|---|---|---|---|---|
-| CAG expansion -> cerebellar atrophy | 29 | 12 | 18 | 17 (1 turned down) | 5 / 5 |
+| CAG expansion -> cerebellar atrophy | 29 | 12 | 18 | 13 (5 turned down) | 3 / 5 |
 | cerebellar atrophy -> ataxia | 9 | 4 | 4 | 4 | 4 / 0 |
-| cerebellar atrophy -> gait ataxia | 9 | 7 | 7 | 7 | 6 / 0 |
+| cerebellar atrophy -> gait ataxia | 9 | 7 | 7 | 6 (1 turned down) | 6 / 0 |
 | cerebellar atrophy -> broad-based gait | 1 | 1 | 1 | 1 | 1 / 0 |
 
 - **The expansion link is contested.** For: Purkinje cell counts down "by nearly 40%" in HdhQ200/Q200 knock-in mice
-  against wild-type littermates (23195593; not significant in heterozygotes), Purkinje cell loss in R6/2 and Hdh100
-  mice (32033588, 32317916), carriers of 40 or more repeats with "marked reductions in ... the cerebellum" on MRI
-  (39457479, abstract), and a background sentence (40607262). Against: cerebellar volume "relatively spared in both
+  against wild-type littermates (23195593; not significant in heterozygotes), and Purkinje cell loss in R6/2 and Hdh100
+  mice (32033588, 32317916: both cite the same two mouse studies, so the case for rests on two primary results, none
+  human). Against: cerebellar volume "relatively spared in both
   YAC128 mice at this age and in persons with HD" (41049089); "only striatal projection neurons are lost" and
   pathology "spared in the cerebellum" of HdhQ150 mice (42091595); the cerebellum larger, not smaller, in zQ175 and
-  HdhQ250 mice (30971481); an adult-onset father with "an uninvolved cerebellum" (42865012); and 39457479's own full
-  text ("does not reveal a statistically significant impact on the volumes of infratentorial structures" in people at
-  risk). The human post-mortem papers that count the loss (22925167, 30635944) say "HD patients", not the expansion,
+  HdhQ250 mice (30971481); an adult-onset father with "an uninvolved cerebellum" (42865012); and an MRI study of
+  people at risk ("does not reveal a statistically significant impact on the volumes of infratentorial structures",
+  39457479). The human post-mortem papers that count the loss (22925167, 30635944) say "HD patients", not the expansion,
   so they do not count for this link; 30635944 and 36670467 find Purkinje cell loss unrelated to repeat length (marked
   irrelevant: a missing dose relation, not sparing). G3 counts a link by its sound quotes for, so the node is reached;
   the verdict read-out shows it contested.
 - **Turned down by the lead (1):** BACHD-deltaN17 mice with "modestly significant" cerebellar weight loss (25661181):
   the sentence varies the N17 deletion, not the expansion (`symptoms-rejected.tsv`).
+- **Turned down on the Gemini Carbon review (5 quotes, 4 on the expansion link):** 39457479's abstract ("marked
+  reductions in ... the cerebellum" in carriers, twice), which its own Table 6 contradicts, so the paper counts only
+  against; a background list of regions that "show prominent changes and degeneration in presence of mutant HTT"
+  (40607262: no causal verb, no carriers against controls); "CAG expansions are prominent in ... cerebellar Purkinje
+  cells, but only striatal projection neurons are lost" (42091595: somatic expansion, and no HTT or model named; the
+  paper's HdhQ150 sentence still counts against); and for gait ataxia "subjects with cerebellar atrophies ...
+  develop ataxic gait" (25009490: no causal verb; the paper's "due to cerebellar atrophy" sentence stays).
 - **Ataxia** joins on 3 HD papers (above) and one on the polyglutamine spinocerebellar ataxias (37599593, whose HD
   clause names only chorea, from the basal ganglia). **Broad-based gait** joins on the one post-mortem sentence
   (22925167). **Gait ataxia** joins on no HD sentence: one general review ("cerebellar gait ataxia due to cerebellar

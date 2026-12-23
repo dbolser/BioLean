@@ -84,9 +84,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.12w-a-c, G3.12w-e-a), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
 - **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
-  study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 5 papers for (Purkinje cell loss in
-  HdhQ200 and R6/2 mice, MRI in carriers), 5 against (cerebellum spared or enlarged in YAC128, HdhQ150, zQ175, HdhQ250
-  and one adult case). The human post-mortem counts (22925167, 30635944) say "HD patients", so they did not count.
+  study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
+  HdhQ200 and R6/2 mice, no human paper), 5 against (cerebellum spared or enlarged in YAC128, HdhQ150, zQ175 and
+  HdhQ250 mice, one adult case, and a null MRI study of people at risk, 39457479). The human post-mortem counts (22925167, 30635944) say "HD patients", so they did not count.
   Decide (Dan, or a design read): may a quote naming genetically confirmed HD patients stand for the expansion, as a
   model carrying it does? If yes, re-read those two papers seeds-only. Also: gait ataxia has no HD sentence, only
   general and other-disease ones. `docs/g3-joins.md`, "G3.41-b-a".
