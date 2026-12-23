@@ -48,7 +48,11 @@ ABOUT = ("this", "general", "other")
 ALIASES: dict[str, list[str]] = {
     "atypical_hemolytic_uremic_syndrome": [r"\baHUS\b", r"atypical\s+HUS", r"atypical\s+ha?emolytic"],
     "sickle_cell_disease": [r"sickle", r"\bSCD\b"],
-    "hemophilia_a": [r"ha?emophilia"],
+    "hemophilia_a": [
+        r"ha?emophilia",  # plain "hemophilia" is mostly A, and the class includes it
+        r"(factor\s*VIII|\bF\.?VIII|\bF8)[-\s]+deficien",
+        r"deficien\w*\s+(or\s+\w+\s+)?of\s+(factor\s*VIII|F\.?VIII)\b",
+    ],
     "gaucher_disease": [r"gaucher"],
     "fabry_disease": [r"fabry"],
     "alpha_mannosidosis": [r"(alpha|α)[-\s]?mannosidosis"],
@@ -57,6 +61,12 @@ ALIASES: dict[str, list[str]] = {
     "friedreich_ataxia": [r"friedreich", r"\bFRDA\b"],
     "phenylketonuria": [r"\bPKU\b", r"hyperphenylalanin(a)?emia"],
     "chronic_granulomatous_disease": [r"\bCGD\b"],
+}
+
+# Phrases blanked out before the names are matched: a different disease that contains this one's name.
+NOT_THIS: dict[str, list[str]] = {
+    # Hemophilia B alone; acquired hemophilia (autoantibodies to FVIII, not the inherited disease).
+    "hemophilia_a": [r"ha?emophilia\s*B\b", r"acquired[-\s]+ha?emophilia(\s*A\b)?"],
 }
 
 
@@ -79,6 +89,8 @@ class Quote:
 
 
 def names_disease(text: str, slug: str, name: str) -> bool:
+    for p in NOT_THIS.get(slug, []):
+        text = re.sub(p, " ", text, flags=re.IGNORECASE)
     pats = ALIASES.get(slug, []) + [re.escape(name)]
     return any(re.search(p, text, re.IGNORECASE) for p in pats)
 

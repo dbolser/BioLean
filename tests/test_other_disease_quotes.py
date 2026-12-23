@@ -32,6 +32,24 @@ def test_pku_and_cgd_short_names(slug, name, text):
     assert odq.names_disease(text, slug, name)
 
 
+@pytest.mark.parametrize(
+    ("text", "named"),
+    [
+        ("Joint bleeding in hemophilia A mice", True),
+        ("people with haemophilia", True),
+        ("Gene therapy for Hemophilia A and B", True),
+        ("in unspiked FVIII-deficient plasma", True),
+        ("congenital factor VIII deficiency", True),
+        ("The deficiency or dysfunction of FVIII impairs clotting", True),
+        ("AAV gene therapy for hemophilia B", False),
+        ("acquired hemophilia A is caused by autoantibodies", False),
+        ("Factor IX deficiency (haemophilia B) causes bleeding", False),
+    ],
+)
+def test_hemophilia_a_names(text, named):
+    assert odq.names_disease(text, "hemophilia_a", "Hemophilia A") is named
+
+
 def test_reads_must_say_this_general_or_other(tmp_path):
     p = tmp_path / "reads.tsv"
     p.write_text("slug\tstatement\tpmid\tabout\tother_disease\treason\n"
