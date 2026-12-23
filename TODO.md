@@ -56,10 +56,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/make-links-rerun-idempotent`, 2026-12-23).
 - **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/hemophilia-a-hematoma-mucosal-bleeds`, 2026-12-23).
 - **G3.30a-gaucher-next-d Gaucher: hypometric horizontal saccades and the seizure links off neuronal dysfunction and
   loss** (Claude Opus 5.5, thread 3b80c77d sub-agent, branch `t3/gaucher-saccades-seizure-links`, 2026-12-23).
+- **G3.17h-steps T1D: steps set the floor (5 of 13, 38.5 percent)** (Claude Fable 5.2,
+  thread 3b80c77d sub-agent, branch `t3/g3-17h-t1d-steps-floor`, 2026-12-23). List the 8 dark steps by what each
+  lacks, then do the cheapest one or two.
 ## Ready
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
@@ -293,10 +298,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
   Moves genes only; Alzheimer's floor is now steps (19 of 31). `docs/g3-joins.md`, "G3.21a-d-i-t-e".
-- **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (tiny, code; from G3.43-b-a-c,
-  PR 542). On main, `links <slug>` for 7 of the 9 SLUGS reorders links and their cached "earlier quoted papers" and
-  seed lists (achondroplasia also changes one `lean` field), though the docstring says a rerun keeps seeds. Find why
-  (link order, `for_step` ordering, `lf.keep_seeds`), make a rerun leave committed files byte-identical, with a test.
 - **G3.21a-d-i-t-b-a-a-c-a T2D PGM1 and ACSL1: targets narrower than the evidence** (small, design; from
   G3.21a-d-i-t-b-a-a-c, PR 539). Both cleared the Opus recheck but were turned down (Codex): PGM1's quotes
   (`28794993`, `24997537`: PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from
