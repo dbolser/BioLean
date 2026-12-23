@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **C-step-out Import HPOA to pre-seed "unplaced checklist signs"?** (study, step-out; coordinator 2026-12-23). The
+  "N unplaced checklist signs" grind recurs per disease (NF1 G3.43-c-a-d, CGD G3.43-b-a-b-c, Smith-Magenis G3.43-d-c-a,
+  colorectal). HPO's `phenotype.hpoa` gives disease->HPO-term annotations with provenance (PMID/OMIM). It cannot meet
+  the 2-sound-quote bar on its own, but it could rank which signs a disease *has* and attach a starter PMID per sign,
+  so the hand step is quote-reading not sign-hunting. Check whether `scripts/` already ingests HPOA; if not, scope a
+  one-disease pilot (NF1) before generalising.
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its
   S1PR1 quote says "low levels", a comparison; needs a plain positive sentence, e.g. CD45 or S1PR1 without a contrast), short lived plasma cell (CD19 barred by D9, plasma cell's HuBMAP marker; HLA-DR rejected, plasma cell is MHC
