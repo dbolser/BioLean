@@ -29672,3 +29672,59 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
         ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.17g-a-next-2-ms-treatments-b: multiple sclerosis, the 3 interferons join on their EAE / lesion primaries (treatments 19 -> 22 of 27)
+
+**Multiple sclerosis treatments 19 -> 22 of 27 (70.4 -> 81.5 percent); MS's lowest share is unchanged at 53.3 percent,
+still set by genes (8 of 15).** The seeds-only route the previous follow-up (G3.17g-a-next-2-ms-treatments-a) left open
+for the three type I interferons. PR 642 had re-read them and found none sound: interferon beta-1a's candidate named a
+gut commensal (Prevotella histicola), interferon beta-1b's was a table cell that never named the drug, and
+peginterferon beta-1a's target was systemic "inflammatory responses". A fresh sentence search for each drug's own
+EAE / CNS-lesion primaries changes that: all three now join. Moving treatments cannot move MS's headline figure
+(genes set the floor).
+
+**Method.** One `sentence_search.py search` per interferon against Europe PMC (`<drug + brand names> AND (demyelinat*
+OR myelin OR "experimental autoimmune encephalomyelitis" OR EAE OR cuprizone OR "CNS lesion" OR "white matter" OR
+infiltrat*) AND OPEN_ACCESS:y AND HAS_FT:y`, 150 hits, full text), keeping sentences that name the drug, a myelin /
+demyelination / lesion / infiltration / EAE term, and an effect verb. The strongest distinct papers per drug were
+seeded (`sentence_search.py seed --from`); then one seeds-only Opus run (`link_evidence.py run --ids` the three drugs,
+`--max-papers 0 --keep-earlier --full-text pmc`, Opus searcher, extractor and checker) read the seeded papers' full
+text, the review brought the Opus verdicts into `joins-opus`, and Gemini Carbon gave the second-model read (Sol is out
+of credits). Cost of the run: $1.51 (searcher $0.37, checker $1.14); the searches are free.
+
+| drug | sound supporting papers (all on step 1, Demyelination, effect lowers) | result |
+|---|---|---|
+| interferon beta-1a | `39254048` (progressive-MS network meta-analysis: "moderate reduction in new gadolinium-enhancing T1" and "T2-weighted MRI lesions", 4 quotes), `38174776` (RRMS network meta-analysis: "large reduction of new or enlarging T2-weighted MRI lesions", RR 0.51; moderate Gd+ T1 reduction), `41813749` (CIS network meta-analysis: "strong evidence of preventing new T2W lesions vs placebo") | **joins** (7 sound quotes, 3 papers; 1 sound against on `41813749`, the CIS GDE-lesion arm) |
+| interferon beta-1b | `35807462` (EAE rat study: IFN-beta-1b's effects "include ... inhibition of T-lymphocyte penetration into the CNS"), `38174776` (RRMS network meta-analysis: Betaferon RR 0.16, "large reduction in new gadolinium-enhancing T1-weighted MRI lesions") | **joins** at the bar (2 sound quotes, 2 papers; **contested** — 2 sound against, both CI-crossing-1 lesion-count arms on `41813749` and `38174776`) |
+| peginterferon beta-1a | `41583439` (review: Plegridy "limits leukocyte infiltration into the CNS"; "meaningful reductions in ... MRI lesion activity" in ADVANCE), `42058731` (ADVANCE review: peginterferon beta-1a "significantly reduced ... MRI lesion burden") | **joins** (3 sound quotes, 2 papers, none against) |
+
+The reading that opened them is the one alemtuzumab and ofatumumab joined under: a reduction in new / gadolinium-enhancing
+/ T2 MS lesions is the link's inflammatory demyelinating lesion. The interferons' phase-III and network-meta-analysis
+evidence is overwhelmingly reported as MS lesion-count reductions, which earlier passes had read past in favour of
+relapse-rate and EDSS endpoints (which the meaning rejects). Interferon beta-1b is the weakest: it meets the 2-quote
+bar but is contested, its two sound supports being one EAE mechanism-of-action sentence (CNS T-lymphocyte infiltration)
+and one Gd+ T1 lesion reduction, against two lesion-count arms whose confidence intervals cross 1.
+
+**Cautions.** No person has checked the marks. Every new support is an EAE mouse/rat model, a mechanism-of-action
+sentence, or a placebo-controlled / network-meta-analysis MS lesion-count outcome (the link meaning admits all three);
+it rejects relapse-rate / EDSS-only endpoints and class-only mentions. With the three interferons joined, the only
+remaining unjoined treatments are the two symptomatic drugs that act on no demyelination step (baclofen, dalfampridine),
+ocrelizumab (its one sound quote refutes), and the two glucocorticoids with no sound CNS/EAE demyelination quote
+(dexamethasone, prednisolone) — all below genes (8 of 15) and steps (9 of 13) in value.
+
+Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis`.
+The 3 links carry their `seed_pmids`/`seed_sentences`, so the pipeline is the run, review and render:
+
+    uv run python $S/link_evidence.py run --links ${L}_join_links.json \
+        --ids T-interferonBeta1a,T-interferonBeta1b,T-peginterferonBeta1a --out $L/joins-opus \
+        --full-text pmc --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus \
+        --checker-model opus --workers 3 --link-workers 3 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder (no --lean)
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures

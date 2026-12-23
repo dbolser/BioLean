@@ -192,9 +192,27 @@ def drug_glatiramerAcetate_demyelination : Statement where
     { pmid := 42383100, year := 2026, kind := .review, polarity := .supports, note := "Glatiramer acetate promotes Th2 and Treg responses that counteract pathogenic Th1/Th17 activity." }
   ]
 
--- drug_interferonBeta1a_demyelination: no sound quote, no statement.
+def drug_interferonBeta1a_demyelination : Statement where
+  id := "drug_interferonBeta1a_demyelination"
+  text := "interferon beta-1a lowers demyelination"
+  claim := .effect interferonBeta1a .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 38174776, year := 2024, kind := .review, polarity := .supports, note := "Treatment with interferon beta‐1a (Avonex, Rebif) (RR 0.34, 95% CI 0.21 to 0.55), fingolimod (RR 0.29, 95% CI 0.23 to 0.38), dimethyl fumarate (RR 0.50, 95% CI 0.37 to 0.69), ozanimod (RR 0.30, 95% CI 0.18 to 0.49), and glatiramer acetate (RR 0.59, 95% CI 0.42 to 0.84) may have resulted in a moderate reduction in new gadolinium‐enhancing positive T1‐weighted MRI lesions." },
+    { pmid := 39254048, year := 2024, kind := .review, polarity := .supports, note := "Using placebo as the common comparator, treatment with interferon beta‐1a (Avonex, Rebif) probably results in a moderate reduction in new gadolinium‐enhancing positive T1‐weighted MRI lesions (RR 0.40, 95% CI 0.26 to 0.61)." },
+    { pmid := 41813749, year := 2026, kind := .review, polarity := .supports, note := "For T2W lesions, IFN beta-1a showed strong evidence of preventing new lesions compared to placebo (MD − 2.11; 95% CrI − 4.24 to − 0.27; SUCRA 72.70)." },
+    { pmid := 41813749, year := 2026, kind := .review, polarity := .refutes, note := "There were no clear differences in posterior probabilities between cladribine, IFN beta-1a, and IFN beta-1b compared to placebo in preventing new GDE lesions." }
+  ]
 
--- drug_interferonBeta1b_demyelination: no sound quote, no statement.
+def drug_interferonBeta1b_demyelination : Statement where
+  id := "drug_interferonBeta1b_demyelination"
+  text := "interferon beta-1b lowers demyelination"
+  claim := .effect interferonBeta1b .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 35807462, year := 2022, kind := .mechanistic, polarity := .supports, note := "In addition, the effects of interferon β-1b (IFNβ-1b) include interference with T-cell activation, reduction in the production of proinflammatory cytokines, downregulation of antigen presentation, and inhibition of T-lymphocyte penetration into the CNS [11]." },
+    { pmid := 38174776, year := 2024, kind := .review, polarity := .supports, note := "Treatment with interferon beta‐1b (Betaferon) (RR 0.16, 95% CI 0.08 to 0.31) may have resulted in a large reduction in new gadolinium‐enhancing positive T1‐weighted MRI lesions." },
+    { pmid := 38174776, year := 2024, kind := .review, polarity := .refutes, note := "A large increase in new or enlarging T2‐weighted MRI lesions may have resulted in people treated with glatiramer acetate (RR 2.37, 95% CI 0.50 to 11.30), interferon beta‐1b (RR 2.12, 95% CI 0.45 to 9.97), natalizumab (RR 2.01, 95% CI 0.43 to 9.51) and fingolimod (RR 1.89, 95% CI 0.40 to 8.99)." },
+    { pmid := 41813749, year := 2026, kind := .review, polarity := .refutes, note := "There were no clear differences in posterior probabilities between cladribine, IFN beta-1a, and IFN beta-1b compared to placebo in preventing new GDE lesions." }
+  ]
 
 def drug_methylprednisolone_demyelination : Statement where
   id := "drug_methylprednisolone_demyelination"
@@ -275,7 +293,14 @@ def drug_ozanimod_demyelination : Statement where
     { pmid := 42780639, year := 2026, kind := .review, polarity := .supports, note := "In EAE, exposure to ozanimod reduced inflammation, demyelination and neurodegeneration." }
   ]
 
--- drug_peginterferonBeta1a_demyelination: no sound quote, no statement.
+def drug_peginterferonBeta1a_demyelination : Statement where
+  id := "drug_peginterferonBeta1a_demyelination"
+  text := "peginterferon beta-1a lowers demyelination"
+  claim := .effect peginterferonBeta1a .neg (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 41583439, year := 2025, kind := .review, polarity := .supports, note := "In the pivotal ADVANCE trial, Plegridy produced meaningful reductions in relapse rates and MRI lesion activity, and these therapeutic gains were maintained over several years in extension studies (196)." },
+    { pmid := 42058731, year := 2026, kind := .review, polarity := .supports, note := "In the Phase III Trial of PEGylated ylated IFN β−1a in Relapsing–Remitting Multiple Sclerosis (ADVANCE) study, peginterferon β−1a administered every 2 weeks significantly reduced annualized relapse rate, MRI lesion burden and risk of disability progression compared with placebo, with a safety profile similar to conventional IFNs [214]." }
+  ]
 
 def drug_ponesimod_demyelination : Statement where
   id := "drug_ponesimod_demyelination"
