@@ -25412,3 +25412,100 @@ Rerun (cached), `S=<scratch dir>`:
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
+
+## G3.21a-d-i-t-d-a-a-c-a-a-a-c: Parkinson's, sound links in for 6 of its 10 unlinked covered steps
+
+**Under the strict rule (a covered step with a DisMech parent step needs a sound link in), Parkinson's steps go 25 to
+31 of 38 (65.8 to 81.6 percent) and steps stop setting a lower floor than genes: the strict lowest share goes 65.8 to
+69.2, the default figure.** The default figures do not move (steps 35 of 38, lowest share 69.2, set by genes).
+`g3.py --unlinked-steps` lists 4 steps now (#15, 16, 21, 34), 10 before.
+
+**Which links.** DisMech's one link into each of the 10 steps (`BioLean/Lib/Diseases/Parkinsons.lean`). Eight were
+added to `parkinsons_step_links.py` (`LINKS_IN`, meanings in `MEANINGS`, written before the search) on the model's
+entities, so they chain onto program 12's statements. The ninth, pontine pathology to loss of descending drive (#21),
+was already there with 0 papers (G3.16c: papers state the outcome of a sublaterodorsal lesion, not the lost
+projection) and was not searched again. The tenth, alpha-synuclein aggregation to pharyngeal nerve alpha-synuclein
+pathology (#34), was left out: the step is the agent in a place, so papers report where the aggregates are (DisMech's
+own snippet: "Alpha-synuclein aggregates were revealed in nerve X and the pharyngeal branch"), not one causing the
+other. Whether such a link should count as a step's link in is a rule question (Blocked on Dan).
+
+**Step out (TODO rule 4).** No import holds these causes; DisMech gives one seed paper for each (none for the
+blood-brain barrier link). So: one PMC full-text sentence search a link (`sentence_search.py`, 200 hits, 250 for a
+second blood-brain barrier search), sentences read and cut by hand, `seed --from`, a seeds-only run (Opus extraction,
+Haiku checker), an Opus recheck of every quote on the 8 links (107), then my own read.
+
+| step | link in | search: sentences in papers | seeds (DisMech + found) | quotes | Opus-sound papers, after my read | at the bar |
+|---|---|---|---|---|---|---|
+| #35 | alpha-synuclein aggregation raises cardiac and vascular sympathetic denervation | 37 in 29 | 1 + 7 | 13 | 7 | **yes** |
+| #24 | alpha-synuclein aggregation raises nigral cellular senescence | 98 in 36 | 1 + 8 | 17 | 9 | **yes** |
+| #30 | reactive astrogliosis raises blood-brain barrier dysfunction | 9 in 6, then 26 in 22 | 0 + 10 | 18 | 8 | **yes** |
+| #19 | enteric alpha-synuclein seeding raises vagal-brainstem propagation | 277 in 122 | 2 + 8 | 20 | 10 (1 against) | **yes** |
+| #20 | vagal-brainstem propagation raises pontine tegmental pathology | 73 in 54 | 1 + 11 | 19 | 9 | **yes** |
+| #10 | neuroinflammation raises complement C3-C3aR activation | 121 in 43 | 1 + 5 | 9 | 3 | **yes** |
+| #15 | striatal dopaminergic transmission lowers gut dysbiosis | 101 in 46 | 1 + 1 | 5 | 1 | no |
+| #16 | striatal dopaminergic transmission raises tight junction organization | 20 in 14 | 2 + 1 | 6 | 1 | no |
+
+- **Cardiac denervation (#35).** Orimo 2008 (18079166, DisMech's seed, human autopsy): "accumulation of
+  alpha-synuclein aggregates in the distal axons of the cardiac sympathetic nervous system ... heralds centripetal
+  degeneration of the cardiac sympathetic nerve in PD". The other six restate it: "postganglionic cardiac sympathetic
+  denervation, resulting from the pathological deposition of alpha-synuclein within the paravertebral ganglia and
+  myocardial nerve terminals" (42564339), "excessive deposition of Lewy bodies leads to cardiac sympathetic
+  denervation" (37993489).
+- **Senescence (#24).** Three primaries: preformed fibrils lower lamin B1 and HMGB1 and raise p21 in astrocytes and
+  microglia in mouse brain (34359864, DisMech's seed); "overexpression of α-synuclein leads to cellular senescence and
+  impaired DDRs in both in vitro and in vivo models" (35136202); fibrils raise p16INK4a in astrocytes (38566081).
+  The step is named for the nigra; the quotes are astrocytes, microglia and midbrain cells, which the meaning allows.
+- **Blood-brain barrier (#30).** All reviews: "in PD, reactive astrocytes have been shown to significantly reduce
+  their expression of growth factors and thus, decrease the production of TJ proteins, leading to BBB leakage"
+  (37830550, restated by 40538417); "Reactive astrocytes express VEGF-A, a protein that reduces BBB integrity"
+  (37830550); "A1-reactive astrocytes release inflammatory factors, which can cause damage to the blood-brain
+  barrier" (41078309).
+- **Vagal propagation (#19).** Kim 2019 (31255487, primary): "Truncal vagotomy and α-syn deficiency prevented the
+  gut-to-brain spread of α-synucleinopathy". Nine more, mostly reviews restating it or Holmqvist 2014. One sound quote
+  against: after enteric induction, brainstem pathology in rats faded and "no brain pathology was detected in
+  non-human primates at 12 months" (43081068).
+- **Pontine pathology (#20).** A 2021 study in aged rats (33880502, primary): pathology "propagates retrogradely
+  along the parasympathetic pathway to the DMV (stage 1) ... subsequent caudo-rostral propagation is seen in the
+  brainstem with involvement of the locus coeruleus (stage 2)". The others give the order after gut injection (first
+  the dorsal motor nucleus, then the locus coeruleus; 37108366, 38203531) or Braak's staging (40334069, 37147392).
+- **Complement (#10).** "In the pathological microenvironment of PD, activated astrocytes, in addition to microglia,
+  secrete complement C3" (42608731); astrocytic NF-kB activation "resulting in the release of extracellular C3"
+  (41324729); "IL-1β and TNF-α co-stimulation enhances astrocytic GFAP, vimentin, C3" (41594697). The meaning reads
+  the step as C3 or C3a-C3aR signalling raised by brain inflammation; DisMech names the step "in Depression" and its
+  one seed (42263400, MPTP mice) gave no sentence with inflammation as the agent. None of the three is about
+  depression.
+- **The two brain-to-gut links (#15, #16) stay at 1 paper**, the same one (42732868, 6-OHDA rats: "neurotrauma in the
+  DA system can compromise gut integrity and microbial composition"; "zona occludens-1 (ZO-1) had marked reductions
+  in both the ileum and more profoundly in the colon"). Opus turned down the sentences that say only "6-OHDA-lesioned"
+  without saying the lesion is central (31404072, 37271045, 34802221), as the meaning asks: 6-OHDA given
+  peripherally changes the gut directly. The 101 dysbiosis sentences are nearly all the other direction (dysbiosis
+  or an antibiotic worsening the 6-OHDA lesion). DisMech marks both links "indirect, unknown intermediates".
+- **Opus recheck.** Of 77 Haiku-sound quotes Opus turned down 4 and passed 11 that Haiku had not (84 sound).
+- **My read (D5), 5 quotes turned down** (`steps/rejected.tsv`): two blood-brain barrier quotes about stroke and
+  traumatic brain injury (42857491, another disease, as PR 501); a garbled restatement that says reactive astrocytes
+  lead "to TJ protein production" (39574123; its MMP-9 sentence stands); a complement quote that puts two facts side
+  by side without saying the cytokines raise C3 (39681872); a hedged pontine quote ("would theoretically progress",
+  36355185). No link's standing changed.
+- **Chains.** `render_step_chains.py` writes 4,030 derivations, 876 before: the links into senescence, the
+  blood-brain barrier and vagal propagation each open a second route into alpha-synuclein aggregation or
+  neuroinflammation, which every gene chain then takes. `Chains.lean` builds in 41 s.
+- **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+  `scripts/dev/lake.sh build` of the Parkinson's modules and `uv run pytest`: pass.
+- **Cautions.** No person has checked the marks. Five of the six links rest mostly on reviews restating one or two
+  primary experiments (Orimo 2008; Kim 2019 and Holmqvist 2014; 34359864 and 35136202); the blood-brain barrier
+  and complement links have no primary paper among their sound quotes. Paid cost about $10.30 (seeds-only runs $4.48,
+  Opus recheck $5.78; the searches are free).
+
+    S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/parkinsons_step_links.py        # adds LINKS_IN; keeps seeds and meanings
+    uv run python $S/sentence_search.py search --n 200 --query '<Europe PMC query> AND OPEN_ACCESS:y' --term ... --out <link>.tsv
+    # cut each TSV to the chosen sentences, then `sentence_search.py seed --links ${P}_step_links.json --id <link> --from <cut tsv>`
+    uv run python $S/link_evidence.py run --links ${P}_step_links.json --out $P/steps --rejected $P/steps/rejected.tsv \
+        --lean $M/StepStatements.lean --recheck $P/steps-opus --searcher-model opus --extractor-model opus \
+        --checker-model haiku --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --ids <the 8 links>
+    # the 8 links' rows of $P/steps/marks.tsv -> quotes.tsv; then
+    uv run python $S/link_evidence.py check --links ${P}_step_links.json --quotes quotes.tsv --out <tmp> --checker-model opus
+    # append <tmp>/marks.tsv to $P/steps-opus/marks.tsv; my turn-downs to $P/steps/rejected.tsv; then
+    uv run python $S/link_evidence.py review --links ${P}_step_links.json --out $P/steps --lean $M/StepStatements.lean \
+        --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
+    # render_step_chains.py as in "G3.16a, b"; scripts/dev/lake.sh build the Parkinson's modules; g3.py --unlinked-steps
