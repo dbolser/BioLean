@@ -60,15 +60,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-e-sentence-search`, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-a-a-a-a Achondroplasia polyhydramnios, then premature rupture of membranes** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/g3-21a-achondroplasia-polyhydramnios-prom`, 2026-12-23).
+- **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
 ## Ready
-- **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (small; from
-  G3.17h-a-next-2-genes-a). Genes stay T1D's floor (13 of 31, 41.9 percent); steps are next at 53.8 (7 of 13), so a
-  gene joined still moves T1D up to 16 of 31 (where steps become the floor). ~18 genes are unjoined. The four leads
-  from -a are spent on open-access PMC and recorded (PR 649, `docs/g3-joins.md` "G3.17h-a-next-2-genes-a"): IL2RA
-  joined; BACH2 (0 sound), UBASH3A (still only 32694640) and CTSH (its one candidate 2nd paper runs against the sign)
-  are short; PTPN22 is sign-contested and not linked. Next: audit the other unjoined genes for a DisMech/GO or hand
-  placement with seedable NOD/insulitis primaries; the seeds-only Opus run reads author manuscripts too (`--full-text
-  pmc`), so a non-open-access functional paper for UBASH3A or BACH2 could still close those.
 - **G3.30a-hemophilia-next-e `other_disease_quotes.py` misses some factor VIII phrasings** (tiny, optional; from
   G3.30a-hemophilia-next-d, Gemini Carbon C3, C4). `_FVIII_DEFICIENCY` misses "factor VIII (FVIII) deficiency" and
   "deficiency of coagulation factor VIII", and blanking "hemophilia B" drops the shared noun in "hemophilia B and A".
