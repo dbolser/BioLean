@@ -27846,3 +27846,75 @@ Rerun (cached; `S` holds the search TSVs):
         --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean --treatments \
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.17h-a-next-2-genes-a: type 1 diabetes, IL2RA joins step 6 (genes 12 -> 13 of 31)
+
+**Type 1 diabetes genes 12 -> 13 of 31 (38.7 -> 41.9 percent).** Genes remain T1D's floor (next is steps, 7 of 13,
+53.8). IL2RA (CD25) joins the autoimmune-destruction step (6), sign lowers. Three further leads from
+G3.17h-a-next-2-genes were worked and did not reach the bar on open-access PMC; all are recorded.
+
+The route: five Opus search sub-agents ran PMC full-text sentence searches (`sentence_search.py`), one per gene
+(BACH2, IL2RA, PTPN22, UBASH3A, CTSH); their candidate papers were seeded by PMID with their chosen sentences, and one
+seeds-only Opus run (`--max-papers 0 --keep-earlier`) read the seeds and judged them under the strict (UBASH3A-style)
+step-6 meaning. The strict meaning requires a quote to name the islet attack (insulitis, islet-reactive/diabetogenic
+T cells, islet autoimmunity, or autoimmune/immune-mediated beta-cell destruction) and the gene, and say that changing
+the gene changes the step; genetic association alone, cytokine-induced apoptosis of cultured beta cells, disease onset
+alone, and T cell function outside T1D are not the link.
+
+| gene | step | sign | seeds read | sound (distinct papers) | result |
+|---|---|---|---|---|---|
+| **IL2RA** | 6 Autoimmune Destruction of Beta Cells | lowers | 5 | 2 (`40804870`, `30888520`) | **joins** |
+| **UBASH3A** | 6 Autoimmune Destruction of Beta Cells | lowers | +2 new | 3 but all `32694640` | one paper short |
+| **BACH2** | 6 Autoimmune Destruction of Beta Cells | lowers | 3 | 0 | no join |
+| **PTPN22** | 6 Autoimmune Destruction of Beta Cells | contested | — | — | not linked (sign contested) |
+| **CTSH** | 6 Autoimmune Destruction of Beta Cells | lowers | untouched | 1 (`39470488`) | left as-is (risk of a sound refute) |
+
+- **IL2RA, lowers, step 6 — joins.** IL2RA/CD25 is the high-affinity IL-2 receptor chain regulatory T cells need to
+  survive and suppress; its loss lets islet autoimmunity proceed, and biallelic IL2RA loss of function causes autoimmune
+  diabetes, so its normal product lowers the step. Two sound quotes, both reviews: `40804870` ("when IL-2 or IL2RA
+  function is disrupted, Tregs are unable to perform their function properly, leading to the autoimmune destruction of
+  pancreatic beta cells") and `30888520` (recessive IL2RA mutations give immunodeficiency 31C, which "can include
+  neonatal-onset autoimmune diabetes"). The Opus checker turned down the primary human paper `41758964` (its title
+  quote was not found word for word in the body; its body quotes named only a "diabetes phenotype"/"immunodeficiency
+  41", not the autoimmune destruction), `41694357` (a bone-marrow transplant resolved the diabetes, so the causal link
+  to CD25 is implied not stated) and `42584417` (the agent changed is engineered orthoIL-2, not IL2RA, and it names
+  prevention of diabetes overall). Both sound quotes are reviews, and `30888520` rests on monogenic CD25-deficiency
+  autoimmune diabetes, which the link's meaning scopes in as loss-of-function evidence that losing the gene brings on
+  autoimmune beta-cell destruction.
+- **UBASH3A — still one paper.** Beyond `32694640` (the insulitis paper from G3.17h-a-next-2-genes), the two new seeds
+  (`23360422`, `39679790`) failed the strict bar: `23360422` is a genetic-association/prediction finding ("variants in
+  UBASH3A ... predicted development of islet autoimmunity"), and `39679790` names T cell activation/proliferation, not
+  the islet attack. Its 3 sound quotes are all `32694640`, so it does not reach the 2-distinct-paper bar.
+- **BACH2 — no join.** Seeded `42100250` (2026 review), `24452267` (BACH2 critical for mouse Treg function, NOD Tregs
+  compromised) and `33679609` (islet-inflammation list mention); the Opus checker marked all 3 unsound. The only
+  directional T1D source (`42100250`) frames BACH2 as protection against cytokine-induced apoptosis of cultured beta
+  cells plus genetic association, both excluded; no open-access in-vivo NOD BACH2 insulitis study was found. The link
+  and its seeds stay in the file; no statement is rendered.
+- **PTPN22 — contested, not linked.** Normal LYP/Pep is a negative TCR regulator (mechanistically its normal product
+  would lower the step), but functional NOD evidence points both ways: Pep transgenic overexpression alleviates
+  insulitis in NOD mice (`41197380`, supports lowers) while Ptpn22 knock-down protects NOD mice from autoimmune
+  diabetes (`28751955`, `36013501`, support raises), and a review states PTPN22 "promotes beta cell death in type 1 DM"
+  (`40981083`). The R620W variant drives insulitis via neutrophils in patients (`40990018`) but does not resolve the
+  loss- vs gain-of-function sign for the normal product. Sound evidence exists on both sides, so no sign can be
+  assigned; recorded in `gene_link_decisions.tsv` (exclude "other"), not guessed.
+- **CTSH — left as-is.** Its one sound quote is the review `39470488`. The only candidate second paper found,
+  `34828301`, says cathepsin H "contributes to immune-mediated destruction of the beta cells" (more cathepsin H ->
+  more destruction), which runs against the lowers sign and, if marked sound, would drop the link. Its functional
+  biology is cytokine-apoptosis-in-culture, which fails the strict step-6 meaning. Not seeded.
+- **Cost and cautions.** One seeds-only Opus run, $1.42 (searcher $0.78, checker $0.64). No person has checked the
+  marks. Only IL2RA joins; its two sound quotes are both reviews.
+
+Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`. IL2RA, BACH2 and UBASH3A
+seeds (and UBASH3A's two new ones) are in the links file; seed, run and render:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-IL2RA,G-BACH2,G-UBASH3A --out $L/joins-opus --full-text pmc \
+        --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus \
+        --workers 3 --link-workers 3 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --treatments \
+        --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
+    uv run python scripts/coverage/g3.py --write-figures

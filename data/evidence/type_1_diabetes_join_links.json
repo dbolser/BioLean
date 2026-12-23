@@ -437,8 +437,18 @@
     "34205929",
     "40707988",
     "37240014",
-    "28607106"
-   ]
+    "28607106",
+    "23360422",
+    "39679790"
+   ],
+   "seed_sentences": {
+    "23360422": [
+     "Variants or polymorphisms in UBASH3A (a suppressor of T cell receptor signaling) and PTPN22 predicted development of islet autoimmunity and T1D when controlling for family history and presence of the HLA-DR3/4-DQB1*0302 genotype."
+    ],
+    "39679790": [
+     "Although UBASH3a is known to suppress T cell activation and proliferation in vitro and in autoimmune diabetes (62), UBASH3a regulation has not been explored in studies focusing on CD6."
+    ]
+   }
   },
   {
    "id": "G-CD226",
@@ -567,6 +577,82 @@
     "17855560",
     "32252216"
    ]
+  },
+  {
+   "id": "G-IL2RA",
+   "checklist": "genes",
+   "item_id": "HGNC:6008",
+   "item_label": "IL2RA",
+   "dismech_step": "6",
+   "agent": "IL2RA (interleukin-2 receptor subunit alpha; CD25)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "IL2RA (interleukin-2 receptor subunit alpha; CD25): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). IL2RA/CD25 is the high-affinity interleukin-2 receptor chain that regulatory T cells need to survive and suppress; when IL2RA function is lost, regulatory T cells fail and islet autoimmunity proceeds, and biallelic IL2RA (CD25) loss of function causes autoimmune diabetes, so its normal product lowers the step. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. Human IL2RA or CD25 loss of function that causes autoimmune diabetes (type 1, or the monogenic CD25-deficiency / immunodeficiency-41 / IPEX-like autoimmune diabetes) counts, because that diabetes is the autoimmune destruction of beta cells brought on by losing the gene; but a change in overall diabetes incidence or onset without the autoimmune attack named, CD25 used only as a regulatory T cell surface marker without a change in the gene, or T cell function outside an autoimmune-diabetes setting, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes-a decision): GO places it on no type 1 diabetes step; placed by hand on step 6, sign lowers: IL2RA/CD25 is required for regulatory T cell function and its biallelic loss of function causes autoimmune diabetes, so its normal product lowers autoimmune beta-cell destruction; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_IL2RA_autoimmuneDestructionOfBetaCells",
+    "text": "IL2RA lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_il2ra .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "40804870",
+    "41758964",
+    "30888520",
+    "41694357",
+    "42584417"
+   ],
+   "seed_sentences": {
+    "40804870": [
+     "But when IL-2 or IL2RA function is disrupted, Tregs are unable to perform their function properly, leading to the autoimmune destruction of pancreatic β cells, suggesting that improving IL-2 signaling might help restore immune balance and slow disease progression [61]."
+    ],
+    "41758964": [
+     "Biallelic Pathogenic Variants in IL2RA Cause Neonatal-Onset Monogenic Autoimmune Diabetes."
+    ],
+    "30888520": [
+     "Individuals with recessively inherited IL2RA mutations develop immunodeficiency 31C syndrome [35], which is similar to IPEX syndrome (enteropathy, hypothyroidism and severe eczema) and can include neonatal-onset autoimmune diabetes [36]."
+    ],
+    "41694357": [
+     "Al-Sukaiti et al. documented an infant with CD25 deficiency who underwent a successful bone marrow transplant, resulting in resolution of his autoimmune diabetes and other manifestations (16)."
+    ],
+    "42584417": [
+     "Engineering Tregs with an orthoIL-2 tethered to its receptor achieved selective autocrine signaling; increased CD25, CTLA-4, and Foxp3 expression; supported Treg persistence without exogenous IL-2 in vivo; and improved the efficacy of Treg prevention of autoimmune diabetes."
+    ]
+   }
+  },
+  {
+   "id": "G-BACH2",
+   "checklist": "genes",
+   "item_id": "HGNC:14078",
+   "item_label": "BACH2",
+   "dismech_step": "6",
+   "agent": "BACH2 (BTB domain and CNC homolog 2)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "BACH2 (BTB domain and CNC homolog 2): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). BACH2 is a transcription factor that enforces CD4 T cell quiescence and regulatory T cell stability; its loss drives effector T cell differentiation and autoimmunity, so its normal product lowers the step. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. A change in diabetes incidence or onset alone, genetic association with type 1 diabetes, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes-a decision): GO places it on no type 1 diabetes step; placed by hand on step 6, sign lowers: BACH2 enforces T cell quiescence and regulatory T cell stability and its loss drives autoimmunity, so its normal product lowers autoimmune beta-cell destruction; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_BACH2_autoimmuneDestructionOfBetaCells",
+    "text": "BACH2 lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_bach2 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "42100250",
+    "24452267",
+    "33679609"
+   ],
+   "seed_sentences": {
+    "42100250": [
+     "In contrast, in autoimmune diabetes, BACH2 exerts protective effects: Gene variants that are suspected of affecting BACH2 expression or function are associated with T1D (18–20, 23), and expression of BACH2 supports the survival of pancreatic β-cells in response to pro-apoptotic stimuli (24–26)."
+    ],
+    "24452267": [
+     "A recent example is the discovery that the GWAS gene encoding the transcription factor BACH2 plays a critical role in mouse regulatory T cell (Treg) function12, known to be compromised in NOD mice13."
+    ],
+    "33679609": [
+     "Several of these, including PTPN2, MDA5, and BACH2 have an implicated role in modulating islet inflammation, β-cell apoptosis, and responses to cytokines and viruses (33, 34)."
+    ]
+   }
   }
  ]
 }

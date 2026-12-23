@@ -27,6 +27,9 @@ def g_cd226 : Entity .gene := ⟨"HGNC:16961", "CD226"⟩
 def g_sh2b3 : Entity .gene := ⟨"HGNC:29605", "SH2B3"⟩
 def g_icos : Entity .gene := ⟨"HGNC:5351", "ICOS"⟩
 
+-- IL2RA (HGNC:6008) is placed by hand on step 6 (autoimmune destruction of beta cells),
+-- task G3.17h-a-next-2-genes-a; its entity g_il2ra comes from the skeleton (BioLean.Lib.Diseases.Type1Diabetes).
+
 -- Checklist treatments, step and sign from ChEMBL mechanism of action
 -- (data/diseases/joins/type_1_diabetes_treatment_mechanisms.tsv), task G3.17h-a-next-2.
 def insulinGlargine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201497", "insulin glargine"⟩
