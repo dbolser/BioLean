@@ -62,6 +62,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus 5.5, thread 3b80c77d sub-agent, branch `t3/hemophilia-a-stable-clot-phrase`, 2026-12-23).
 - **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
+- **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/gaucher-next-c-placed-links`, 2026-12-23).
 ## Ready
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
@@ -432,13 +434,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   against-quotes unsound (37588420, 36101821: osteopenia in never-treated patients; they say "diet therapy", not
   protein shortage). Read those 5 papers and say whether the against-quotes should count. Moves no figure unless the
   osteopenia quotes fall. `docs/g3-joins.md`, "G3.12w-a-b".
-- **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
-  G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
-  one sentence search and a seeds-only run each: (1) supranuclear gaze palsy off neuronal dysfunction and loss (the
-  type 3 hallmark; Gaucher papers should say brainstem neuron loss gives it); (2) increased circulating
-  immunoglobulin concentration off lysolipid-reactive B-cell stimulation (polyclonal gammopathy from lyso-Gb1);
-  (3) cerebral atrophy off neuronal dysfunction and loss (general sentences will do). Raised AST waits: no sentence in
-  1,099 papers ties it to the infiltration (`docs/g3-joins.md`, "G3.30a-gaucher-next-b").
 - **G3.30a-ald-next-b Adrenoleukodystrophy: the five white-matter terms** (small, study; from G3.30a-ald-next). CNS
   demyelination, abnormal cerebral white matter morphology and their children (periventricular white matter,
   diffuse cerebral demyelination, cerebral dysmyelination) sit off inflammatory cerebral demyelination with 0 seeds:
