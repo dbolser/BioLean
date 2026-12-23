@@ -24,9 +24,14 @@ More links files may follow, each with its statements (G3.15c: the symptom links
 a skeleton step): their links chain onto the same steps.
 
     ... Chains.lean data/evidence/X_symptom_links.json BioLean/Lib/Diseases/X/SymptomStatements.lean
+
+With `--mapping data/diseases/mappings/X.tsv`, a step the disease's mapping file names as a checklist symptom ends chains
+as a `p_` symptom does (G3.21a-d-i-t-d-b-b-b-c, as `render_step_chains.py --mapping`): g3.py joins that symptom when a sound
+link reaches the step (`step_symptom_reached`), which needs a derivation holding the link even when no link leads on.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -34,6 +39,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "coverage"))
 import g3  # noqa: E402  (one definition of a sound paper: g3.py's)
+from render_step_chains import mapped_steps  # noqa: E402  (one reading of a mapping file's symptom steps)
 
 CLAIM = re.compile(r"^\.effect (\w+) \.(pos|neg) \(\.(\w+) (\w+)\)$")
 VIA = {"process": "viaProcess", "phenotype": "viaPhenotype", "activity": "viaActivity", "amount": "viaAmount"}
@@ -50,8 +56,10 @@ def sound_papers(statements: str) -> dict[str, int]:
     return {name: len(st.sound_support_pmids) for name, st in found.items()}
 
 
-def chains(links: list[dict], stated: set[str], papers: dict[str, int] | None = None) -> list[tuple[str, str]]:
-    """(name, derivation term) for each stated link to a symptom, one per root that reaches it.
+def chains(links: list[dict], stated: set[str], papers: dict[str, int] | None = None,
+           symptom_steps: set[str] = frozenset()) -> list[tuple[str, str]]:  # fmt: skip
+    """(name, derivation term) for each stated link to a symptom (a `p_` entity, or a step in `symptom_steps`), one per
+    root that reaches it.
 
     With several roots the name carries the root (`<link>_from_<root>`), so each cause has its own chain. With `papers`
     (statement -> sound papers), runs whose every link holds its `need` are written as well where they add a step."""
@@ -96,8 +104,8 @@ def chains(links: list[dict], stated: set[str], papers: dict[str, int] | None = 
 
     out = []
     for a, t, _, name in edges:
-        if name in stated and t.startswith("p_"):
-            found = paths(a, frozenset({a}), into)
+        if name in stated and (t.startswith("p_") or t in symptom_steps):
+            found = paths(a, frozenset({a, t}), into)  # an end at a step is not walked through: no step twice
             roots = list(dict.fromkeys(p[0] for p in found))
             found.sort(key=lambda p: -len(p[1]))  # stable: link order breaks ties, as before
             covered: set[str] = set()
@@ -116,7 +124,7 @@ def chains(links: list[dict], stated: set[str], papers: dict[str, int] | None = 
                 continue
             # G3.21a-c: the longest runs at the bar, where they reach a step no written run at the bar reaches.
             names = {n for n, _ in out}
-            for root, steps, before, _ in sorted(paths(a, frozenset({a}), into_bar), key=lambda p: -len(p[1])):
+            for root, steps, before, _ in sorted(paths(a, frozenset({a, t}), into_bar), key=lambda p: -len(p[1])):
                 # G3.21a-d-f-a: a run at the bar must still root at a cause on the skeleton backbone. An intermediate
                 # phenotype (a hand node, G3.21a-d-f-a, or a skeleton symptom used as an agent, G3.10e) is a `p_` entity
                 # with an incoming stated link; when that link is below the bar it is absent from `into_bar`, so the
@@ -136,8 +144,8 @@ def chains(links: list[dict], stated: set[str], papers: dict[str, int] | None = 
     return out
 
 
-def render(pairs: list[tuple[Path, Path]]) -> str:
-    """`pairs`: (links file, its statements), the skeleton's own first."""
+def render(pairs: list[tuple[Path, Path]], mapping: Path | None = None) -> str:
+    """`pairs`: (links file, its statements), the skeleton's own first; `mapping`: the disease's mapping TSV."""
     data = [json.loads(links.read_text(encoding="utf-8")) for links, _ in pairs]
     sources = [statements.read_text(encoding="utf-8") for _, statements in pairs]
     stated = set().union(*map(stated_names, sources))
@@ -145,20 +153,30 @@ def render(pairs: list[tuple[Path, Path]]) -> str:
     ns = data[0]["lean"]["namespace"]
     lines = [*(f"import {'.'.join(statements.with_suffix('').parts)}" for _, statements in pairs), "",
              f"/-! Rendered by `scripts/diseases/skeleton_chains.py` from "
-             f"{' and '.join(f'`{links}`' for links, _ in pairs)}. Do not edit by hand.",
+             f"{' and '.join(f'`{links}`' for links, _ in pairs)}"
+             f"{f', with the symptom steps of `{mapping}`' if mapping else ''}. Do not edit by hand.",
              "One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/",
              "", f"namespace {ns}", "open Derivation", ""]
-    for name, t in chains([link for d in data for link in d["links"]], stated, papers):
+    ends = mapped_steps(mapping) if mapping else set()
+    for name, t in chains([link for d in data for link in d["links"]], stated, papers, ends):
         lines.append(f"def chain_{name} := {t}")
     lines += ["", f"end {ns}", ""]
     return "\n".join(lines)
 
 
-def main() -> None:
-    links, statements, out, *more = map(Path, sys.argv[1:])
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("links", type=Path)
+    ap.add_argument("statements", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("more", nargs="*", type=Path, metavar="LINKS STATEMENTS", help="more links files, each with its statements")
+    ap.add_argument("--mapping", type=Path, help="the disease's mapping TSV: a step it names as a checklist symptom ends "
+                                                 "chains too (G3.21a-d-i-t-d-b-b-b-c)")
+    a = ap.parse_args(argv)
+    links, statements, out, more = a.links, a.statements, a.out, a.more
     if len(more) % 2:
         raise SystemExit("more links files come in pairs: LINKS STATEMENTS")
-    out.write_text(render([(links, statements), *zip(more[::2], more[1::2])]), encoding="utf-8")
+    out.write_text(render([(links, statements), *zip(more[::2], more[1::2])], a.mapping), encoding="utf-8")
     print(f"{out}: {sum(1 for x in out.read_text().splitlines() if x.startswith('def '))} derivations")
 
 

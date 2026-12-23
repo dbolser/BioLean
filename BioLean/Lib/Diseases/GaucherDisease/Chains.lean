@@ -1,12 +1,15 @@
 import BioLean.Lib.Diseases.GaucherDisease.Statements
 import BioLean.Lib.Diseases.GaucherDisease.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/gaucher_disease_links.json` and `data/evidence/gaucher_disease_symptom_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/gaucher_disease_links.json` and `data/evidence/gaucher_disease_symptom_links.json`, with the symptom steps of `data/diseases/mappings/gaucher_disease.tsv`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.GaucherDisease
 open Derivation
 
+def chain_st_gba1Mutation_glucocerebrosidaseDeficiency := lit st_gba1Mutation_glucocerebrosidaseDeficiency
+def chain_st_impairedSphingolipidCatabolism_glucosylsphingosineAccumulation := viaProcess (viaActivity (lit st_gba1Mutation_glucocerebrosidaseDeficiency) (lit st_glucocerebrosidaseDeficiency_impairedSphingolipidCatabolism)) (lit st_impairedSphingolipidCatabolism_glucosylsphingosineAccumulation)
+def chain_st_gaucherCellFormation_boneInfarction := viaProcess (viaPhenotype (viaProcess (viaActivity (lit st_gba1Mutation_glucocerebrosidaseDeficiency) (lit st_glucocerebrosidaseDeficiency_impairedSphingolipidCatabolism)) (lit st_impairedSphingolipidCatabolism_glucocerebrosideAccumulationInMacrophages)) (lit st_glucocerebrosideAccumulationInMacrophages_gaucherCellFormation)) (lit st_gaucherCellFormation_boneInfarction)
 def chain_st_visceralReticuloendothelialInfiltration_hepatomegaly := lit st_visceralReticuloendothelialInfiltration_hepatomegaly
 def chain_st_visceralReticuloendothelialInfiltration_splenomegaly := lit st_visceralReticuloendothelialInfiltration_splenomegaly
 def chain_st_boneMarrowInfiltration_thrombocytopenia := viaProcess (viaProcess (viaPhenotype (viaProcess (viaActivity (lit st_gba1Mutation_glucocerebrosidaseDeficiency) (lit st_glucocerebrosidaseDeficiency_impairedSphingolipidCatabolism)) (lit st_impairedSphingolipidCatabolism_glucocerebrosideAccumulationInMacrophages)) (lit st_glucocerebrosideAccumulationInMacrophages_gaucherCellFormation)) (lit st_gaucherCellFormation_boneMarrowInfiltration)) (lit st_boneMarrowInfiltration_thrombocytopenia)
