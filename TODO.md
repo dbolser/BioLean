@@ -56,6 +56,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
+  recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
+  short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
+  (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
+  sentence-search and seeds-only route.
+  **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
+  (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
+  HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
+  **Claimed** by Opus 5.5 (branch t3/cgd-checklist-sign-placement), 2026-12-23.
 ## Ready
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its
@@ -369,14 +378,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
   Candidate seed for the link into step 9: 38476584 (brain deposition "leading to" dystonia and atypical parkinsonism;
   G3.12w-f-a-a, PR 584).
-- **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
-  recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
-  short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
-  (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
-  sentence-search and seeds-only route.
-  **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
-  (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
-  HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
