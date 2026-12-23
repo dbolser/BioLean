@@ -53,15 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-c-d-b-a Friedreich ataxia: abnormal nerve conduction, the sign left from the conditional Fxn mice**
-  (tiny; from G3.21a-d-i-t-d-c-d-b, PR 606). HP:0003134 is placed under step 2 (frataxin deficiency) but has no sound
-  quote: no open paper reports nerve conduction in the neuron-deletion (NSE) mice, and the YG8R sentences (28009062)
-  give a correlation. Two routes left: the Pvalb-cKO mice (proprioceptive deletion; Piguet 2018 and its citers) for
-  a sentence that frataxin loss makes nerve conduction abnormal, or a sign-to-sign link from the joined sensory
-  neuropathy (HP:0000763) if a sentence says the neuropathy gives abnormal nerve conduction (not only small SNAPs,
-  which already count). One sentence search each, seeds-only run, Opus recheck; a join moves symptoms 21 -> 22 of 57.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b".
-  In progress: Opus 5.5, t3/friedreich-ataxia-nerve-conduction, 2026-12-23.
 ## Ready
 - **G3.43-d-a-a link_evidence: read a paper that has no abstract** (tiny, code; from G3.43-d-a). `EuropePMC.search`
   adds `HAS_ABSTRACT:Y`, so `paper()` finds no record for an abstract-less paper and its quotes are marked "paper not
@@ -75,6 +66,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   rows allow the gene to join step 1 and tasimelteon step 4 (an MT1/MT2 agonist given at night stands in for the
   missing night melatonin: 41300589 and 35178313 have sentences on the melatonin plus beta-blocker regimen). Moves no
   figure; it makes the gene and drug reach the sleep signs. `docs/g3-joins.md`, "G3.43-d-a".
+- **G3.21a-d-i-t-d-c-d-b-a-a Friedreich ataxia nerve conduction: the two closed Pvalb-cKO papers** (tiny, low value;
+  from G3.21a-d-i-t-d-c-d-b-a). Free searches of both routes (frataxin loss; sensory neuropathy) found no sound
+  sentence for HP:0003134. The only leads are closed to the pipeline: Piguet 2018 (29853274, Pvalb-cKO mice) and
+  42572232 (miniFXN7 gene therapy, "normalization of H-reflex responses", abstract only). If either opens (check
+  `open_access`), search its full text for a nerve-electrophysiology sentence that names frataxin; an H-reflex alone is a
+  neighbouring sign. A join moves symptoms 21 -> 22 of 57. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b-a".
 - **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
   Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
   *Thiomargarita* and *Ostreococcus*. Chosen for no A-level row now; hedge only if one starts to rely on them.

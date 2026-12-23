@@ -25807,3 +25807,52 @@ sentence searches are free.
     # add the 2 rows to rejected.tsv, run the same command again, then
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
+## G3.21a-d-i-t-d-c-d-b-a: Friedreich ataxia, abnormal nerve conduction finds no sound quote on either route (symptoms stay 21 of 57)
+
+**No join; Friedreich ataxia symptoms stay 21 of 57 (36.8 percent).** Abnormality of peripheral nerve conduction
+(HP:0003134), placed under step 2 (frataxin deficiency) by G3.21a-d-i-t-d-c-d-b, was searched by its two remaining
+routes. Neither gives a sentence that meets the link meaning, so nothing was seeded and no paid run was made (cost $0;
+the searches are free). The placement stays, unsupported. No link file, Lean module or figure changes.
+
+| route | searched | result |
+|---|---|---|
+| frataxin loss (Pvalb-cKO mice and others) -> abnormal nerve conduction | Piguet 2018 (29853274) and its 52 open citers; open frataxin mouse papers (conditional, knockdown, YG8R, KIKO, AAV gene therapy) naming nerve conduction, compound or sensory action potentials, H-reflex or nerve electrophysiology (several overlapping searches of 35 to 400 papers) | none sound |
+| sensory neuropathy -> abnormal nerve conduction (a new sign-to-sign link, as G3.30a's to slowed sensory conduction) | open Friedreich and frataxin papers naming a sensory neuropathy or neuronopathy and nerve conduction (116 and 468 papers); sensory neuropathy of any origin with conduction named abnormal or impaired (216 and 1,000 papers) | none sound; the link was not written |
+
+- **Pvalb-cKO mice.** Piguet 2018 (29853274, PMC6094869) is not open access; PMC serves only its front matter. Its
+  abstract and its citers that restore frataxin (33670433, 35668433, 36152050, 34114603, 38391932, 32466579) rescue the
+  "sensory neuropathy", a broader sign, and none names nerve conduction. The closest sentence is 42572232's abstract
+  (2026, AAV miniFXN7 in Pvalb-cKO mice): "Treated mice exhibited ... normalization of H-reflex responses". Turned down
+  by an adversarial check: it names no frataxin (only "treated mice"; the frataxin restoration is in earlier
+  sentences), and an H-reflex is a spinal reflex arc, a neighbouring sign, framed here as proprioceptive function.
+  42266079 (the same mice) reports reduced stretch sensitivity of single proprioceptive afferents: muscle spindle
+  function, not nerve conduction.
+- **Other frataxin-loss sentences.** Conduction defects in Fxn knockdown mice are cardiac (29257745, 36036008,
+  43089109), as are those in frataxin-deficient stem-cell heart cells (31286988 and others). 28009062 (YG8R mice)
+  stays out: its frataxin sentences are correlations, and its restoration of "sensory nerve compound potentials" is
+  by G-CSF and SCF, not frataxin. 16919418 (YG8 and YG22 rescue mice) finds lower sensory potentials and velocity in
+  old mice "although not to statistical significance" and no motor change. Optic (41002431) and auditory (37060174)
+  nerve conduction are not peripheral nerve conduction. Dst (39058787) and Fdxr (32499495, 42056225) mice are other genes.
+- **Sensory neuropathy.** Of 51 kept sentences none says a sensory neuropathy causes abnormal nerve conduction. They
+  describe ("sensory polyneuropathy, characterized by ... nerve conduction abnormalities", 42415224, Zika; 41010014,
+  COX20, motor-sensory), are diagnostic and run the other way ("nerve conduction studies show axonal sensory
+  neuropathy", 28050212; 38178884; 27668106), classify ("Sensory polyneuropathy (87.5%) was the most common nerve
+  conduction abnormality", 38751907), point the wrong way ("impaired nerve conduction, resulting in sensory
+  neuropathy", 40429877, doxorubicin), name a narrower sign (absent or small SNAPs, 31447934, 31414727, 33011895), or
+  name ganglion damage rather than a neuropathy as the cause (38383154, SCA2). The reason is plain: abnormal nerve
+  conduction is how a neuropathy is measured, so papers state it as the finding that shows the neuropathy, not as its
+  effect.
+- **What could still join.** The full text of 29853274 or 42572232, if either opens, may hold a nerve-electrophysiology
+  sentence that names frataxin. Both are closed to the pipeline today.
+
+Rerun (free, cached), `S=<scratch dir>`; the other searches vary the query wording the same way:
+
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:29853274' --query '(CITES:29853274_MED) AND OPEN_ACCESS:y AND HAS_FT:y' --n 1 --n 200 \
+        --term 'frataxin|\bFxn\b|\bFXN\b|Friedreich|\bFRDA\b|\bFA\b|Pvalb|AAV|gene therapy|knockout|cKO|mice' \
+        --term 'nerve conduction|conduction|compound (muscle |sensory |nerve )?action potential|\bSNAP|\bCMAP|H[- ]reflex|electrophysiolog|neurophysiolog|sensory action potential' --out $S/pvalb.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(frataxin OR Fxn) AND ("nerve conduction" OR "nerve action potential" OR "compound action potential" OR "H-reflex" OR "neurophysiological") AND (deficiency OR knockout OR knockdown OR deletion OR restoration OR "gene therapy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 \
+        --term 'frataxin|\bFxn\b|\bFXN\b' --term 'nerve conduction|conduction (abnormal|defect|deficit|stud)|nerve action potential|compound (sensory |nerve )?(action )?potential|H[- ]?reflex|neurophysiolog|electrophysiolog' \
+        --term 'defici|loss|lack|reduc|low|knock|delet|restor|rescu|caus|lead|result|due' --out $S/fxn_causal_nc.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia" OR frataxin) AND ("sensory neuropathy" OR "sensory neuronopathy" OR "sensory polyneuropathy" OR ganglionopathy) AND "nerve conduction" AND OPEN_ACCESS:y AND HAS_FT:y' --n 500 \
+        --term 'sensory (neuropath|neuronopath|polyneuropath|axonopath)|ganglionopath' --term 'conduction|compound (muscle |sensory |nerve )?action potential|\bSNAPs?\b|\bCMAPs?\b|electrophysiolog' \
+        --term 'caus|lead|result|due to|respons|underl|produc|give|account|explain|because|consequen|reflect' --out $S/fa_sn_ncs.tsv
