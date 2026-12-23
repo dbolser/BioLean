@@ -55,7 +55,10 @@ def gene_IL12A_th1Th17MediatedNeuroinflammation : Statement where
   text := "IL12A lowers Th1/Th17-mediated neuroinflammation"
   claim := .effect g_il12a .neg (.phenotype s_th1Th17MediatedNeuroinflammation)
   evidence := [
-    { pmid := 29051763, year := 2017, kind := .mechanistic, polarity := .supports, note := "We further show that IL-12p35 conferred protection from neuropathy by inhibiting the expansion of pathogenic Th17 and Th1 cells and inhibiting trafficking of inflammatory cells into the brain and spinal cord." }
+    { pmid := 29051763, year := 2017, kind := .mechanistic, polarity := .supports, note := "We further show that IL-12p35 conferred protection from neuropathy by inhibiting the expansion of pathogenic Th17 and Th1 cells and inhibiting trafficking of inflammatory cells into the brain and spinal cord." },
+    { pmid := 30415321, year := 2018, kind := .review, polarity := .supports, note := "Recently, it was demonstrated that the IL-12p35 alpha subunit of IL-35 efficiently suppressed encephalitogenic T cell responses and ameliorated experimental autoimmune encephalomyelitis (EAE), a well-characterized murine model of MS [65]." },
+    { pmid := 33995347, year := 2021, kind := .review, polarity := .supports, note := "Similar to IL-35, the rIL-12p35 subunit suppressed EAU and EAE by inducing expansion of B10 and i35-Bregs while inhibiting Th17 responses (91, 92)." },
+    { pmid := 36177043, year := 2022, kind := .review, polarity := .supports, note := "For example, IL-12p35 suppressed neuroinflammatory responses and ameliorated the pathology of EAE by boosting the expansion of IL-10-producing Tregs in the brain and spinal cord as well as by inhibiting the STAT1/STAT3 pathways, and pathogenic Th17 and Th1 cells (101)." }
   ]
 
 -- gene_IL2RA_demyelination: no sound quote, no statement.
@@ -86,6 +89,29 @@ def gene_TAGAP_th1Th17MediatedNeuroinflammation : Statement where
     { pmid := 29904389, year := 2018, kind := .mechanistic, polarity := .supports, note := "Moreover, T-cells expressing a constitutively active RhoA (V14RhoA) have been shown to be hyperresponsive in the context of TCR-induced proliferation (37), and a study using mice knock-out for TAGAP, a T-cell-specific RhoA-activating protein, demonstrated that RhoA activation enhances TCR-mediated Th17 differentiation, thereby contributing to EAE pathogenesis (38)." },
     { pmid := 41058702, year := 2025, kind := .mechanistic, polarity := .supports, note := "While previous studies have reported that TAGAP interference reduces Th17-related inflammation in collagen-induced arthritis CIA (7) and that TAGAP deficiency diminishes EAE severity by modulating Th17 responses (11, 12), our findings revealed a more pronounced Th17 induction in the SI of TAGAP KO mice." },
     { pmid := 42048163, year := 2026, kind := .mechanistic, polarity := .supports, note := "Knockout mouse studies similarly demonstrated that TAGAP is required for Th17 cell differentiation and that TAGAP depletion ameliorates the pathological features of experimental autoimmune encephalomyelitis and rheumatoid arthritis (25, 26)." }
+  ]
+
+def gene_BACH2_th1Th17MediatedNeuroinflammation : Statement where
+  id := "gene_BACH2_th1Th17MediatedNeuroinflammation"
+  text := "BACH2 lowers Th1/Th17-mediated neuroinflammation"
+  claim := .effect g_bach2 .neg (.phenotype s_th1Th17MediatedNeuroinflammation)
+  evidence := [
+    { pmid := 40887501, year := 2025, kind := .review, polarity := .supports, note := "Thus, loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells155,156." },
+    { pmid := 41540890, year := 2026, kind := .observational, polarity := .supports, note := "In CD4+ T cells, reduced BACH2 expression further skews T helper 17 cells towards pathogenic TH1‐like programs that drive tissue inflammation [49]. Thus, the rs7292803 minor allele reduces BACH2 expression, exacerbating autoimmunity in MS while potentially bolstering anti‐tumor activity." }
+  ]
+
+def gene_TNFRSF1A_inflammatoryLesions : Statement where
+  id := "gene_TNFRSF1A_inflammatoryLesions"
+  text := "TNFRSF1A raises inflammatory lesions"
+  claim := .effect g_tnfrsf1a .pos (.process s_inflammatoryLesions)
+  evidence := [
+    { pmid := 24587232, year := 2014, kind := .mechanistic, polarity := .supports, note := "Accordingly, in the spinal cord of TNFR1-/- mice, activation of macrophages as well as infiltration of CD3-positive T-cells was highly reduced compared to wild type mice (Fig. 2A, B)." },
+    { pmid := 24587232, year := 2014, kind := .mechanistic, polarity := .refutes, note := "At first sight it may be surprising that we did not find a significant reduction of the amount of infiltrating lymphocytes and activated macrophages in sections of the spinal cord after treatment with anti-TNFR1." },
+    { pmid := 29057962, year := 2017, kind := .mechanistic, polarity := .supports, note := "Generally, it is believed that TNFR1 signaling promotes inflammatory degeneration of the CNS, while TNFR2 signaling is neuroprotective14,18,39." },
+    { pmid := 30206422, year := 2018, kind := .mechanistic, polarity := .supports, note := "Our data support the hypothesis that anti-TNFR1 therapy restricts immune cell infiltration across the blood-brain barrier through the down-regulation of TNF-induced adhesion molecules, rather than altering immune cell composition or activity." },
+    { pmid := 33066433, year := 2020, kind := .review, polarity := .supports, note := "Recently the generation of a nanobody-based selective inhibitor of human TNFR1 was tested in EAE showing that both prophylactic and therapeutic administrations of the compound ameliorate disease symptoms, reducing neuroinflammation in spinal cord and subsequent neurodegeneration [133]." },
+    { pmid := 34305946, year := 2021, kind := .mechanistic, polarity := .supports, note := "Our published data indicate that anti-TNFR1 therapy restricts immune cell infiltration across the blood-brain barrier through the downregulation of TNF-induced adhesion molecules resulting in ameliorated neuronal injury and EAE motor disease (17)." },
+    { pmid := 38488548, year := 2024, kind := .review, polarity := .supports, note := "Atrosab, a novel humanized monovalent antibody against TNFR1, significantly reduced the demyelination and CNS immune cell infiltration in EAE mice (Williams et al., 2018)." }
   ]
 
 def drug_alemtuzumab_demyelination : Statement where

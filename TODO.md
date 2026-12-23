@@ -65,6 +65,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `docs/g3-joins.md`, "G3.41-b".
   **Claimed:** Fable 5.2, branch `t3/huntington-cerebellar-ataxia-node`, 2026-12-23.
 ## Ready
+- **G3.17g-a-next-2-ms-genes-a-a BACH2's join is the weakest of the three (two review/genetics sentences)** (tiny,
+  optional; from G3.17g-a-next-2-ms-genes-a). BACH2 passes step 4 at the 2-paper bar on `40887501` (encephalitogenic
+  Th17) and `41540890` (reduced BACH2 skews Th17 to pathogenic Th1-like, tied to MS); the Opus checker turned down the
+  Th17-chromatin primary `39009838` (right direction, not placed in EAE/MS) and `42218600`. If a BACH2 EAE-knockout or
+  BACH2-conditional primary with a CNS/encephalitogenic Th17 readout turns up (or `39009838` opens full text), seed it
+  so the join does not rest on reviews. Moves no figure (BACH2 already joins). `docs/g3-joins.md`,
+  "G3.17g-a-next-2-ms-genes-a".
 - **G3.17g-a-next-2-ms-genes-c-next MS symptoms are now the floor (3 of 22, 13.6 percent)** (small; from
   G3.17g-a-next-2-ms-genes-c). Step 4 now lights through a hand step 4 -> Demyelination link, so steps rise to 2 of 13
   and symptoms (3 of 22) set MS's lowest share. 19 HPO checklist symptoms are mapped but uncovered; demyelination
@@ -75,14 +82,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.17g-a-next-2-ms-genes-c). Seed and search step 4 -> Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic
   Dysregulation (0 sound now) to 2 sound, and the dysregulation -> Demyelination link (1 sound) to 2; both at the bar
   would light step #9 as well. Does not move MS's floor (symptoms set it), so do only when steps become the floor again.
-- **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
-  G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
-  (`29051763`); it needs a second that names the Th1/Th17 response or CNS inflammation in p35-deficient or p35-treated
-  mice (the knockout papers found say only "susceptible"). BACH2 has no link: write one on step 4, lowers, seeds
-  `40887501` ("loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells") and `41540890`, plus
-  the primaries they cite. TNFRSF1A has no link: DisMech lists it on step 7 (Inflammatory Lesions), raises; the search
-  found only disease-level sentences, so seed the TNFR1 knockout EAE primaries by title. Commands in
-  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes". About $2 a gene.
 - **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (small, import; from
   G3.17g-a-next-2-ms-genes). `mouse_phenotype_seeds.tsv` has no MS rows. MGI annotates knockouts with increased or
   decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
