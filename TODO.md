@@ -53,18 +53,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-fabry-next-c Fabry disease: the ceiling, then the 10 unplaced symptoms** (small; from G3.30a-fabry-next-b).
-  Steps 18 of 18 since G3.30a-fabry-next-b; symptoms 47 of 67 (70.1) set the floor. 90 percent needs 61, but only 57
-  terms are placed, so even all 10 placed-but-unjoined terms would leave Fabry at 85.1: at least 4 of the 10 unplaced
-  (emphysema, thick lower lip, coarse facies, abnormality of the hand, optic atrophy, atypical behaviour, arthritis,
-  fasciculations, muscle spasm, tenesmus) must be placed and joined too. **Next step:** before more searching, ask
-  whether Fabry is worth it against diseases nearer 90; if so, try the likeliest placements by sentence search first
-  (tenesmus off autonomic gut storage, fasciculations or muscle spasm off small-fibre or motor neuropathy, optic
-  atrophy off retinal vascular storage), and drop any the literature only lists. Searched with no sound sentence:
-  hematuria, the aortic valve, emphysema, telangiectasias, hyperkeratosis, angiokeratoma corporis diffusum
-  (`docs/g3-joins.md`, "G3.30a-fabry-next-b").
-  In progress: Fable 5.2, t3/fabry-symptom-joins, 2026-12-23.
 ## Ready
+- **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
+  G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
+  neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
+  and instability of the vascular lumen" (31246960). Add ischaemic optic neuropathy as a hand sign off step 10
+  (vascular endothelial storage), as arrhythmia was in G3.30a-fabry-next-b, then a sign-to-sign link to optic atrophy;
+  one sentence search each (general sentences on ischaemic optic neuropathy giving optic atrophy are common), seeds-only
+  Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
+- **G3.30a-fabry-next-e Fabry is at its ceiling (71.6): spend the next small-disease searches elsewhere** (note; from
+  G3.30a-fabry-next-c). All 19 unjoined Fabry terms have had a sentence search with no sound sentence
+  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 26 of 36 (7 short;
+  G3.12w-a-c, G3.12w-e-a), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
+  both are worked out.
 - **G3.43-d-a-a-a Rerun the links whose seed papers had no abstract** (small, study; from G3.43-d-a-a). Since
   G3.43-d-a-a `paper()` reads a PMC paper with no abstract; before, such a seed was dropped without a mark. Seeds in PMC
   with a body, on links still short of 2 sound papers (seeds-only Opus run, `--ids` the link, `--max-papers 0`):
@@ -1924,6 +1925,8 @@ Any time:
   HUS 19 to 20 of 21, Fabry 17 to 18 of 67, alpha-mannosidosis 18 to 19 of 92; Parkinson's, Rett, cystinosis none.
   Catch: 8 of the 24 are broad "abnormality of" groupings (skeletal system, blood, cardiovascular system, movement,
   and so on) that any one narrow sign joins. A (b2) that skips such grouping terms would keep the other 16. G3.15p-gaucher-next-i, -g: (b) newly adds Gaucher abnormality of the eye (from slowed horizontal saccades; hypertonia and abnormality of movement were already reachable through spasticity and myoclonus), and a narrower-term quote such as akinesia's "forelimb akinesia" (30155513) would count; (b2) adds none of the groupings.
+  G3.30a-fabry-next-c: (b) would also join Fabry abnormal renal tubule morphology (six papers say Gb3 storage causes
+  tubular atrophy, the child term; 48 to 49 of 67).
 
 - **The `claude` CLI login on this machine has expired** (found 2026-12-14 by G2.18a). Scripts that call models
   through the CLI fail ("this login reached its time limit"); agents fall back to answering the calls with subagents
