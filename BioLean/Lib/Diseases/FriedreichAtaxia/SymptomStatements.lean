@@ -44,8 +44,7 @@ def st_cardiomyocyteMitochondrialInjury_cardiomyopathy : Statement where
   text := "cardiomyocyte mitochondrial injury raises cardiomyopathy"
   claim := .effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_cardiomyopathy)
   evidence := [
-    { pmid := 33321938, year := 2020, kind := .review, polarity := .supports, note := "In FRDA, progressive cardiomyopathy (the main cause of death in these patients) is, in part, produced by iron-catalyzed mitochondrial damage followed by muscle fiber necrosis and chronic reactive myocarditis." },
-    { pmid := 34416478, year := 2021, kind := .mechanistic, polarity := .supports, note := "Hence, mitochondrial dysfunction and bioenergetic deficits due to frataxin-deficiency could directly cause an early induction of Drp1-mediated mitochondrial fission and potentiate cardiomyopathy in FA (Fig. 8B)." }
+    { pmid := 33321938, year := 2020, kind := .review, polarity := .supports, note := "In FRDA, progressive cardiomyopathy (the main cause of death in these patients) is, in part, produced by iron-catalyzed mitochondrial damage followed by muscle fiber necrosis and chronic reactive myocarditis." }
   ]
 
 def st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy : Statement where
