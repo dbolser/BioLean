@@ -42,13 +42,20 @@ READS_PATH = REPO_ROOT / "data" / "diseases" / "joins" / "other_disease_reads.ts
 QUOTES_PATH = REPO_ROOT / "data" / "diseases" / "joins" / "other_disease_quotes.tsv"
 ABOUT = ("this", "general", "other")
 
+# "factor VIII deficiency", "FVIII-deficient", "deficiency (or lack) of FVIII".
+_FVIII = r"(factor\s*VIII|\bF\.?VIII|\bF8)"
+_FVIII_DEFICIENCY = rf"({_FVIII}[-\s]+deficien|deficien\w*\s+(or\s+\w+\s+)?of\s+{_FVIII}\b)"
+
 # Names a quote or title may use for the disease, beyond its list name. Hand-written: MONDO's
 # synonyms add nothing these miss for the diseases with joins, and its short forms ("FA", "HA")
 # match unrelated words.
 ALIASES: dict[str, list[str]] = {
     "atypical_hemolytic_uremic_syndrome": [r"\baHUS\b", r"atypical\s+HUS", r"atypical\s+ha?emolytic"],
     "sickle_cell_disease": [r"sickle", r"\bSCD\b"],
-    "hemophilia_a": [r"ha?emophilia"],
+    "hemophilia_a": [
+        r"ha?emophilia",  # plain "hemophilia" is mostly A, and the class includes it
+        _FVIII_DEFICIENCY,
+    ],
     "gaucher_disease": [r"gaucher"],
     "fabry_disease": [r"fabry"],
     "alpha_mannosidosis": [r"(alpha|α)[-\s]?mannosidosis"],
@@ -57,6 +64,15 @@ ALIASES: dict[str, list[str]] = {
     "friedreich_ataxia": [r"friedreich", r"\bFRDA\b"],
     "phenylketonuria": [r"\bPKU\b", r"hyperphenylalanin(a)?emia"],
     "chronic_granulomatous_disease": [r"\bCGD\b"],
+}
+
+# Phrases blanked out before the names are matched: a different disease that contains this one's name.
+NOT_THIS: dict[str, list[str]] = {
+    # Hemophilia B or C alone; acquired hemophilia (autoantibodies to FVIII, not the inherited disease).
+    "hemophilia_a": [
+        r"ha?emophilia\s*[BC]\b",
+        rf"acquired[-\s]+(ha?emophilia(\s*A\b)?|{_FVIII_DEFICIENCY})",
+    ],
 }
 
 
@@ -79,6 +95,9 @@ class Quote:
 
 
 def names_disease(text: str, slug: str, name: str) -> bool:
+    text = re.sub(r"[\u2010-\u2015\u2212]", "-", text)  # full-text quotes keep Unicode dashes
+    for p in NOT_THIS.get(slug, []):
+        text = re.sub(p, " ", text, flags=re.IGNORECASE)
     pats = ALIASES.get(slug, []) + [re.escape(name)]
     return any(re.search(p, text, re.IGNORECASE) for p in pats)
 
