@@ -58,6 +58,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.12w-e-a-a and the CGD alias note of G3.43-b-b-a: PKU and CGD aliases in `other_disease_quotes.py`** (Claude
   Sonnet 5.6, thread 3b80c77d sub-agent, branch `t3/pku-cgd-quote-aliases`, 2026-12-23).
+- **G3.30a-hemophilia-next-a Hemophilia A: one sentence search for clot-level re-bleeding** (small; from
+  G3.30a-hemophilia-next). The six clot -> bleed placements found 0 sound at 24 to 27 papers each. The nearest quote
+  (25294122) ties "delayed bleeding" to poorly adherent, easily dissolved clots, but names no HPO bleed (D5). One PMC
+  sentence search ("clot" or "fibrin" with "rebleed", "persistent bleeding" or "after injury", a causal word), then a
+  seeds-only run on persistent bleeding after trauma and prolonged bleeding following procedure. Skip if Dan picks
+  option (b) of the hemophilia item under Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next".
+  **Claimed:** Opus 5.5, branch t3/hemophilia-a-rebleeding-search, 2026-12-23.
 ## Ready
 - **G3.17h-a-next-2-genes T1D genes are its floor (6 of 31, 19.4 percent): try the MS genes route** (small; from
   the coordinator, 2026-12-23). MS genes went 1 -> 8 of 15 (G3.17g-a-next-2-ms-genes, -a) by joining genes onto one
@@ -578,12 +585,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is cystinosis (8 of 15 searched joined, 3 dropped before search; "G3.30a (cystinosis)"), and so are the ten small
   groups (10 of 13 searched joined, 11 of 22 dropped before search; "G3.30a (remaining diseases)"). The list is done;
   what is left is in the `-next` items.
-- **G3.30a-hemophilia-next-a Hemophilia A: one sentence search for clot-level re-bleeding** (small; from
-  G3.30a-hemophilia-next). The six clot -> bleed placements found 0 sound at 24 to 27 papers each. The nearest quote
-  (25294122) ties "delayed bleeding" to poorly adherent, easily dissolved clots, but names no HPO bleed (D5). One PMC
-  sentence search ("clot" or "fibrin" with "rebleed", "persistent bleeding" or "after injury", a causal word), then a
-  seeds-only run on persistent bleeding after trauma and prolonged bleeding following procedure. Skip if Dan picks
-  option (b) of the hemophilia item under Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next".
 - **G3.30a-friedreich-next Friedreich ataxia's four short sign-to-sign links and the foot deformities** (small; from
   G3.30a (Friedreich ataxia)). Abnormal EKG off hypertrophic cardiomyopathy: 5 quotes, all prevalence or diagnosis
   sentences; a sentence search for "repolarization" or "T-wave inversion" with "hypertrophy" and a causal word. Gait
