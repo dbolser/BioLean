@@ -3,25 +3,6 @@
  "query_filter": "PUB_TYPE:review",
  "links": [
   {
-   "id": "CL_0020001-marker",
-   "kind": "cell",
-   "agent": "V1delta gamma-delta T cell",
-   "effect": "marker",
-   "targets": [
-    "CX3C chemokine receptor 1"
-   ],
-   "need": 1,
-   "meaning": "A mature gamma-delta T Cell with T cell receptors consisting of the Vδ1 segment paired with various V gamma chains. This cell is enriched in the gut, skin (Davey et al., 2018) and the female reproductive tract (Wu et al., 2022). It exhibits potent cytotoxic capabilities through perforin/granzyme and death receptor pathways.",
-   "seed_pmids": [],
-   "cell": "CL:0020001",
-   "objects": {
-    "CX3C chemokine receptor 1": {
-     "rel": "RO:0002292",
-     "curie": "PR:000001206"
-    }
-   }
-  },
-  {
    "id": "CL_0020034-marker",
    "kind": "cell",
    "agent": "stem cell memory CD8-positive, alpha-beta T cell",
@@ -61,25 +42,6 @@
     "CD69 molecule": {
      "rel": "RO:0002292",
      "curie": "PR:000001343"
-    }
-   }
-  },
-  {
-   "id": "CL_4033087-marker",
-   "kind": "cell",
-   "agent": "placental resident macrophage",
-   "effect": "marker",
-   "targets": [
-    "CD14 molecule"
-   ],
-   "need": 1,
-   "meaning": "A tissue-resident macrophage that is part of the placenta. This cell helps preventing immunological rejection of the fetus by modulating the immune environment. A placental resident macrophage has high plasticity to adapt to the changing needs of each phase of pregnancy.",
-   "seed_pmids": [],
-   "cell": "CL:4033087",
-   "objects": {
-    "CD14 molecule": {
-     "rel": "RO:0002292",
-     "curie": "PR:000001889"
     }
    }
   },
