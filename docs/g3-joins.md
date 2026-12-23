@@ -21552,6 +21552,68 @@ Rerun (cached), as above, with:
         --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|processing speed|phenylalanine|\bPhe\b' --term "$C" --out ld2.tsv
     # 43041086 and 36009138 came from the first, unscoped search (the same terms, `--n 300`, no ABSTRACT: field)
 
+## G3.12w-a-c and G3.12w-c-a: phenylketonuria, no classic-PKU monoamine quote and no sound ADHD sentence
+
+**No figure moves: phenylketonuria stays at 75.0 percent, symptoms 27 of 36.** Four free Europe PMC full-text
+sentence searches (`sentence_search.py`); nothing was seeded, so no model ran.
+
+**G3.12w-a-c, a classic-PKU quote for the two monoamine links.** Both links are already joined (3 papers each, G3.12w-a),
+but on BH4 deficiency, a cited hypothesis and other causes of low synthesis. Two searches of PKU mouse papers:
+
+| search | sentences kept | what they say |
+|---|---|---|
+| PKU or Pah-enu2, "serotonin synthesis" or "dopamine synthesis", a memory or learning word | 17 in 15 of 122 papers | correlations (42290942: gains "correlated with increased serotonin synthesis"), excess tyrosine, other diseases, and G3.12w-a's own quotes (34220424, 42249944) |
+| PKU or ENU2, 5-HTP or brain amines, a memory or learning word | 44 in 24 of 110 | the 5-HTP rescue in ENU2 mice (21040618) and the reviews citing it (40264019), naming 5-HT levels, never synthesis |
+
+- **Nearest, not seeded:** Andolina et al. 2011 (21040618, Pah-enu2 mice): "early 5-HTP treatment reverses cognitive
+  deficits in spatial and object recognition tests", and "low brain 5-HT levels during this critical period could be
+  the major cause of cognitive ... abnormalities observed in adult ENU2 mice". The experiment is the right one (5-HTP
+  bypasses tryptophan hydroxylase), but the sentences name 5-HT levels, hedged, and Opus turned down levels or
+  depletion named in place of synthesis in G3.12w-a (24371792, 30367646, 41515262). Dopamine: only "reducing the amount
+  of dopamine in the prefrontal cortex is thought to be the cause of memory disruption" (27057246) and "impaired
+  dopamine transmission ... due to reduced availability of the precursor tyrosine" (22447154), the same objection.
+- **The same group's open-access ENU2 papers** (28850618, 24376837, 29615849, 41677594, read by PMID): reduced 5-HT
+  synthesis is explained by tryptophan transport (28850618), and tied to reduced locomotor activity (29615849), not to
+  cognition.
+- **Abstracts only, read by the lead:** Pascucci et al. 2008 (18502400, the ENU2 study 21040618 builds on): "deficits in
+  brain availability of biogenic amines during critical developmental phases might underlie neurodevelopmental
+  disturbances associated with cognitive impairment", put as the hypothesis tested, and it measures amines, not
+  cognition. Pascucci et al. 2002 (12499868) puts serotonin deficits on 5-hydroxytryptophan synthesis, with no cognition.
+  Neither would pass D5; the search for a classic-PKU quote can stop.
+
+**G3.12w-c-a, ADHD off a sentence outside PKU.** One search, no PKU term: ADHD or hyperactivity, "dopamine synthesis"
+or "dopamine production", and tyrosine hydroxylase, BH4, tyrosine depletion or iron deficiency (20 sentences in 18 of
+300 papers). Nearly all are iron deficiency and ADHD.
+
+- **Nearest:** "As a cofactor of tyrosine hydroxylase, its [iron's] deficiency leads to lower dopamine production,
+  resulting in increased ADHD symptoms" (39339712) and "iron deficiency may lead to a lower dopamine production and
+  enhanced ADHD symptoms" (32992575, hedged). Both name ADHD symptoms, which G3.12w-c turned down as not ADHD itself.
+  The rest name iron's "role in dopamine synthesis" beside ADHD, or "may" or "potentially" (42832553, 42219438).
+- **Against:** "ADHD ... is biologically attributable to impaired dopaminergic signaling rather than impaired dopamine
+  synthesis" (38001993, a review).
+- **So ADHD is unreachable under D5.** Four searches (G3.12w-c's three and this one) found no sentence saying reduced
+  dopamine synthesis, or brain phenylalanine, causes ADHD. It would join only if D5 lets "ADHD symptoms" stand for
+  ADHD; then 39339712 is the quote to read first. Phenylketonuria's ceiling under today's rules is its 27 of 36.
+
+**Cost.** None: the searches are free.
+
+Rerun (cached), with `SS` as in G3.12w-b:
+
+    C='caus\w*|lead\w*|led\b|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR "Pah-enu2" OR "Pahenu2" OR "enu2" OR "PKU mice" OR "PKU mouse") AND ("serotonin synthesis" OR "dopamine synthesis" OR "monoamine synthesis" OR "serotonin biosynthesis" OR "dopamine biosynthesis") AND (memory OR learning OR cognitive OR "object recognition" OR maze) AND OPEN_ACCESS:y' \
+        --term '(dopamine|serotonin|5-HT|monoamine|neurotransmitter|catecholamine)\W+(\w+\W+){0,3}(synthes\w*|production|biosynthes\w*)|(synthes\w*|production|biosynthes\w*)\W+(\w+\W+){0,4}(dopamine|serotonin|5-HT|monoamine|neurotransmitter|catecholamine)' \
+        --term 'memory|learning|cognit\w*|recogni\w*|maze|executive|behavio\w*' --term "$C" --out pkumono.tsv
+    C5="$C"'|induc\w*|rescu\w*|restor\w*|improv\w*|revers\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR "Pah-enu2" OR "Pahenu2" OR "ENU2" OR "PKU mice") AND ("5-HTP" OR "5-hydroxytryptophan" OR "amine availability" OR "brain amines" OR "serotonin deficiency" OR "dopamine deficiency") AND (memory OR learning OR cognitive OR "object recognition") AND OPEN_ACCESS:y' \
+        --term '(dopamine|serotonin|5-HT|amine|monoamine|catecholamine)\w*\W+(\w+\W+){0,3}(synthes\w*|production|biosynthes\w*|availab\w*|deficien\w*|deplet\w*|reduc\w*)|(synthes\w*|production|biosynthes\w*|availab\w*|deficien\w*|deplet\w*|reduc\w*)\W+(\w+\W+){0,4}(dopamine|serotonin|5-HT|amine|monoamine|catecholamine)|5-HTP|5-hydroxytryptophan' \
+        --term 'memory|learning|cognit\w*|recogni\w*|maze|executive' --term "$C5" --out pku5htp.tsv
+    CA='caus\w*|lead\w*|led\b|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|account\w*|explain\w*|mediat\w*|induc\w*|gives? rise'
+    uv run python $SS search --n 300 --query '(ADHD OR "attention deficit" OR "attention-deficit" OR hyperactivity) AND ("dopamine synthesis" OR "dopamine biosynthesis" OR "dopamine production" OR "catecholamine synthesis") AND ("tyrosine hydroxylase" OR tetrahydrobiopterin OR BH4 OR "tyrosine depletion" OR "phenylalanine/tyrosine depletion" OR "iron deficiency") AND OPEN_ACCESS:y' \
+        --term 'ADHD|attention[- ]deficit|hyperactiv\w*' --term 'dopamine (synthes\w*|biosynthes\w*|production)|synthes\w* of dopamine|production of dopamine|catecholamine (synthes\w*|biosynthes\w*)|(reduc\w*|decreas\w*|impair\w*|diminish\w*|low\w*)\W+(\w+\W+){0,3}(tyrosine hydroxylase|TH) activity' \
+        --term "$CA" --out adhd.tsv
+    uv run python $SS search --n 20 --query 'EXT_ID:28850618 OR EXT_ID:24376837 OR EXT_ID:29615849 OR EXT_ID:41677594' \
+        --term 'serotonin|5-HT|amine|dopamin\w*' --term 'synthes\w*' --out pasc.tsv
+
 ## G3.21a-d-i-t: Alzheimer's, the 23 unjoined genes ranked; SIGLEC9 joins through its mouse ortholog Siglec-E (genes 28 -> 29 of 51)
 
 **Alzheimer's genes 28 -> 29 of 51 (54.9 -> 56.9 percent). Genes stay the lowest share, so Alzheimer's lowest share

@@ -179,7 +179,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.30a-fabry-next-e Fabry is at its ceiling (71.6): spend the next small-disease searches elsewhere** (note; from
   G3.30a-fabry-next-c). All 19 unjoined Fabry terms have had a sentence search with no sound sentence
   (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 27 of 36 (6 short,
-  one identified route left: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
+  no route left under D5: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
 - **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
   study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
@@ -481,17 +481,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   demyelination" is a link or a restatement (if a restatement, place them as the step's own imaging sign, a rule for
   Dan); then one sentence search for ALD or leukodystrophy MRI sentences giving periventricular or diffuse white matter
   change from the inflammatory demyelination. `docs/g3-joins.md`, "G3.30a-ald-next".
-- **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
-  sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
-  cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
-  of PKU mouse papers (Pah enu2 with "serotonin synthesis" or "dopamine synthesis" and a memory or learning task) may
-  give one.
-- **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
-  placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
-  is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
-  or an association. One search outside PKU (tyrosine hydroxylase or BH4 deficiency, or tyrosine depletion, naming
-  reduced dopamine synthesis as the cause of ADHD); if none, record ADHD as unreachable under D5. `docs/g3-joins.md`,
-  "G3.12w-c".
 - **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
   If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
   with an approved drug, with treatments status `none_approved` (naming ChEMBL_37) for an empty ChEMBL list; teach
@@ -1663,12 +1652,13 @@ Any time:
 ## Blocked on Dan
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
   (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
-  leave one identified route: of the 9 unjoined only ADHD (G3.12w-c-a), which would make 28 (77.8); cerebral
+  leave no route: ADHD, the last identified one, is unreachable under D5 after four searches (G3.12w-c-a; it would join
+  only if "ADHD symptoms" may stand for ADHD, quote 39339712, 28 of 36, 77.8); cerebral
   calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), compulsive behaviour and self-mutilation only
   associations, hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are
   unplaced. **For Dan:** whether phenylketonuria is worth more (a D5 change, or new placements for
   cataract and dry skin) against diseases nearer 90; if not, spend no more searches here. `docs/g3-joins.md`,
-  "G3.12w-e-a".
+  "G3.12w-e-a" and "G3.12w-a-c and G3.12w-c-a".
 - **G3.21a-d-i-t-d-b-b-b-a-a T1D: count diabetes mellitus and autoimmunity on the symptoms checklist?** (tiny, decision;
   from G3.21a-d-i-t-d-b-b-b-a). HPO lists both for type 1 diabetes; each names the disease or a step, not a sign beside
   it. (1) Autoimmunity (HP:0002960) is the parent of step #6, autoimmune destruction of beta cells. A mapping row, as
