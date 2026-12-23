@@ -25509,7 +25509,6 @@ Haiku checker), an Opus recheck of every quote on the 8 links (107), then my own
     uv run python $S/link_evidence.py review --links ${P}_step_links.json --out $P/steps --lean $M/StepStatements.lean \
         --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
     # render_step_chains.py as in "G3.16a, b"; scripts/dev/lake.sh build the Parkinson's modules; g3.py --unlinked-steps
-||||||| parent of 29f9bc8a (G3.21a-d-i-t-d-c-d-b: Friedreich ataxia cardiomyopathy and abnormal EKG join off the frataxin-loss mice (symptoms 19 -> 21 of 57); nerve conduction placed, no sound quote)
 
 ## G3.21a-d-i-t-d-c-d-b: Friedreich ataxia, cardiomyopathy and abnormal EKG join off the frataxin-loss mice; nerve conduction does not (symptoms 19 -> 21 of 57)
 
