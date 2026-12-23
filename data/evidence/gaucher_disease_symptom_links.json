@@ -149,8 +149,38 @@
    },
    "seed_pmids": [
     "28933363",
-    "31464647"
+    "31464647",
+    "41983441",
+    "39757643",
+    "41463427",
+    "40046684",
+    "34335614",
+    "38887492",
+    "31788001"
    ],
+   "seed_sentences": {
+    "41983441": [
+     "Increased neuronal apoptosis within developing brain tissue therefore represents a major cellular mechanism contributing to microcephaly observed in pnkp−/− zebrafish larvae."
+    ],
+    "39757643": [
+     "UFL1 and UFBP1 were confirmed to play a crucial role in the survival of mouse neurons, as the UFL1 and UFBP1 knockout in mice led to a significant decrease in brain protein levels, increased neuronal cell death in the cortex and hippocampus, ultimately resulting in microcephaly [50]."
+    ],
+    "41463427": [
+     "A mouse model study has demonstrated that microcephaly can form due to increased developmental neuron death [109], further supporting the theory that the condition is linked with excessive tissue removal."
+    ],
+    "40046684": [
+     "First, Mfsd2a transport omega-3 and omega-6 fatty acids, which are crucial for brain development and function.70 In Mfsd2a knockout mice, the brain’s content of docosahexaenoic acid is significantly reduced and associated with neuron loss, resulting in microcephaly and cognitive impairment.70 Based on the role of Mfsd2a in the CNS, it has been preliminarily suggested as a potential therapeutic target for drug delivery to the CNS.71 Second, Mfsd2a is the only known molecule that inhibits caveolae-mediated endocytosis, which is vital for maintaining BBB.8,72 Mfsd2a gene knockout leads to an increase in the permeability of the BBB from embryonic stages to adulthood while maintaining the normal pattern of the vascular network.73"
+    ],
+    "34335614": [
+     "However, fetal brain samples from infected mothers have shown that ZIKV is able to break through biological placental barriers to infect developing neural cells inducing neuroinflammation, neuronal death, and neurodegeneration, therefore, leading to microcephaly and congenital Zika syndrome, both of which eventually manifest as fetal brain abnormalities (7–11)."
+    ],
+    "38887492": [
+     "Such neuronal damage may result in neurological manifestations, such as microcephaly, in the developing embryonic brains (Zhou et al., 2019)."
+    ],
+    "31788001": [
+     "Although not discussed by Kabeche and colleagues or in previous publications, the links between ATR and mitosis provide an explanation for how reduced ATR function and subsequent aneuploidy may underlie the neuronal cell loss during development that leads to microcephaly and cognitive dysfunction, the major clinical, pathological, and disabling features of Seckel syndrome: reduced ATR function results in aneuploidy that leads to neuronal apoptosis."
+    ]
+   },
    "lean": {
     "name": "st_neuronalDysfunctionAndLoss_microcephaly",
     "text": "neuronal dysfunction and loss raises microcephaly",
@@ -256,8 +286,18 @@
     ]
    },
    "seed_pmids": [
-    "38553911"
+    "38553911",
+    "42278081",
+    "31727115"
    ],
+   "seed_sentences": {
+    "42278081": [
+     "Bilateral abducens nerve dysfunction may therefore produce bilateral esotropia and is a recognized non-localizing sign of raised intracranial pressure because of the long subarachnoid course of the nerve [9]."
+    ],
+    "31727115": [
+     "Motility restriction, namely bilateral abduction deficits, indicate abducens motoneuron/nucleus affection [12], esotropia being the likely result of this N. abducens involvement."
+    ]
+   },
    "lean": {
     "name": "st_neuronalDysfunctionAndLoss_esotropia",
     "text": "neuronal dysfunction and loss raises esotropia",

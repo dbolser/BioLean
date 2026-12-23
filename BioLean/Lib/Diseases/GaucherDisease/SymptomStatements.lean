@@ -33,7 +33,19 @@ def st_thrombocytopenia_gingivalBleeding : Statement where
 
 -- st_neuronalGlycosphingolipidAccumulation_microcephaly: no sound quote, no statement.
 
--- st_neuronalDysfunctionAndLoss_microcephaly: no sound quote, no statement.
+def st_neuronalDysfunctionAndLoss_microcephaly : Statement where
+  id := "st_neuronalDysfunctionAndLoss_microcephaly"
+  text := "neuronal dysfunction and loss raises microcephaly"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_microcephaly)
+  evidence := [
+    { pmid := 31788001, year := 2019, kind := .review, polarity := .supports, note := "Although not discussed by Kabeche and colleagues or in previous publications, the links between ATR and mitosis provide an explanation for how reduced ATR function and subsequent aneuploidy may underlie the neuronal cell loss during development that leads to microcephaly and cognitive dysfunction, the major clinical, pathological, and disabling features of Seckel syndrome: reduced ATR function results in aneuploidy that leads to neuronal apoptosis." },
+    { pmid := 34335614, year := 2021, kind := .mechanistic, polarity := .supports, note := "However, fetal brain samples from infected mothers have shown that ZIKV is able to break through biological placental barriers to infect developing neural cells inducing neuroinflammation, neuronal death, and neurodegeneration, therefore, leading to microcephaly and congenital Zika syndrome, both of which eventually manifest as fetal brain abnormalities (7–11)." },
+    { pmid := 38887492, year := 2024, kind := .review, polarity := .supports, note := "Such neuronal damage may result in neurological manifestations, such as microcephaly, in the developing embryonic brains (Zhou et al., 2019)." },
+    { pmid := 39757643, year := 2025, kind := .review, polarity := .supports, note := "UFL1 and UFBP1 were confirmed to play a crucial role in the survival of mouse neurons, as the UFL1 and UFBP1 knockout in mice led to a significant decrease in brain protein levels, increased neuronal cell death in the cortex and hippocampus, ultimately resulting in microcephaly [50]." },
+    { pmid := 40046684, year := 2025, kind := .review, polarity := .supports, note := "First, Mfsd2a transport omega-3 and omega-6 fatty acids, which are crucial for brain development and function.70 In Mfsd2a knockout mice, the brain’s content of docosahexaenoic acid is significantly reduced and associated with neuron loss, resulting in microcephaly and cognitive impairment.70 Based on the role of Mfsd2a in the CNS, it has been preliminarily suggested as a potential therapeutic target for drug delivery to the CNS.71 Second, Mfsd2a is the only known molecule that inhibits caveolae-mediated endocytosis, which is vital for maintaining BBB.8,72 Mfsd2a gene knockout leads to an increase in the permeability of the BBB from embryonic stages to adulthood while maintaining the normal pattern of the vascular network.73" },
+    { pmid := 41463427, year := 2025, kind := .review, polarity := .supports, note := "A mouse model study has demonstrated that microcephaly can form due to increased developmental neuron death [109], further supporting the theory that the condition is linked with excessive tissue removal." },
+    { pmid := 41983441, year := 2026, kind := .mechanistic, polarity := .supports, note := "Increased neuronal apoptosis within developing brain tissue therefore represents a major cellular mechanism contributing to microcephaly observed in pnkp−/− zebrafish larvae." }
+  ]
 
 -- st_gba1AssociatedAlphaSynucleinProteostasis_microcephaly: no sound quote, no statement.
 
@@ -50,7 +62,13 @@ def st_thrombocytopenia_epistaxis : Statement where
 
 -- st_neuronalDysfunctionAndLoss_abnormalityOfTheEye: no sound quote, no statement.
 
--- st_neuronalDysfunctionAndLoss_esotropia: no sound quote, no statement.
+def st_neuronalDysfunctionAndLoss_esotropia : Statement where
+  id := "st_neuronalDysfunctionAndLoss_esotropia"
+  text := "neuronal dysfunction and loss raises esotropia"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_esotropia)
+  evidence := [
+    { pmid := 31727115, year := 2019, kind := .observational, polarity := .supports, note := "Motility restriction, namely bilateral abduction deficits, indicate abducens motoneuron/nucleus affection [12], esotropia being the likely result of this N. abducens involvement." }
+  ]
 
 def st_neuronalDysfunctionAndLoss_supranuclearGazePalsy : Statement where
   id := "st_neuronalDysfunctionAndLoss_supranuclearGazePalsy"
