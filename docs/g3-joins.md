@@ -29837,11 +29837,12 @@ Rerun (cached):
         --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
         --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
 
-## G3.17g-a-next-2-ms-genes-c-steps-a: multiple sclerosis, steps 3 and 5 light; 6 and 11 stay dark (steps 9 -> 11 of 13)
+## G3.17g-a-next-2-ms-genes-c-steps-a: multiple sclerosis, step 3 lights; 5, 6 and 11 stay dark (steps 9 -> 10 of 13)
 
-**Multiple sclerosis steps 9 -> 11 of 13 (69.2 -> 84.6 percent). MS's floor is unchanged at 53.3 percent (genes, 8 of
-15); steps are not the floor.** Two of the four dark steps left by G3.17g-a-next-2-ms-genes-c-steps now lie on a
-compiled chain to a symptom; two stay dark. Step chains 217; symptoms, genes and treatments unchanged.
+**Multiple sclerosis steps 9 -> 10 of 13 (69.2 -> 76.9 percent). MS's floor is unchanged at 53.3 percent (genes, 8 of
+15); steps are not the floor.** Of the four dark steps left by G3.17g-a-next-2-ms-genes-c-steps, one now lies on a
+compiled chain to a symptom; three stay dark. Symptoms, genes and treatments unchanged. Step 5 lit on the first run and
+then dropped on the Carbon review (below), so the net is one step, not two.
 
 **Why the four were dark, and what each needed.** Each is a step whose only DisMech path to a symptom ran through a
 link with too few sound papers (G3.17g-a-next-2-ms-genes-c-steps). Demyelination (step 1) already reaches symptoms, so
@@ -29849,8 +29850,8 @@ a sound link from a step out to demyelination lights it.
 
 | step | link | before | now | result |
 |---|---|---|---|---|
-| 3 (EBNA1-GlialCAM mimicry) | `ebna1GlialCAMMolecularMimicry__demyelination` (new hand link) | — | 6 | **lit** |
-| 5 (SEMA4A-driven skewing) | `sema4aDrivenTh1Th17Skewing__th1Th17MediatedNeuroinflammation` (DisMech, meaning edited) | 1 | 2 | **lit** |
+| 3 (EBNA1-GlialCAM mimicry) | `ebna1GlialCAMMolecularMimicry__demyelination` (new hand link) | — | 5 | **lit** |
+| 5 (SEMA4A-driven skewing) | `sema4aDrivenTh1Th17Skewing__th1Th17MediatedNeuroinflammation` (DisMech, meaning edited) | 1 | 1 | dark (lit, then turned down on review) |
 | 6 (semaphorin-impaired OPC recruitment) | `semaphorinImpairedOligodendrocytePrecursorRecruitment__demyelination` | 0 | 0 | dark (design call) |
 | 11 (microglial NLRP3) | `microglialNLRP3InflammasomeActivation__axonalDamage` | 0 | 0 | dark (no sound MS sentence) |
 
@@ -29860,31 +29861,41 @@ and no more lesion sentences were coming. But the EBV literature says in plain t
 mimicry gives **demyelination** (which reaches symptoms), not "lesions". So a hand link step 3 -> demyelination
 (`"hand": true`, D5 meaning requiring mimicry or cross-reactivity between EBNA1 and GlialCAM **by name** and
 demyelination, with a causal verb; EBNA1 cross-reactivity with other myelin antigens alone, without GlialCAM, does not
-count). A PMC full-text sentence search seeded 6 papers; Opus extracting, Haiku checking, Opus rechecking, all 6 held
-sound (bar 2):
+count). A PMC full-text sentence search seeded 6 papers; Opus extracting, Haiku checking, Opus rechecking, 6 of 6 held
+sound, then the Carbon review turned one down (41772963, below), leaving **5 sound (bar 2)**:
 
-| pmid | quote (abridged) |
-|---|---|
-| `42830637` | "molecular mimicry between EBNA-1 and host proteins (GlialCAM, MBP, CRYAB, ANO2) drives antibody-mediated demyelination" |
-| `41772963` | "EBNA1 epitopes that mimic GlialCAM exacerbate EAE, functionally linking a viral mimic to CNS demyelination" |
-| `42183201` | clonally expanded CSF B cells "recognize EBNA1 and cross-react with the glial cell adhesion molecule (GlialCAM), thereby mediating immune-driven demyelination" |
-| `36366470` | "antigen mimicry between ... EBNA1 ... and ... GlialCAM ... to induce autoimmune demyelination" |
-| `36430309` | "high-affinity molecular mimicry between the EBNA1 and the ... GlialCAM ... contribute to demyelination" |
-| `42553698` | "molecular mimicry for ... EBNA 1 and the GlialCAM CNS protein and thus autoimmunity resulting in demyelination" |
+| pmid | quote (abridged) | |
+|---|---|---|
+| `42830637` | "molecular mimicry between EBNA-1 and host proteins (GlialCAM, MBP, CRYAB, ANO2) drives antibody-mediated demyelination" | sound |
+| `42183201` | clonally expanded CSF B cells "recognize EBNA1 and cross-react with the glial cell adhesion molecule (GlialCAM), thereby mediating immune-driven demyelination" | sound |
+| `36366470` | "antigen mimicry between ... EBNA1 ... and ... GlialCAM ... to induce autoimmune demyelination" | sound |
+| `36430309` | "high-affinity molecular mimicry between the EBNA1 and the ... GlialCAM ... contribute to demyelination" | sound |
+| `42553698` | "molecular mimicry for ... EBNA 1 and the GlialCAM CNS protein and thus autoimmunity resulting in demyelination" | sound |
+| `41772963` | "EBNA1 epitopes that mimic GlialCAM exacerbate EAE, functionally linking a viral mimic to CNS demyelination" | **rejected (Carbon):** the causal verb ("exacerbate") acts on EAE; demyelination is attached only by "functionally linking", an associative gloss, not a causal verb |
 
-**Step 5 lit: the meaning now admits a Th17-only wording.** The agent "SEMA4A-Driven Th1/Th17 Skewing" and the target
-"Th1/Th17-Mediated Neuroinflammation" both name Th1 and Th17 joined by "/", but the default meaning asked for both.
-G3.17g-a-next-2-ms-genes-c-steps turned the primary (32169103) down for naming only the Th17 arm. Following the
-generator's convention for names joined by "and" (`skeleton_links.compound_clause`), an "any one of them" line was added
-by hand to the meaning: at each end, a quote naming either Th1 or Th17 (or an IFN-gamma- or IL-17-producing T-helper
-response) names it. A seeds-only reread (same cache) then lit the step with **2 sound papers** (bar 2): 42653016
-(already sound; "favoring differentiation of Th1 and Th17 lymphocytes ... the resulting increase in IFN-gamma and IL-17
-amplifies ... microglial reactivity") and **42346074**, newly sound, which names "Sema4A's critical role in driving
-pathogenic Th17 responses" and ties it causally to EAE ("Sema4A deficient animals showed milder EAE; restoring
-wild-type Th17 cells reinstates disease"). **The clause did not rescue the primary 32169103**: Opus still rejects it,
-not for the Th17/Th1 naming but because its agent is "Sema4A itself", one step upstream of the *skewing*, listed beside
-("not only ... but also") the effector-phase neuroinflammation rather than as its cause. So the step lit, but for a
-different paper than the Ready item predicted.
+**Step 5: lit on the first run, then turned down on the Carbon review — stays dark.** The agent "SEMA4A-Driven
+Th1/Th17 Skewing" and the target "Th1/Th17-Mediated Neuroinflammation" both name Th1 and Th17 joined by "/", but the
+default meaning asked for both. G3.17g-a-next-2-ms-genes-c-steps turned the primary (32169103) down for naming only the
+Th17 arm. Following the generator's convention for names joined by "and" (`skeleton_links.compound_clause`), an "any one
+of them" line was added by hand to the meaning: at each end, a quote naming either Th1 or Th17 (or an IFN-gamma- or
+IL-17-producing T-helper response) names it. A seeds-only reread lit the step at **2 sound** — 42653016 (sound;
+"favoring differentiation of Th1 and Th17 lymphocytes ... the resulting increase in IFN-gamma and IL-17 amplifies ...
+microglial reactivity") and 42346074, newly flipped to sound. **The clause did not rescue the primary 32169103** (Opus
+still rejects it: its agent is Sema4A itself, one step upstream of the *skewing*, listed beside the effector-phase
+effect rather than as its cause).
+
+**The Carbon review turned 42346074 back down, so step 5 drops to 1 sound (dark).** Its outcome is "milder EAE" /
+"reinstates disease" — the disease model as a whole, never neuroinflammation — and the skewing only "aligns with" serum
+Sema4A (correlation), while "driving pathogenic Th17 responses" names Sema4A -> skewing, not skewing -> neuroinflammation.
+The "any one of them" clause only ever addressed the Th1-vs-Th17 naming; it did not change the requirement that the
+target be neuroinflammation, not EAE-as-a-whole. BioLean rejects EAE severity/mediation as disease-as-a-whole across MS
+step and gene links even when "experimental autoimmune encephalomyelitis" is spelled out (35073561 "aggravates EAE",
+42030372 "to mediate EAE", and CBLB on step 4 itself, whose join meaning bars "a change in EAE incidence or clinical
+score alone"); the Opus pass here read the unexpanded acronym "EAE" as itself naming encephalomyelitis, which breaks
+that precedent. The flip was an artifact of the re-hash: the meaning edit changed the link hash, so the cached earlier
+Opus call (which had correctly rejected 42346074 on identical text in `-c-steps`) was recomputed and reversed. 42346074
+is now in `steps/rejected.tsv`. **Net: step 5 stays dark; the meaning edit is kept (it is the correct convention for a
+"/"-joined name) but does not light the step.**
 
 **Step 6 stays dark (a design call, not forced).** A PMC full-text search (250 papers, 35 with a semaphorin+OPC
 sentence) confirms what G3.17g-a-next-2-ms-genes-c-steps found: the literature frames
@@ -29907,11 +29918,17 @@ double negative) or parallel lists ("M1 microglia ... support demyelination, axo
 activation", 42597552 -- the three side by side, not NLRP3 causing the axon loss). None is a sound MS causal statement
 from microglial NLRP3 to axonal damage. Declared dark.
 
-- **Cautions.** No person has checked the marks. Step 3's six supports are review sentences; several (36366470, 36430309,
-  42553698) cite a single primary (the Lanz/Robinson GlialCAM paper), so the mechanism rests on fewer independent
-  observations than six papers suggests. Step 5 rests on one newly sound review sentence (42346074) plus 42653016, whose
-  setting is neuropathic pain, not MS (the meaning admits "in general").
-- **Cost.** About $1.07 (opus seed extraction $0.45 + haiku check $0.03; opus recheck $0.59). Searches free.
+- **Cautions.** No person has checked the marks. Step 3's five supports are all review or cited-background sentences,
+  and the Carbon review found that **all five trace to a single primary** (Lanz et al., Nature 2022, PMID 35073561),
+  so the mechanism rests on one primary observation restated five times. This does not disqualify them under the rules
+  (each names GlialCAM mimicry and demyelination with a causal verb), but the independence is thinner than five papers
+  suggests. Step 3 is the only step this task lit; steps 5, 6 and 11 stay dark.
+- **Second-model review (Carbon, gemini-4-carbon).** One pass; Sol/Codex out of credits (TODO rule 5). It confirmed
+  step 3 holds (at 5, rejecting 41772963) and turned step 5's 42346074 down, dropping step 5 below the bar. Both
+  rejections are in `steps/rejected.tsv`. The review's precedent argument (EAE-as-a-whole; step 4's join meaning) is
+  the reason step 5 stays dark.
+- **Cost.** About $1.07 (opus seed extraction $0.45 + haiku check $0.03; opus recheck $0.59), plus the Carbon review.
+  Searches free.
 
 Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`,
 `IDS=ebna1GlialCAMMolecularMimicry__demyelination,sema4aDrivenTh1Th17Skewing__th1Th17MediatedNeuroinflammation`:

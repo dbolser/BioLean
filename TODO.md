@@ -780,10 +780,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Lever (c) done (G3.17g-a-next-2-ms-genes): MS genes 1 -> 5 of 15; lowest 6.7 -> 7.7 percent, now set by steps.**
   CBLB, CD5, CD40 and TAGAP join on step 4 (Th1/Th17-Mediated Neuroinflammation); the per-gene table and what is left
   are in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes", and the -a, -b, -c tasks above.
-  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, -c-steps, and -c-steps-a): MS steps 1 -> 11 of 13, symptoms
+  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, -c-steps, and -c-steps-a): MS steps 1 -> 10 of 13, symptoms
   3 -> 6 of 22.** Hand links continue DisMech's dead ends (step 4, inflammatory lesions and EBNA1-GlialCAM mimicry ->
   demyelination; axonal damage -> three symptoms). Steps are no longer MS's floor (genes, 53.3 percent, are); steps
-  6 and 11 stay dark (G3.17g-a-next-2-ms-genes-c-steps-a-a).
+  5, 6 and 11 stay dark (G3.17g-a-next-2-ms-genes-c-steps-a-a: step 5 lit then dropped on the Carbon review as
+  disease-as-a-whole).
   **Gene full-text rerun done (G3.17g-a-next-2 genes, PR 307): no lift.** MS CBLB/GATA3/TNFSF14 and T1D CTSH/IL10/PTPN2
   reread with PMC full text (`--full-text pmc`, 24 papers, Opus recheck); each still one sound support (PTPN2 0), none
   reaching the 2-paper bar, so MS genes stay 1 of 15 and T1D genes 2 of 31 (both lowest shares unchanged). The
