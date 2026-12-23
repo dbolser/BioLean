@@ -8,16 +8,20 @@
   {
    "link": "geneticSusceptibility__autoimmuneDestructionOfBetaCells",
    "statement": "Genetic Susceptibility raises Autoimmune Destruction of Beta Cells",
-   "papers_read": 24,
-   "quotes_proposed": 15,
-   "quotes_found_in_paper": 15,
-   "sound_supports": 1,
+   "papers_read": 11,
+   "quotes_proposed": 29,
+   "quotes_found_in_paper": 29,
+   "sound_supports": 10,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.026939,
-   "cost_checker_usd": 0.017985,
-   "cost_per_sound_quote_usd": 0.044924
+   "papers_with_sound_support": 10,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.492176,
+   "cost_checker_usd": 0.043196,
+   "cost_per_sound_quote_usd": 0.053537,
+   "seed_pmids": 11,
+   "seed_papers_read": 11,
+   "seed_papers_with_sound_support": 9,
+   "settled_by_seeds": true
   },
   {
    "link": "environmentalTriggers__interferonDrivenBetaCellResponse",
@@ -76,16 +80,20 @@
   {
    "link": "environmentalTriggers__autoimmuneDestructionOfBetaCells",
    "statement": "Environmental Triggers raises Autoimmune Destruction of Beta Cells",
-   "papers_read": 24,
-   "quotes_proposed": 17,
-   "quotes_found_in_paper": 17,
-   "sound_supports": 0,
+   "papers_read": 12,
+   "quotes_proposed": 31,
+   "quotes_found_in_paper": 31,
+   "sound_supports": 9,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.02593,
-   "cost_checker_usd": 0.020323,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 9,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.422292,
+   "cost_checker_usd": 0.043479,
+   "cost_per_sound_quote_usd": 0.051752,
+   "seed_pmids": 12,
+   "seed_papers_read": 12,
+   "seed_papers_with_sound_support": 9,
+   "settled_by_seeds": true
   },
   {
    "link": "persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse",
@@ -394,12 +402,12 @@
    "cost_per_sound_quote_usd": 0.082276
   }
  ],
- "cost_searcher_usd": 0.346837,
- "cost_checker_usd": 0.039261,
- "links_not_run": 25,
+ "cost_searcher_usd": 0.914468,
+ "cost_checker_usd": 0.086675,
+ "links_not_run": 24,
  "links_waiting": 0,
- "sound_quotes": 59,
- "cost_total_usd": 0.386098,
+ "sound_quotes": 77,
+ "cost_total_usd": 1.001143,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
