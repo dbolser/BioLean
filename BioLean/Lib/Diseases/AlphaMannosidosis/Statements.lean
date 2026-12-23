@@ -360,4 +360,18 @@ def st_chronicOtitisMedia_hearingImpairment : Statement where
     { pmid := 34860720, year := 2022, kind := .observational, polarity := .supports, note := "Cholesteatoma is a potential sequela of chronic otitis media with effusion, a commonly observed auditory pathology that can contribute to hearing loss in children." }
   ]
 
+def st_hearingImpairment_infantileFormDelayedSpeechAndLanguageDevelopment : Statement where
+  id := "st_hearingImpairment_infantileFormDelayedSpeechAndLanguageDevelopment"
+  text := "hearing impairment raises delayed speech and language development"
+  claim := .effect p_hearingImpairment .pos (.phenotype p_infantileFormDelayedSpeechAndLanguageDevelopment)
+  evidence := [
+    { pmid := 38488524, year := 2024, kind := .observational, polarity := .supports, note := "Speech and language delay are reported as the most frequent initial symptoms of MPS IIIB, and hearing impairment, also observed in a significant fraction of our patients, may contribute to the speech and language delay (Shapiro et al., 2017)." },
+    { pmid := 38962342, year := 2024, kind := .observational, polarity := .supports, note := "Undiagnosed hearing loss of any severity or unilateral, can lead to delays in speech and language development in children 3,18." },
+    { pmid := 39830545, year := 2024, kind := .observational, polarity := .supports, note := "The role of early and intact hearing in the development of language and speech is critical, as hearing loss during early childhood can lead to significant delays in speech and language skills." },
+    { pmid := 42272992, year := 2026, kind := .observational, polarity := .supports, note := "49 One well-established cause of speech delay is hearing loss." },
+    { pmid := 42758704, year := 2026, kind := .observational, polarity := .supports, note := "Even mild hearing loss can lead to delays in the development of speech and language skills, academic challenges, and a lack of vocational and employment opportunities later in life." },
+    { pmid := 42819540, year := 2026, kind := .observational, polarity := .supports, note := "Hearing impairment is an important and potentially manageable cause of speech and language delay." },
+    { pmid := 42990643, year := 2026, kind := .review, polarity := .supports, note := "If left untreated, hearing loss may lead to a range of adverse health outcomes, including delayed speech and language development in children,2 as well as cognitive impairment and psychiatric disorders in adults.3 The etiology of hearing loss is multifactorial, involving genetic susceptibility, noise exposure, age-related degeneration, ototoxic medications, and comorbid or secondary diseases.4,5 Due to its complex pathophysiological mechanisms, no effective targeted pharmacological treatment has been established to date." }
+  ]
+
 end BioLean.Diseases.AlphaMannosidosis

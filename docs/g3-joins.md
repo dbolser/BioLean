@@ -17263,6 +17263,58 @@ Haiku, $1.04 Opus recheck: about $2.34.
         --mapping data/diseases/mappings/alpha_mannosidosis.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-alpha-mannosidosis-next-a: hearing impairment -> delayed speech and language development
+
+**Alpha-mannosidosis symptoms 29 to 30 of 92 (31.5 to 32.6 percent), still its lowest share.** Hearing impairment
+joined in G3.30a-alpha-mannosidosis-next (off chronic otitis media), so its G3.30 candidate opened: a hand link
+(`"hand": true`) in `alpha_mannosidosis_links.json`, hearing impairment -> infantile form delayed speech and language
+development, both skeleton symptoms. 7 papers, 9 of 9 quotes Opus-sound. Gene 1 of 1, treatment 1 of 1 and steps 5 of
+5 as before. 33 chains (32). Under the line proposed in G3.15s (Blocked on Dan) the new join drops with the chain it
+hangs on (hearing impairment rests on chronic otitis media's one CVID sentence), so `other_disease_quotes.py` stays at
+14 of 92.
+
+**Step out (TODO rule 4).** As G3.30: no import holds sign-to-sign causes, and G3.31's SemMedDB test had no seed for
+this pair. No code change.
+
+**Meaning.** The G3.10e pattern: hearing impairment of any origin (hearing loss of any kind or degree, deafness), in
+any disease or in general; the quote names both ends and says the first causes, leads to or contributes to the second;
+a feature list, co-occurrence, association or time order is not the link; the second end must be the delay itself
+(speech delay, language delay, delayed language acquisition), not poorer language outcomes or a speech disorder.
+
+**Search.** One PMC full-text sentence search (`sentence_search.py`): 246 sentences in 168 of 535 papers. The literature
+is large and plain; the lead chose 7 general statements (6 general, 1 MPS IIIB) and seeded them. Seeds-only run
+(`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker (9 of 9 sound), Opus recheck (9 of 9),
+the lead's D5 read, `review`, `skeleton_chains.py`. Cost $0.22 search and Haiku, $0.24 Opus recheck: about $0.46.
+
+- "Hearing impairment is an important and potentially manageable cause of speech and language delay" (42819540);
+  "One well-established cause of speech delay is hearing loss" (42272992); "Undiagnosed hearing loss of any severity or
+  unilateral, can lead to delays in speech and language development in children" (38962342); and 39830545, 42758704,
+  42990643. "hearing impairment ... may contribute to the speech and language delay" (38488524, MPS IIIB) is hedged;
+  both checkers kept it, and the lead agrees ("contribute" names a cause).
+- **Other-disease reads** (`other_disease_reads.tsv`): 7 rows, 6 general, 1 other (MPS IIIB).
+- **Checks.** `stamp_link_hash.py --only alpha_mannosidosis`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean.
+- **Cautions.** No person has checked the marks. The join hangs on hearing impairment, which hangs on chronic otitis
+  media's one CVID sentence (G3.30a-alpha-mannosidosis-next-b would firm that up).
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; K=${D}_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis; S=scripts/evidence
+    ID=hearingImpairment__infantileFormDelayedSpeechAndLanguageDevelopment
+    uv run python $S/sentence_search.py search \
+        --query '("hearing loss" OR "hearing impairment") AND ("speech delay" OR "language delay" OR "delayed speech" OR "delayed language") AND OPEN_ACCESS:y' \
+        --query '("hearing loss" OR "hearing impairment" OR deafness) AND ("speech and language development" OR "language development") AND OPEN_ACCESS:y' \
+        --n 300 --n 300 --term 'hearing loss|hearing impair|deaf|hard of hearing' --term 'speech|language' \
+        --term 'delay|late|impair|poor|retard|deficit|slow' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|predispos|owing|consequen|underl' --out hs.tsv
+    # cut hs.tsv to the 7 chosen sentences; `sentence_search.py seed --links $K --id $ID --from hs_cut.tsv`
+    uv run python $S/link_evidence.py run --links $K --ids $ID --out $D/links --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links $K --quotes $D/links/marks.tsv --ids $ID --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $K --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean \
+        --mapping data/diseases/mappings/alpha_mannosidosis.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
 
 **Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal
