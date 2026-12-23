@@ -15,7 +15,9 @@ from scripts.coverage.g3 import (
     LeanClaim,
     LeanEntity,
     LeanDerivationBranch,
+    LeanEvidence,
     LeanStatement,
+    _parse_skeleton,
     compute_g3_report,
     drop_unreached_sign_branches,
     _resolve_item_entities,
@@ -24,6 +26,7 @@ from scripts.coverage.g3 import (
     load_term_mappings,
     load_lean_disease_model,
     main,
+    sound_link_reaches,
     step_symptom_reached,
     strip_lean_comments,
 )
@@ -547,6 +550,65 @@ def test_step_symptom_reached_rule() -> None:
     assert not step_symptom_reached("s_drugged", branches, stmts, drugs)  # a drug lowering it is no sign it occurs
     assert not step_symptom_reached("s_kindof", branches, stmts, drugs)  # reached only by isA, not an effect
     assert not step_symptom_reached("s_step", [], stmts, drugs)  # no qualifying branch at all
+
+
+def test_sound_link_reaches_rule() -> None:
+    # G3.21a-d-i-t-d-a-a-c-a-a-a: a step is reached by an effect link at the quote bar, not from a drug.
+    def quoted(name: str, agent: str, target: str, papers: int, kind: str = "effect") -> LeanStatement:
+        st = _stmt(name, kind, agent, target, "isA" if kind == "rel" else "phenotype")
+        st.evidence = [LeanEvidence(pmid, 2020, "observational", "supports", "a quote") for pmid in range(1, papers + 1)]
+        return st
+
+    stmts = {s.name: s for s in [
+        quoted("two", "s_a", "s_two", 2),
+        quoted("one", "s_a", "s_one", 1),
+        quoted("drug", "drug", "s_drugged", 5),
+        quoted("isa", "s_a", "s_kind", 5, kind="rel"),
+    ]}
+    assert sound_link_reaches({"s_two"}, stmts, 2, {"drug"})
+    assert not sound_link_reaches({"s_one"}, stmts, 2, {"drug"})  # under the large-disease bar
+    assert sound_link_reaches({"s_one"}, stmts, 1, {"drug"})  # at the small-disease bar
+    assert not sound_link_reaches({"s_drugged"}, stmts, 1, {"drug"})  # a drug's link is no sign the step occurs
+    assert not sound_link_reaches({"s_kind"}, stmts, 1, {"drug"})  # isA is not an effect link
+    assert not sound_link_reaches({"s_a"}, stmts, 1, {"drug"})  # only ever an agent
+    inner = {"in": quoted("in", "s_x", "s_y", 5)}
+    assert not sound_link_reaches({"s_x", "s_y"}, inner, 1, set())  # a link inside the step does not reach it
+    assert sound_link_reaches({"s_y"}, inner, 1, set())
+
+
+def test_parse_skeleton_step_links() -> None:
+    links = """def links : List UnsignedLink := [
+  { id := "a__b", agent := s_a, target := .process s_b, targetKind := .step, linkType := "DIRECT" },
+  { id := "b__sym", agent := s_b, target := .phenotype p_sym, targetKind := .symptom }]"""
+    _, n_links, step_links = _parse_skeleton([("links", links)], {})
+    assert (n_links, step_links) == (2, [("s_a", "s_b")])
+
+
+def test_real_repo_unlinked_covered_steps(capsys: pytest.CaptureFixture[str]) -> None:
+    # G3.21a-d-i-t-d-a-a-c-a-a: Huntington's #7 is covered on two sound links out, while its one DisMech link in
+    # (from juvenile-range CAG expansion) has no sound quote. It is reported beside the share, not taken from it.
+    report = compute_g3_report(repo_root=REPO_ROOT, disease_filter="huntington_disease")
+    steps = report.small_diseases[0].checklists["steps"]
+    assert "#7 Highly Expanded Pediatric HD Cerebral Hypometabolic State" in steps.covered_items
+    assert "#7 Highly Expanded Pediatric HD Cerebral Hypometabolic State" in steps.unlinked_items
+    assert "#1 HTT CAG Repeat Expansion" not in steps.unlinked_items  # a DisMech root
+    assert set(steps.unlinked_items) <= set(steps.covered_items)
+    assert steps.covered == 17  # the default figure keeps them
+    assert main(["--unlinked-steps"]) == 0
+    out = capsys.readouterr().out
+    assert "huntington_disease" in out and "57.1% (12/21)" in out
+    assert "G3 at 90 or more, now -> strict:" in out
+
+
+def test_real_repo_unlinked_steps_parkinsons() -> None:
+    # PR 598 review: program 12's Parkinson's model does not import its DisMech skeleton, so the step links are
+    # read from `skeleton_module` by step name. #10 has a DisMech link in from neuroinflammation and none stated.
+    report = compute_g3_report(repo_root=REPO_ROOT, disease_filter="parkinsons")
+    steps = report.large_diseases[0].checklists["steps"]
+    assert "#10 Complement C3-C3aR Activation in Depression" in steps.unlinked_items
+    assert "#24 Nigral Cellular Senescence" in steps.unlinked_items  # parent alpha-synuclein aggregation
+    assert not any(item.startswith("#1 ") for item in steps.unlinked_items)  # a DisMech root
+    assert set(steps.unlinked_items) <= set(steps.covered_items)
 
 
 def test_drop_unreached_sign_branches() -> None:

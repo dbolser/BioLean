@@ -291,6 +291,8 @@ class LeanDiseaseModel:
     # the number of unsigned links. Unsigned links carry no belief, so they never cover an item.
     skeleton_steps: dict[str, str] = field(default_factory=dict)
     skeleton_link_count: int = 0
+    # DisMech's step-to-step links: a step entity to the step entities with a link into it (its parents).
+    skeleton_step_parents: dict[str, set[str]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -764,14 +766,20 @@ _SKELETON_STEP_RE = re.compile(
     r'\{\s*name\s*:=\s*"((?:[^"\\]|\\.)*)"\s*,\s*target\s*:=\s*\.[A-Za-z]+\s+([A-Za-z_][A-Za-z0-9_\']*)'
 )
 _SKELETON_LINK_RE = re.compile(r'\{\s*id\s*:=\s*"')
+_SKELETON_STEP_LINK_RE = re.compile(
+    r'\{\s*id\s*:=\s*"(?:[^"\\]|\\.)*"\s*,\s*agent\s*:=\s*([A-Za-z_][A-Za-z0-9_\']*)\s*,'
+    r'\s*target\s*:=\s*\.[A-Za-z]+\s+([A-Za-z_][A-Za-z0-9_\']*)\s*,\s*targetKind\s*:=\s*\.step\b'
+)
 
 
 def _parse_skeleton(
     decls: list[tuple[str, str]], entities: dict[str, LeanEntity]
-) -> tuple[dict[str, str], int]:
-    """Read a DisMech skeleton's `steps` (name to entity) and count its unsigned `links`."""
+) -> tuple[dict[str, str], int, list[tuple[str, str]]]:
+    """Read a DisMech skeleton's `steps` (name to entity), count its unsigned `links`, and list its
+    step-to-step links as (agent, target) entity pairs."""
     steps: dict[str, str] = {}
     link_count = 0
+    step_links: list[tuple[str, str]] = []
     for name, chunk in decls:
         if name == "steps" and re.search(r":\s*List\s+Step\b", chunk):
             for m in _SKELETON_STEP_RE.finditer(chunk):
@@ -779,7 +787,21 @@ def _parse_skeleton(
                     steps[m.group(1)] = m.group(2)
         elif name == "links" and re.search(r":\s*List\s+UnsignedLink\b", chunk):
             link_count += len(_SKELETON_LINK_RE.findall(chunk))
-    return steps, link_count
+            step_links += [(m.group(1), m.group(2)) for m in _SKELETON_STEP_LINK_RE.finditer(chunk)]
+    return steps, link_count, step_links
+
+
+def load_skeleton_step_name_links(module: str, repo_root: Path = REPO_ROOT) -> list[tuple[str, str]]:
+    """DisMech's step-to-step links in a skeleton module, as (parent step name, child step name).
+
+    For a model that does not load its skeleton (Parkinson's is program 12's hand-written model): its
+    entities are not the skeleton's, so the links join it by DisMech step name, as the checklist does."""
+    decls = _split_top_level_defs(strip_lean_comments(module_to_lean_path(module, repo_root).read_text(encoding="utf-8")))
+    entities: dict[str, LeanEntity] = {}
+    _parse_entities(decls, module, entities)
+    steps, _, links = _parse_skeleton(decls, entities)
+    name_of = {ent: sname for sname, ent in steps.items()}
+    return [(name_of[a], name_of[t]) for a, t in links if a in name_of and t in name_of and a != t]
 
 
 def load_lean_disease_model(
@@ -828,15 +850,23 @@ def load_lean_disease_model(
     derivations: dict[str, LeanDerivation] = {}
     skeleton_steps: dict[str, str] = {}
     skeleton_link_count = 0
+    step_links: list[tuple[str, str]] = []
 
     for mod in ordered_modules:
         decls = _split_top_level_defs(clean_sources[mod])
         _parse_entities(decls, mod, entities)
         _parse_statements(decls, mod, entities, statements)
         _parse_derivations(decls, mod, statements, derivations)
-        steps, n_links = _parse_skeleton(decls, entities)
+        steps, n_links, links = _parse_skeleton(decls, entities)
         skeleton_steps.update(steps)
         skeleton_link_count += n_links
+        step_links += links
+
+    step_entities = set(skeleton_steps.values())
+    skeleton_step_parents: dict[str, set[str]] = {}
+    for agent, target in step_links:
+        if agent != target and agent in step_entities and target in step_entities:
+            skeleton_step_parents.setdefault(target, set()).add(agent)
 
     return LeanDiseaseModel(
         root_modules=list(root_modules),
@@ -846,6 +876,7 @@ def load_lean_disease_model(
         derivations=derivations,
         skeleton_steps=skeleton_steps,
         skeleton_link_count=skeleton_link_count,
+        skeleton_step_parents=skeleton_step_parents,
     )
 
 
@@ -953,6 +984,9 @@ class ChecklistCoverage:
     mapped_uncovered_items: list[str] = field(default_factory=list)
     # Genes only: joined to a symptom or the disease but to no step, so not covered under D1 (G3.45).
     beside_items: list[str] = field(default_factory=list)
+    # Steps only, reported beside the share and not taken from it (G3.21a-d-i-t-d-a-a-c-a-a-a): covered steps
+    # that DisMech gives a parent step but that no sound effect link reaches (`sound_link_reaches`).
+    unlinked_items: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -1064,6 +1098,29 @@ def step_symptom_reached(
             if claim is not None and claim.kind == "effect" and claim.target == step:
                 return True
     return False
+
+
+def sound_link_reaches(
+    step_entities: set[str],
+    statements: dict[str, LeanStatement],
+    min_quotes: int,
+    drug_entities: set[str],
+) -> bool:
+    """Some effect link at the quote bar, from neither a drug nor the step itself, has one of `step_entities`
+    as its target.
+
+    A step can be covered (it starts a derivation to a symptom) with nothing sound joining it to its cause
+    (Huntington's #7, G3.21a-d-i-t-d-a-a-c-a-a). This reads only the statements, not whether the link lies on a
+    derivation."""
+    return any(
+        st.claim is not None
+        and st.claim.kind == "effect"
+        and st.claim.target in step_entities
+        and st.claim.agent not in drug_entities
+        and st.claim.agent not in step_entities
+        and len(st.sound_support_pmids) >= min_quotes
+        for st in statements.values()
+    )
 
 
 def drop_unreached_sign_branches(
@@ -1265,6 +1322,22 @@ def evaluate_disease(
         else:
             covered_steps: list[str] = []
             mapped_uncov_steps: list[str] = []
+            unlinked_steps: list[str] = []
+            # A model that does not load its DisMech skeleton names it in `skeleton_module`; its step links
+            # join the checklist by DisMech step name (Parkinson's #10 from neuroinflammation, PR 598).
+            name_parents: dict[str, set[str]] = {}
+            skeleton_module = (model_cfg or {}).get("skeleton_module")
+            if skeleton_module:
+                for parent, child in load_skeleton_step_name_links(skeleton_module, repo_root):
+                    name_parents.setdefault(child, set()).add(parent)
+            idx_by_name = {r.get("name", "").strip(): i for i, r in step_rows_by_idx.items()}
+
+            def outside(parent: str, ent_names: set[str]) -> bool:
+                """A parent step by name is another step unless all its entities are the child's."""
+                pidx = idx_by_name.get(parent)
+                pents = _resolve_item_entities("steps", pidx, [], mappings, model) if pidx else set()
+                return not pents or bool(pents - ent_names)
+
             for idx, r in sorted(
                 step_rows_by_idx.items(),
                 key=lambda kv: int(kv[0]) if kv[0].isdigit() else kv[0],
@@ -1275,6 +1348,13 @@ def evaluate_disease(
                     continue
                 if any(br.nodes & ent_names for br in symptom_branches):
                     covered_steps.append(f"#{idx} {label}")
+                    has_parent = any(
+                        model.skeleton_step_parents.get(e, set()) - ent_names for e in ent_names
+                    ) or any(outside(p, ent_names) for p in name_parents.get(label, ()))
+                    if has_parent and not sound_link_reaches(
+                        ent_names, model.statements, min_quotes, drug_entities
+                    ):
+                        unlinked_steps.append(f"#{idx} {label}")
                 else:
                     mapped_uncov_steps.append(f"#{idx} {label}")
             total_steps = len(step_rows_by_idx)
@@ -1285,6 +1365,7 @@ def evaluate_disease(
                 share=(len(covered_steps) / total_steps) if total_steps else 0.0,
                 covered_items=covered_steps,
                 mapped_uncovered_items=mapped_uncov_steps,
+                unlinked_items=unlinked_steps,
             )
 
         # Target entities representing the disease model (steps + symptoms + disease itself).
@@ -1662,6 +1743,62 @@ def format_figures(report: G3Report) -> str:
     return "\n".join(lines) + "\n"
 
 
+def format_unlinked_steps(report: G3Report) -> str:
+    """The steps figure with and without covered steps that DisMech gives a parent but no sound link reaches.
+
+    The second figure is the rule "a step that is not a DisMech root needs a sound link in"; the default
+    figure (the first) does not apply it."""
+    rows = [
+        (d, d.checklists["steps"])
+        for d in report.large_diseases + report.small_diseases
+        if d.checklists["steps"].status == "imported"
+    ]
+    lines = [
+        "Covered steps with a DisMech parent step but no sound link in (G3.21a-d-i-t-d-a-a-c-a-a-a).",
+        "steps now = the default figure; without = those steps taken out.",
+        "",
+        f"{'disease':<32} {'steps now':<16} {'without':<16} unlinked",
+    ]
+    n_unlinked = n_changed = 0
+    for d, c in rows:
+        k = len(c.unlinked_items)
+        n_unlinked += k
+        n_changed += bool(k)
+        without = c.covered - k
+        lines.append(
+            f"{d.slug:<32} {_fmt_cell(c):<16} "
+            f"{without * 100 / c.total if c.total else 0:5.1f}% ({without}/{c.total})  {k}"
+        )
+        lines += [f"    {item}" for item in c.unlinked_items]
+    lines += ["", f"{n_unlinked} unlinked covered steps in {n_changed} of {len(rows)} diseases with a steps checklist."]
+
+    # The lowest share and the 90 mark under the strict rule (only the steps share changes).
+    def strict(d: DiseaseCoverage) -> tuple[float | None, bool]:
+        shares = []
+        for kind, c in d.checklists.items():
+            if c.status != "imported" or c.share is None:
+                continue
+            shares.append((c.covered - len(c.unlinked_items)) / c.total if kind == "steps" and c.total else c.share)
+        low = min(shares) if shares else None
+        return low, d.all_checklists_imported and low is not None and low >= HEADLINE_THRESHOLD
+
+    lines += ["", "Lowest share that moves under the strict rule:"]
+    at_90 = {"large": [0, 0], "small": [0, 0]}
+    for d in report.large_diseases + report.small_diseases:
+        low, meets = strict(d)
+        at_90[d.size][0] += d.meets_headline
+        at_90[d.size][1] += meets
+        if low != d.lowest_share:
+            mark = " (falls below 90)" if d.meets_headline and not meets else ""
+            lines.append(f"    {d.slug}: {_pct(d.lowest_share or 0)} -> {_pct(low or 0)}{mark}")
+    if len(report.large_diseases) == report.large_total and len(report.small_diseases) == report.small_total:
+        lines.append(
+            f"G3 at 90 or more, now -> strict: large {at_90['large'][0]} -> {at_90['large'][1]} of {report.large_total}, "
+            f"small {at_90['small'][0]} -> {at_90['small'][1]} of {report.small_total}."
+        )
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Compute G3 disease coverage.")
     parser.add_argument(
@@ -1690,6 +1827,12 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help=f"Write the per-disease figures file ({FIGURES_PATH.relative_to(REPO_ROOT)}) and exit.",
     )
+    parser.add_argument(
+        "--unlinked-steps",
+        action="store_true",
+        help="Report the steps figure with and without covered steps that DisMech gives a parent "
+        "but no sound link reaches.",
+    )
     args = parser.parse_args(argv)
     if args.write_figures:
         if args.disease:
@@ -1708,7 +1851,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Unknown disease slug: {args.disease}", file=sys.stderr)
         return 1
 
-    if args.as_json:
+    if args.unlinked_steps:
+        print(format_unlinked_steps(report), end="")
+    elif args.as_json:
         print(json.dumps(asdict(report), indent=2))
     else:
         print(format_report(report, verbose=args.verbose or bool(args.disease)))
