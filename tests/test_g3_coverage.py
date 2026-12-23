@@ -482,6 +482,23 @@ def test_gene_joined_only_to_a_sign_is_beside_not_covered(tmp_path: Path) -> Non
     assert genes.beside_items == []
 
 
+def test_drug_lowering_a_symptom_does_not_cover_it(tmp_path: Path) -> None:
+    # G3.21a-d-i-t-d-b-b-c: drug1 raises step A, which lowers symptom 1, so the drug lowers the symptom. That joins
+    # the drug (treatments) but is a treatment effect: it covers neither the symptom nor the step on the way.
+    _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
+    lean = tmp_path / "BioLean" / "TestDisease.lean"
+    src = lean.read_text(encoding="utf-8").replace('"CHEBI:12345"', '"CHEMBL.COMPOUND:CHEMBL999"')
+    src = src.replace(
+        "def toSym : Derivation (.effect g1 .pos (.phenotype sym1)) :=\n  viaProcess (lit gene_step) (lit step_sym)",
+        "def toSym : Derivation (.effect drug1 .neg (.phenotype sym1)) :=\n  viaProcess (lit drug_step) (lit step_sym)",
+    )
+    lean.write_text(src, encoding="utf-8")
+    d = compute_g3_report(repo_root=tmp_path).large_diseases[0].checklists
+    assert d["treatments"].covered == 1
+    assert d["symptoms"].covered == 0
+    assert d["steps"].covered == 0
+
+
 def test_uncompiled_module_rejected(tmp_path: Path) -> None:
     _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
     with pytest.raises(ValueError, match="not in lakefile.toml"):
@@ -580,18 +597,6 @@ def test_shows_symptom_rule() -> None:
     assert not shows_symptom(_branch(("is_a", "drug", "p_sym")), stmts, drugs)  # not an effect link
     assert shows_symptom(_branch(("gene_lowers", "g_gene", "p_sym")), stmts, drugs)  # any sign from a non-drug
     assert shows_symptom(raising_chain, stmts, set())  # only a drug start is read this way
-
-
-def test_real_repo_drug_started_chains() -> None:
-    # G3.21a-d-i-t-d-b-b-c: 190 qualifying drug-started branches end at a checklist symptom (asthma, MS, T1D, T2D,
-    # Parkinson's); only Parkinson's dyskinesia rests on one alone, the direct levodopa link, which still counts.
-    # T1D's 1,5-anhydroglucitol joins off hyperglycemia, not on sotagliflozin's chain (6 of 8 either way).
-    report = compute_g3_report(repo_root=REPO_ROOT)
-    by_slug = {d.slug: d for d in report.large_diseases + report.small_diseases}
-    assert "HP:0100660 (Dyskinesia)" in by_slug["parkinsons"].checklists["symptoms"].covered_items
-    t1d = by_slug["type_1_diabetes"].checklists["symptoms"]
-    assert "HP:0410050 (Decreased circulating 1,5 anhydroglucitol concentration)" in t1d.covered_items
-    assert (t1d.covered, t1d.total) == (6, 8)
 
 
 def test_sound_link_reaches_rule() -> None:

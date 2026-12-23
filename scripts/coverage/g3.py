@@ -9,7 +9,8 @@ Per disease, coverage is the lowest of four shares:
   - symptoms   (HPO, frequent or more, or all if no frequency is given):
                covered when a compiled Lean derivation runs from a cause to the symptom, or when the
                symptom is itself a skeleton step (same ontology term, or a hand mapping row) that a
-               sound effect link reaches, not from a drug (`step_symptom_reached`, G3.15ad-b)
+               sound effect link reaches (`step_symptom_reached`, G3.15ad-b). A derivation from a drug
+               counts only as one link by which the drug raises the symptom (`shows_symptom`, G3.21a-d-i-t-d-b-b-c)
                A derivation that starts at a sign (a phenotype that is not a step) counts only when a
                sound route from a step reaches that sign (`drop_unreached_sign_branches`, G3.23-b-b)
   - genes      (GenCC/ClinGen Definitive or Strong; else Open Targets genetic score cut):
