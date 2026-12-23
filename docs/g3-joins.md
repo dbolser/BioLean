@@ -25643,6 +25643,80 @@ Rerun (cached; `S` holds the search TSV):
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-d-c-d-a-a-a: Wang 1999 cannot be read; short proximal phalanx and malar flattening join on other-disease case reports
+
+**Achondroplasia symptoms 48 -> 50 of 63 (76.2 -> 79.4 percent), still its lowest share; 90 percent needs 57.** Under
+the G3.15s line (quotes about another disease do not count) it stays 47 of 63: both new quotes are case reports of other
+diseases, read as "other" in `other_disease_reads.tsv`. Paid cost $0.25 (two seeds-only Opus runs: $0.20 and $0.04).
+The searches are free.
+
+**Wang 1999's own sentence (the Ready task): not possible.** A seed sentence must match the paper word for word
+(`seed_quotes` -> `check_quote` -> `find_quote` over `Paper.sections()`), and the pipeline reads only the abstract and a
+PMC XML body. PMC16353 has no XML body (its publisher forbids it) and the abstract names "shortened craniofacial area,
+hypoplasia of the midface", not the nasal bone. Chen 1999 (10587515, PMC409856, G369C) is the same; Naski 1998
+(9887329), Pannier 2009 (19073250) and 19086028 have no PMC id. Four searches over about 560 open Fgfr3 mouse papers
+found no sentence saying activating-Fgfr3 mice have short nasal bones: the open papers say "short snout" (28230213,
+33737326), a neighbouring sign the meaning excludes. The one shorter-nasal-bone sentence against wild type (16463380)
+is a MEK1 transgenic, not Fgfr3. So the short nasal bridge join stays on its one restating quote (31371388).
+
+**The 15 unjoined symptoms, by what each lacks** (five agents, three symptoms each, read the history and ran fresh
+free searches; their outputs are not kept):
+
+| symptom | state | what it lacks | cheapest next |
+|---|---|---|---|
+| short proximal phalanx (HP:0010241) | **joins** | (24790341, below) | |
+| malar flattening (HP:0000272) | **joins** | (36457643, below) | |
+| knee, hip joint hypermobility (HP:0045086, HP:0045087) | needs a ruling | the one causal sentence (35525989) says "a mutation in FGFR3", not gain-of-function | Dan's FGFR3 D5 question; on yes, widen step 1's meaning, seeds-only run (about $0.1 each) |
+| generalized joint hypermobility (HP:0002761) | needs a ruling, then doubtful | 35525989 names hips, knees and shoulders, not generalized | as above, likely still unsound |
+| abnormal midface morphology (HP:0000309) | needs a ruling | papers say midface hypoplasia or retrusion, the child term, already joined | D5 (b), a child sign for its parent: joins at no cost |
+| megalencephaly (HP:0001355) | unplaced, poor | the best sentence (33116259) says an activating FGFR3 mutation gives a "larger brain size", a broad synonym; the G380R mouse brain is smaller (29323153) | leave it |
+| premature rupture of membranes (HP:0001788) | unplaced | its only cause, polyhydramnios, is not joined; 39926690 ("Causes of PROM include ... polyhydramnios") would serve once it is | join polyhydramnios first |
+| polyhydramnios (HP:0001561) | searched, empty | no sentence says the small chest causes it; papers list the two side by side | a Kagami-Ogata or `semmed` search, free |
+| radial bowing, ulnar bowing (HP:0002986, HP:0003031) | unplaced, searched, empty | the literature is SHOX, Madelung, dogs and exostoses | stop |
+| narrow greater sciatic notch (HP:0003375) | unplaced, searched, empty | radiograph lists only | stop |
+| lumbar kyphosis in infancy (HP:0008414) | unplaced, searched, empty | papers say thoracolumbar kyphosis, a sibling term | stop |
+| parietal bossing (HP:0000242) | placed, searched, empty | causal sentences are cleidocranial dysplasia (membrane bone) | stop |
+| severe platyspondyly (HP:0004565) | placed, searched, empty | "severe" appears only in radiograph lists | stop |
+
+50 of 63 now. Without a ruling, the only open searches are polyhydramnios and then premature rupture of membranes (52
+if both join). Yes to the FGFR3 D5 question adds knee and hip hypermobility, and yes to D5 (b) abnormal midface
+morphology: 55 at most. 57 is out of reach on the present checklist.
+
+- **Short proximal phalanx.** A seed on the skeleton link off reduced longitudinal growth of endochondral bones: "In
+  some bones cone-shaped epiphyses were not clear, while longitudinal elongation was also disturbed and, as a result,
+  they showed a shortening of the bones (II metacarpal, I and III proximal phalanges)" (24790341, a girl with
+  pseudohypoparathyroidism type Ia; hand bones). Opus: sound. Read as other.
+- **Malar flattening.** A new `HAND` entry off the craniofacial step, whose meaning already accepts "a small or
+  hypoplastic midface": "... flattened nasal bridge, and flat cheekbones attributed to mild mid-facial hypoplasia"
+  (36457643, a case of craniosynostosis with a copper beaten skull). "Flat cheekbone" is an exact HPO synonym. Opus:
+  sound. Read as other. A reader may take flat cheekbones as part of midface hypoplasia, not its result; the sentence
+  says "attributed to".
+- **Cautions.** Both joins rest on one case report each, about another disease; under the G3.15s line neither counts.
+  No person has checked the marks.
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py` pass
+  (the CCR6 note from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 3 joins lost.
+
+Rerun (cached), `S=<scratch dir>`:
+
+    C='caus|due to|result|lead|attribut|because|owing|secondary'
+    uv run python scripts/evidence/sentence_search.py search --query '("proximal phalanx" OR "proximal phalanges" OR "proximal phalangeal") AND (short OR shortened OR shortening) AND ("growth plate" OR physis OR physeal OR "growth arrest" OR "longitudinal growth" OR "bone growth" OR endochondral) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 300 --term 'proximal phalan' --term 'short' --term 'growth|elongat|physis|physeal|growth plate|endochondral' --term "$C" --out $S/pp.tsv   # 10 sentences in 7 papers; the 24790341 row -> pp.cut.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("malar hypoplasia" OR "zygomatic hypoplasia" OR "hypoplastic malar" OR "flat cheekbones" OR "depressed malar" OR "zygomatic flattening") AND (FGFR3 OR FGFR OR achondroplasia OR "cranial base" OR synchondrosis OR endochondral OR midface OR "maxillary hypoplasia") AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 200 --term 'malar (flat\w*|hypoplas\w*|region)|zygoma\w* (hypoplas\w*|flat\w*)|hypoplas\w* (of )?(the )?(malar|zygom\w*)|flat\w* (cheek\w*|malar|zygom\w*)|depressed malar' --term "$C" --out $S/malar.tsv   # 45 sentences in 37 papers; the 36457643 row -> malar.cut.tsv
+    D=data/evidence/achondroplasia; R=BioLean/Lib/Diseases/Achondroplasia; L=${D}_symptom_links.json
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id reducedLongitudinalGrowthOfEndochondralBones__shortProximalPhalanxOfFinger --from $S/pp.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids reducedLongitudinalGrowthOfEndochondralBones__shortProximalPhalanxOfFinger \
+        --out $D/links --lean $R/Statements.lean --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/rejected.tsv --recheck $D/opus --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 1 --workers 2
+    # `HAND` entry for HP:0000272, then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids craniofacialAndUpperAirwayRestriction__malarFlattening
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id craniofacialAndUpperAirwayRestriction__malarFlattening --from $S/malar.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids craniofacialAndUpperAirwayRestriction__malarFlattening --out $D/symptoms --lean $R/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 1 --workers 2
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/achondroplasia.tsv ${D}_links.json $R/Statements.lean $R/Chains.lean $L $R/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the two reads (other)
+
 ## G3.21a-d-i-t-d-c-d-a-a: the five signs the uPheno classes newly seed; elevated LDL-C (coronary artery disease) and short nasal bridge (achondroplasia) join, three do not
 
 **Coronary artery disease symptoms 8 -> 9 of 13 (61.5 -> 69.2 percent); genes (14.9) still set its floor. Achondroplasia

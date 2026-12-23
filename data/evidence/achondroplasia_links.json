@@ -381,8 +381,14 @@
     "29185944",
     "30606190",
     "31497119",
-    "31727132"
+    "31727132",
+    "24790341"
    ],
+   "seed_sentences": {
+    "24790341": [
+     "In some bones cone-shaped epiphyses were not clear, while longitudinal elongation was also disturbed and, as a result, they showed a shortening of the bones (II metacarpal, I and III proximal phalanges)."
+    ]
+   },
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_shortProximalPhalanxOfFinger",
     "text": "reduced longitudinal growth of endochondral bones raises short proximal phalanx of finger",

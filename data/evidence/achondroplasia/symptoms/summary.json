@@ -3,7 +3,7 @@
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
  "extractor_model": "opus",
- "checker_model": "haiku",
+ "checker_model": "opus",
  "links": [
   {
    "link": "craniofacialAndUpperAirwayRestriction__abnormalMidfaceMorphology",
@@ -666,14 +666,32 @@
    "seed_papers_read": 3,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": true
+  },
+  {
+   "link": "craniofacialAndUpperAirwayRestriction__malarFlattening",
+   "statement": "Craniofacial and upper-airway restriction raises Malar flattening",
+   "papers_read": 1,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.020434,
+   "cost_checker_usd": 0.02386,
+   "cost_per_sound_quote_usd": 0.044294,
+   "seed_pmids": 1,
+   "seed_papers_read": 1,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.173626,
- "cost_checker_usd": 0.003403,
- "links_not_run": 36,
+ "cost_searcher_usd": 0.020434,
+ "cost_checker_usd": 0.02386,
+ "links_not_run": 37,
  "links_waiting": 0,
- "sound_quotes": 70,
- "cost_total_usd": 0.177029,
+ "sound_quotes": 71,
+ "cost_total_usd": 0.044294,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
