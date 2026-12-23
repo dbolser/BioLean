@@ -17046,6 +17046,121 @@ their seeds' papers. Cost $0.53 search and Haiku, $0.33 Opus recheck: $0.86.
         --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
     # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as for Gaucher above
 
+## G3.30a-alpha-mannosidosis-next: cerebellar atrophy and chronic otitis media join, then nystagmus, dysarthria and hearing impairment off them
+
+**Alpha-mannosidosis symptoms 23 to 29 of 92 (25.0 to 31.5 percent), still its lowest share.** Two cause signs join
+first: cerebellar atrophy off the neurodevelopmental step (one NCL sentence) and chronic otitis media off the immune
+step (one CVID sentence); otitis media joins off the immune step too (one sentence on humoral immune deficiencies as a
+class). Then three sign-to-sign links: cerebellar atrophy -> nystagmus (2 papers), cerebellar atrophy -> dysarthria
+(5) and chronic otitis media -> hearing impairment (16). Gene 1 of 1, treatment 1 of 1 and steps 5 of 5 as before.
+32 chains (26). Under the line proposed in G3.15s (Blocked on Dan) only otitis media stays: the cerebellar atrophy
+quote is about NCL and the chronic otitis media one about CVID, so the chains through them drop with them
+(`other_disease_quotes.py`: 14 of 92, 15.2 percent; 13 before, the same 10 older losses).
+
+**Step out (TODO rule 4).** As before (G3.30): no import holds sign-to-sign causes; G3.31's SemMedDB test gave the
+seeds for two of the three hand links. Nystagmus and dysarthria are placed terms with no step, so their links are
+`HAND` placements in `symptom_placement.py` with the placed cerebellar atrophy as agent (the G3.30a rule that a placed
+checklist term may be a `HAND` agent); chronic otitis media and hearing impairment are skeleton symptoms, so theirs is
+a hand link (`"hand": true`) in `alpha_mannosidosis_links.json`. No code change. Dysarthria stays off ataxia (the two
+share a cerebellar cause, G3.30a (alpha-mannosidosis)).
+
+**Search.** PMC full-text sentence searches (`sentence_search.py`), each sentence matching both ends and a causal
+word, read by the lead:
+- **Cerebellar atrophy:** 135 sentences in 107 of 665 papers (cerebellar atrophy with storage disorders, 300, and
+  with Purkinje or neuronal loss or neurodegeneration, 400). No alpha-mannosidosis sentence gives a cause. The lead
+  chose 6 that put the atrophy on storage or neuron loss.
+- **Chronic otitis media and otitis media:** 31 sentences in 25 of 419 papers (chronic otitis media with
+  immunodeficiency, 400; otitis media with mannosidosis, 100). Most list otitis media among infections or name it as a
+  diagnostic clue; the lead chose one for each term.
+- **Dysarthria:** 136 sentences in 104 of 600 papers (dysarthria with cerebellar atrophy or degeneration); the lead
+  chose 5. **Nystagmus:** 37 sentences in 28 of 400 papers; most name downbeat or gaze-evoked nystagmus (narrower,
+  D5), so the one new seed is the SCA13 sentence from the dysarthria search, beside G3.31's two SemMedDB seeds.
+- **Hearing impairment:** no search; G3.31's 16 Opus-sound SemMedDB papers.
+
+Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck
+(`check --ids`), the lead's D5 read, `review` and `skeleton_chains.py`. The two new placements also read the
+earlier quoted papers that name the sign (4 for nystagmus, 5 for dysarthria); none gave a quote. Cost $1.30 search and
+Haiku, $1.04 Opus recheck: about $2.34.
+
+| link | seeds | Opus sound | kept papers |
+|---|---|---|---|
+| neurodevelopmental and motor impairment -> cerebellar atrophy | 6 new | 1 of 7 quotes | 35628533 |
+| immune deficiency and recurrent infections -> chronic otitis media | 1 new | 1 of 2 | 33661975 |
+| immune deficiency and recurrent infections -> otitis media | 1 new | 2 of 4 (1 paper) | 39525729 |
+| cerebellar atrophy -> nystagmus (hand) | 3 | 2 of 2 | 29535429, 39416683 |
+| cerebellar atrophy -> dysarthria (hand) | 5 | 5 of 5 | 34385803, 39416683, 40191983, 42033631, 42703731 |
+| chronic otitis media -> hearing impairment (hand) | 16 | 19 of 21 (16 papers) | all 16 of G3.31's seeds |
+
+- **Cerebellar atrophy.** "Neuronal loss is profound and extensive in most patients with NCL, leading to cortical gray
+  matter atrophy, cerebellar atrophy, and secondary ventricular enlargement" (35628533). Both readers turned down
+  "stored material in CLN3 cells lead to neurodegeneration manifested by cerebral and cerebellar atrophy" (36576693:
+  Opus reads "manifested by" as a sign, not a cause) and the sentences that name only one cell type's loss (Purkinje or
+  granule cells: 42358771, 42512530, 41465794) or define atrophy (39932116). Whether Purkinje-cell degeneration names
+  "neurodegeneration" is a meaning question worth one line if a second paper is ever wanted.
+- **Chronic otitis media.** "CVID constitutes a heterogeneous group of immune defects characterized by
+  hypogammaglobulinemia and failure of specific antibody production resulting in ... increased susceptibility to
+  mainly respiratory infections such as chronic sinusitis, chronic otitis media, bronchitis, and pneumonia" (33661975).
+  **Otitis media:** "The most probable immunodeficiencies that lead to increased otitis media are humoral immune
+  deficiencies" (39525729).
+- **Nystagmus.** "balance problems and nystagmus due to cerebellar atrophy" (29535429, SAMD9L) and "cerebellar atrophy
+  ... resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus" (39416683, SCA13). G3.31's other seed
+  (25980905) names gaze-evoked nystagmus, the narrower term (D5); this run gave it no quote.
+- **Dysarthria.** "gait ataxia with dysarthria due to paraneoplastic cerebellar atrophy" (34385803), "progressive
+  atrophy of the cerebellum and brainstem primarily leading to unsteady gait, clumsiness, and dysarthria" (40191983),
+  "dysarthria due to degeneration of the cerebellum and its connections" (42033631; the meaning counts cerebellar
+  degeneration as atrophy), and two "cerebellar atrophy ... leads to / resulting in a cerebellar syndrome" sentences
+  (42703731 PMM2-CDG, 39416683). Haiku turned down the three syndrome-shaped ones; Opus kept them and the lead agrees:
+  the syndrome is named as made of the sign.
+- **Hearing impairment.** "Chronic otitis media is the most common cause of hearing impairment in the developing
+  countries" (27790476) and 15 more papers; the meaning asks for hearing impairment itself, not only conductive or
+  sensorineural loss, and every kept quote names hearing loss or deafness.
+- **Other-disease reads** (`other_disease_reads.tsv`): 26 rows. 17 general, 9 other (NCL, CVID, SAMD9L, SCA13 twice,
+  paraneoplastic cerebellar degeneration, PMM2-CDG, Kabuki and Down syndromes). No quote is about alpha-mannosidosis.
+- **Checks.** `stamp_link_hash.py --only alpha_mannosidosis`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean.
+- **Cautions.** No person has checked the marks. Cerebellar atrophy and chronic otitis media each rest on one
+  other-disease sentence, and three links hang off them.
+- **Next.** Hearing impairment is now joined, so its G3.30 candidate, hearing impairment -> delayed speech and language
+  development, can be searched; and an alpha-mannosidosis or general sentence for cerebellar atrophy or chronic
+  otitis media would keep five joins under the G3.15s line.
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; K=${D}_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|predispos|owing|consequen|underl|respons'
+    uv run python scripts/diseases/symptom_placement.py links alpha_mannosidosis --ids cerebellarAtrophy__nystagmus,cerebellarAtrophy__dysarthria
+    uv run python $S/sentence_search.py search \
+        --query '"cerebellar atrophy" AND ("lysosomal storage" OR mannosidosis OR "storage disorder" OR "storage disease") AND OPEN_ACCESS:y' \
+        --query '"cerebellar atrophy" AND ("Purkinje cell loss" OR "neuronal loss" OR "neuron loss" OR neurodegeneration) AND OPEN_ACCESS:y' \
+        --n 300 --n 400 --term 'cerebellar atroph|atrophy of the cerebell' \
+        --term 'storage|accumulat|neuron|purkinje|neurodegenerat|cell loss|cell death|degenerat' --term "$C" --out ca.tsv
+    uv run python $S/sentence_search.py search \
+        --query '"chronic otitis media" AND (immunodeficiency OR "immune deficiency" OR hypogammaglobulinemia OR "antibody deficiency") AND OPEN_ACCESS:y' \
+        --query '"otitis media" AND mannosidosis AND OPEN_ACCESS:y' --n 400 --n 100 --term 'otitis media' \
+        --term 'immunodeficien|immune deficien|hypogammaglobulin|antibody deficien|immune defect|immunocompromis|impaired immun|neutrophil|phagocyt' \
+        --term "$C|prone|susceptib" --out om.tsv
+    uv run python $S/sentence_search.py search --query '"dysarthria" AND ("cerebellar atrophy" OR "cerebellar degeneration") AND OPEN_ACCESS:y' \
+        --n 600 --term 'dysarthri|slurred speech|scanning speech' --term 'cerebell' --term "$C" --out dys.tsv
+    uv run python $S/sentence_search.py search --query '"nystagmus" AND ("cerebellar atrophy" OR "cerebellar degeneration") AND OPEN_ACCESS:y' \
+        --n 400 --term 'nystagmus' --term 'cerebellar atroph|cerebellar degenerat|atrophy of the cerebell|degeneration of the cerebell' \
+        --term "$C" --out nys.tsv
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links <file> --id <link> --from <tsv>`;
+    # the SemMedDB seeds by PMID: `seed --links $L --id cerebellarAtrophy__nystagmus 29535429 25980905` and the 16 for
+    # chronicOtitisMedia__hearingImpairment from data/diseases/joins/semmed_test/opus/marks.tsv
+    IDS1=neurodevelopmentalAndMotorImpairment__cerebellarAtrophy,cerebellarAtrophy__nystagmus,cerebellarAtrophy__dysarthria
+    IDS2=immuneDeficiencyAndRecurrentInfections__chronicOtitisMedia,immuneDeficiencyAndRecurrentInfections__infantileFormOtitisMedia,chronicOtitisMedia__hearingImpairment
+    uv run python $S/link_evidence.py run --links $L --ids $IDS1 --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py run --links $K --ids $IDS2 --out $D/links --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS1 --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py check --links $K --quotes $D/links/marks.tsv --ids $IDS2 --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python $S/link_evidence.py review --links $K --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean \
+        --mapping data/diseases/mappings/alpha_mannosidosis.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
 
 **Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal

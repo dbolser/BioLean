@@ -69,6 +69,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
   or a shared step to place it under; otherwise leave it.
+- **G3.30a-alpha-mannosidosis-next-a Alpha-mannosidosis: hearing impairment -> delayed speech and language development**
+  (tiny; from G3.30a-alpha-mannosidosis-next). Hearing impairment now joins (off chronic otitis media), so its G3.30
+  candidate opens: a sentence search for hearing loss causing delayed speech or language, then a hand link in
+  `alpha_mannosidosis_links.json` to the skeleton symptom (infantile form delayed speech and language development),
+  seeds-only Opus. G3.31's SemMedDB test has no seed for it. Symptoms 29 -> 30 of 92. `docs/g3-joins.md`,
+  "G3.30a-alpha-mannosidosis-next".
+- **G3.30a-alpha-mannosidosis-next-b Alpha-mannosidosis: a second cause sentence for cerebellar atrophy and chronic
+  otitis media** (tiny, optional; from G3.30a-alpha-mannosidosis-next). Each joins on one other-disease sentence
+  (35628533, NCL; 33661975, CVID), and nystagmus, dysarthria and hearing impairment hang off them, so the G3.15s line
+  would take five joins off (14 of 92 under it). A general or alpha-mannosidosis sentence would keep them: the Opus
+  checker turned down sentences naming one cell type's loss (Purkinje or granule cells) as not "neurodegeneration";
+  decide whether the meaning admits that, then reread 42358771, 42512530, 41465794 from the cache.
 - **G3.30a-hemophilia-next-e `other_disease_quotes.py` misses some factor VIII phrasings** (tiny, optional; from
   G3.30a-hemophilia-next-d, Gemini Carbon C3, C4). `_FVIII_DEFICIENCY` misses "factor VIII (FVIII) deficiency" and
   "deficiency of coagulation factor VIII", and blanking "hemophilia B" drops the shared noun in "hemophilia B and A".
@@ -612,16 +624,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hammertoe were dropped as foot deformity from muscle imbalance: place hammertoe under Progressive Skeletal Deformity
   and search it with step 9's own pes cavus link. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a (Friedreich
   ataxia)".
-- **G3.30a-alpha-mannosidosis-next Alpha-mannosidosis: cerebellar atrophy first, then its two signs** (small; from
-  G3.30a (alpha-mannosidosis)). Dysarthria (and nystagmus) were left off ataxia because they share its cerebellar
-  cause; their G3.30 route is off cerebellar atrophy (`sign_sign_candidates.tsv`, `cause_joined = no`), which is placed
-  under the neurodevelopmental step by anatomy but has no sound quote. Seed that placement by a sentence search
-  (storage or neurodegeneration giving cerebellar atrophy), then search cerebellar atrophy -> dysarthria and ->
-  nystagmus as hand links. Hearing impairment off chronic otitis media is the same shape: otitis media is unjoined.
-  **G3.31:** the sign-to-sign halves now have Opus-sound seeds from SemMedDB: cerebellar atrophy -> nystagmus (25980905,
-  29535429) and chronic otitis media -> hearing impairment (16 papers); dysarthria has none
-  (`data/diseases/joins/semmed_test/quotes.tsv`). The two cause signs still need their own join first.
-  `docs/g3-joins.md`, "G3.30a (alpha-mannosidosis)".
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes

@@ -22,15 +22,15 @@
    "link": "neurodevelopmentalAndMotorImpairment__cerebellarAtrophy",
    "statement": "Neurodevelopmental and motor impairment raises Cerebellar atrophy",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.243922,
+   "cost_per_sound_quote_usd": 0.243922
   },
   {
    "link": "neurodevelopmentalAndMotorImpairment__generalizedHypotonia",
@@ -243,20 +243,6 @@
    "cost_per_sound_quote_usd": 0.0
   },
   {
-   "link": "man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingAlphaMannosidaseActivity",
-   "statement": "MAN2B1 lysosomal alpha-mannosidase deficiency raises Decreased circulating alpha-mannosidase activity",
-   "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
-  },
-  {
    "link": "infantileFormImmunodeficiency__recurrentBacterialInfections",
    "statement": "Infantile form immunodeficiency raises Recurrent bacterial infections",
    "papers_read": null,
@@ -269,14 +255,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.155756,
    "cost_per_sound_quote_usd": 0.025959
+  },
+  {
+   "link": "cerebellarAtrophy__nystagmus",
+   "statement": "Cerebellar atrophy raises Nystagmus",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.054391,
+   "cost_per_sound_quote_usd": 0.027196
+  },
+  {
+   "link": "cerebellarAtrophy__dysarthria",
+   "statement": "Cerebellar atrophy raises Dysarthria",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.146937,
+   "cost_per_sound_quote_usd": 0.029387
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.155756,
- "links_not_run": 18,
+ "cost_checker_usd": 0.44525,
+ "links_not_run": 17,
  "links_waiting": 0,
- "sound_quotes": 12,
- "cost_total_usd": 0.155756,
+ "sound_quotes": 20,
+ "cost_total_usd": 0.44525,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -6,6 +6,8 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 namespace BioLean.Diseases.AlphaMannosidosis
 
 def p_malarFlattening : Entity .phenotype := ⟨"HP:0000272", "Malar flattening"⟩
+def p_nystagmus : Entity .phenotype := ⟨"HP:0000639", "Nystagmus"⟩
+def p_dysarthria : Entity .phenotype := ⟨"HP:0001260", "Dysarthria"⟩
 def p_cerebellarAtrophy : Entity .phenotype := ⟨"HP:0001272", "Cerebellar atrophy"⟩
 def p_generalizedHypotonia : Entity .phenotype := ⟨"HP:0001290", "Generalized hypotonia"⟩
 def p_abnormalRibCageMorphology : Entity .phenotype := ⟨"HP:0001547", "Abnormal rib cage morphology"⟩
