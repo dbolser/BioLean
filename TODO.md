@@ -58,8 +58,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
-- **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (Claude Opus 5.5, thread 3b80c77d
-  sub-agent, branch `t3/ald-hypogonadism-gonadal-step`, 2026-12-23).
 - **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/hemophilia-a-hematoma-mucosal-bleeds`, 2026-12-23).
 - **G3.17g-a-next-2-ms-treatments MS: treatments set the floor (13 of 27, 48.1 percent)** (Claude Opus 4.8,
@@ -68,6 +66,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.30a-gaucher-next-d Gaucher: hypometric horizontal saccades and the seizure links off neuronal dysfunction and
   loss** (Claude Opus 5.5, thread 3b80c77d sub-agent, branch `t3/gaucher-saccades-seizure-links`, 2026-12-23).
 ## Ready
+- **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
+  from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
+  review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351
+  ("hypogonadism ... likely due to VLCFA toxicity on testicular Sertoli and Leydig cells"), names VLCFA, not gonadal
+  dysfunction, as the cause. A sentence search of ALD or AMN papers naming testicular or Leydig failure (or "primary
+  testicular" dysfunction) giving hypogonadism may give one. Bare "hypogonadism" only: primary or hypergonadotropic
+  hypogonadism is a narrower term (D5). Male hypogonadism (HP:0000026) is occasional, outside the 92, so not worth it.
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
   G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
   acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
