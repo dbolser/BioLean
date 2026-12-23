@@ -56,6 +56,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.42-b-a Duchenne: hypotonia, hyporeflexia, hamstring contractures** (small, low priority; from G3.42-b, which
+  joined mild intellectual disability from G3.42-a-a). Symptoms are 36 of 39 (92.3), above the bar; steps set the floor.
+  Free sentence searches (Duchenne and any myopathy, causal-word regexes) find these signs only in symptom lists or
+  "the disease causes hypotonia". Try `CITES:<pmid>_MED` on a textbook-style review, or leave them. `docs/g3-joins.md`, "G3.42-b".
+  Claimed: Opus 5.5 (claude-opus-5-5), branch t3/duchenne-hypotonia-hyporeflexia-contractures, 2026-12-23.
 ## Ready
 - **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
   from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
@@ -312,10 +317,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
   mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
   Lisch nodules (G3.43-c-c) are tracked there.
-- **G3.42-b-a Duchenne: hypotonia, hyporeflexia, hamstring contractures** (small, low priority; from G3.42-b, which
-  joined mild intellectual disability from G3.42-a-a). Symptoms are 36 of 39 (92.3), above the bar; steps set the floor.
-  Free sentence searches (Duchenne and any myopathy, causal-word regexes) find these signs only in symptom lists or
-  "the disease causes hypotonia". Try `CITES:<pmid>_MED` on a textbook-style review, or leave them. `docs/g3-joins.md`, "G3.42-b".
 - **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
