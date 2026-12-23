@@ -1,5 +1,6 @@
 {
- "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 5 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.17g-a-next-2-ms-genes-c added the hand link Th1/Th17-mediated neuroinflammation (step 4) -> demyelination (step 1). G3.17g-a-next-2-ms-genes-c-steps added four more (`hand`), which DisMech lacks: inflammatory lesions (step 7) -> demyelination, so steps 3 and 7 can lie on a chain to a symptom (DisMech gives inflammatory lesions no link onward); and axonal damage (step 2) -> cognitive impairment, spasticity and muscle weakness, so the mtDNA chain (steps 12 -> 13 -> 2) and compartmentalized CNS inflammation (step 8 -> 2) can. Seeds for these four and for seven DisMech links came from Europe PMC sentence searches (`seed_sentences`; docs/g3-joins.md, \"G3.17g-a-next-2-ms-genes-c-steps\").",
  "context": "multiple sclerosis",
  "lean": {
   "imports": [
@@ -402,8 +403,22 @@
    "target": "Inflammatory Lesions",
    "meaning": "In multiple sclerosis, ebna1-glialcam molecular mimicry leads to inflammatory lesions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "35073561"
+    "35073561",
+    "40430026",
+    "42278964",
+    "39669579"
    ],
+   "seed_sentences": {
+    "40430026": [
+     "EBV infections seem to constitute a causal factor for developing MS [53], as found for EBNA1-peptide epitope mimicry mechanisms, with the central nervous system protein glial cell adhesion molecule (GlialCAM) leading to nervous tissue lesions [54]."
+    ],
+    "42278964": [
+     "The structural similarity between the EBNA-1 epitope and GlialCAM allows cross-reactive B-cells to misidentify CNS tissue as viral targets, thereby potentially perpetuating neuroinflammation [31]."
+    ],
+    "39669579": [
+     "Approximately one-quarter of MS patients were shown to have EBNA1 – GlialCAM (a glial cell adhesion molecule) (12), or EBNA1 – CRYAB (alpha-crystallin B) cross-reactive antibodies (22), while immunizing a mouse with the EBNA-1 promotes CNS inflammation in EAE (experimental autoimmune encephalomyelitis) animal models."
+    ]
+   },
    "lean": {
     "name": "st_ebna1GlialCAMMolecularMimicry_inflammatoryLesions",
     "text": "ebna1-glialcam molecular mimicry raises inflammatory lesions",
@@ -417,26 +432,38 @@
    "effect": "raises",
    "target": "Inflammatory Lesions",
    "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to inflammatory lesions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40694215",
+    "36319587",
+    "40978496",
+    "39194732",
+    "37760930",
+    "43080736"
+   ],
+   "seed_sentences": {
+    "40694215": [
+     "The pathophysiology of MS is primarily driven by the aberrant activation of autoreactive T cells in the periphery, particularly a subset known as T-helper cells (Th1 and Th17), which are instrumental in lesion formation and progression (Fransson et al. 2009)."
+    ],
+    "36319587": [
+     "IFNγ− and IL-17-producing CD4+ Thelper lymphocytes (TH1 and TH17, respectively) are widely considered to be among the main orchestrators of multiple sclerosis lesion formation."
+    ],
+    "40978496": [
+     "Th17 cells secrete interleukin-17 (IL-17), which disrupts the BBB and promotes the infiltration of neutrophils and additional immune cells, further escalating inflammation and lesion formation [15]."
+    ],
+    "39194732": [
+     "In addition to this, CD4+ T cells secreting IFN-γ (Th1) or IL-17 (Th17) have a leading role in the pathogenic lesions of EAE and MS, together with CD8+ T cells [49,50,51]."
+    ],
+    "37760930": [
+     "Initial investigations suggested that auto-reactive CD4+ T cells producing interferon-gamma (IFN-γ) were the main contributors to inflammation in MS lesions; however, more recent investigations have thrown other cell types, particularly T helper 17 (Th17) cells, into focus as primary aggressors of MS lesions."
+    ],
+    "43080736": [
+     "At the cellular level, autoreactive CD4+ T cells (Th1 and Th17 subsets), CD8+ T cells, B cells, and activated microglia orchestrate an immune assault against myelin and the underlying axon, leading to focal lesion formation, diffuse white-matter injury, and cortical demyelination (1, 2)."
+    ]
+   },
    "lean": {
     "name": "st_th1Th17MediatedNeuroinflammation_inflammatoryLesions",
     "text": "th1/th17-mediated neuroinflammation raises inflammatory lesions",
     "claim": ".effect s_th1Th17MediatedNeuroinflammation .pos (.process s_inflammatoryLesions)"
-   },
-   "need": 2
-  },
-  {
-   "id": "th1Th17MediatedNeuroinflammation__demyelination",
-   "agent": "Th1/Th17-Mediated Neuroinflammation",
-   "effect": "raises",
-   "target": "Demyelination",
-   "hand": true,
-   "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general). A quote names the agent if it names a Th1 and/or Th17 (T-helper 1 / T-helper 17 / IL-17- or IFN-gamma-producing) CNS inflammatory response, or CNS inflammation / neuroinflammation driven by autoreactive (myelin-reactive, encephalitogenic) T cells; a general 'inflammation' with no T cell is not enough. It names the target if it names demyelination or myelin loss, damage, destruction or breakdown. EAE evidence counts.",
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_th1Th17MediatedNeuroinflammation_demyelination",
-    "text": "th1/th17-mediated neuroinflammation raises demyelination",
-    "claim": ".effect s_th1Th17MediatedNeuroinflammation .pos (.phenotype s_demyelination)"
    },
    "need": 2
   },
@@ -463,8 +490,30 @@
    "target": "Th1/Th17-Mediated Neuroinflammation",
    "meaning": "In multiple sclerosis, sema4a-driven th1/th17 skewing leads to th1/th17-mediated neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "22491253"
+    "22491253",
+    "32169103",
+    "40756031",
+    "37645659",
+    "42653016",
+    "42346074"
    ],
+   "seed_sentences": {
+    "32169103": [
+     "Conclusions Sema4A is involved not only in the Th cell priming but also in the acceleration of Th17 cell-mediated neuroinflammation in the effector phase, which could contribute to the higher disease activity observed in RRMS patients with high serum Sema4A levels."
+    ],
+    "40756031": [
+     "As evidence suggested, SEMA4A is involved in the activation of helper T cells (Th) during the initiation phase and also accelerates Th17 cell-mediated neuroinflammation during the effector phase (Koda et al., 2020)."
+    ],
+    "37645659": [
+     "Sema4A expression is increased in patients with MS and cause pathogenesis by promoting Th17 skewing (Nakatsuji et al., 2012)."
+    ],
+    "42653016": [
+     "Through interactions with Plexin-D1, Tim-2, and NRP1, Sema4A enhances activation of STAT1, STAT4, and NF-κB, favoring differentiation of Th1 and Th17 lymphocytes while suppressing regulatory T-cell activity [186]."
+    ],
+    "42346074": [
+     "In multiple sclerosis plaques, the Sema4A expression co-localized with CD11b and CD4 [47], and elevated serum Sema4A aligns with stronger Th17 skewing and higher IL-17A, while Sema4A deficient animals showed milder EAE; restoring wild-type Th17 cells reinstates disease, underlining Sema4A’s critical role in driving pathogenic Th17 responses [48,49,50]."
+    ]
+   },
    "lean": {
     "name": "st_sema4aDrivenTh1Th17Skewing_th1Th17MediatedNeuroinflammation",
     "text": "sema4a-driven th1/th17 skewing raises th1/th17-mediated neuroinflammation",
@@ -494,7 +543,34 @@
    "effect": "raises",
    "target": "Axonal Damage",
    "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to axonal damage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42387307",
+    "42518007",
+    "42196536",
+    "41680838",
+    "40167785",
+    "42939313"
+   ],
+   "seed_sentences": {
+    "42387307": [
+     "Increasing evidence indicates that compartmentalized, smoldering inflammation within the CNS, which is driven largely by microglia, macrophages, and astrocytes, plays a central role in promoting neuroaxonal degeneration in MS [4, 5, 6, 7, 8, 9]."
+    ],
+    "42518007": [
+     "Furthermore, the metabolism of B cells within the CNS, particularly in the meninges where they can form tertiary lymphoid structures in progressive MS, likely contributes to the compartmentalized, smoldering inflammation that drives cortical demyelination and axonal loss (Pikor et al. 2016)."
+    ],
+    "42196536": [
+     "In progressive MS, BTK-expressing immune populations have been observed in and around chronic active lesions, consistent with the concept of “smoldering” compartmentalized inflammation that contributes to ongoing demyelination, axonal injury, and neurodegeneration [177]."
+    ],
+    "41680838": [
+     "Among factors contributing to irreversible disability accumulation, intrathecal compartmentalised inflammation has been suggested to play a crucial role, leading to extensive demyelination in white and grey matter (GM) and axonal and neuronal loss [3]."
+    ],
+    "40167785": [
+     "Progressive MS subtypes are characterized by a compartmentalized inflammatory response in brain, being most extensive in leptomeninges and perivascular spaces and causing diffuse NAWM injury (demyelination, axonal degeneration) [30]."
+    ],
+    "42939313": [
+     "Disease progression in the progressive forms of multiple sclerosis (MS) is largely driven by smoldering inflammation behind an intact blood–brain barrier (BBB), leading to diffuse chronic demyelination, progressive axonal loss, and impaired remyelination capacity [2,3,4]."
+    ]
+   },
    "lean": {
     "name": "st_compartmentalizedCNSInflammation_axonalDamage",
     "text": "compartmentalized cns inflammation raises axonal damage",
@@ -539,8 +615,26 @@
    "target": "Cognitive Impairment",
    "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to cognitive impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "41961242"
+    "41961242",
+    "39475792",
+    "42420786",
+    "41824499",
+    "37869507"
    ],
+   "seed_sentences": {
+    "39475792": [
+     "Meningeal inflammation is a recognized risk factor for cortical gray matter pathology which can result in disabling symptoms such as cognitive impairment and depression, but the mechanisms linking meningeal inflammation and gray matter pathology remain unclear."
+    ],
+    "42420786": [
+     "The persistent microglial activity at the rim of chronic active lesions contributes to neuroaxonal damage and clinical/cognitive disability [6]."
+    ],
+    "41824499": [
+     "In both MS patients and EAE models, intrathecal IgG deposition and meningeal B cell aggregates have been associated with cortical and hippocampal pathology, synaptic loss, and cognitive impairment (2, 77)."
+    ],
+    "37869507": [
+     "At later stages, a smoldering neurodegenerative process, partially driven by early inflammation, results in additional motor and cognitive deterioration (Giovannoni et al., 2022)."
+    ]
+   },
    "lean": {
     "name": "st_compartmentalizedCNSInflammation_cognitiveImpairment",
     "text": "compartmentalized cns inflammation raises cognitive impairment",
@@ -555,8 +649,30 @@
    "target": "Demyelination",
    "meaning": "In multiple sclerosis, oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
-    "34099564"
+    "34099564",
+    "40717814",
+    "42328460",
+    "41157171",
+    "41938832",
+    "41860040"
    ],
+   "seed_sentences": {
+    "40717814": [
+     "Aberrant autophagic processes contribute to the accumulation of dysfunctional organelles and misfolded proteins, exacerbating neuroinflammation and demyelination."
+    ],
+    "42328460": [
+     "Evidence has shown that in MS, impaired autophagy results in the accumulation of cytosolic DNA, leading to STING pathway activation and the production of type I interferons, which drive neuroinflammation and demyelination 68,69."
+    ],
+    "41157171": [
+     "Impaired UPS and autophagic clearance of myelin debris and damaged organelles compromises oligodendrocyte viability and myelin integrity, leading to demyelination and reduced nerve conduction [88,89]."
+    ],
+    "41938832": [
+     "However, LCN2-driven ROS production disrupts this by impairing autophagosome-lysosome fusion—evidenced by a higher LC3-II/LC3-I ratio and p62 accumulation—leading to blocked autophagic flux, which ultimately exacerbates mitochondrial damage and demyelination (Sultan et al., 2024)."
+    ],
+    "41860040": [
+     "Excessive or dysregulated autophagy, particularly within T lymphocytes, microglia and neurons, can amplify immune-mediated damage, promote demyelination and exacerbate axonal injury."
+    ]
+   },
    "lean": {
     "name": "st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination",
     "text": "oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation raises demyelination",
@@ -571,8 +687,22 @@
    "target": "Demyelination",
    "meaning": "In multiple sclerosis, chronic inflammation-induced oligodendroglial and glial senescence leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "39891488"
+    "39891488",
+    "42072300",
+    "41479768",
+    "39831743"
    ],
+   "seed_sentences": {
+    "42072300": [
+     "In MS, OPCs in demyelinating lesions represent the key senescent population, as their impaired differentiation capacity and SASP-mediated inhibition of remyelination contribute to the consolidation of demyelination and the transition to progressive disability [12,82]."
+    ],
+    "41479768": [
+     "32 OPC senescence can be a major contributor to demyelination in Alzheimer's disease."
+    ],
+    "39831743": [
+     "As premature senescence in MS may exacerbate demyelination and inflammation, resulting in inhibition of myelin repair, it is critical to increase understanding of cellular senescence in vivo, the functional effects of senescence on glial cells, and the impact of removing senescent cells on remyelination and MS."
+    ]
+   },
    "lean": {
     "name": "st_chronicInflammationInducedOligodendroglialAndGlialSenescence_demyelination",
     "text": "chronic inflammation-induced oligodendroglial and glial senescence raises demyelination",
@@ -624,6 +754,177 @@
     "name": "st_cnsMitochondrialRespiratoryDeficiency_axonalDamage",
     "text": "cns mitochondrial respiratory deficiency raises axonal damage",
     "claim": ".effect s_cnsMitochondrialRespiratoryDeficiency .pos (.phenotype s_axonalDamage)"
+   },
+   "need": 2
+  },
+  {
+   "id": "th1Th17MediatedNeuroinflammation__demyelination",
+   "agent": "Th1/Th17-Mediated Neuroinflammation",
+   "effect": "raises",
+   "target": "Demyelination",
+   "hand": true,
+   "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general). A quote names the agent if it names a Th1 and/or Th17 (T-helper 1 / T-helper 17 / IL-17- or IFN-gamma-producing) CNS inflammatory response, or CNS inflammation / neuroinflammation driven by autoreactive (myelin-reactive, encephalitogenic) T cells; a general 'inflammation' with no T cell is not enough. It names the target if it names demyelination or myelin loss, damage, destruction or breakdown. EAE evidence counts.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_th1Th17MediatedNeuroinflammation_demyelination",
+    "text": "th1/th17-mediated neuroinflammation raises demyelination",
+    "claim": ".effect s_th1Th17MediatedNeuroinflammation .pos (.phenotype s_demyelination)"
+   },
+   "need": 2
+  },
+  {
+   "id": "inflammatoryLesions__demyelination",
+   "hand": true,
+   "agent": "Inflammatory Lesions",
+   "effect": "raises",
+   "target": "Demyelination",
+   "meaning": "In multiple sclerosis, inflammatory lesions (focal perivenular or perivascular inflammatory infiltrates in the central nervous system) lead to demyelination. D5: the quote must name inflammatory lesions or focal inflammatory infiltrates and demyelination (demyelinated plaques, myelin loss or destruction), and say that the first causes, produces or leads to the second, in multiple sclerosis, in experimental autoimmune encephalomyelitis or in general. Hallmarks listed side by side, 'inflammatory demyelinating lesions' as one name, or a treatment that lowers both is not the link.",
+   "seed_pmids": [
+    "42675529",
+    "43170479",
+    "42784114",
+    "40109663",
+    "41383265",
+    "40332536"
+   ],
+   "seed_sentences": {
+    "42675529": [
+     "Inflammatory lesions in the white matter lead to demyelination in EAE and MS, resulting in clinical impairments."
+    ],
+    "43170479": [
+     "The characteristic pathological hallmark of MS is perivenular inflammatory lesions, leading to demyelinating plaques [49]."
+    ],
+    "42784114": [
+     "The hallmark of MS pathology is the development of perivenular inflammatory lesions characterized by infiltrating CD8+ T cells, which ultimately leads to demyelination and axonal loss (plaque formation)."
+    ],
+    "40109663": [
+     "This condition is characterized by the development of inflammatory lesions within the CNS, resulting in the degradation of myelin sheaths and subsequent damage to demyelinated axons (Thirion et al., 2023)."
+    ],
+    "41383265": [
+     "As stated by the author, inflammatory lesions in the white matter are another cause of demyelination in the CPZ mouse model of MS; these lesions are also responsible for the observed clinical deficits."
+    ],
+    "40332536": [
+     "The typical pathology that characterizes MS is perivenular inflammatory lesions that result in demyelinating plaques."
+    ]
+   },
+   "lean": {
+    "name": "st_inflammatoryLesions_demyelination",
+    "text": "inflammatory lesions raises demyelination",
+    "claim": ".effect s_inflammatoryLesions .pos (.phenotype s_demyelination)"
+   },
+   "need": 2
+  },
+  {
+   "id": "axonalDamage__cognitiveImpairment",
+   "hand": true,
+   "agent": "Axonal Damage",
+   "effect": "raises",
+   "target": "Cognitive Impairment",
+   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to cognitive impairment. D5: the quote must name axonal damage and cognitive impairment itself, by that name or an exact synonym of the HPO term (a narrower or broader sign, such as one limited to a body part, does not count), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
+   "seed_pmids": [
+    "41295433",
+    "41002932",
+    "43170059",
+    "40283462",
+    "39895880"
+   ],
+   "seed_sentences": {
+    "41295433": [
+     "Axonal damage underlies both physical disability and cognitive decline, reinforcing the need for neuroprotective and multidimensional strategies in MS management (Figure 2) [62]."
+    ],
+    "41002932": [
+     "Cognitive impairment affects up to 70% of people with MS (PwMS) at the time of clinical onset and is thought to be caused by a progressive accumulation of functional disconnection and of neuro-axonal damage, with cognitive reserve capacity failing to counteract brain damage [1]."
+    ],
+    "43170059": [
+     "Multiple sclerosis represents a prototypical autoimmune disorder with direct CNS involvement, in which cognitive impairment arises chiefly from immune-mediated demyelination and axonal injury rather than systemic factors."
+    ],
+    "40283462": [
+     "This can explain why subcortical cognitive decline, largely driven by axonal damage, is strongly associated with increased NfL levels in MS [10,12]."
+    ],
+    "39895880": [
+     "Beyond GM, cognitive impairment in MS may result from injury to normal-appearing WM (NAWM) from demyelination and axonal loss leading to disconnections between cortical and subcortical structures."
+    ]
+   },
+   "lean": {
+    "name": "st_axonalDamage_cognitiveImpairment",
+    "text": "axonal damage raises cognitive impairment",
+    "claim": ".effect s_axonalDamage .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "axonalDamage__spasticity",
+   "hand": true,
+   "agent": "Axonal Damage",
+   "effect": "raises",
+   "target": "Spasticity",
+   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to spasticity. D5: the quote must name axonal damage and spasticity itself, by that name or an exact synonym of the HPO term (a narrower or broader sign, such as one limited to a body part, does not count), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
+   "seed_pmids": [
+    "42278959",
+    "40565860",
+    "40642198",
+    "42781124",
+    "41537160"
+   ],
+   "seed_sentences": {
+    "42278959": [
+     "In MS, spasticity results from demyelination and axonal damage within central motor pathways, leading to loss of inhibitory supraspinal control over spinal reflex circuits [8]."
+    ],
+    "40565860": [
+     "Declines in ambulation are strongly correlated with the progression of spinal cord atrophy and axonal loss, which contribute to weakness, spasticity, and impaired coordination [2]."
+    ],
+    "40642198": [
+     "White matter atrophy, notably in structures like the corpus callosum and corticospinal tracts, reflects the underlying demyelination and axonal degeneration that lead to motor impairments, including spasticity and gait disturbances [31,32]."
+    ],
+    "42781124": [
+     "Hereditary spastic paraplegia (HSP) includes genetically heterogeneous disorders that are caused by progressive distal axonal degeneration of the long corticospinal neurons, leading to spasticity and weakness in the lower limbs (Salinas et al. 2008)."
+    ],
+    "41537160": [
+     "1 The hallmark clinical features, due to axonal degeneration of the longest descending motor pathways, are progressive lower limb spasticity, muscle weakness, and hyperreflexia, often accompanied by bladder dysfunction and gait abnormalities."
+    ]
+   },
+   "lean": {
+    "name": "st_axonalDamage_spasticity",
+    "text": "axonal damage raises spasticity",
+    "claim": ".effect s_axonalDamage .pos (.phenotype p_spasticity)"
+   },
+   "need": 2
+  },
+  {
+   "id": "axonalDamage__muscleWeakness",
+   "hand": true,
+   "agent": "Axonal Damage",
+   "effect": "raises",
+   "target": "Muscle Weakness",
+   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to muscle weakness. D5: the quote must name axonal damage and muscle weakness itself, by that name or an exact synonym of the HPO term (a narrower or broader sign, such as one limited to a body part, does not count), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
+   "seed_pmids": [
+    "40565860",
+    "42781124",
+    "41537160",
+    "41755910",
+    "40722336"
+   ],
+   "seed_sentences": {
+    "40565860": [
+     "Declines in ambulation are strongly correlated with the progression of spinal cord atrophy and axonal loss, which contribute to weakness, spasticity, and impaired coordination [2]."
+    ],
+    "42781124": [
+     "Hereditary spastic paraplegia (HSP) includes genetically heterogeneous disorders that are caused by progressive distal axonal degeneration of the long corticospinal neurons, leading to spasticity and weakness in the lower limbs (Salinas et al. 2008)."
+    ],
+    "41537160": [
+     "1 The hallmark clinical features, due to axonal degeneration of the longest descending motor pathways, are progressive lower limb spasticity, muscle weakness, and hyperreflexia, often accompanied by bladder dysfunction and gait abnormalities."
+    ],
+    "41755910": [
+     "1 , 2 The disease is characterized by multifocal demyelination, axonal injury, and gliosis, which result in a broad spectrum of neurological symptoms such as motor weakness, fatigue, sensory loss, and visual disturbances."
+    ],
+    "40722336": [
+     "Multiple sclerosis (MS) is characterized by inflammation, demyelination, and axonal degeneration, leading to a wide range of neurological symptoms such as visual disturbances, limb weakness, and gait problems [1]."
+    ]
+   },
+   "lean": {
+    "name": "st_axonalDamage_muscleWeakness",
+    "text": "axonal damage raises muscle weakness",
+    "claim": ".effect s_axonalDamage .pos (.phenotype p_muscleWeakness)"
    },
    "need": 2
   }

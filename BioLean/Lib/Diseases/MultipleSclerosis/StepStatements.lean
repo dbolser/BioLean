@@ -148,28 +148,50 @@ def st_demyelination_cognitiveImpairment : Statement where
 
 -- st_demyelination_cnsMitochondrialRespiratoryDeficiency: no sound quote, no statement.
 
--- st_ebna1GlialCAMMolecularMimicry_inflammatoryLesions: no sound quote, no statement.
-
--- st_th1Th17MediatedNeuroinflammation_inflammatoryLesions: no sound quote, no statement.
-
-def st_th1Th17MediatedNeuroinflammation_demyelination : Statement where
-  id := "st_th1Th17MediatedNeuroinflammation_demyelination"
-  text := "th1/th17-mediated neuroinflammation raises demyelination"
-  claim := .effect s_th1Th17MediatedNeuroinflammation .pos (.phenotype s_demyelination)
+def st_ebna1GlialCAMMolecularMimicry_inflammatoryLesions : Statement where
+  id := "st_ebna1GlialCAMMolecularMimicry_inflammatoryLesions"
+  text := "ebna1-glialcam molecular mimicry raises inflammatory lesions"
+  claim := .effect s_ebna1GlialCAMMolecularMimicry .pos (.process s_inflammatoryLesions)
   evidence := [
-    { pmid := 19890056, year := 2009, kind := .mechanistic, polarity := .supports, note := "Experimental autoimmune encephalomyelitis (EAE) is a model of human multiple sclerosis induced by autoreactive Th cells that mediate tissue inflammation and demyelination in the CNS." },
-    { pmid := 42383100, year := 2026, kind := .review, polarity := .supports, note := "Pro-inflammatory Th1 and Th17 responses promote blood–brain barrier disruption, immune-cell recruitment, microglial and astrocyte activation, demyelination, axonal injury, and relapse-associated neuroinflammation, whereas Th2 and Treg pathways support immune regulation, tissue repair, remyelination, and limitation of CNS damage." },
-    { pmid := 42885156, year := 2026, kind := .mechanistic, polarity := .supports, note := "Cytokines such as interferon‐gamma (IFNγ), secreted by Th1 cells, and interleukin 17A (IL‐17A), secreted by Th17 cells, may promote pro‐inflammatory immune responses, leading to demyelinating lesions in the CNS [5, 6]." },
-    { pmid := 43036088, year := 2026, kind := .review, polarity := .supports, note := "Specifically, Th1 and Th17 cells release cytokines that promote inflammation, damage myelin, and break down the blood‐brain barrier (Kunkl et al. 2020)." }
+    { pmid := 40430026, year := 2025, kind := .observational, polarity := .supports, note := "EBV infections seem to constitute a causal factor for developing MS [53], as found for EBNA1-peptide epitope mimicry mechanisms, with the central nervous system protein glial cell adhesion molecule (GlialCAM) leading to nervous tissue lesions [54]." }
+  ]
+
+def st_th1Th17MediatedNeuroinflammation_inflammatoryLesions : Statement where
+  id := "st_th1Th17MediatedNeuroinflammation_inflammatoryLesions"
+  text := "th1/th17-mediated neuroinflammation raises inflammatory lesions"
+  claim := .effect s_th1Th17MediatedNeuroinflammation .pos (.process s_inflammatoryLesions)
+  evidence := [
+    { pmid := 36319587, year := 2023, kind := .mechanistic, polarity := .supports, note := "IFNγ− and IL-17-producing CD4+ Thelper lymphocytes (TH1 and TH17, respectively) are widely considered to be among the main orchestrators of multiple sclerosis lesion formation." },
+    { pmid := 37760930, year := 2023, kind := .review, polarity := .supports, note := "Initial investigations suggested that auto-reactive CD4+ T cells producing interferon-gamma (IFN-γ) were the main contributors to inflammation in MS lesions; however, more recent investigations have thrown other cell types, particularly T helper 17 (Th17) cells, into focus as primary aggressors of MS lesions." },
+    { pmid := 39194732, year := 2024, kind := .mechanistic, polarity := .supports, note := "In addition to this, CD4+ T cells secreting IFN-γ (Th1) or IL-17 (Th17) have a leading role in the pathogenic lesions of EAE and MS, together with CD8+ T cells [49,50,51]." },
+    { pmid := 40978496, year := 2025, kind := .review, polarity := .supports, note := "Th17 cells secrete interleukin-17 (IL-17), which disrupts the BBB and promotes the infiltration of neutrophils and additional immune cells, further escalating inflammation and lesion formation [15]." },
+    { pmid := 43080736, year := 2026, kind := .review, polarity := .supports, note := "At the cellular level, autoreactive CD4+ T cells (Th1 and Th17 subsets), CD8+ T cells, B cells, and activated microglia orchestrate an immune assault against myelin and the underlying axon, leading to focal lesion formation, diffuse white-matter injury, and cortical demyelination (1, 2)." }
   ]
 
 -- st_th1Th17MediatedNeuroinflammation_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation: no sound quote, no statement.
 
--- st_sema4aDrivenTh1Th17Skewing_th1Th17MediatedNeuroinflammation: no sound quote, no statement.
+def st_sema4aDrivenTh1Th17Skewing_th1Th17MediatedNeuroinflammation : Statement where
+  id := "st_sema4aDrivenTh1Th17Skewing_th1Th17MediatedNeuroinflammation"
+  text := "sema4a-driven th1/th17 skewing raises th1/th17-mediated neuroinflammation"
+  claim := .effect s_sema4aDrivenTh1Th17Skewing .pos (.phenotype s_th1Th17MediatedNeuroinflammation)
+  evidence := [
+    { pmid := 42653016, year := 2026, kind := .review, polarity := .supports, note := "Through interactions with Plexin-D1, Tim-2, and NRP1, Sema4A enhances activation of STAT1, STAT4, and NF-κB, favoring differentiation of Th1 and Th17 lymphocytes while suppressing regulatory T-cell activity [186]. The resulting increase in IFN-γ and IL-17 amplifies macrophage activation and microglial reactivity, processes increasingly recognized as important contributors to central sensitization following peripheral nerve injury [187]." }
+  ]
 
 -- st_semaphorinImpairedOligodendrocytePrecursorRecruitment_demyelination: no sound quote, no statement.
 
--- st_compartmentalizedCNSInflammation_axonalDamage: no sound quote, no statement.
+def st_compartmentalizedCNSInflammation_axonalDamage : Statement where
+  id := "st_compartmentalizedCNSInflammation_axonalDamage"
+  text := "compartmentalized cns inflammation raises axonal damage"
+  claim := .effect s_compartmentalizedCNSInflammation .pos (.phenotype s_axonalDamage)
+  evidence := [
+    { pmid := 40167785, year := 2025, kind := .observational, polarity := .supports, note := "Progressive MS subtypes are characterized by a compartmentalized inflammatory response in brain, being most extensive in leptomeninges and perivascular spaces and causing diffuse NAWM injury (demyelination, axonal degeneration) [30]." },
+    { pmid := 41680838, year := 2026, kind := .observational, polarity := .supports, note := "Among factors contributing to irreversible disability accumulation, intrathecal compartmentalised inflammation has been suggested to play a crucial role, leading to extensive demyelination in white and grey matter (GM) and axonal and neuronal loss [3]." },
+    { pmid := 42196536, year := 2026, kind := .review, polarity := .supports, note := "In progressive MS, BTK-expressing immune populations have been observed in and around chronic active lesions, consistent with the concept of “smoldering” compartmentalized inflammation that contributes to ongoing demyelination, axonal injury, and neurodegeneration [177]." },
+    { pmid := 42387307, year := 2026, kind := .observational, polarity := .supports, note := "Increasing evidence indicates that compartmentalized, smoldering inflammation within the CNS, which is driven largely by microglia, macrophages, and astrocytes, plays a central role in promoting neuroaxonal degeneration in MS [4, 5, 6, 7, 8, 9]." },
+    { pmid := 42518007, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, the metabolism of B cells within the CNS, particularly in the meninges where they can form tertiary lymphoid structures in progressive MS, likely contributes to the compartmentalized, smoldering inflammation that drives cortical demyelination and axonal loss (Pikor et al. 2016)." },
+    { pmid := 42939313, year := 2026, kind := .mechanistic, polarity := .supports, note := "Disease progression in the progressive forms of multiple sclerosis (MS) is largely driven by smoldering inflammation behind an intact blood–brain barrier (BBB), leading to diffuse chronic demyelination, progressive axonal loss, and impaired remyelination capacity [2,3,4]." }
+  ]
 
 -- st_compartmentalizedCNSInflammation_microglialNLRP3InflammasomeActivation: no sound quote, no statement.
 
@@ -188,10 +210,19 @@ def st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_de
   text := "oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation raises demyelination"
   claim := .effect s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation .pos (.phenotype s_demyelination)
   evidence := [
+    { pmid := 41860040, year := 2026, kind := .review, polarity := .supports, note := "Excessive or dysregulated autophagy, particularly within T lymphocytes, microglia and neurons, can amplify immune-mediated damage, promote demyelination and exacerbate axonal injury." },
     { pmid := 41995755, year := 2026, kind := .review, polarity := .supports, note := "Impaired mitophagy not only perpetuates inflammatory signaling via mtDAMP release (detailed in Sect. 'cGAS–STING Pathway: Linking Mitochondrial Damage to Chronic Neuroinflammation') but also exerts primary metabolic effects that directly contribute to demyelination." }
   ]
 
--- st_chronicInflammationInducedOligodendroglialAndGlialSenescence_demyelination: no sound quote, no statement.
+def st_chronicInflammationInducedOligodendroglialAndGlialSenescence_demyelination : Statement where
+  id := "st_chronicInflammationInducedOligodendroglialAndGlialSenescence_demyelination"
+  text := "chronic inflammation-induced oligodendroglial and glial senescence raises demyelination"
+  claim := .effect s_chronicInflammationInducedOligodendroglialAndGlialSenescence .pos (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 40528299, year := 2025, kind := .review, polarity := .supports, note := "Regardless of our hypothesis being true, we have covered numerous points of evidence and argued in depth that the senescent glial cell burden contributes to multiple pathological aspects of AD in mouse models and patients: spreading protein aggregates of amyloid beta (Aβ) and/or hyperphosphorylated tau (hp‐tau), demyelination, synaptic loss, and spatial memory performance." },
+    { pmid := 42072300, year := 2026, kind := .review, polarity := .supports, note := "In MS, OPCs in demyelinating lesions represent the key senescent population, as their impaired differentiation capacity and SASP-mediated inhibition of remyelination contribute to the consolidation of demyelination and the transition to progressive disability [12,82]." },
+    { pmid := 42909951, year := 2026, kind := .review, polarity := .supports, note := "In parallel, persistent neuroinflammation may induce senescence-like changes in CNS-resident cells, including neurons (133), microglia, astrocytes, oligodendrocytes, and oligodendrocyte progenitor cells (134). These changes could contribute to demyelination and neurodegeneration even in relatively young pwMS." }
+  ]
 
 -- st_microglialNLRP3InflammasomeActivation_axonalDamage: no sound quote, no statement.
 
@@ -213,6 +244,61 @@ def st_cnsMitochondrialRespiratoryDeficiency_axonalDamage : Statement where
     { pmid := 40820461, year := 2026, kind := .review, polarity := .supports, note := "In MS, chronic inflammation lowers mitochondrial function, reducing membrane potential and ATP, hindering neuron regeneration and promoting axonal degeneration [125]." },
     { pmid := 41658744, year := 2026, kind := .review, polarity := .supports, note := "Mitochondrial respiratory chain deficiencies, particularly in demyelinated axons, lead to compromised ATP production and impaired bioenergetics in MS [11,13,24]. This energy deficit disrupts axonal transport and accelerates axonal degeneration [13,24]." },
     { pmid := 42642835, year := 2026, kind := .review, polarity := .supports, note := "In MS, dimethyl fumarate provides clear benefits in relapsing‐remitting forms by activating Nrf2 and suppressing NF‐κB, but it does not fully halt progressive axonal degeneration caused by mitochondrial energy failure (Okuda et al. 2023)." }
+  ]
+
+def st_th1Th17MediatedNeuroinflammation_demyelination : Statement where
+  id := "st_th1Th17MediatedNeuroinflammation_demyelination"
+  text := "th1/th17-mediated neuroinflammation raises demyelination"
+  claim := .effect s_th1Th17MediatedNeuroinflammation .pos (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 19890056, year := 2009, kind := .mechanistic, polarity := .supports, note := "Experimental autoimmune encephalomyelitis (EAE) is a model of human multiple sclerosis induced by autoreactive Th cells that mediate tissue inflammation and demyelination in the CNS." },
+    { pmid := 42383100, year := 2026, kind := .review, polarity := .supports, note := "Pro-inflammatory Th1 and Th17 responses promote blood–brain barrier disruption, immune-cell recruitment, microglial and astrocyte activation, demyelination, axonal injury, and relapse-associated neuroinflammation, whereas Th2 and Treg pathways support immune regulation, tissue repair, remyelination, and limitation of CNS damage." },
+    { pmid := 42885156, year := 2026, kind := .mechanistic, polarity := .supports, note := "Cytokines such as interferon‐gamma (IFNγ), secreted by Th1 cells, and interleukin 17A (IL‐17A), secreted by Th17 cells, may promote pro‐inflammatory immune responses, leading to demyelinating lesions in the CNS [5, 6]." },
+    { pmid := 43036088, year := 2026, kind := .review, polarity := .supports, note := "Specifically, Th1 and Th17 cells release cytokines that promote inflammation, damage myelin, and break down the blood‐brain barrier (Kunkl et al. 2020)." }
+  ]
+
+def st_inflammatoryLesions_demyelination : Statement where
+  id := "st_inflammatoryLesions_demyelination"
+  text := "inflammatory lesions raises demyelination"
+  claim := .effect s_inflammatoryLesions .pos (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 40109663, year := 2025, kind := .review, polarity := .supports, note := "This condition is characterized by the development of inflammatory lesions within the CNS, resulting in the degradation of myelin sheaths and subsequent damage to demyelinated axons (Thirion et al., 2023)." },
+    { pmid := 40332536, year := 2025, kind := .review, polarity := .supports, note := "The typical pathology that characterizes MS is perivenular inflammatory lesions that result in demyelinating plaques." },
+    { pmid := 41383265, year := 2025, kind := .mechanistic, polarity := .supports, note := "As stated by the author, inflammatory lesions in the white matter are another cause of demyelination in the CPZ mouse model of MS; these lesions are also responsible for the observed clinical deficits." },
+    { pmid := 42675529, year := 2026, kind := .mechanistic, polarity := .supports, note := "Inflammatory lesions in the white matter lead to demyelination in EAE and MS, resulting in clinical impairments." },
+    { pmid := 42784114, year := 2026, kind := .observational, polarity := .supports, note := "The hallmark of MS pathology is the development of perivenular inflammatory lesions characterized by infiltrating CD8+ T cells, which ultimately leads to demyelination and axonal loss (plaque formation)." },
+    { pmid := 43170479, year := 2026, kind := .review, polarity := .supports, note := "The characteristic pathological hallmark of MS is perivenular inflammatory lesions, leading to demyelinating plaques [49]." }
+  ]
+
+def st_axonalDamage_cognitiveImpairment : Statement where
+  id := "st_axonalDamage_cognitiveImpairment"
+  text := "axonal damage raises cognitive impairment"
+  claim := .effect s_axonalDamage .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 39895880, year := 2025, kind := .observational, polarity := .supports, note := "Beyond GM, cognitive impairment in MS may result from injury to normal-appearing WM (NAWM) from demyelination and axonal loss leading to disconnections between cortical and subcortical structures." },
+    { pmid := 40283462, year := 2025, kind := .review, polarity := .supports, note := "This can explain why subcortical cognitive decline, largely driven by axonal damage, is strongly associated with increased NfL levels in MS [10,12]." },
+    { pmid := 41002932, year := 2025, kind := .observational, polarity := .supports, note := "Cognitive impairment affects up to 70% of people with MS (PwMS) at the time of clinical onset and is thought to be caused by a progressive accumulation of functional disconnection and of neuro-axonal damage, with cognitive reserve capacity failing to counteract brain damage [1]." },
+    { pmid := 41295433, year := 2025, kind := .observational, polarity := .supports, note := "Importantly, all these features—physical disability, cognitive dysfunction, fatigue, sleep disturbance, depression, and impaired quality of life—are ultimately linked to the underlying neuropathological hallmark of multiple sclerosis: axonal injury [37]. Axonal damage, resulting from inflammatory demyelination and neurodegenerative processes, represents the key driver of clinical symptoms and long-term neurological disability in MS." },
+    { pmid := 43170059, year := 2026, kind := .review, polarity := .supports, note := "Multiple sclerosis represents a prototypical autoimmune disorder with direct CNS involvement, in which cognitive impairment arises chiefly from immune-mediated demyelination and axonal injury rather than systemic factors." }
+  ]
+
+def st_axonalDamage_spasticity : Statement where
+  id := "st_axonalDamage_spasticity"
+  text := "axonal damage raises spasticity"
+  claim := .effect s_axonalDamage .pos (.phenotype p_spasticity)
+  evidence := [
+    { pmid := 40565860, year := 2025, kind := .review, polarity := .supports, note := "Declines in ambulation are strongly correlated with the progression of spinal cord atrophy and axonal loss, which contribute to weakness, spasticity, and impaired coordination [2]." },
+    { pmid := 40642198, year := 2025, kind := .review, polarity := .supports, note := "White matter atrophy, notably in structures like the corpus callosum and corticospinal tracts, reflects the underlying demyelination and axonal degeneration that lead to motor impairments, including spasticity and gait disturbances [31,32]." },
+    { pmid := 42278959, year := 2026, kind := .observational, polarity := .supports, note := "In MS, spasticity results from demyelination and axonal damage within central motor pathways, leading to loss of inhibitory supraspinal control over spinal reflex circuits [8]." }
+  ]
+
+def st_axonalDamage_muscleWeakness : Statement where
+  id := "st_axonalDamage_muscleWeakness"
+  text := "axonal damage raises muscle weakness"
+  claim := .effect s_axonalDamage .pos (.phenotype p_muscleWeakness)
+  evidence := [
+    { pmid := 40565860, year := 2025, kind := .review, polarity := .supports, note := "Declines in ambulation are strongly correlated with the progression of spinal cord atrophy and axonal loss, which contribute to weakness, spasticity, and impaired coordination [2]." },
+    { pmid := 41537160, year := 2026, kind := .review, polarity := .supports, note := "1 The hallmark clinical features, due to axonal degeneration of the longest descending motor pathways, are progressive lower limb spasticity, muscle weakness, and hyperreflexia, often accompanied by bladder dysfunction and gait abnormalities." }
   ]
 
 end BioLean.Diseases.MultipleSclerosis

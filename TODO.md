@@ -79,16 +79,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
   BACH2-conditional primary with a CNS/encephalitogenic Th17 readout turns up (or `39009838` opens full text), seed it
   so the join does not rest on reviews. Moves no figure (BACH2 already joins). `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-genes-a".
-- **G3.17g-a-next-2-ms-genes-c-next MS symptoms are now the floor (3 of 22, 13.6 percent)** (small; from
-  G3.17g-a-next-2-ms-genes-c). Step 4 now lights through a hand step 4 -> Demyelination link, so steps rise to 2 of 13
-  and symptoms (3 of 22) set MS's lowest share. 19 HPO checklist symptoms are mapped but uncovered; demyelination
-  reaches all of them in the skeleton, but only optic neuritis, internuclear ophthalmoplegia and paresthesia have 2
-  sound demyelination -> symptom quotes. A demyelination -> symptom quote search (as the steps run did) is the nearest
-  lever. `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c".
-- **G3.17g-a-next-2-ms-genes-c-steps Light more MS steps via the dysregulation route** (small, optional; from
-  G3.17g-a-next-2-ms-genes-c). Seed and search step 4 -> Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic
-  Dysregulation (0 sound now) to 2 sound, and the dysregulation -> Demyelination link (1 sound) to 2; both at the bar
-  would light step #9 as well. Does not move MS's floor (symptoms set it), so do only when steps become the floor again.
+- **G3.17g-a-next-2-ms-genes-c-next MS symptoms are the floor (6 of 22, 27.3 percent)** (small; from
+  G3.17g-a-next-2-ms-genes-c and -c-steps). Steps are 9 of 13 since -c-steps, which also joined cognitive impairment,
+  spasticity and muscle weakness off axonal damage. Sixteen checklist symptoms are uncovered. Nine of them have a
+  demyelination -> symptom link at one sound paper (nystagmus, vertigo, dysphagia, ataxia, dysesthesia, Lhermitte's
+  sign, fatigue, depression, pain): one free sentence search and a seeds-only read each, as -c-steps did for steps
+  (about $0.60 a link). Its axonal-damage search found one sentence naming gait disturbances (40642198). Muscle
+  weakness joined on 2 papers, one disputed in review: a second sentence naming "muscle weakness" would firm it.
+  Step out first: SemMedDB (`sentence_search.py semmed`) for sign-to-sign routes.
+  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-steps".
+- **G3.17g-a-next-2-ms-genes-c-steps-a MS: the four dark steps (3, 5, 6, 11)** (small, optional; from
+  G3.17g-a-next-2-ms-genes-c-steps). Does not move MS's floor (symptoms set it). Step 5 (SEMA4A skewing -> step 4):
+  one sound paper; the primary (32169103) was turned down because it names the Th17 arm only, so add the "any one of
+  them" line to the meaning for "Th1/Th17" (as the generator writes for names joined by "and") and reread from the
+  cache. Step 3 (EBNA1-GlialCAM mimicry -> inflammatory lesions): one sound paper; five found sentences say the
+  mimicry gives demyelination, so a hand link mimicry -> demyelination would likely join. Step 6 (semaphorin-impaired
+  precursor recruitment -> demyelination): papers say remyelination fails (39384784, 35822550); decide whether the
+  meaning admits lesions that stay demyelinated. Step 11 (microglial NLRP3): no sentence found; a new search or dark.
 - **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (small, import; from
   G3.17g-a-next-2-ms-genes). `mouse_phenotype_seeds.tsv` has no MS rows. MGI annotates knockouts with increased or
   decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
@@ -772,6 +779,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Lever (c) done (G3.17g-a-next-2-ms-genes): MS genes 1 -> 5 of 15; lowest 6.7 -> 7.7 percent, now set by steps.**
   CBLB, CD5, CD40 and TAGAP join on step 4 (Th1/Th17-Mediated Neuroinflammation); the per-gene table and what is left
   are in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes", and the -a, -b, -c tasks above.
+  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, and -c-steps): MS steps 1 -> 9 of 13, symptoms 3 -> 6 of 22;
+  lowest 27.3 percent, set by symptoms.** Hand links continue DisMech's dead ends (step 4 and inflammatory lesions ->
+  demyelination; axonal damage -> three symptoms).
   **Gene full-text rerun done (G3.17g-a-next-2 genes, PR 307): no lift.** MS CBLB/GATA3/TNFSF14 and T1D CTSH/IL10/PTPN2
   reread with PMC full text (`--full-text pmc`, 24 papers, Opus recheck); each still one sound support (PTPN2 0), none
   reaching the 2-paper bar, so MS genes stay 1 of 15 and T1D genes 2 of 31 (both lowest shares unchanged). The
