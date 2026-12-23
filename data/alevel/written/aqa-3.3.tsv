@@ -1,6 +1,6 @@
 id	rows	claim	text	proof
 aqa-3.3.1-2.a	3.3.1-2;3.3.1-1;3.3.1-3	.effect @body_size .neg (.phenotype @sa_v_ratio)	The bigger an organism, the lower its surface area to volume ratio
-aqa-3.3.1-2.b	3.3.1-2;3.3.1-1;3.3.1-3	.quant .most (.less @large_organism @small_organism @sa_v_ratio)	A large organism almost always has a lower ratio than a small one
+aqa-3.3.1-2.b	3.3.1-2;3.3.1-1;3.3.1-3	.quant .most (.quant .most (.less @large_organism @small_organism @sa_v_ratio))	A large organism usually has a lower ratio than a small one (a giant single cell such as Valonia, near 150 per metre, is below a flat tapeworm, near 2,000)
 aqa-3.3.1-2.c	3.3.1-2;3.3.2-1	.effect @sa_v_ratio .pos (.phenotype @exchange_per_volume)	A lower ratio means less exchange across the body surface for each unit of volume
 aqa-3.3.1-2.d	3.3.1-2	.effect @flattened .pos (.phenotype @sa_v_ratio)	A flattened body shape raises the ratio
 aqa-3.3.1-2.e	3.3.1-2	.effect @flattened .pos (.phenotype @exchange_per_volume)	So a flattened body eases exchange
@@ -126,8 +126,8 @@ aqa-3.3.1-3.h	3.3.1-3	.effect @volume .pos (.phenotype @heat_production)	Heat is
 aqa-3.3.1-3.i	3.3.1-3	.effect @surface_area .pos (.phenotype @heat_loss)	Heat is lost across the body surface
 aqa-3.3.1-3.j	3.3.1-3	.effect @sa_v_ratio .pos (.phenotype @heat_loss_per_mass)	A larger ratio means faster heat loss for the body's mass
 aqa-3.3.1-3.k	3.3.1-3	.effect @body_size .neg (.phenotype @heat_loss_per_mass)	A larger animal loses heat more slowly for its mass
-aqa-3.3.1-3.l	3.3.1-3	.quant .most (.less @large_organism @small_organism @heat_loss_per_mass)	A large animal loses heat more slowly per mass than a small one
-aqa-3.3.1-3.m	3.3.1-3	.quant .most (.less @large_organism @small_organism @specific_metabolic_rate)	A large animal has a lower metabolic rate per mass than a small one
+aqa-3.3.1-3.l	3.3.1-3	.quant .most (.quant .most (.less (@large_organism.inCtx { taxon := @metazoa }) (@small_organism.inCtx { taxon := @metazoa }) @heat_loss_per_mass))	A large animal usually loses heat more slowly per mass than a small one (a small animal in dormancy, such as a tardigrade, barely makes or loses heat)
+aqa-3.3.1-3.m	3.3.1-3	.quant .most (.quant .most (.less (@large_organism.inCtx { taxon := @metazoa }) (@small_organism.inCtx { taxon := @metazoa }) @specific_metabolic_rate))	A large animal usually has a lower metabolic rate per mass than a small one (a small animal in dormancy, such as a tardigrade, is an exception)
 aqa-3.3.1-3.n	3.3.1-3	.effect @specific_metabolic_rate .pos (.phenotype @heat_production)	A higher metabolic rate replaces the heat lost
 aqa-3.3.1-3.o	3.3.1-3	.effect @specific_metabolic_rate .pos (.phenotype @substrate_use_per_mass)	A higher metabolic rate needs more respiratory substrate per mass
 aqa-3.3.2-1.a	3.3.2-1	.quant .most (.rel #char @unicellular_organism @high_sa_v)	A single-celled organism almost always has a big surface area for its volume (giant single cells such as Valonia are exceptions)

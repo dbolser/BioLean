@@ -2358,3 +2358,48 @@ uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.4.
     --out data/alevel/judge/written-3.4-opus.tsv --pending P/jo3.4.json   # and 3.3, 3.6 with their rows
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.9i-g: the second "every" in size comparisons (3.3.1-2 b, 3.3.1-3 l, m)
+
+**Answer: no row lost, two rows steadier.** G1 unchanged at 98.3 percent (296 of 301). 3.3.1-1, -2 and -3 are whole
+on 3 of 3 Haiku draws and for the Opus second judge (`written-3.3-opus.tsv`). 3.3.1-1 (1 of 3 before) and 3.3.1-3 (2
+of 3) no longer split, so they need no Opus tie-break: 25 rows split on whole (27 before).
+
+**The claims.** `.quant .most (.less a b q)` reads "most a is lower than every b". Each of the three was false at the
+second end: a giant single cell such as *Valonia* (about 150 per metre, as a 4 cm sphere) has a lower ratio than a
+flat tapeworm (about 2,000), and a very small animal in dormancy (a tardigrade tun, a diapausing egg) barely respires,
+so it makes and loses less heat per mass than most large animals. Each now carries a second `.quant .most`, as in
+G1.9i-h and G1.9i-j. `.l` and `.m` also now say "animal", as their `text` and the row's F2 ("a small animal") and F3 ("a
+small endotherm") do, by the context `taxon := @metazoa` on both ends (as G1.13v made "animal cell" a cell in
+Metazoa); no new term. On organisms in general, the claims on heat loss and metabolic rate per mass rest on a count of
+small organisms that bacteria dominate, many of them near-dormant in sediments, which nobody has checked.
+
+| id | before | after |
+|---|---|---|
+| `aqa-3.3.1-2.b` | most large multicellular organism is lower than every very small or single-celled organism in ratio | most large multicellular organism is lower than most very small or single-celled organism in ratio |
+| `aqa-3.3.1-3.l` | most large multicellular organism is lower than every very small or single-celled organism in heat loss per mass | most large multicellular organism (in Metazoa) is lower than most very small or single-celled organism (in Metazoa) in heat loss per mass |
+| `aqa-3.3.1-3.m` | (the same, in metabolic rate per mass) | (the same, in metabolic rate per mass) |
+
+Comparing with small cells (as `aqa-3.3.1-1.q` does) was not taken: 3.3.1-2 is about organisms, and `.q` already
+states the cell comparison for 3.3.1-1.
+
+**Truth check.** Three Opus judges, blind to this reading (a comparative physiologist, an examiner, an adversary),
+called all three claims true as written; `.b` with high confidence, `.l` and `.m` medium. The strongest attack (the
+adversary, on `.m`): resting mass-specific metabolic rates across life fall in a band of about 0.3 to 9 W/kg
+(Makarieva et al. 2008, PNAS), so some cold, resting tiny invertebrates overlap large mammals; but large ectotherms sit
+below the band and most large mammals at its low end, so the overlap is a minority of pairs. On `.b`, a mycelium of
+fine hyphae beats a large protist such as *Amoeba proteus*, also a minority at both ends.
+
+**Selector.** Every row kept its choice; 7 rows' candidate lists changed order.
+
+**Route.** Subagents only ($0 API): 9 Haiku judge draws, 3 Opus second-judge calls, 3 Opus truth checks.
+`spec_verbatim.tsv` rebuilt from the boards' PDFs (`spec.tsv` unchanged).
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku --pending P/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending P/jh.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.3.1-1,3.3.1-2,3.3.1-3 --draws 1 --out data/alevel/judge/written-3.3-opus.tsv --pending P/jo.json
+# model_calls split; one subagent per batch; model_calls fill --model haiku|opus; rerun until 0 calls wait
+uv run python scripts/coverage/g1.py
+```
