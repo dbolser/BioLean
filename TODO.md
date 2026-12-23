@@ -58,6 +58,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
+- **G3.30a-alpha-mannosidosis-next Alpha-mannosidosis: cerebellar atrophy first, then its two signs** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/alpha-mannosidosis-cerebellar-atrophy`, 2026-12-23).
 ## Ready
 - **G3.30a-gaucher-next-f Gaucher: does pathology in a neuron name neuronal dysfunction?** (tiny, design; from
   G3.30a-gaucher-next-e). Two Gaucher type 3 quotes are turned down only because they say neurons are "affected"
@@ -612,16 +614,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hammertoe were dropped as foot deformity from muscle imbalance: place hammertoe under Progressive Skeletal Deformity
   and search it with step 9's own pes cavus link. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a (Friedreich
   ataxia)".
-- **G3.30a-alpha-mannosidosis-next Alpha-mannosidosis: cerebellar atrophy first, then its two signs** (small; from
-  G3.30a (alpha-mannosidosis)). Dysarthria (and nystagmus) were left off ataxia because they share its cerebellar
-  cause; their G3.30 route is off cerebellar atrophy (`sign_sign_candidates.tsv`, `cause_joined = no`), which is placed
-  under the neurodevelopmental step by anatomy but has no sound quote. Seed that placement by a sentence search
-  (storage or neurodegeneration giving cerebellar atrophy), then search cerebellar atrophy -> dysarthria and ->
-  nystagmus as hand links. Hearing impairment off chronic otitis media is the same shape: otitis media is unjoined.
-  **G3.31:** the sign-to-sign halves now have Opus-sound seeds from SemMedDB: cerebellar atrophy -> nystagmus (25980905,
-  29535429) and chronic otitis media -> hearing impairment (16 papers); dysarthria has none
-  (`data/diseases/joins/semmed_test/quotes.tsv`). The two cause signs still need their own join first.
-  `docs/g3-joins.md`, "G3.30a (alpha-mannosidosis)".
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
