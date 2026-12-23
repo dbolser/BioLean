@@ -5,6 +5,7 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.HuntingtonDisease
 
+def p_cerebellarAtrophy : Entity .phenotype := ⟨"HP:0001272", "Cerebellar atrophy"⟩
 def p_dementia : Entity .phenotype := ⟨"HP:0000726", "Dementia"⟩
 def p_personalityChanges : Entity .phenotype := ⟨"HP:0000751", "Personality changes"⟩
 def p_rigidity : Entity .phenotype := ⟨"HP:0002063", "Rigidity"⟩

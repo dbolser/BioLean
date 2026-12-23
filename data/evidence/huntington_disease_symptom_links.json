@@ -1,5 +1,5 @@
 {
- "_about": "12 links from a step of Huntington disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "16 links from a step of Huntington disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Huntington disease",
  "lean": {
   "imports": [
@@ -9,6 +9,93 @@
   "namespace": "BioLean.Diseases.HuntingtonDisease"
  },
  "links": [
+  {
+   "id": "httCAGRepeatExpansion__cerebellarAtrophy",
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Cerebellar atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0001272",
+   "placed_by": "hand (G3.12m): the expanded CAG repeat leads to loss of cerebellar Purkinje and deep nuclear neurons and cerebellar atrophy",
+   "meaning": "In Huntington disease, the expanded HTT CAG repeat (mutant huntingtin with an expanded polyglutamine tract) leads to atrophy or degeneration of the cerebellum, in adult-onset patients or in a model that carries the expansion: an Htt (Hdh) knock-in such as HdhQ200, CAG140 or zQ175, or a mutant huntingtin transgenic line such as R6/2, YAC128 or BACHD. The cerebellar end is atrophy or degeneration of the cerebellum: cerebellar atrophy, degeneration, damage or volume loss, or loss of its Purkinje cells or deep nuclear (dentate, fastigial) neurons. Cerebellar dysfunction or altered Purkinje cell firing with no loss of tissue or cells named, and a named cerebellar disease alone (a spinocerebellar ataxia) without its degeneration, do not count. The quote must name the expansion, mutant huntingtin, expansion carriers or such a model, and say that it causes, results in or shows the cerebellar loss; a sentence that animals or people carrying it show cerebellar atrophy or fewer Purkinje cells than controls counts. A quote saying only that Huntington disease patients have cerebellar atrophy, without naming the expansion or mutant huntingtin, or only that the two correlate, is not this link. A quote about juvenile-onset or childhood Huntington disease alone is not this link (its own step carries it). A quote that says the cerebellum or its Purkinje cells are spared or not lost in carriers of the expansion is against.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "32317916",
+     "34636452",
+     "42865012",
+     "30971481",
+     "29926145",
+     "29036832"
+    ]
+   },
+   "seed_pmids": [
+    "32317916",
+    "34636452",
+    "42865012",
+    "30971481",
+    "29926145",
+    "29036832",
+    "39555407",
+    "36670467",
+    "41049089",
+    "42091595",
+    "39457479",
+    "30635944",
+    "32524313",
+    "32033588",
+    "40607262",
+    "25661181",
+    "23195593"
+   ],
+   "seed_sentences": {
+    "39555407": [
+     "Mutant huntingtin protein is significantly overexpressed in the HD cerebellum.142 A study suggests that the pathological process of HD may be characterized by multifocal onset, with cerebellar damage potentially being an early event.143 Both gray and white matter volumes are reduced in the cerebellum of HD patients, showing significant atrophy.30 Cerebellar involvement is an early event in HD.144 Furthermore, the progression of HD is positively correlated with the degree of cerebellar atrophy.31 HD patients exhibit widespread motor and cognitive impairments."
+    ],
+    "36670467": [
+     "For example, the occurrence and degree of cerebellar pathology do not strictly correlate with CAG repeat length or the degree of striatal degeneration [2, 4, 9], which begs the question of what other mechanisms drive cerebellar degeneration in HD."
+    ],
+    "41049089": [
+     "To adjust for this global volume reduction, we additionally normalized regional volumes to cerebellar volume, a structure that is relatively spared in both YAC128 mice at this age93 and in persons with HD.96 This approach revealed robust reductions in the striatum (q = 0.001), fimbria (q = 0.002), globus pallidus (q = 0.002), thalamus (q = 0.007), internal capsule (q = 0.008), hippocampus (q = 0.008), and cortex (q = 0.007), as well as the amygdala (q = 0.022), anterior commissure (q = 0.037), and ventricles (q = 0.007) in YAC128 mice (Figure 2F)."
+    ],
+    "42091595": [
+     "CAG expansions are prominent in medium spiny neurons of the striatum (STR) and in cholinergic interneurons and cerebellar Purkinje cells (PC), but only striatal projection neurons are lost61."
+    ],
+    "39457479": [
+     "Results: The analysis of brain volumes according to CAG repeat expansion shows that individuals with ≥40 repeats evidence significant increases in cerebrospinal fluid (CSF) volume and subcortical structures such as the amygdalae and left caudate nucleus, along with marked reductions in cerebral white matter, the cerebellum, brainstem, and left pallidum.",
+     "In studies of cerebellar atrophy, no correlation has been found with CAG repeat [46,47], and there is a nonsignificant trend toward an inverse correlation between cerebellar atrophy and disease duration, given that cerebellar neuronal loss occurs later in the clinical course of the disease [48]."
+    ],
+    "30635944": [
+     "There was no significant correlation between Purkinje cell loss and striatal neuropathological grade, postmortem delay, CAG repeat in the IT15 gene, or age at death."
+    ],
+    "32317916": [
+     "The studies on R6/2 transgenic murine model of HD have revealed a reduction in the expression levels of the calcium-binding proteins and cerebellar Purkinje cells (PCs) markers parvalbumin and calbindin that mostly occurred in the cerebellar PCs layer, PC loss was observed as well, and the decrease in the PC firing rate was detected in presymptomatic R6/2 mice (Dougherty et al., 2012).",
+     "In this study, the homozygous HdhQ200/Q200 mice exhibited reductions in calbindin mRNA expression, decline in calbindin, parvalbumin, and GAD67 immunoreactivity, significant PC loss, and, finally, a significant decrease in PC firing frequency (Dougherty et al., 2013)."
+    ],
+    "32524313": [
+     "A considerable loss of Purkinje cells was demonstrated in some HD patients with predominant motor symptoms [51], the extent of which may become more pronounced in patients with higher CAG repeat number [19]."
+    ],
+    "32033588": [
+     "Furthermore, models which have a severe clasping phenotype such as R6/2 and Hdh100 HD mice also demonstrate a loss of Purkinje cells at late timepoints [139, 140]."
+    ],
+    "40607262": [
+     "Cerebral cortex, sleep and circadian (SCN) circuits, cerebellum, hypothalamus, and hippocampus further show prominent changes and degeneration in presence of mutant HTT protein [4,5]."
+    ],
+    "25661181": [
+     "Moreover, the brain atrophy in BACHD-ΔN17 is relatively selective since the cerebellum shows only modestly significant weight loss at 10m of age and not younger (Student’s t test, p<0.05; Figure 4A)."
+    ],
+    "23195593": [
+     "Stereological analysis revealed an overall reduction in the PC population in HdhQ200/Q200 mice by nearly 40%, and loose patch electrophysiology of remaining PCs indicated a reduction in firing rate in HD mice compared to control littermates.",
+     "We also present data showing a reduction in PC number by over 50%, mirroring PC loss in the R6/2 mouse.",
+     "Counts revealed a significant reduction in the overall PC population in 50 week old HdhQ200/Q200 mice as compared to age-matched WT controls (Fig 4; p<0.05), while PC number was not significantly reduced in the heterozygous HdhQ200/+ mice."
+    ]
+   },
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_cerebellarAtrophy",
+    "text": "htt cag repeat expansion raises cerebellar atrophy",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.phenotype p_cerebellarAtrophy)"
+   },
+   "need": 1
+  },
   {
    "id": "transcriptionalDysregulation__behaviouralDisturbanceMimickingNeurodevelopmentalDisorder",
    "agent": "Transcriptional Dysregulation",
@@ -212,6 +299,75 @@
    "need": 1
   },
   {
+   "id": "cerebellarAtrophy__ataxia",
+   "agent": "Cerebellar atrophy",
+   "effect": "raises",
+   "target": "Ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001251",
+   "placed_by": "hand (G3.12m): cerebellar degeneration gives ataxia",
+   "meaning": "In Huntington disease, atrophy or degeneration of the cerebellum leads to ataxia (or: Cerebellar ataxia). The cerebellar end is atrophy or degeneration of the cerebellum: cerebellar atrophy, degeneration, damage or volume loss, or loss of its Purkinje cells or deep nuclear (dentate, fastigial) neurons. Cerebellar dysfunction or altered Purkinje cell firing with no loss of tissue or cells named, and a named cerebellar disease alone (a spinocerebellar ataxia) without its degeneration, do not count. The quote must name both ends and say that the first causes, contributes to or underlies the second (in this disease or in any other; a hedged causal claim counts, a correlation or a list of features does not). A quote that puts the sign in Huntington disease on the basal ganglia and not the cerebellum is against. The quote must name ataxia itself (or an exact synonym), not a narrower or neighbouring sign alone (gait ataxia, dysarthria, imbalance, incoordination).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42587819",
+     "14978262",
+     "38203614",
+     "36791332",
+     "39824182",
+     "31398342"
+    ]
+   },
+   "seed_pmids": [
+    "42587819",
+    "14978262",
+    "38203614",
+    "36791332",
+    "39824182",
+    "31398342",
+    "38928495",
+    "36187346",
+    "33281707",
+    "32317916",
+    "22925167",
+    "25123926",
+    "33343504",
+    "37599593"
+   ],
+   "seed_sentences": {
+    "38928495": [
+     "In agreement with this, in 2020, Franklin et al. [183] stated that cerebellar ataxias might be underestimated, and that the cerebellar involvement may significantly contribute in understanding the symptoms occurring in HD [183]."
+    ],
+    "36187346": [
+     "Upon polyQ expansion, α1ACT loses its transcription factor function and neurite outgrowth properties leading to cell death in cell culture, and ataxia and cerebellar atrophy in transgenic mice (Du et al., 2013)."
+    ],
+    "33281707": [
+     "- Cerebellar involvement may contribute significantly to the understand of symptoms occurring in HD such as impaired fine motor skills, dysarthria, ataxia and postural instability, gait, and stance imbalance.",
+     "The presence of cerebellar ataxia was associated with longer disease duration and severity of HD (UHDRS)."
+    ],
+    "32317916": [
+     "Recent studies of HD patients revealed that the degeneration of cerebellum is also observed independently from the striatal atrophy during early HD stage and may contribute to the motor impairment and ataxia observed in HD."
+    ],
+    "22925167": [
+     "Degeneration of the cerebellum might contribute significantly to poorly understood symptoms occurring in HD such as impaired rapid alternating movements and fine motor skills, dysarthria, ataxia and postural instability, gait and stance imbalance, broad-based gait and stance, while the morphological alterations (ie ballooned neurons, torpedo-like axonal inclusions) observed in the majority of surviving nerve cells may represent a gateway to the unknown mechanisms of the pathological process of HD."
+    ],
+    "25123926": [
+     "The cerebellum has received limited attention in Huntington's disease (HD), despite signs of possible cerebellar dysfunction, including motor incoordination and impaired gait, which are currently attributed to basal ganglia atrophy and disrupted fronto-striatal circuits."
+    ],
+    "33343504": [
+     "Clinically, several symptoms of HD could be attributed to cerebellar damage, comprising dysarthria, ataxia, gait disturbances and abnormal oculomotor function."
+    ],
+    "37599593": [
+     "For example, all six polyQ SCAs involve ataxia as a consequence of cerebellar degeneration, while chorea is observed in HD, resulting from basal ganglia function decline (2, 6, 7)."
+    ]
+   },
+   "lean": {
+    "name": "st_cerebellarAtrophy_ataxia",
+    "text": "cerebellar atrophy raises ataxia",
+    "claim": ".effect p_cerebellarAtrophy .pos (.phenotype p_ataxia)"
+   },
+   "need": 1
+  },
+  {
    "id": "mediumSpinyNeuronDegeneration__rigidity",
    "agent": "Medium Spiny Neuron Degeneration",
    "effect": "raises",
@@ -305,6 +461,68 @@
    "need": 1
   },
   {
+   "id": "cerebellarAtrophy__gaitAtaxia",
+   "agent": "Cerebellar atrophy",
+   "effect": "raises",
+   "target": "Gait ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002066",
+   "placed_by": "hand (G3.12m): cerebellar degeneration gives gait ataxia",
+   "meaning": "In Huntington disease, atrophy or degeneration of the cerebellum leads to gait ataxia (or: Ataxia of gait, Ataxic gait). The cerebellar end is atrophy or degeneration of the cerebellum: cerebellar atrophy, degeneration, damage or volume loss, or loss of its Purkinje cells or deep nuclear (dentate, fastigial) neurons. Cerebellar dysfunction or altered Purkinje cell firing with no loss of tissue or cells named, and a named cerebellar disease alone (a spinocerebellar ataxia) without its degeneration, do not count. The quote must name both ends and say that the first causes, contributes to or underlies the second (in this disease or in any other; a hedged causal claim counts, a correlation or a list of features does not). A quote that puts the sign in Huntington disease on the basal ganglia and not the cerebellum is against. The quote must name gait ataxia itself (or an exact synonym), not ataxia in general, impaired gait or imbalance.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34034831",
+     "42651201",
+     "42865012",
+     "41097020",
+     "21171977"
+    ]
+   },
+   "seed_pmids": [
+    "34034831",
+    "42651201",
+    "42865012",
+    "41097020",
+    "21171977",
+    "25123926",
+    "25009490",
+    "42033631",
+    "41035751",
+    "41660408",
+    "41094832",
+    "34385803"
+   ],
+   "seed_sentences": {
+    "25123926": [
+     "Smaller cerebellar volumes, although not significantly reduced, were significantly associated with impaired gait and psychiatric morbidity and of borderline significance with pronate/supinate-hand task performance."
+    ],
+    "25009490": [
+     "It follows that cerebellar gait ataxia due to cerebellar atrophy might be the result of erroneous cerebellar predictions."
+    ],
+    "42033631": [
+     "The hereditary cerebellar ataxias (SCAs) are a clinically and genetically heterogeneous group of neurological disorders characterized by progressive gait ataxia, limb incoordination, and dysarthria due to degeneration of the cerebellum and its connections [1, 2]."
+    ],
+    "41035751": [
+     "Cerebellar atrophy, observed in CS patients, often results in gait ataxia and balance issues, contributing to the tremors and motor dysfunction seen clinically."
+    ],
+    "41660408": [
+     "In the disease (i.e., ET), as demonstrated here, upper limb action tremor severity is correlated with gait ataxia because presumably both are due to cerebellar degeneration."
+    ],
+    "41094832": [
+     "Spinocerebellar ataxia type 2 (SCA2) is a neurodegenerative disorder marked by progressive brainstem and cerebellar atrophy, leading to gait ataxia."
+    ],
+    "34385803": [
+     "We are reporting an unusual presentation of breast cancer patients, i.e., gait ataxia with dysarthria due to paraneoplastic cerebellar atrophy, without any symptoms of Parkinsonism, cognitive and behavioral changes, and sensorineural deficits."
+    ]
+   },
+   "lean": {
+    "name": "st_cerebellarAtrophy_gaitAtaxia",
+    "text": "cerebellar atrophy raises gait ataxia",
+    "claim": ".effect p_cerebellarAtrophy .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
    "id": "mediumSpinyNeuronDegeneration__broadBasedGait",
    "agent": "Medium Spiny Neuron Degeneration",
    "effect": "raises",
@@ -359,6 +577,38 @@
     "name": "st_chorea_broadBasedGait",
     "text": "chorea raises broad-based gait",
     "claim": ".effect p_chorea .pos (.phenotype p_broadBasedGait)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebellarAtrophy__broadBasedGait",
+   "agent": "Cerebellar atrophy",
+   "effect": "raises",
+   "target": "Broad-based gait",
+   "checklist": "symptoms",
+   "item_id": "HP:0002136",
+   "placed_by": "hand (G3.12m): cerebellar degeneration gives a broad-based gait and stance",
+   "meaning": "In Huntington disease, atrophy or degeneration of the cerebellum leads to broad-based gait (or: Broad based gait, Wide based gait, Wide-based gait). The cerebellar end is atrophy or degeneration of the cerebellum: cerebellar atrophy, degeneration, damage or volume loss, or loss of its Purkinje cells or deep nuclear (dentate, fastigial) neurons. Cerebellar dysfunction or altered Purkinje cell firing with no loss of tissue or cells named, and a named cerebellar disease alone (a spinocerebellar ataxia) without its degeneration, do not count. The quote must name both ends and say that the first causes, contributes to or underlies the second (in this disease or in any other; a hedged causal claim counts, a correlation or a list of features does not). A quote that puts the sign in Huntington disease on the basal ganglia and not the cerebellum is against. The quote must name broad-based gait itself (or an exact synonym), not gait ataxia, impaired gait or imbalance.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651201",
+     "36712421"
+    ]
+   },
+   "seed_pmids": [
+    "42651201",
+    "36712421",
+    "22925167"
+   ],
+   "seed_sentences": {
+    "22925167": [
+     "Degeneration of the cerebellum might contribute significantly to poorly understood symptoms occurring in HD such as impaired rapid alternating movements and fine motor skills, dysarthria, ataxia and postural instability, gait and stance imbalance, broad-based gait and stance, while the morphological alterations (ie ballooned neurons, torpedo-like axonal inclusions) observed in the majority of surviving nerve cells may represent a gateway to the unknown mechanisms of the pathological process of HD."
+    ]
+   },
+   "lean": {
+    "name": "st_cerebellarAtrophy_broadBasedGait",
+    "text": "cerebellar atrophy raises broad-based gait",
+    "claim": ".effect p_cerebellarAtrophy .pos (.phenotype p_broadBasedGait)"
    },
    "need": 1
   },

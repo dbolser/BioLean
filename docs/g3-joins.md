@@ -26302,6 +26302,104 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.41-b-a: Huntington disease, a cerebellar node for ataxia, gait ataxia and broad-based gait (symptoms 31 -> 34 of 47)
+
+**Huntington disease's lowest share 66.0 to 72.3 percent; symptoms (31 to 34 of 47) still set it.** Genes, treatments
+and steps unchanged (1 of 1, 1 of 1, 17 of 21). The link from the CAG expansion into the node is contested: 5 papers
+for, 5 against (below). All three signs rest on it.
+
+**Step out (rule 4).** No import gives the cause: DisMech and Orphanet list ataxia for juvenile HD with no mechanism, and
+HPO's is_a puts the gait signs under the striatal step, where no quote exists (G3.41-b). HPO does hold the term the
+papers name: Cerebellar atrophy (HP:0001272) is on HD's own checklist (OMIM, and Orphanet's juvenile form as
+"occasional"), which G3 drops as not frequent. So the node is that HPO term (`HAND_NODE`, as Alzheimer's nigral neuron
+loss), not a new local id.
+
+**Search.** Six free Europe PMC sentence searches (2,370 paper reads, papers repeating across searches). HD papers that give ataxia a cause name the
+cerebellum, each hedged: "Degeneration of the cerebellum might contribute significantly to poorly understood symptoms
+occurring in HD such as ... ataxia and postural instability, gait and stance imbalance, broad-based gait and stance"
+(22925167, the post-mortem series of 8 adult patients); "degeneration of cerebellum ... may contribute to the motor
+impairment and ataxia observed in HD" (32317916); "several symptoms of HD could be attributed to cerebellar damage,
+comprising dysarthria, ataxia" (33343504). No HD sentence names gait ataxia with a cause; sentences about cerebellar
+atrophy in general and in other diseases do.
+
+**Links (4, `HAND["huntington_disease"]`).** HTT CAG Repeat Expansion -> Cerebellar atrophy (the node), and the node ->
+ataxia, gait ataxia, broad-based gait. The meanings are written by hand: the cerebellar end is atrophy, degeneration,
+damage or volume loss of the cerebellum, or loss of its Purkinje or deep nuclear neurons; dysfunction or altered
+firing alone is not. The expansion end is the expansion, mutant huntingtin, carriers, or a model carrying it, in
+adult-onset disease; a juvenile-only quote is not this link (G3.43-d-a-a-a owns that branch), and a quote that the
+cerebellum is spared in carriers is against. Hedged causal claims pass (as G3.16e); correlation does not.
+
+Read seeds-only (`--max-papers 0 --paragraphs 20`), Opus extracting, Haiku checking, then an Opus recheck of all 48 quotes.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read | papers for / against |
+|---|---|---|---|---|---|
+| CAG expansion -> cerebellar atrophy | 29 | 12 | 18 | 17 (1 turned down) | 5 / 5 |
+| cerebellar atrophy -> ataxia | 9 | 4 | 4 | 4 | 4 / 0 |
+| cerebellar atrophy -> gait ataxia | 9 | 7 | 7 | 7 | 6 / 0 |
+| cerebellar atrophy -> broad-based gait | 1 | 1 | 1 | 1 | 1 / 0 |
+
+- **The expansion link is contested.** For: Purkinje cell counts down "by nearly 40%" in HdhQ200/Q200 knock-in mice
+  against wild-type littermates (23195593; not significant in heterozygotes), Purkinje cell loss in R6/2 and Hdh100
+  mice (32033588, 32317916), carriers of 40 or more repeats with "marked reductions in ... the cerebellum" on MRI
+  (39457479, abstract), and a background sentence (40607262). Against: cerebellar volume "relatively spared in both
+  YAC128 mice at this age and in persons with HD" (41049089); "only striatal projection neurons are lost" and
+  pathology "spared in the cerebellum" of HdhQ150 mice (42091595); the cerebellum larger, not smaller, in zQ175 and
+  HdhQ250 mice (30971481); an adult-onset father with "an uninvolved cerebellum" (42865012); and 39457479's own full
+  text ("does not reveal a statistically significant impact on the volumes of infratentorial structures" in people at
+  risk). The human post-mortem papers that count the loss (22925167, 30635944) say "HD patients", not the expansion,
+  so they do not count for this link; 30635944 and 36670467 find Purkinje cell loss unrelated to repeat length (marked
+  irrelevant: a missing dose relation, not sparing). G3 counts a link by its sound quotes for, so the node is reached;
+  the verdict read-out shows it contested.
+- **Turned down by the lead (1):** BACHD-deltaN17 mice with "modestly significant" cerebellar weight loss (25661181):
+  the sentence varies the N17 deletion, not the expansion (`symptoms-rejected.tsv`).
+- **Ataxia** joins on 3 HD papers (above) and one on the polyglutamine spinocerebellar ataxias (37599593, whose HD
+  clause names only chorea, from the basal ganglia). **Broad-based gait** joins on the one post-mortem sentence
+  (22925167). **Gait ataxia** joins on no HD sentence: one general review ("cerebellar gait ataxia due to cerebellar
+  atrophy", 25009490) and five papers on other diseases (Cockayne syndrome, SCA2, essential tremor, paraneoplastic
+  degeneration, hereditary ataxias). `other_disease_reads.tsv` gains 11 rows (4 this, 1 general, 6 other); with every
+  "other" quote taken off, gait ataxia keeps the general one and the share stays 34 of 47.
+- **Cautions.** Every HD sentence for the three signs is hedged ("might", "may", "could be attributed"), and two of the
+  three are background sentences; the claim in the literature is a hypothesis from one post-mortem series, with a
+  clinical correlate (30635944: Purkinje cell loss in cases with mainly motor symptoms). 25123926 says HD's
+  incoordination and impaired gait "are currently attributed to basal ganglia atrophy" (marked irrelevant: it names
+  neither ataxia nor cerebellar atrophy). The medium spiny neuron links to gait ataxia and broad-based gait stay, with
+  no sound quote. No person has checked the marks.
+
+**Cost.** Seeds-only run $2.46, Opus recheck $1.42. The searches cost nothing.
+
+Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/HuntingtonDisease; SS=scripts/evidence/sentence_search.py`,
+`IDS=httCAGRepeatExpansion__cerebellarAtrophy,cerebellarAtrophy__ataxia,cerebellarAtrophy__gaitAtaxia,cerebellarAtrophy__broadBasedGait`:
+
+    uv run python scripts/diseases/symptom_placement.py links huntington_disease
+    # C: G3.41-b's causal-verb term, with: led|explain\w*|associat\w*|correlat\w*|relat\w*
+    HD="(\"Huntington's disease\" OR \"Huntington disease\" OR huntingtin)"
+    uv run python $SS search --n 400 --query "$HD AND (cerebellar OR cerebellum OR Purkinje OR dentate) AND (ataxia OR ataxic OR gait OR balance OR incoordination) AND OPEN_ACCESS:y" \
+        --term 'cerebell\w*|Purkinje|dentate' --term 'ataxi\w*|gait|balance|incoordinat\w*|coordinat\w*|dysmetri\w*' --term "$C" --out cb.tsv
+    uv run python $SS search --n 500 --sort 'CITED desc' --query "$HD AND (\"Purkinje cell loss\" OR \"Purkinje cells\" OR \"cerebellar degeneration\" OR \"cerebellar atrophy\" OR \"degeneration of the cerebellum\" OR \"deep cerebellar nuclei\") AND (ataxia OR ataxic OR \"broad-based\" OR \"wide-based\" OR \"gait\") AND OPEN_ACCESS:y" \
+        --query "TITLE:(Huntington*) AND TITLE:(cerebell* OR Purkinje OR ataxi*)" --term 'cerebell\w*|Purkinje|dentate|fastigial' \
+        --term 'ataxi\w*|gait|balance|stance|incoordinat\w*|dysmetri\w*|wide[- ]based|broad[- ]based|tandem' --out cb2.tsv
+    uv run python $SS search --n 400 --query "$HD AND (Purkinje OR \"cerebellar atrophy\" OR \"cerebellar degeneration\" OR \"cerebellar volume\" OR \"cerebellar neurodegeneration\") AND (R6/2 OR HdhQ200 OR knock-in OR \"mutant huntingtin\" OR mHTT OR \"CAG repeat\") AND OPEN_ACCESS:y" \
+        --query "TITLE:(Huntington*) AND TITLE:(cerebell* OR Purkinje)" --term 'Purkinje|\bPCs?\b|cerebell\w*' \
+        --term 'loss|lost|atroph\w*|degenerat\w*|fewer|reduc\w*|decreas\w*|death|shrink\w*' \
+        --term 'huntingtin|mHTT|mHtt|mutant HTT|CAG|polyglutamine|polyQ|R6/2|R6/1|YAC128|Hdh\w*|Q175|BACHD|knock-in|N171' --out cag2.tsv
+    uv run python $SS search --n 300 --query "(\"cerebellar atrophy\" OR \"cerebellar degeneration\" OR \"Purkinje cell loss\") AND (\"gait ataxia\" OR \"ataxic gait\" OR \"broad-based gait\" OR \"wide-based gait\") AND (\"due to cerebellar\" OR \"caused by cerebellar\" OR \"results in\" OR \"leads to\") AND OPEN_ACCESS:y" \
+        --term 'cerebell\w* (atroph\w*|degenerat\w*|damage|lesion\w*|dysfunction)|Purkinje (cell|neuron)s? (loss|degenerat\w*)|(atroph\w*|degenerat\w*|loss) of (the )?(cerebell\w*|Purkinje)' \
+        --term 'gait ataxia|ataxic gait|wide[- ]based|broad[- ]based' --term "$C" --out gen2.tsv
+    # (two narrower searches, cag.tsv and gen.tsv, added nothing kept.) Per link: cut the TSVs to the chosen sentences
+    # (the seed_sentences in the links file), then
+    uv run python $SS seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 4
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS --quotes $D/symptoms/marks.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean \
+        $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes: multiple sclerosis, the 14 unjoined genes audited; CBLB, CD5, CD40 and TAGAP join on the Th1/Th17 step (genes 1 -> 5 of 15)
 
 **Multiple sclerosis genes 1 -> 5 of 15 (6.7 -> 33.3 percent). Genes no longer set MS's lowest share: it rises 6.7 ->
