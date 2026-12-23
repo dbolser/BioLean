@@ -294,6 +294,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
   (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
   sentence-search and seeds-only route.
+  **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
+  (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
+  HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
 - **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
   G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
   turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
