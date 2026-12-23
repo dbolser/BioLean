@@ -1,7 +1,7 @@
 id	rows	claim	text
 aqa-3.4.1-1.a	3.4.1-1;3.4.1-3	.rel #char (@dna.inCtx { cellType := @prokaryotic_cell }) @circular	Prokaryotic DNA is circular
 aqa-3.4.1-1.b	3.4.1-1	.rel #char (@dna.inCtx { cellType := @prokaryotic_cell }) @short	Prokaryotic DNA is short
-aqa-3.4.1-1.c	3.4.1-1;3.4.1-2	.quant .most (.less (@dna.inCtx { cellType := @prokaryotic_cell }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length)	Prokaryotic DNA is shorter than eukaryotic nuclear DNA
+aqa-3.4.1-1.c	3.4.1-1;3.4.1-2	.quant .most (.quant .most (.less (@dna.inCtx { cellType := @prokaryotic_cell }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length))	Prokaryotic DNA is usually shorter than eukaryotic nuclear DNA (yeast chromosome I and ciliate nanochromosomes are shorter than most bacterial chromosomes)
 aqa-3.4.1-1.d	3.4.1-1;3.4.1-3	.notRel #noncov (@dna.inCtx { cellType := @prokaryotic_cell }) @protein	No proteins are bound to prokaryotic DNA
 aqa-3.4.1-1.e	3.4.1-1	.notRel #noncov (@dna.inCtx { cellType := @prokaryotic_cell }) @histone	Prokaryotic DNA is not wound round histones
 aqa-3.4.1-2.a	3.4.1-2	.rel #char (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @long	Eukaryotic nuclear DNA is very long
@@ -16,8 +16,8 @@ aqa-3.4.1-3.c	3.4.1-3	.rel #part @mitochondrion @dna	Mitochondria have their own
 aqa-3.4.1-3.d	3.4.1-3	.rel #part @chloroplast @dna	Chloroplasts have their own DNA
 aqa-3.4.1-3.e	3.4.1-3	.rel #char (@dna.inCtx { component := @mitochondrion }) @circular	Mitochondrial DNA is circular
 aqa-3.4.1-3.f	3.4.1-3	.rel #char (@dna.inCtx { component := @chloroplast }) @circular	Chloroplast DNA is circular
-aqa-3.4.1-3.g	3.4.1-3	.quant .most (.less (@dna.inCtx { component := @mitochondrion }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length)	Mitochondrial DNA is shorter than nuclear DNA
-aqa-3.4.1-3.h	3.4.1-3	.quant .most (.less (@dna.inCtx { component := @chloroplast }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length)	Chloroplast DNA is shorter than nuclear DNA
+aqa-3.4.1-3.g	3.4.1-3	.quant .most (.quant .most (.less (@dna.inCtx { component := @mitochondrion }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length))	Mitochondrial DNA is usually shorter than nuclear DNA (ciliate nanochromosomes are shorter; some plant mitochondrial genomes exceed 10 Mb)
+aqa-3.4.1-3.h	3.4.1-3	.quant .most (.quant .most (.less (@dna.inCtx { component := @chloroplast }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length))	Chloroplast DNA is usually shorter than nuclear DNA (ciliate nanochromosomes and nucleomorph chromosomes are shorter)
 aqa-3.4.1-3.i	3.4.1-3	.notRel #noncov (@dna.inCtx { component := @mitochondrion }) @protein	No proteins are bound to mitochondrial DNA
 aqa-3.4.1-3.j	3.4.1-3	.notRel #noncov (@dna.inCtx { component := @chloroplast }) @protein	No proteins are bound to chloroplast DNA
 aqa-3.4.1-4.a	3.4.1-4	.rel #isa @gene @dna_base_sequence	A gene is a stretch of DNA read as a sequence of bases
@@ -397,8 +397,8 @@ aqa-3.4.4-8.k29	3.4.4-8	.effect @stabilising_selection .neg (.phenotype @phenoty
 aqa-3.4.4-8.k30	3.4.4-8	.quant .most (.rel #occurs @stabilising_selection (@environment.refine #char @unchanging))	Stabilising selection usually takes place where the environment stays the same
 aqa-3.4.4-8.k31	3.4.4-8	.effect @stabilising_selection .neg (.phenotype @phenotypic_variation)	Stabilising selection cuts the variation within a population
 aqa-3.4.4-8.k32	3.4.4-8	.rel #isa @low_bw_baby @humans	A very light newborn is a human
-aqa-3.4.4-8.k33	3.4.4-8	.quant .most (.less @low_bw_baby @avg_bw_baby @survival)	Very light newborns are usually less likely to survive than average ones
-aqa-3.4.4-8.k34	3.4.4-8	.quant .most (.less @high_bw_baby @avg_bw_baby @survival)	Very heavy newborns are usually less likely to survive than average ones
+aqa-3.4.4-8.k33	3.4.4-8	.quant .most (.quant .most (.less @low_bw_baby @avg_bw_baby @survival))	Very light newborns are usually less likely to survive than average ones
+aqa-3.4.4-8.k34	3.4.4-8	.quant .most (.quant .most (.less @high_bw_baby @avg_bw_baby @survival))	Very heavy newborns are usually less likely to survive than average ones
 aqa-3.4.4-8.k35	3.4.4-8	.rel #isa @birth_weight_selection @stabilising_selection	Selection on human birth weight is stabilising
 aqa-3.4.4-8.k36	3.4.4-8	.rel #isa @high_bw_baby @humans	A very heavy newborn is a human
 aqa-3.4.4-8.k37	3.4.4-8	.rel #isa @avg_bw_baby @humans	A newborn of average weight is a human

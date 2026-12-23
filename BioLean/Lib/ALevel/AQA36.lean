@@ -1493,7 +1493,7 @@ def aqa_3_6_1_1_5_f27 : Statement where
 def aqa_3_6_1_1_5_f28 : Statement where
   id := "aqa-3.6.1.1-5.f28"
   text := "A simple reflex is usually faster than a voluntary response"
-  claim := .quant .most (.less e_BLN_simple_reflex e_BLN_voluntary_response e_BLN_time_from_stimulus_to_response)
+  claim := .quant .most (.quant .most (.less e_BLN_simple_reflex e_BLN_voluntary_response e_BLN_time_from_stimulus_to_response))
   evidence := []
 /-- Some withdrawal reflexes are simple reflexes -/
 def aqa_3_6_1_1_5_f29 : Statement where
@@ -4243,11 +4243,11 @@ def aqa_3_6_2_2_3_f27 : Statement where
   text := "A neuromuscular junction's postsynaptic membrane has more acetylcholine receptors"
   claim := .quant .most (.less (e_GO_0045211.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_number_of_acetylcholine_receptors_on_a_postsynaptic_membrane)
   evidence := []
-/-- A neuromuscular junction's postsynaptic membrane has more acetylcholinesterase -/
+/-- A neuromuscular junction's postsynaptic membrane usually has more acetylcholinesterase (an endplate lacking it, as in COLQ deficiency, is an exception) -/
 def aqa_3_6_2_2_3_f28 : Statement where
   id := "aqa-3.6.2.2-3.f28"
-  text := "A neuromuscular junction's postsynaptic membrane has more acetylcholinesterase"
-  claim := .quant .most (.less (e_GO_0045211.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_amount_of_acetylcholinesterase_at_a_postsynaptic_membrane)
+  text := "A neuromuscular junction's postsynaptic membrane usually has more acetylcholinesterase (an endplate lacking it, as in COLQ deficiency, is an exception)"
+  claim := .quant .most (.quant .most (.less (e_GO_0045211.inCtx { component := e_BLN_cholinergic_synapse_between_two_neurones }) (e_GO_0045211.inCtx { component := e_GO_0031594, taxon := e_NCBITaxon_40674 }) e_BLN_amount_of_acetylcholinesterase_at_a_postsynaptic_membrane))
   evidence := []
 /-- A drug that mimics a neurotransmitter has a similar shape -/
 def aqa_3_6_2_2_4_f1 : Statement where
@@ -5527,35 +5527,35 @@ def aqa_3_6_3_5_f35 : Statement where
   text := "A skeletal muscle fibre keeps a store of phosphocreatine"
   claim := .rel ⟨.ro, 53, false⟩ e_CL_0008002 e_BLN_phosphocreatine_store
   evidence := []
-/-- Fast-twitch fibres have fewer mitochondria than slow-twitch fibres -/
+/-- Fast-twitch fibres usually have fewer mitochondria than slow-twitch fibres -/
 def aqa_3_6_3_6_f49 : Statement where
   id := "aqa-3.6.3-6.f49"
-  text := "Fast-twitch fibres have fewer mitochondria than slow-twitch fibres"
-  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_mitochondrion_number)
+  text := "Fast-twitch fibres usually have fewer mitochondria than slow-twitch fibres"
+  claim := .quant .most (.quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_mitochondrion_number))
   evidence := []
-/-- Fast-twitch fibres have less myoglobin than slow-twitch fibres -/
+/-- Fast-twitch fibres usually have less myoglobin than slow-twitch fibres -/
 def aqa_3_6_3_6_f50 : Statement where
   id := "aqa-3.6.3-6.f50"
-  text := "Fast-twitch fibres have less myoglobin than slow-twitch fibres"
-  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_myoglobin_content)
+  text := "Fast-twitch fibres usually have less myoglobin than slow-twitch fibres"
+  claim := .quant .most (.quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_myoglobin_content))
   evidence := []
-/-- Fast-twitch fibres have a poorer blood supply than slow-twitch fibres -/
+/-- Fast-twitch fibres usually have a poorer blood supply than slow-twitch fibres -/
 def aqa_3_6_3_6_f51 : Statement where
   id := "aqa-3.6.3-6.f51"
-  text := "Fast-twitch fibres have a poorer blood supply than slow-twitch fibres"
-  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fibre_blood_supply)
+  text := "Fast-twitch fibres usually have a poorer blood supply than slow-twitch fibres"
+  claim := .quant .most (.quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fibre_blood_supply))
   evidence := []
-/-- Fast-twitch fibres tire sooner than slow-twitch fibres -/
+/-- Fast-twitch fibres usually tire sooner than slow-twitch fibres -/
 def aqa_3_6_3_6_f52 : Statement where
   id := "aqa-3.6.3-6.f52"
-  text := "Fast-twitch fibres tire sooner than slow-twitch fibres"
-  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fatigue_resistance)
+  text := "Fast-twitch fibres usually tire sooner than slow-twitch fibres"
+  claim := .quant .most (.quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fatigue_resistance))
   evidence := []
-/-- Fast-twitch fibres are paler than slow-twitch fibres -/
+/-- Fast-twitch fibres are usually paler than slow-twitch fibres -/
 def aqa_3_6_3_6_f53 : Statement where
   id := "aqa-3.6.3-6.f53"
-  text := "Fast-twitch fibres are paler than slow-twitch fibres"
-  claim := .quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fibre_redness)
+  text := "Fast-twitch fibres are usually paler than slow-twitch fibres"
+  claim := .quant .most (.quant .most (.less e_CL_0000190 e_CL_0000189 e_BLN_fibre_redness))
   evidence := []
 /-- Every enzyme has its own tertiary structure -/
 def aqa_3_6_4_1_2_f1 : Statement where

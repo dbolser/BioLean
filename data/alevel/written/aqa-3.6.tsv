@@ -246,7 +246,7 @@ aqa-3.6.1.1-5.f24	3.6.1.1-5	.rel #precedes @relay_conduction @motor_conduction	R
 aqa-3.6.1.1-5.f25	3.6.1.1-5	.quant .some (.rel #isa @effector @skeletal_muscle)	Some effectors are muscles
 aqa-3.6.1.1-5.f26	3.6.1.1-5	.count @three_neurone_arc @neurone_synapse 2	The arc has only two synapses between neurones
 aqa-3.6.1.1-5.f27	3.6.1.1-5	.quant .most (.notRel #part @three_neurone_arc @brain)	The arc usually does not pass through the brain
-aqa-3.6.1.1-5.f28	3.6.1.1-5	.quant .most (.less @simple_reflex @voluntary_response @response_time)	A simple reflex is usually faster than a voluntary response
+aqa-3.6.1.1-5.f28	3.6.1.1-5	.quant .most (.quant .most (.less @simple_reflex @voluntary_response @response_time))	A simple reflex is usually faster than a voluntary response
 aqa-3.6.1.1-5.f29	3.6.1.1-5	.quant .some (.rel #isa @withdrawal_reflex @simple_reflex)	Some withdrawal reflexes are simple reflexes
 aqa-3.6.1.1-5.f30	3.6.1.1-5	.effect @harmful_stimulus .pos (.process @withdrawal_reflex)	A harmful stimulus such as heat or a sharp object triggers a withdrawal reflex
 aqa-3.6.1.1-5.f31	3.6.1.1-5	.rel #part @withdrawal_reflex @withdrawal_movement	A withdrawal reflex moves the body part away from the harmful stimulus
@@ -705,7 +705,7 @@ aqa-3.6.2.2-3.f24	3.6.2.2-3	.quant .most (.notRel #dependson (@action_potential.
 aqa-3.6.2.2-3.f25	3.6.2.2-3	.quant .some (.rel #dependson (@action_potential.inCtx { cellType := @postsynaptic_neurone }) (@synaptic_summation.inCtx { component := @chol_synapse }))	At a cholinergic synapse between neurones summation is sometimes needed to reach the threshold
 aqa-3.6.2.2-3.f26	3.6.2.2-3	.rel #char (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @postsyn_folding	The postsynaptic membrane of a neuromuscular junction is folded
 aqa-3.6.2.2-3.f27	3.6.2.2-3	.quant .most (.less (@postsynaptic_membrane.inCtx { component := @chol_synapse }) (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @ach_receptor_number)	A neuromuscular junction's postsynaptic membrane has more acetylcholine receptors
-aqa-3.6.2.2-3.f28	3.6.2.2-3	.quant .most (.less (@postsynaptic_membrane.inCtx { component := @chol_synapse }) (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @ache_amount)	A neuromuscular junction's postsynaptic membrane has more acetylcholinesterase
+aqa-3.6.2.2-3.f28	3.6.2.2-3	.quant .most (.quant .most (.less (@postsynaptic_membrane.inCtx { component := @chol_synapse }) (@postsynaptic_membrane.inCtx { component := @nmj, taxon := @mammalia }) @ache_amount))	A neuromuscular junction's postsynaptic membrane usually has more acetylcholinesterase (an endplate lacking it, as in COLQ deficiency, is an exception)
 aqa-3.6.2.2-4.f1	3.6.2.2-4	.rel #char @agonist_drug @nt_like_shape	A drug that mimics a neurotransmitter has a similar shape
 aqa-3.6.2.2-4.f2	3.6.2.2-4	.rel #molint @agonist_drug @nt_receptor	It binds the neurotransmitter's receptors
 aqa-3.6.2.2-4.f3	3.6.2.2-4	.quant .most (.effect @agonist_drug .pos (.process (@action_potential.inCtx { cellType := @postsynaptic_neurone })))	It triggers action potentials in the postsynaptic neurone
@@ -919,11 +919,11 @@ aqa-3.6.3-6.f47	3.6.3-6	.rel #part @burst_muscle @fast_twitch_fibre	Muscles for 
 aqa-3.6.3-6.f48	3.6.3-6	.rel #part @sprinter_leg_muscle @fast_twitch_fibre	Sprinters' leg muscles contain fast-twitch fibres
 aqa-3.6.3-5.f34	3.6.3-5	.rel #part @muscle_fibre @phosphocreatine	Every skeletal muscle fibre contains phosphocreatine
 aqa-3.6.3-5.f35	3.6.3-5	.rel #char @muscle_fibre @phosphocreatine_store	A skeletal muscle fibre keeps a store of phosphocreatine
-aqa-3.6.3-6.f49	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @mitochondrion_number)	Fast-twitch fibres have fewer mitochondria than slow-twitch fibres
-aqa-3.6.3-6.f50	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @myoglobin_content)	Fast-twitch fibres have less myoglobin than slow-twitch fibres
-aqa-3.6.3-6.f51	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fibre_blood_supply)	Fast-twitch fibres have a poorer blood supply than slow-twitch fibres
-aqa-3.6.3-6.f52	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fatigue_resistance)	Fast-twitch fibres tire sooner than slow-twitch fibres
-aqa-3.6.3-6.f53	3.6.3-6	.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fibre_redness)	Fast-twitch fibres are paler than slow-twitch fibres
+aqa-3.6.3-6.f49	3.6.3-6	.quant .most (.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @mitochondrion_number))	Fast-twitch fibres usually have fewer mitochondria than slow-twitch fibres
+aqa-3.6.3-6.f50	3.6.3-6	.quant .most (.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @myoglobin_content))	Fast-twitch fibres usually have less myoglobin than slow-twitch fibres
+aqa-3.6.3-6.f51	3.6.3-6	.quant .most (.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fibre_blood_supply))	Fast-twitch fibres usually have a poorer blood supply than slow-twitch fibres
+aqa-3.6.3-6.f52	3.6.3-6	.quant .most (.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fatigue_resistance))	Fast-twitch fibres usually tire sooner than slow-twitch fibres
+aqa-3.6.3-6.f53	3.6.3-6	.quant .most (.quant .most (.less @fast_twitch_fibre @slow_twitch_fibre @fibre_redness))	Fast-twitch fibres are usually paler than slow-twitch fibres
 aqa-3.6.4.1-2.f1	3.6.4.1-2	.rel #char @enzyme @enzyme_tertiary	Every enzyme has its own tertiary structure
 aqa-3.6.4.1-2.f2	3.6.4.1-2	.rel #char @enzyme @optimum_temp	Every enzyme has an optimum temperature, where its rate is highest
 aqa-3.6.4.1-2.f3	3.6.4.1-2	.rel #char @enzyme @optimum_ph	Every enzyme has an optimum pH, where its rate is highest
