@@ -25316,15 +25316,16 @@ passes, and nothing is placed for them. Paid cost $2.15: coronary artery disease
 $0.73; achondroplasia seeds-only run $0.18 and Opus recheck $0.07. The searches are free.
 
 The seeds are PR 595's `mapping_source` = `shared_upheno` rows in `mouse_sign_seeds.tsv`. As PR 590 found, the MGI
-seed papers are almost all abstract-only (10200283, 15489218, 11279521, 16467389 and 30402709 have no open full
-text), so every search went to the seed papers' open citers (`CITES:`) or to the gene's later open literature.
+seed papers are almost all abstract-only to the pipeline (15489218, 11279521, 16467389 and 30402709 have no PMC full
+text; 10200283 is in PMC, but its publisher does not allow the full text as XML, which is all `link_evidence.py`
+reads), so every search went to the seed papers' open citers (`CITES:`) or to the gene's later open literature.
 
 | sign | disease | placed under | result |
 |---|---|---|---|
 | elevated circulating LDL-C concentration (HP:0003141) | coronary artery disease | LDLR (a gene -> sign link, `G-LDLR-elevatedLDLC`) | joins: 14 papers, 24 Opus-sound quotes |
 | short nasal bridge (HP:0003194) | achondroplasia | step 1, the activating FGFR3 mutation | joins on 1 quote (31371388) |
 | failure to thrive (HP:0001508) | Rett syndrome | none | no sentence names it as a result of MeCP2 loss |
-| ataxia (HP:0001251) | neurofibromatosis type 1 | none | no causal sentence; one says Nf1+/- mice show none |
+| ataxia (HP:0001251) | neurofibromatosis type 1 | none | no sentence qualified; one says Nf1+/- mice show none |
 | abnormal spinal cord morphology (HP:0002143) | adrenoleukodystrophy | none | sentences say "spinal cord disease", an HPO related synonym only |
 
 - **Elevated LDL-C.** Coronary artery disease has no step for a raised LDL-C, and its hypercholesterolemia node
@@ -25348,8 +25349,10 @@ text), so every search went to the seed papers' open citers (`CITES:`) or to the
   nasal bridge, because the paired nasal bones are the bony bridge and uPheno pairs the two terms. A short snout, short
   nose or depressed nasal bridge stays a neighbouring sign. The one kept quote, 31371388 (a TIMP knockout paper), restates
   Wang 1999's activating-Fgfr3 mice: "shortening of the nasal and frontal bones of the skull". Its other sentence
-  (the TIMP mice themselves, "similar to" the Fgfr3 mice) is turned down by both checkers. Wang 1999 (10200283) and
-  Lee 2017 (28230213, "short snout") gave nothing. `other_disease_reads.tsv` gains one "this" row: the sentence names
+  (the TIMP mice themselves, "similar to" the Fgfr3 mice) is turned down by both checkers. Wang 1999 (10200283) gave nothing, since the pipeline read only its abstract (its full text, which compares G374R and
+  wild-type skulls, is not served as XML), and Lee 2017 (28230213) says "short snout". The kept quote names no
+  wild-type comparison; it is kept as the ALD join kept restated knockout phenotypes ("Abcd1-null mice display ...
+  axonal degeneration", 36003149), where "shortening" is against normal mice. `other_disease_reads.tsv` gains one "this" row: the sentence names
   the achondroplasia mouse model, not the disease.
 - **Failure to thrive (Rett).** The citers of three Mecp2 seed papers and a Rett weight search (580 papers, 64
   sentences) report slower weight gain in Mecp2-null males (35883897, 38931878), but HPO lists "poor weight gain" as a
@@ -25357,8 +25360,8 @@ text), so every search went to the seed papers' open citers (`CITES:`) or to the
   28459435). The one "failure to thrive" sentence (28352216) is a metaphor for MeCP2-deficient cells. The one case
   report (40895494) carries a second, PTPN11 variant.
 - **Ataxia (NF1).** The seed (11279521, mice lacking Nf1 exon 23a) is abstract-only and has no open citer with an
-  ataxia sentence. In 330 papers, ataxia in NF1 comes only from tumours in the posterior fossa (case reports such as
-  41216086 and 39211378), and 31941438 reports no ataxic behaviour in Nf1+/- mice. A link from the glioma step would
+  ataxia sentence. In the 330 papers searched, the ataxia sentences are tumour case reports (posterior fossa tumours, such as
+  41216086 and 39211378) that say no cause, or lists of syndromes, and 31941438 reports no ataxic behaviour in Nf1+/- mice. A link from the glioma step would
   need a sentence saying the tumour causes the ataxia.
 - **Abnormal spinal cord morphology (ALD).** In 300 papers the sentences say "spinal cord disease" (HPO: related
   synonym) or name narrower signs ("myelin and axonal abnormalities in the spinal cord", 21954064). The narrower signs
