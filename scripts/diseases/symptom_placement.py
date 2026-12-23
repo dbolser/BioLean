@@ -964,6 +964,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0007010": [("Progressive Gait and Limb Ataxia", "limb ataxia spoils precise hand movements such as "
                                                             "writing")],
         "HP:0001123": [("Optic Atrophy", "lost optic nerve fibres leave gaps in the visual field")],
+        # G3.30a-friedreich-next: hammertoe under step 9 beside its pes cavus link (the same foot deformity from
+        # muscle imbalance), searched with it.
+        "HP:0001765": [("Progressive Skeletal Deformity", "the progressive foot deformity of a growing skeleton "
+                                                          "bends the toes into hammertoes")],
         "HP:0003115": [("Hypertrophic Cardiomyopathy", "the thickened, remodelled myocardium gives an abnormal ECG"),
                        # G3.21a-d-i-t-d-c-d-b: the conditional Fxn mice's sign (`mouse_sign_seeds.tsv`; MGI's prolonged
                        # PR interval), under the frataxin loss the mouse sentences name: Fxn knockdown mice have an

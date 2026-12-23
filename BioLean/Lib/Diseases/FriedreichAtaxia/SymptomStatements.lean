@@ -139,7 +139,14 @@ def st_opticAtrophy_visualFieldDefect : Statement where
     { pmid := 42293699, year := 2026, kind := .observational, polarity := .supports, note := "Although reduced visual acuity is the most common presenting symptom of optic atrophy, some patients may primarily exhibit deficits in other visual functions, such as visual field, contrast sensitivity, or color vision." }
   ]
 
--- st_progressiveGaitAndLimbAtaxia_gaitImbalance: no sound quote, no statement.
+def st_progressiveGaitAndLimbAtaxia_gaitImbalance : Statement where
+  id := "st_progressiveGaitAndLimbAtaxia_gaitImbalance"
+  text := "ataxia raises gait imbalance"
+  claim := .effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_gaitImbalance)
+  evidence := [
+    { pmid := 21595125, year := 1993, kind := .review, polarity := .supports, note := "Spinocerebellar ataxia type 28 (SCA28), the most common phenotype, is characterized by young adult onset (26.5 ± 17.2 years); the onset range is from birth to 74 years of a cerebellar syndrome manifesting initially as very slowly progressive gait and limb ataxia resulting in incoordination and balance problems." },
+    { pmid := 40898875, year := 2026, kind := .observational, polarity := .supports, note := "Adult-onset ataxias are a heterogeneous group of phenotypically overlapping conditions characterized by a progressive lack of coordination leading to stance and gait imbalance, ocular motor disturbance, dysarthria and dysdiadochokinesia." }
+  ]
 
 def st_progressiveGaitAndLimbAtaxia_clumsiness : Statement where
   id := "st_progressiveGaitAndLimbAtaxia_clumsiness"
@@ -158,11 +165,23 @@ def st_progressiveGaitAndLimbAtaxia_falls : Statement where
     { pmid := 43201526, year := 2026, kind := .observational, polarity := .supports, note := "Balance impairment is a major clinical issue in patients with cerebellar ataxia because impaired postural control and gait coordination increase body sway, gait instability, and fall risk, restricting mobility and activities of daily living (ADLs)." }
   ]
 
--- st_hypertrophicCardiomyopathy_abnormalEKG: no sound quote, no statement.
+def st_hypertrophicCardiomyopathy_abnormalEKG : Statement where
+  id := "st_hypertrophicCardiomyopathy_abnormalEKG"
+  text := "hypertrophic cardiomyopathy raises abnormal ekg"
+  claim := .effect p_hypertrophicCardiomyopathy .pos (.phenotype p_abnormalEKG)
+  evidence := [
+    { pmid := 41458847, year := 2025, kind := .observational, polarity := .supports, note := "The capacity of HCM to imitate ST-elevation myocardial infarction (STEMI) represents an important diagnostic pitfall. This occurs because repolarisation abnormalities, microvascular ischaemia, and regional hypertrophy can produce ECG patterns that resemble true transmural infarction-raising the possibility of unnecessary thrombolysis, dual antiplatelet therapy, or urgent percutaneous coronary intervention." }
+  ]
 
 -- st_sensoryNeuropathy_decreasedSensoryNerveConductionVelocity: no sound quote, no statement.
 
--- st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination: no sound quote, no statement.
+def st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination : Statement where
+  id := "st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination"
+  text := "ataxia raises poor fine motor coordination"
+  claim := .effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_poorFineMotorCoordination)
+  evidence := [
+    { pmid := 38845187, year := 2025, kind := .review, polarity := .supports, note := "9 Persons with FA (pwFA) can therefore exhibit both sensory and cerebellar ataxia, nonlength‐dependent sensory loss, spasticity, weakness, and fatigue, leading to decreased hand strength and dexterity." }
+  ]
 
 def st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalEKG : Statement where
   id := "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalEKG"
@@ -173,5 +192,7 @@ def st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalEKG : Statem
   ]
 
 -- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalityOfPeripheralNerveConduction: no sound quote, no statement.
+
+-- st_progressiveSkeletalDeformity_hammertoe: no sound quote, no statement.
 
 end BioLean.Diseases.FriedreichAtaxia

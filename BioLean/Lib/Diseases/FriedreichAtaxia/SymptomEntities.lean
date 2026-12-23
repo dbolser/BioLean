@@ -14,6 +14,7 @@ def p_congestiveHeartFailure : Entity .phenotype := ⟨"HP:0001635", "Congestive
 def p_cardiomyopathy : Entity .phenotype := ⟨"HP:0001638", "Cardiomyopathy"⟩
 def p_muscularSubvalvularAorticStenosis : Entity .phenotype := ⟨"HP:0001691", "Muscular subvalvular aortic stenosis"⟩
 def p_abnormalFootMorphology : Entity .phenotype := ⟨"HP:0001760", "Abnormal foot morphology"⟩
+def p_hammertoe : Entity .phenotype := ⟨"HP:0001765", "Hammertoe"⟩
 def p_diabeticKetoacidosis : Entity .phenotype := ⟨"HP:0001953", "Diabetic ketoacidosis"⟩
 def p_gaitAtaxia : Entity .phenotype := ⟨"HP:0002066", "Gait ataxia"⟩
 def p_limbAtaxia : Entity .phenotype := ⟨"HP:0002070", "Limb ataxia"⟩

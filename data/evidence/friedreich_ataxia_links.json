@@ -418,8 +418,18 @@
    "target": "Pes Cavus",
    "meaning": "In Friedreich ataxia, progressive skeletal deformity leads to pes cavus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "21315377"
+    "21315377",
+    "42876949",
+    "41551139"
    ],
+   "seed_sentences": {
+    "42876949": [
+     "This muscle imbalance typically results in a cavoadductovarus deformity with digital contractures, presenting clinically as pes cavus and claw toes (2)."
+    ],
+    "41551139": [
+     "In CMT1A and CMT1E, musculoskeletal deformities such as pes cavus and hammertoes arise as secondary consequences of chronic denervation and long-standing muscle imbalance, rather than as primary congenital findings."
+    ]
+   },
    "lean": {
     "name": "st_progressiveSkeletalDeformity_pesCavus",
     "text": "progressive skeletal deformity raises pes cavus",

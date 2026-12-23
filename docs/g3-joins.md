@@ -16975,6 +16975,108 @@ search and Haiku, $0.60 for the Opus recheck: $5.24.
         $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
 
+## G3.30a-friedreich-next: gait imbalance and poor fine motor coordination join off ataxia; the foot deformities do not
+
+**Friedreich ataxia symptoms 21 to 23 of 57 (36.8 to 40.4 percent), still its lowest share: gait imbalance and poor
+fine motor coordination join off progressive gait and limb ataxia.** Gene and treatment 1 of 1, steps 7 of 9 as
+before; 33 chains. Under the line proposed in G3.15s (Blocked on Dan), 20 of 57 (35.1 percent): fine motor
+coordination rests on a Friedreich ataxia sentence and gait imbalance on a general one. Abnormal EKG gains a second
+route (off hypertrophic cardiomyopathy) but was already joined off frataxin deficiency (G3.21a-d-i-t-d-c-d-b), so it
+does not move the figure. Hammertoe and pes cavus find no sound quote; step 9 stays uncovered.
+
+**Step out (TODO rule 4).** As in "G3.30a (Friedreich ataxia)": no import gives these causes. Hammertoe (OMIM's FRDA2
+term, not placed before) is a new `HAND` placement under Progressive Skeletal Deformity in `symptom_placement.py`,
+beside step 9's own pes cavus link; its meaning reads the step as a progressive skeletal or foot deformity (pes cavus,
+cavovarus foot) of any origin and turns down claw toe as a neighbouring sign. Decreased sensory nerve conduction
+velocity was left: a neuronopathy keeps velocities near normal (31178521).
+
+**Search.** PMC full-text sentence searches (`sentence_search.py`), each sentence naming both ends and a causal word,
+read by the lead: EKG 550 sentences in 210 of 506 papers, gait imbalance 228 in 149 of 568, fine motor 61 in 50 of
+560, the foot deformities 279 in 122 of 535. Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and
+extractor, Haiku checker, an Opus recheck, the lead's D5 read, `review`, `skeleton_chains.py --mapping`. Cost $0.57
+search and Haiku, $0.92 Opus recheck: $1.49.
+
+| link | seeds | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| ataxia -> gait imbalance | 5 | 6 | 2 | 2 | 40898875, 21595125 |
+| ataxia -> poor fine motor coordination | 4 | 6 | 0 | 2 | 38845187 |
+| hypertrophic cardiomyopathy -> abnormal EKG | 4 | 7 new | 0 | 1 | 41458847 |
+| progressive skeletal deformity -> hammertoe | 3 | 3 | 0 | 0 | none |
+| progressive skeletal deformity -> pes cavus | 2 | 2 | 0 | 0 | none |
+
+- **Gait imbalance.** "Adult-onset ataxias are a heterogeneous group of phenotypically overlapping conditions
+  characterized by a progressive lack of coordination leading to stance and gait imbalance" (40898875; lack of
+  coordination is HPO's definition of ataxia; general, a class holding Friedreich ataxia). And "very slowly progressive
+  gait and limb ataxia resulting in incoordination and balance problems" (21595125, SCA28, another named disease). HPO
+  gives "Abnormality of balance" as an exact synonym of gait imbalance, so the lead keeps "balance problems" (D5).
+  By the same synonym, "Pontine and cerebellar infarction-related ataxia can cause persistent balance impairment"
+  (43201526) names the sign, but both readers turned it down as broader and `review` has no way to accept a quote both
+  turned down; one route is enough.
+- **Poor fine motor coordination.** "Persons with FA (pwFA) can therefore exhibit both sensory and cerebellar ataxia,
+  nonlength-dependent sensory loss, spasticity, weakness, and fatigue, leading to decreased hand strength and dexterity"
+  (38845187, a hand-function review). Opus kept it twice and Haiku neither. The lead keeps it: HPO defines the term as
+  the skill of precise small-muscle movements of the hands and fingers, which is hand dexterity, and ataxia is named as
+  one cause among several. The other three seeds list ataxia beside the sign or hedge ("may be related to").
+- **Abnormal EKG.** "The capacity of HCM to imitate ST-elevation myocardial infarction ... This occurs because
+  repolarisation abnormalities, microvascular ischaemia, and regional hypertrophy can produce ECG patterns that
+  resemble true transmural infarction" (41458847). Opus kept it with the sentence before it naming HCM; the lead keeps
+  it. Most search sentences name T-wave inversion or repolarisation changes, a narrower sign the meaning turns down.
+- **Hammertoe and pes cavus.** Every foot sentence names neuropathy, denervation or muscle imbalance as the cause of
+  both ("musculoskeletal deformities such as pes cavus and hammertoes arise as secondary consequences of chronic
+  denervation and long-standing muscle imbalance", 41551139). None says a skeletal deformity causes either; pes cavus
+  is itself one ("deformities such as pes cavus"), so step 9's links to its own members ask for a cause sentence that
+  is not written. See Next.
+- **Other-disease reads** (`other_disease_reads.tsv`): 4 rows, 1 this, 2 general, 1 other.
+- **Checks.** `stamp_link_hash.py --only data/evidence/friedreich_ataxia`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `uv run pytest`: 851 passed.
+- **Next.** The foot deformities need a cause the sentences name: neuropathy with muscle imbalance ("Prolonged untreated
+  neuropathy in CMT can also lead to foot deformities, such as pes cavus and hammer toes", 42326309; "foot deformities,
+  such as high-arched feet (pes cavus) and hammer toes, due to an imbalance in muscle innervation", 41621017). G3.30a
+  dropped them off sensory neuropathy because the imbalance is motor; whether to link them off peripheral neuropathy
+  (a skeleton symptom) or a muscle-imbalance hand node is a design call.
+
+    D=data/evidence/friedreich_ataxia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FriedreichAtaxia
+    W=<scratch>; S=scripts/evidence; C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|reflect|consequen|underl|produc|generat|give rise|trigger|respons|explain'
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia --ids progressiveSkeletalDeformity__hammertoe   # then its meaning by hand
+    uv run python $S/sentence_search.py search \
+        --query '"hypertrophic cardiomyopathy" AND (repolarization OR "T-wave inversion" OR "T wave inversion" OR "ECG abnormalities" OR "electrocardiographic abnormalities" OR "abnormal ECG" OR "abnormal electrocardiogram") AND OPEN_ACCESS:y' \
+        --query 'Friedreich AND (ECG OR electrocardiogram OR electrocardiographic) AND hypertrophy AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'repolari[sz]|T.?wave|ECG|EKG|electrocardiogra' --term 'hypertroph|thicken|LVH' --term "$C" --out $W/ekg.tsv
+    uv run python $S/sentence_search.py search \
+        --query '(ataxia OR ataxic) AND ("gait imbalance" OR "imbalance" OR "balance impairment" OR "impaired balance" OR "poor balance") AND OPEN_ACCESS:y' \
+        --query 'Friedreich AND (balance OR imbalance) AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'ataxi' --term 'imbalance|balance' --term "$C" --out $W/gait.tsv
+    uv run python $S/sentence_search.py search \
+        --query '(ataxia OR ataxic) AND ("fine motor" OR handwriting OR dexterity) AND OPEN_ACCESS:y' \
+        --query 'Friedreich AND ("fine motor" OR handwriting OR dexterity OR writing) AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'ataxi' --term 'fine motor|handwriting|writing|dexterity' --term "$C" --out $W/fine.tsv
+    uv run python $S/sentence_search.py search \
+        --query '(hammertoe OR "hammer toe" OR "hammer toes" OR hammertoes OR "claw toes" OR "pes cavus") AND (Friedreich OR neuropathy OR "Charcot-Marie-Tooth" OR ataxia) AND OPEN_ACCESS:y' \
+        --query 'Friedreich AND ("foot deformity" OR "pes cavus" OR "skeletal deformit" OR hammertoe) AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'hammer.?toe|claw.?toe|pes cavus|cavus|high.?arched|foot deformit' --term 'deformit' --term "$C" --out $W/foot.tsv
+    # cut each TSV to the seeds in the table (TSV rows: fine 10 24 53 60; gait 23 42 129 136 178; ekg 11 16 138 147 195;
+    # foot 9 24 33 for hammertoe, 24 33 for pes cavus), then `sentence_search.py seed --links <file> --id <link> --from <cut>`
+    # (pes cavus: --links ${D}_links.json)
+    IDS=progressiveGaitAndLimbAtaxia__poorFineMotorCoordination,progressiveGaitAndLimbAtaxia__gaitImbalance,hypertrophicCardiomyopathy__abnormalEKG,progressiveSkeletalDeformity__hammertoe
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids progressiveSkeletalDeformity__pesCavus --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv \
+        --ids progressiveSkeletalDeformity__pesCavus --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/friedreich_ataxia.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia   # then the reads by hand
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (alpha-mannosidosis): sign-to-sign hand links from the G3.30 candidate list
 
 **Alpha-mannosidosis symptoms 21 to 23 of 92 (22.8 to 25.0 percent), still its lowest share: recurrent bacterial
