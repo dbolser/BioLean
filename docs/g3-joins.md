@@ -26569,7 +26569,7 @@ Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLe
     uv run python $S/link_evidence.py run --links ${L}_links.json --out $L/steps --rejected $L/steps/rejected.tsv \
         --lean $M/StepStatements.lean --searcher-model opus --extractor-model opus --checker-model opus --batch 4 \
         --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --link-workers 4 --recheck $L/steps-opus \
-        --ids <the 18 demyelination__ ids>
+        --ids demyelination__ataxia,demyelination__bladderAndBowelDysfunction,demyelination__cognitiveImpairment,demyelination__depression,demyelination__dysesthesia,demyelination__dysphagia,demyelination__fatigue,demyelination__gaitAndBalanceIssues,demyelination__intentionTremor,demyelination__lhermitteSign,demyelination__maleSexualDysfunction,demyelination__memoryImpairment,demyelination__muscleWeakness,demyelination__nystagmus,demyelination__pain,demyelination__sensoryDisturbances,demyelination__spasticity,demyelination__vertigo
     uv run python $S/link_evidence.py review --links ${L}_links.json --out $L/steps --recheck $L/steps-opus \
         --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
