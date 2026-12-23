@@ -47,6 +47,8 @@ def test_pku_and_cgd_short_names(slug, name, text):
         ("Factor IX deficiency (haemophilia B) causes bleeding", False),
         ("Severe Acquired Factor VIII Deficiency With Concomitant Lupus Anticoagulant", False),
         ("acquired\u2010hemophilia A", False),
+        ("acquired deficiency of FVIII", False),
+        ("acquired deficiency of factor VIII", False),
         ("factor XI deficiency (hemophilia C)", False),
     ],
 )

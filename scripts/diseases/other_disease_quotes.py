@@ -42,6 +42,10 @@ READS_PATH = REPO_ROOT / "data" / "diseases" / "joins" / "other_disease_reads.ts
 QUOTES_PATH = REPO_ROOT / "data" / "diseases" / "joins" / "other_disease_quotes.tsv"
 ABOUT = ("this", "general", "other")
 
+# "factor VIII deficiency", "FVIII-deficient", "deficiency (or lack) of FVIII".
+_FVIII = r"(factor\s*VIII|\bF\.?VIII|\bF8)"
+_FVIII_DEFICIENCY = rf"({_FVIII}[-\s]+deficien|deficien\w*\s+(or\s+\w+\s+)?of\s+{_FVIII}\b)"
+
 # Names a quote or title may use for the disease, beyond its list name. Hand-written: MONDO's
 # synonyms add nothing these miss for the diseases with joins, and its short forms ("FA", "HA")
 # match unrelated words.
@@ -50,8 +54,7 @@ ALIASES: dict[str, list[str]] = {
     "sickle_cell_disease": [r"sickle", r"\bSCD\b"],
     "hemophilia_a": [
         r"ha?emophilia",  # plain "hemophilia" is mostly A, and the class includes it
-        r"(factor\s*VIII|\bF\.?VIII|\bF8)[-\s]+deficien",
-        r"deficien\w*\s+(or\s+\w+\s+)?of\s+(factor\s*VIII|F\.?VIII)\b",
+        _FVIII_DEFICIENCY,
     ],
     "gaucher_disease": [r"gaucher"],
     "fabry_disease": [r"fabry"],
@@ -68,7 +71,7 @@ NOT_THIS: dict[str, list[str]] = {
     # Hemophilia B or C alone; acquired hemophilia (autoantibodies to FVIII, not the inherited disease).
     "hemophilia_a": [
         r"ha?emophilia\s*[BC]\b",
-        r"acquired[-\s]+(ha?emophilia(\s*A\b)?|(factor\s*VIII|F\.?VIII|F8)[-\s]+deficien)",
+        rf"acquired[-\s]+(ha?emophilia(\s*A\b)?|{_FVIII_DEFICIENCY})",
     ],
 }
 
