@@ -29267,6 +29267,77 @@ unlit step-to-step link with a seedable upstream is the environmental-triggers /
 route into autoimmune destruction; the chronic-complications links and the downstream step-symptom links wait on the
 step-symptom ruling (G3.21a-d-i-t-d-b-b-b-b), not on more search. The gene route is spent (G3.17h-a-next-2-genes-b-a).
 
+## G3.17h-steps-b: type 1 diabetes, step #4 (gut-pancreas lymph node crosstalk) joins destruction (steps 9 -> 10 of 13)
+
+**Type 1 diabetes steps 9 -> 10 of 13 (69.2 -> 76.9 percent); lowest share unchanged at 41.9 percent, still set by
+genes (13 of 31).** Lighting step #4 does not move T1D's floor; it is forward progress on the model. This was the last
+unlit step-to-step link with a seedable upstream. Cost: Opus searcher $0.18, Haiku check $0.07, two Opus rechecks
+$0.42 + $0.95 (the second over the full cached set).
+
+**The hand meaning.** The default ("name both, first causes second") demanded the exact phrase "gut-pancreas lymph
+node crosstalk" and gave 1 sound of 13 cached quotes under Opus. The new meaning for
+`gutPancreasLymphNodeCrosstalk__autoimmuneDestructionOfBetaCells`: the quote must name a gut-derived signal (microbes,
+microbiota, microbial antigens or metabolites, dietary macromolecules, or loss of the intestinal barrier) acting on the
+pancreatic immune compartment through one of — the pancreatic / mesenteric / pancreatic-draining lymph nodes; the
+gut-pancreas (gut-islet) axis; cross-talk between the gut and the islet immune compartment; or gut-primed
+islet-reactive / diabetogenic T cells reaching the pancreas — and say this causes, triggers, drives, contributes to or
+leads to autoimmune / immune-mediated attack, destruction, killing or loss of beta cells or islets (insulitis counts
+only when a beta-cell-destroying attack is named, not infiltration alone). A gut-microbiome association with the
+disease as a whole, a protection-direction sentence, an effect that stops at "initiation of a beta-cell immune
+response" or at bare insulitis, and transcript / cell-frequency measurements with no stated causal chain do not count;
+a hedged mechanism (may, could) is allowed when it states the chain to destruction.
+
+**Seeds and result.** The 13 cached quotes gave 1 sound (30158926, later rejected). A fresh PMC full-text sentence
+search (`gut.tsv`, 125 sentences in 82 papers of 400 read) was cut to six seed papers; a seeds-only run and Opus
+recheck read them. Two distinct sound papers kept:
+
+| link | sound papers | what the papers say |
+|---|---|---|
+| gut-pancreas lymph node crosstalk raises autoimmune destruction of beta cells | 2: 40607421, 42356291 | "a 'leaky' gut ... [with] bacterial 16S DNA in the pancreatic-draining lymph nodes ... may exacerbate T1D ... by activating dendritic cells and promoting autoreactive, cytotoxic T-cell responses in the pancreatic islets" (40607421, the only quote naming the pancreatic-draining lymph nodes); "translocation of microbial components and luminal antigens that can activate islet-reactive T cells and promote autoimmune responses involved in β-cell destruction" (42356291) |
+
+- **Lead read (D5).** Opus passed two more papers, turned down (`steps/rejected.tsv`): **41884636**, an off-model
+  source (an engineered-bacteria review for metabolic / cardiovascular / cerebrovascular disease, not a T1D study)
+  stating *antibody*-mediated beta-cell destruction, which misrepresents T1D's T-cell-mediated mechanism; and
+  **30158926** (on CodeRabbit's finding), whose quote names only "intestinal inflammation" between the gut agent and
+  "pancreatic beta cell attack", so no named gut-pancreas route is in the quote and the effect is not called
+  autoimmune. Opus turned down the cached near-misses: 26269193 (effect stops at insulitis / T1D progression), 25849657
+  (agent is general gut-bacteria / innate-immune cross-talk, no pancreatic compartment), 39420751 (gut origin only in
+  the preceding sentence), 41373764 ("directly damage β-cells" is a parallel viral mechanism; the gut-pancreas-axis
+  clause ends at "the autoimmune process").
+- **Cautions.** No person has checked the marks. Both sound quotes are review / background sentences, neither a study
+  of this link; both hedge ("may"). The field's gut-pancreas crosstalk evidence is largely mouse/NOD and hedged, so the
+  link is stated a little more firmly here than a careful review would.
+
+Rerun (`S` holds the search TSVs; `D=data/evidence/type_1_diabetes; L=${D}_links.json;
+R=BioLean/Lib/Diseases/Type1Diabetes; ID=gutPancreasLymphNodeCrosstalk__autoimmuneDestructionOfBetaCells`):
+
+    SS="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|induc|because|consequen|driv|promot|trigger|mediat|underl|initiat|render|facilitat|precipitat|culminat|thereby|attack|destroy|destruct'
+    B='(β|beta|b)[- ]?cells?|islet'
+    $SS search --n 400 \
+      --query '("pancreatic lymph node" OR "pancreatic-draining lymph node" OR "mesenteric lymph node" OR "gut-pancreas axis" OR "gut-islet axis" OR "gut microbiota" OR "intestinal barrier" OR "microbial antigens" OR "gut-derived") AND "type 1 diabetes" AND ("beta cell" OR "β-cell" OR "islet") AND ("destruction" OR "beta cell death" OR "attack" OR "killing" OR "insulitis") AND OPEN_ACCESS:y' \
+      --term 'pancreatic.{0,6}lymph node|pancreatic-draining|mesenteric lymph node|gut[- ]pancrea|gut[- ]islet|gut microbi|intestinal (barrier|microb|permeab)|microbial (antigen|metabolit|component)|gut[- ]derived|gut[- ]primed|cross[- ]?talk|translocat' \
+      --term "$B" --term 'destruct|destroy|kill|attack|cytotox|lysis|apoptos|death|loss|diabetogenic|autoreactive|autoimmune' --term "$C" --out $S/gut.tsv
+    # cut gut.tsv to the six seed papers (gut_cut.tsv: 42278319, 42356291, 41676974, 41480350, 40607421, 41884636)
+    $SS seed --links $L --id $ID --from $S/gut_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc \
+        --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv \
+        --out $D/steps-opus --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus \
+        --rejected $D/steps/rejected.tsv --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
+        --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains
+    uv run python scripts/coverage/g3.py --write-figures
+
+**Next.** T1D's floor is genes (13 of 31); steps become the floor only once genes reach 17 of 31. The three dark steps
+left (#11 increased lipolysis, #13 ketoacidosis, #12 chronic complications) wait on the step-symptom ruling
+(G3.21a-d-i-t-d-b-b-b-b) or have no checklist target, not on more search. The gene route is spent
+(G3.17h-a-next-2-genes-b-a).
+
 ## G3.42-b-a: Duchenne muscular dystrophy, hypotonia joined on a Pompe sentence; hyporeflexia and hamstring contractures stay unjoined (symptoms 36 -> 37 of 39)
 
 **Duchenne muscular dystrophy symptoms 36 to 37 of 39 (92.3 to 94.9 percent); steps (17 of 19, 89.5) still set its
