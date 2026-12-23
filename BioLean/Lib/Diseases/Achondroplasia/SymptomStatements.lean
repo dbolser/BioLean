@@ -269,4 +269,12 @@ def st_growthPlateChondrocyteDysregulation_neonatalShortLimbShortStature : State
     { pmid := 42098082, year := 2026, kind := .review, polarity := .supports, note := "Inactivation of a gene that targets PTHrP or its receptor can lead to premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice.[53] Overexpression of PTHrP in chondrocytes significantly delays the process of chondrocyte hypertrophy and endochondral ossification, resulting in newborn mice with only cartilaginous endoskeletons.[54] Mutations in the Pth1r gene cause achondroplasia, which is characterized by later bone maturation, shortened long bones, and increased bone density.[55] Furthermore, the negative feedback loop formed by Ihh and PTHrP is a key signaling pathway regulating cartilage development.[56] Ihh is mainly synthesized and secreted by prehypertrophic chondrocytes and early hypertrophic chondrocytes, and is involved in the regulation of chondrocyte differentiation, playing an important role in bone development and metabolism.[57] Ihh promotes the transformation of chondrocytes from proliferative to hypertrophic states.[56] Increasing Ihh levels also promote the secretion of PTHrP by the perichondrium, and PTHrP bind to its receptor PTH1R to inhibit the hypertrophy and maturation of chondrocytes, thus forming a PTHrP–Ihh negative feedback loop to dynamically regulate the endochondral ossification process.[17,58,59]" }
   ]
 
+def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortNasalBridge : Statement where
+  id := "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortNasalBridge"
+  text := "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises short nasal bridge"
+  claim := .effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_shortNasalBridge)
+  evidence := [
+    { pmid := 31371388, year := 2019, kind := .mechanistic, polarity := .supports, note := "Mice with activating FGFR3 mutations have a smaller body size, kinky tails, dorsal kyphosis, a dome-shaped skull, shorter long bones encompassing disorganized chondrocyte columns in growth plates, shortening of the nasal and frontal bones of the skull, misaligned closure of the upper/lower incisors, and delayed formation of secondary ossification centers (Wang et al., 1999), traits seen in the quadruple TIMP knockouts." }
+  ]
+
 end BioLean.Diseases.Achondroplasia

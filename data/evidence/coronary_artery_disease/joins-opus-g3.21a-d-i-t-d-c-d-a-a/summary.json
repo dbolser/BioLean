@@ -1,0 +1,30 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/coronary_artery_disease/joins-opus-g3.21a-d-i-t-d-c-d-a-a/haiku-sound.tsv",
+ "links": [
+  {
+   "link": "G-LDLR-elevatedLDLC",
+   "statement": "LDLR (Low-density lipoprotein receptor) lowers Elevated circulating LDL-C concentration (HP:0003141)",
+   "papers_read": null,
+   "quotes_proposed": 24,
+   "quotes_found_in_paper": 24,
+   "sound_supports": 24,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 14,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.734254,
+   "cost_per_sound_quote_usd": 0.030594
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.734254,
+ "links_not_run": 59,
+ "links_waiting": 0,
+ "sound_quotes": 24,
+ "cost_total_usd": 0.734254,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

@@ -862,6 +862,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                    "femur, as it bows the legs"),
                        ("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
                         "mice carrying the activating Fgfr3 mutation have curved, bowed femurs")],
+        # G3.21a-d-i-t-d-c-d-a-a: a sign activating Fgfr3 knock-in mice show (short nasal bone, MP:0004471, paired with
+        # short nasal bridge through a shared uPheno class; `mouse_sign_seeds.tsv`), under the mutation the sentences name.
+        "HP:0003194": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "mice carrying an activating Fgfr3 mutation have short nasal bones")],
         # G3.15p-achondroplasia-next-k: neonatal short-limb short stature one step upstream, beside its is_a placement:
         # "premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice" (42098082,
         # PTHrP loss; next-j's Opus read named the cause as upstream of reduced longitudinal growth).

@@ -24,6 +24,7 @@ def p_flaredMetaphysis : Entity .phenotype := ⟨"HP:0003015", "Flared metaphysi
 def p_shortLongBone : Entity .phenotype := ⟨"HP:0003026", "Short long bone"⟩
 def p_limitedHipExtension : Entity .phenotype := ⟨"HP:0003093", "Limited hip extension"⟩
 def p_shortFemur : Entity .phenotype := ⟨"HP:0003097", "Short femur"⟩
+def p_shortNasalBridge : Entity .phenotype := ⟨"HP:0003194", "Short nasal bridge"⟩
 def p_disproportionateShortStature_2 : Entity .phenotype := ⟨"HP:0003498", "Disproportionate short stature"⟩
 def p_severePlatyspondyly : Entity .phenotype := ⟨"HP:0004565", "Severe platyspondyly"⟩
 def p_spinalStenosisWithReducedInterpedicularDistance : Entity .phenotype := ⟨"HP:0005733", "Spinal stenosis with reduced interpedicular distance"⟩

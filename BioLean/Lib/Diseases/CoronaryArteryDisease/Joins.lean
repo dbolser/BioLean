@@ -106,5 +106,6 @@ def join_gene_COL6A3_glucoseIntolerance_to_step :=
 def join_gene_CDKN1A_hypercholesterolemia : Derivation (.effect g_cdkn1a .neg (.phenotype p_hypercholesterolemia)) := lit gene_CDKN1A_hypercholesterolemia
 def join_gene_CDKN1A_hypercholesterolemia_to_step :=
   viaPhenotype (lit gene_CDKN1A_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_LDLR_elevatedLDLC : Derivation (.effect g_ldlr .neg (.phenotype p_elevatedCirculatingLDLCConcentration)) := lit gene_LDLR_elevatedLDLC
 
 end BioLean.Diseases.CoronaryArteryDisease

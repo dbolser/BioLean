@@ -1,5 +1,5 @@
 {
- "_about": "36 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "37 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -1260,6 +1260,35 @@
      "Inactivation of a gene that targets PTHrP or its receptor can lead to premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice.[53] Overexpression of PTHrP in chondrocytes significantly delays the process of chondrocyte hypertrophy and endochondral ossification, resulting in newborn mice with only cartilaginous endoskeletons.[54] Mutations in the Pth1r gene cause achondroplasia, which is characterized by later bone maturation, shortened long bones, and increased bone density.[55] Furthermore, the negative feedback loop formed by Ihh and PTHrP is a key signaling pathway regulating cartilage development.[56] Ihh is mainly synthesized and secreted by prehypertrophic chondrocytes and early hypertrophic chondrocytes, and is involved in the regulation of chondrocyte differentiation, playing an important role in bone development and metabolism.[57] Ihh promotes the transformation of chondrocytes from proliferative to hypertrophic states.[56] Increasing Ihh levels also promote the secretion of PTHrP by the perichondrium, and PTHrP bind to its receptor PTH1R to inhibit the hypertrophy and maturation of chondrocytes, thus forming a PTHrP–Ihh negative feedback loop to dynamically regulate the endochondral ossification process.[17,58,59]"
     ]
    }
+  },
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__shortNasalBridge",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Short nasal bridge",
+   "checklist": "symptoms",
+   "item_id": "HP:0003194",
+   "placed_by": "hand (G3.12m): mice carrying an activating Fgfr3 mutation have short nasal bones",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to short nasal bridge. \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). A knock-in mouse carrying an activating Fgfr3 mutation that shows the sign, beside wild-type littermates, counts as the mutation causing it: the human G380R or its mouse ortholog G374R, or another activating allele (mouse G369C, the ortholog of human G375C, which also causes achondroplasia; Y367C or K644E, thanatophoric-dysplasia orthologs), since the step's first part is any activating FGFR3 mutation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short nasal bridge itself (or an exact synonym: decreased length of the nasal bridge, short bridge of nose), not a broader, narrower or neighbouring sign. In a mouse, a shortened nasal bone names the short nasal bridge: the paired nasal bones are the bony bridge of the nose, and uPheno files the mouse short nasal bone (MP:0004471) and this sign in one shared class. A short or shortened snout, short nose, depressed or flat nasal bridge, or midface hypoplasia is a neighbouring sign, not this one.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "31371388",
+    "10200283",
+    "28230213"
+   ],
+   "seed_sentences": {
+    "31371388": [
+     "Mice with activating FGFR3 mutations have a smaller body size, kinky tails, dorsal kyphosis, a dome-shaped skull, shorter long bones encompassing disorganized chondrocyte columns in growth plates, shortening of the nasal and frontal bones of the skull, misaligned closure of the upper/lower incisors, and delayed formation of secondary ossification centers (Wang et al., 1999), traits seen in the quadruple TIMP knockouts."
+    ]
+   },
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortNasalBridge",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises short nasal bridge",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_shortNasalBridge)"
+   },
+   "need": 1
   }
  ]
 }
