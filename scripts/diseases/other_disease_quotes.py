@@ -65,8 +65,11 @@ ALIASES: dict[str, list[str]] = {
 
 # Phrases blanked out before the names are matched: a different disease that contains this one's name.
 NOT_THIS: dict[str, list[str]] = {
-    # Hemophilia B alone; acquired hemophilia (autoantibodies to FVIII, not the inherited disease).
-    "hemophilia_a": [r"ha?emophilia\s*B\b", r"acquired[-\s]+ha?emophilia(\s*A\b)?"],
+    # Hemophilia B or C alone; acquired hemophilia (autoantibodies to FVIII, not the inherited disease).
+    "hemophilia_a": [
+        r"ha?emophilia\s*[BC]\b",
+        r"acquired[-\s]+(ha?emophilia(\s*A\b)?|(factor\s*VIII|F\.?VIII|F8)[-\s]+deficien)",
+    ],
 }
 
 
@@ -89,6 +92,7 @@ class Quote:
 
 
 def names_disease(text: str, slug: str, name: str) -> bool:
+    text = re.sub(r"[\u2010-\u2015\u2212]", "-", text)  # full-text quotes keep Unicode dashes
     for p in NOT_THIS.get(slug, []):
         text = re.sub(p, " ", text, flags=re.IGNORECASE)
     pats = ALIASES.get(slug, []) + [re.escape(name)]

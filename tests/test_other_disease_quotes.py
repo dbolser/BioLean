@@ -39,11 +39,15 @@ def test_pku_and_cgd_short_names(slug, name, text):
         ("people with haemophilia", True),
         ("Gene therapy for Hemophilia A and B", True),
         ("in unspiked FVIII-deficient plasma", True),
+        ("In the unspiked FVIII\u2010deficient plasma", True),
         ("congenital factor VIII deficiency", True),
         ("The deficiency or dysfunction of FVIII impairs clotting", True),
         ("AAV gene therapy for hemophilia B", False),
         ("acquired hemophilia A is caused by autoantibodies", False),
         ("Factor IX deficiency (haemophilia B) causes bleeding", False),
+        ("Severe Acquired Factor VIII Deficiency With Concomitant Lupus Anticoagulant", False),
+        ("acquired\u2010hemophilia A", False),
+        ("factor XI deficiency (hemophilia C)", False),
     ],
 )
 def test_hemophilia_a_names(text, named):
