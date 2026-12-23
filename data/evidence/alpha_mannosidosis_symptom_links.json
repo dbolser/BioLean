@@ -569,11 +569,15 @@
         "38800253",
         "39416683",
         "29535429",
-        "25980905"
+        "25980905",
+        "42805613"
       ],
       "seed_sentences": {
         "39416683": [
           "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)."
+        ],
+        "42805613": [
+          "Thirty-one underlying causes of acquired nystagmus were defined with the most common being multiple sclerosis (23 studies), cerebellar degeneration (13 studies) and brainstem infarction/haemorrhage (9 studies)."
         ]
       },
       "lean": {
@@ -611,7 +615,9 @@
         "42703731",
         "40191983",
         "34385803",
-        "39416683"
+        "39416683",
+        "42489872",
+        "28761810"
       ],
       "seed_sentences": {
         "42033631": [
@@ -628,6 +634,12 @@
         ],
         "39416683": [
           "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)."
+        ],
+        "42489872": [
+          "Cardinal features—gait instability, appendicular dysmetria, dysarthria, and oculomotor abnormalities—arise from Purkinje cell loss and disruption of cerebellar circuitry regardless of the underlying cause [1, 2]."
+        ],
+        "28761810": [
+          "Cerebellar degeneration leads to symptoms such as limb ataxia, ataxia of stance and gait, dysarthria, and oculomotor disturbance as well as non-motor deficits in executive functions, working memory, language, visuo-spatial cognition and social behavior (Schmahmann and Sherman, 1998)."
         ]
       },
       "lean": {
