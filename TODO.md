@@ -63,10 +63,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/make-links-rerun-idempotent`, 2026-12-23).
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
-- **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence; then the 15 unjoined symptoms** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/achondroplasia-nasal-bridge-symptoms`, 2026-12-23). List the 15 by what each
-  lacks, then do the cheapest one or two.
 ## Ready
+- **G3.21a-d-i-t-d-c-d-a-a-a-a Achondroplasia polyhydramnios, then premature rupture of membranes** (small; from
+  G3.21a-d-i-t-d-c-d-a-a-a, PR 645). The only open searches among the 14 unjoined symptoms (49 of 63; 57 is 90
+  percent, 54 the most in reach). Polyhydramnios needs a sentence where a small fetal chest causes it (try Kagami-Ogata
+  or UPD(14)pat papers, and `sentence_search.py semmed`); once it joins, place PROM off it by `HAND` and seed 39926690
+  ("Causes of PROM include infection, polyhydramnios, ..."). Each about $0.3. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-a-a-a".
+- **G3.21a-d-i-t-d-c-d-a-a-a-b Achondroplasia: the rest wait on rulings or are spent** (note, no task). Knee and hip
+  hypermobility wait on the FGFR3 D5 question (Blocked on Dan); abnormal midface morphology on D5 (b); generalized
+  hypermobility doubtful even on yes. Radial and ulnar bowing, narrow sciatic notch, lumbar kyphosis in infancy,
+  parietal bossing, severe platyspondyly, megalencephaly: searched and empty, stop. Malar flattening: placed, needs a
+  sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
 - **G3.D5-count How many joins would each D5 option add, across all diseases?** (small, study; coordinator step-out,
   2026-12-23). Many recent runs end "no sound sentence, unchanged" (Gaucher 70 of 147, hemophilia 9 of 24) because
   quotes name an HPO child or parent sign. Before more sentence searches, scan the turned-down rows in every disease's
