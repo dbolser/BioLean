@@ -6,7 +6,7 @@ One derivation per checklist gene, treatment or symptom whose link has a stateme
 namespace BioLean.Diseases.SmithMagenisSyndrome
 open Derivation
 
-def join_gene_RAI1_circadianClockDysregulation : Derivation (.effect g_rai1 .neg (.phenotype s_circadianClockTranscriptionalDysregulation)) := lit gene_RAI1_circadianClockDysregulation
+def join_gene_RAI1_haploinsufficiency : Derivation (.effect g_rai1 .neg (.phenotype s_rai1Haploinsufficiency)) := lit gene_RAI1_haploinsufficiency
 -- drug_tasimelteon_circadianClockDysregulation: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.SmithMagenisSyndrome

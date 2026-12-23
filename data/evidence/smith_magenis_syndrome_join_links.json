@@ -1,5 +1,5 @@
 {
- "_about": "G3.43-d: one link per Smith-Magenis syndrome checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route, as G3.43-c did for NF1). RAI1 lowers step 3, circadian clock transcriptional dysregulation: RAI1 is a transcriptional regulator of CLOCK, and its loss lowers CLOCK and the core clock genes (gene_steps.tsv has no curated GO row for it on a step; the step is local). Tasimelteon (an MT1/MT2 melatonin receptor agonist, data/diseases/joins/chembl_target_steps.tsv: melatonin receptor part of regulation of circadian rhythm, the term DisMech gives step 3) lowers step 3 too: it entrains and resets the circadian clock. The drug is an entity in JoinEntities.lean. Seeds are sentences from free Europe PMC sentence searches (ChEMBL gives no reference). Small disease: 1 sound paper a link.",
+ "_about": "G3.43-d: one link per Smith-Magenis syndrome checklist gene and treatment, joining it to a skeleton step its own mechanism acts on (G3.15e's route, as G3.43-c did for NF1). G3.43-d-a-b moved RAI1 to step 1 (RAI1 Haploinsufficiency): RAI1 is the dosage-sensitive gene whose haploinsufficiency is step 1 and the molecular lesion of SMS (intragenic RAI1 point mutations cause SMS without a deletion); gene_steps.tsv has no curated GO row for it, so this is a hand placement, and off step 1 the gene reaches the sleep signs through the stated step 1 -> step 4 link. Tasimelteon stays on step 3 (circadian clock transcriptional dysregulation): it is a melatonin MT1/MT2 receptor agonist that entrains and resets the SCN pacemaker, the GO:0042752 process chembl_target_steps.tsv maps it to. A G3.43-d-a-b attempt to move it to step 4 (inverted melatonin rhythm) so it would reach a sign was reverted on review: step 4 is the pineal secretion node and a treatment lowering it would falsely say tasimelteon suppresses pineal melatonin secretion. So the drug reaches no sign while the step 3 -> step 4 link is unstated (G3.43-d-a); the figure is unchanged (gene 1 of 1, treatment 1 of 1). The drug is an entity in JoinEntities.lean. Seeds are sentences from free Europe PMC sentence searches (ChEMBL gives no reference). Small disease: 1 sound paper a link.",
  "context": "Smith-Magenis syndrome",
  "lean": {
   "imports": [
@@ -14,33 +14,34 @@
    "checklist": "genes",
    "item_id": "HGNC:9834",
    "item_label": "RAI1",
-   "dismech_step": "3",
+   "dismech_step": "1",
    "agent": "RAI1 (retinoic acid induced 1)",
    "effect": "lowers",
-   "target": "Circadian clock transcriptional dysregulation (the step Circadian Clock Transcriptional Dysregulation)",
-   "meaning": "RAI1 (retinoic acid induced 1): its normal product is a chromatin-bound transcriptional regulator that binds CLOCK (its first intron or promoter) and raises its transcription, keeping the core clock genes (PER, CRY, BMAL1) and the circadian rhythm in order. So its normal product lowers circadian clock transcriptional dysregulation (step 3); loss of one RAI1 copy (Smith-Magenis patients, their cells, Rai1+/- mice, RAI1 knockdown) lowers CLOCK and dysregulates the clock genes. The quote itself must name RAI1 and say that it regulates or raises CLOCK (or other clock gene) expression, or that its loss, haploinsufficiency, knockdown or mutation lowers or dysregulates CLOCK or clock gene expression or disrupts the circadian rhythm. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function counts when the loss changes the step the other way. A quote that only names RAI1 as the disease gene, without its effect on the clock, is not this link.",
-   "basis": "RAI1 is a transcriptional regulator of CLOCK (Williams et al. 2012, cited by the seeds); no curated GO row puts RAI1 on step 3's term, so the link is a hand placement on DisMech's own step-1 -> step-3 link",
+   "target": "RAI1 Haploinsufficiency (the step RAI1 Haploinsufficiency)",
+   "meaning": "RAI1 (retinoic acid induced 1) is the dosage-sensitive gene of the 17p11.2 region: two working copies keep RAI1 at its normal level, and loss of one copy (the common 17p11.2 deletion, or an intragenic RAI1 point mutation, or RAI1 knockdown or deletion in cells or mice) produces RAI1 haploinsufficiency, reduced RAI1 dosage. So its normal product lowers RAI1 haploinsufficiency (step 1), the molecular lesion of Smith-Magenis syndrome. The quote itself must name RAI1 and say that a deletion, mutation, loss or knockdown of RAI1 produces RAI1 haploinsufficiency (reduced RAI1 dosage, loss of one copy), or that RAI1 haploinsufficiency (or reduced RAI1 dosage) is the cause of, is responsible for, or underlies Smith-Magenis syndrome or its phenotype. Sign convention: the Lean statement is about the gene's normal product; evidence from loss of function (deletion, mutation, haploinsufficiency, knockdown) counts because the loss raises the step. A quote that only names RAI1 as the disease gene, without reduced RAI1 dosage or haploinsufficiency, is not this link.",
+   "basis": "RAI1 is the dosage-sensitive gene whose haploinsufficiency defines step 1; intragenic RAI1 point mutations cause SMS without a deletion, so the gene joins DisMech's own step-1 node (RAI1 Haploinsufficiency). No curated GO row places RAI1 on a step; this is a hand placement. G3.43-d-a-b moved it from step 3, which reaches no sign; off step 1 it reaches the sleep signs through the stated step 1 -> step 4 link.",
    "seed_pmids": [
     "34316024",
-    "39765625",
-    "24519454"
+    "39126013",
+    "40437981"
    ],
    "seed_sentences": {
     "34316024": [
-     "ChIP-Chip and reporter studies suggest that RAI1 binds, directly or in a complex, to the first intron of CLOCK, enhancing transcriptional activity; thus, reduced expression of RAI1 results in reduced CLOCK expression in both animal models and SMS patient-derived cells [8]."
+     "haploinsufficiency of RAI1 is the primary cause of the neurobehavioral and metabolic phenotype in SMS",
+     "The 17p11.2 deletion encompasses RAI1, leading to haploinsufficiency, which is considered the primary cause for most features of SMS"
     ],
-    "39765625": [
-     "It has been found that RAI1 binds to the CLOCK gene promoter in human cell lines, and the knockdown of RAI1 in human cell cultures led to decreased expression of several core clock genes, as well as a reduced amplitude and shortened period of the BMAL1 reporter oscillation [147]."
+    "39126013": [
+     "Smith-Magenis Syndrome is caused by a de novo deletion of the RAI1 gene on chromosome band 17p11.2, leading to haploinsufficiency."
     ],
-    "24519454": [
-     "Several studies points to RAI1 functioning as a transactivator (Seranski et al. 2001; Bi et al. 2004; Carmona-Mora et al. 2010) and it induces expression of the central circadian circadian locomotor output cycles kaput (CLOCK) gene while haploinsufficiency of RAI1 disrupts many circadian genes (Williams et al. 2012)."
+    "40437981": [
+     "Both conditions are caused by alterations in the dosage of the RAI1 gene"
     ]
    },
    "need": 1,
    "lean": {
-    "name": "gene_RAI1_circadianClockDysregulation",
-    "text": "RAI1 lowers circadian clock transcriptional dysregulation (it raises CLOCK transcription)",
-    "claim": ".effect g_rai1 .neg (.phenotype s_circadianClockTranscriptionalDysregulation)"
+    "name": "gene_RAI1_haploinsufficiency",
+    "text": "RAI1 lowers RAI1 haploinsufficiency (loss of one RAI1 copy is the haploinsufficiency of Smith-Magenis syndrome)",
+    "claim": ".effect g_rai1 .neg (.phenotype s_rai1Haploinsufficiency)"
    }
   },
   {
@@ -76,7 +77,8 @@
     "name": "drug_tasimelteon_circadianClockDysregulation",
     "text": "tasimelteon lowers circadian clock transcriptional dysregulation (it entrains the circadian clock through MT1 and MT2)",
     "claim": ".effect tasimelteon .neg (.phenotype s_circadianClockTranscriptionalDysregulation)"
-   }
+   },
+   "basis": "Tasimelteon is a melatonin MT1/MT2 receptor agonist; its targets MTNR1A/MTNR1B map to GO:0042752 regulation of circadian rhythm (chembl_target_steps.tsv) = step 3, the SCN pacemaker-neuron step the drug entrains. G3.43-d-a-b first tried step 4 (inverted melatonin rhythm) so the drug would reach a sign, but step 4 is the pineal secretion node (CL:0000652 pinealocyte, GO:0030187 melatonin biosynthesis) and raises abnormal pineal melatonin secretion, so a treatment lowering it would falsely claim tasimelteon suppresses pineal secretion; evening MT1/MT2 agonism acts on SCN neurons, not pinealocytes (Carbon review, PR 679). So it stays on step 3, which reaches no sign while the step 3 -> step 4 link is unstated (G3.43-d-a)."
   }
  ]
 }

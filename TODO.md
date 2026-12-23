@@ -215,12 +215,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   root that reaches a step. No figure rests on that chain (other roots reach the step). Decide whether a link's quotes
   may restrict which upstream links it chains with, or whether such a step should be split (early indirect-pathway,
   late direct-pathway loss). `docs/g3-joins.md`, "G3.41-b".
-- **G3.43-d-a-b Smith-Magenis: the RAI1 gene and tasimelteon join a step that reaches no sign** (tiny, study; from
-  G3.43-d-a). Both join step 3 (clock dysregulation), and no sound sentence takes step 3 to the melatonin rhythm. Since
-  G3.43-d-a the rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1). Check whether the checklist and ChEMBL
-  rows allow the gene to join step 1 and tasimelteon step 4 (an MT1/MT2 agonist given at night stands in for the
-  missing night melatonin: 41300589 and 35178313 have sentences on the melatonin plus beta-blocker regimen). Moves no
-  figure; it makes the gene and drug reach the sleep signs. `docs/g3-joins.md`, "G3.43-d-a".
 - **G3.21a-d-i-t-d-c-d-b-a-a Friedreich ataxia nerve conduction: the two closed Pvalb-cKO papers** (tiny, low value;
   from G3.21a-d-i-t-d-c-d-b-a). Free searches of both routes (frataxin loss; sensory neuropathy) found no sound
   sentence for HP:0003134. The only leads are closed to the pipeline: Piguet 2018 (29853274, Pvalb-cKO mice) and
