@@ -43,4 +43,4 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Rett syndrome (`rett_syndrome`): lowest 58.7 percent, set by symptoms; symptoms 27 of 46 (58.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 26.1 percent, set by symptoms; symptoms 24 of 92 (26.1), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - cystinosis (`cystinosis`): lowest 85.9 percent, set by symptoms; symptoms 79 of 92 (85.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
-- Friedreich ataxia (`friedreich_ataxia`): lowest 40.4 percent, set by symptoms; symptoms 23 of 57 (40.4), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 9 (77.8).
+- Friedreich ataxia (`friedreich_ataxia`): lowest 42.1 percent, set by symptoms; symptoms 24 of 57 (42.1), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 9 (77.8).

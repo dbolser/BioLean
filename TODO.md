@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.30a-friedreich-next-c Friedreich ataxia: pes cavus off muscle weakness** (tiny, low value; from
+  G3.30a-friedreich-next-b). Muscle weakness now joins off corticospinal tract degeneration, so a link muscle weakness
+  -> pes cavus would chain. It needs a sentence naming weakness as the cause of pes cavus itself, not "foot
+  deformities" (D5); the one found is about familial hypobetalipoproteinemia (38710625). The timing objection
+  stands: Friedreich weakness comes late (41447358, 35911978), pes cavus early (38751907). Likely leave it.
+  `docs/g3-joins.md`, "G3.30a-friedreich-next-b".
 - **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: general sentences for nystagmus and dysarthria off
   cerebellar atrophy** (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy now holds general
   sentences (15 of 92 under the G3.15s line); nystagmus's quotes are SAMD9L and SCA13, and dysarthria's are all other
@@ -95,16 +101,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   take over. Separately (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it
   `.hypothesis` (0) — same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`. `docs/g3-joins.md`,
   "G3.17h-a-next-2-genes-b".
-- **G3.30a-friedreich-next-b Friedreich ataxia: muscle weakness off corticospinal tract degeneration** (tiny; from
-  G3.30a-friedreich-next-a). Muscle weakness (HP:0001324) is on the checklist but not covered: the only quote on the
-  mitochondrial-failure link refutes it, "most weakness is related to upper motor neuron issues in FRDA and occurs late
-  in the disease" (41447358). That sentence points to the corticospinal route, but it says "upper motor neuron issues"
-  and bare "weakness" (D5), so it is a seed, not yet a quote. Muscle weakness is a skeleton symptom, so add a hand link
-  (`"hand": true`) off Corticospinal Tract Degeneration in `friedreich_ataxia_links.json`, seeded with 41447358 and a
-  sentence search for the tract with "muscle weakness". Write its meaning by hand, deciding whether upper motor neuron
-  pathology names the step. Then run seeds-only `run --max-papers 0`, Opus `check`, `review` and
-  `skeleton_chains.py --mapping`. Symptoms 23 -> 24 of 57 if it joins.
-  `docs/g3-joins.md`, "G3.30a-friedreich-next-a".
 - **G3.30a-gaucher-next-g Gaucher: re-place fetal growth restriction** (small, optional; from G3.30a-gaucher-next-e).
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,

@@ -17186,6 +17186,75 @@ and the foot signs: 120 sentences in 82 of 198 papers. Spasticity or hereditary 
         --query '"hereditary spastic paraplegia" AND ("pes cavus" OR "foot deformity" OR "foot deformities") AND OPEN_ACCESS:y' \
         --n 600 --n 300 --term 'hammer.?toe|pes cavus|cavus|cavovarus|high.?arched|foot deformit' --term 'spastic' --term "$C" --out $W/spas2.tsv
 
+## G3.30a-friedreich-next-b: muscle weakness joins off corticospinal tract degeneration (Friedreich symptoms 23 -> 24 of 57)
+
+**Friedreich ataxia symptoms 23 -> 24 of 57 (40.4 -> 42.1 percent).** Muscle weakness (HP:0001324, on the checklist,
+mapped but not covered) now joins by a hand link (`"hand": true`) off Corticospinal Tract Degeneration in
+`friedreich_ataxia_links.json`, `st_corticospinalTractDegeneration_muscleWeakness`. All three sound quotes are about
+Friedreich ataxia, so it stays joined under the G3.15s line (21 of 57 under it, 20 before).
+
+**Step out (TODO rule 4).** No import gives this link; DisMech links muscle weakness only from the mitochondrial step.
+
+**Meaning (by hand, tightened after review).** The step is annotated with the Betz upper motor neuron (CL:4023052) and
+the corticospinal tract (UBERON:0002707). A quote names it if it names degeneration, loss, atrophy or axonopathy of
+the corticospinal (pyramidal) tract or of the corticospinal upper motor neurons, or damage to the tract in a
+degenerative disease. An acute or static insult (stroke, trauma, cerebral palsy) is not degeneration (as Opus ruled
+for the spasticity link), and "upper motor neuron signs", "upper motor neuron disease", an unqualified "upper motor
+neuron lesion" (upper motor neurons include corticobulbar ones) or "issues" do not name it. D5: the quote names muscle
+weakness or muscular weakness; bare "weakness" (an HPO synonym of asthenia, not of muscle weakness) and a sign
+limited to a body part (lower extremity weakness, HP:0007340) do not count. The first draft admitted all of these;
+Gemini Carbon's review caught it, and 3 of its 6 sound quotes fell.
+
+**Search.** One PMC full-text sentence search (`sentence_search.py`): 131 sentences in 109 of 595 papers. The
+Friedreich ataxia sentences that name the tract's degeneration as the cause of weakness were cut to seeds with the
+DisMech seed 41447358 and one other-disease sentence (cerebral palsy), 8 sentences in 8 papers.
+
+**Read.** Seeds-only `run --max-papers 0` (Opus extractor, Haiku checker), then the Opus `check`, under the tightened
+meaning. Haiku and Opus agree on every quote: 3 sound of 8.
+
+| PMID | sentence (short) | Opus |
+|---|---|---|
+| 24348400 | "Progressive pyramidal degeneration is a common feature in FA, leading to muscular weakness" | sound |
+| 32722309 | "The progressive degeneration of pyramidal tracts leads to muscular weakness and hypotonia" (FRDA review) | sound |
+| 41070559 | "damage to the corticospinal tracts contributes to spasticity, urinary disturbances, and muscle weakness" (EFACTS) | sound |
+| 35911978 | "Degeneration of the pyramidal tracts becomes prominent in advanced disease, causing weakness and spasticity" | not sound: bare "weakness" |
+| 33238751 | "progressive spasticity, weakness, and bradykinesia due to damage of the corticospinal tracts" | not sound: bare "weakness" |
+| 39359619 | "In spastic CP, neurological injury to corticospinal tract results in ... muscle weakness" | not sound: static injury, not degeneration |
+| 41447358 | "most weakness is related to upper motor neuron issues in FRDA" | not sound: "issues" names no degeneration |
+| 34234452 | "Corticospinal motor systems, leading to lower extremity weakness" | not sound: no degeneration; a limb-limited sign |
+
+Cost: $0.42 for the first read, $5.73 for the reread ($1.52 run, $4.21 Opus check).
+
+**Checks.** `scripts/dev/lake.sh build`: passed. `uv run pytest`: 851 passed, 6 skipped.
+
+**Next.** Pes cavus off muscle weakness is now reachable in the model (G3.30a-friedreich-next-a, Next (2)). It needs a
+sentence that names weakness as the cause of pes cavus itself, not "foot deformities" (D5), and the timing objection
+stands: Friedreich weakness comes late (41447358, 35911978) while pes cavus is an early feature (38751907). The one
+candidate found, 38710625, is about familial hypobetalipoproteinemia. Low value.
+
+    D=data/evidence/friedreich_ataxia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FriedreichAtaxia
+    W=<scratch>; S=scripts/evidence; ID=corticospinalTractDegeneration__muscleWeakness
+    C='caus|lead|result|due to|because|contribut|attribut|second|owing|consequen|underl|produc|explain|respons'
+    uv run python $S/sentence_search.py search \
+        --query '("corticospinal tract" OR "pyramidal tract" OR "upper motor neuron") AND ("muscle weakness" OR "muscular weakness") AND (degeneration OR damage OR lesion OR dysfunction) AND OPEN_ACCESS:y' \
+        --query 'Friedreich AND (corticospinal OR pyramidal OR "upper motor neuron") AND weakness AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'corticospinal|pyramidal|upper motor neuron|UMN' --term 'muscle weakness|muscular weakness|weakness' \
+        --term "$C" --out $W/cst_weak.tsv
+    # cut to TSV rows 54 98 100 104 110 112 119 121 (with the header), then
+    uv run python $S/sentence_search.py seed --links ${D}_links.json --id $ID --from $W/cut.tsv
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids $ID --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv \
+        --ids $ID --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/friedreich_ataxia.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia   # then the read by hand
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.30a (alpha-mannosidosis): sign-to-sign hand links from the G3.30 candidate list
 
 **Alpha-mannosidosis symptoms 21 to 23 of 92 (22.8 to 25.0 percent), still its lowest share: recurrent bacterial
