@@ -26393,10 +26393,11 @@ damage). Genes 5 of 15 and treatments 13 of 27 unchanged. Step chains 30 -> 129,
 steps 1 -> 2) were given to two agents at once; this one was rebuilt on top of PR 628 and keeps its link and marks
 as merged.
 
-**Why the steps were dark.** A step counts when it lies on a compiled chain to a symptom. In DisMech's 37 links only
-demyelination (step 1) has links to symptoms (PR 628 added step 4 -> demyelination); inflammatory lesions (step 7) and axonal damage (step 2) have no link
-onward at all, so no step behind them (3, 7, 8, 11, 12, 13) could count whatever was found. The sound mtDNA chain
-(13 -> 12 -> 2) ended there.
+**Why the steps were dark.** A step counts when it lies on a compiled chain to a symptom. DisMech's 23 links to
+symptoms are 22 from demyelination (step 1) and one from compartmentalized CNS inflammation (step 8, to cognitive
+impairment). Inflammatory lesions (step 7) and axonal damage (step 2) have no link onward at all, so the steps whose
+every DisMech path ends at one of them (2, 3, 7, 11, 12, 13) could not count whatever was found. The sound mtDNA
+chain (12 -> 13 -> 2) ended there. (PR 628 added step 4 -> demyelination.)
 
 **Step out (rule 4): nothing imports these links.** DisMech is the source of the 37 and lacks them. Reactome, GO-CAM
 and SIGNOR have no multiple sclerosis lesion or axon model with these ends (the steps are local ids, G3.3). SemMedDB
@@ -26411,25 +26412,34 @@ Europe PMC sentence searches for seeds: 14 searches (one, for step 4 -> demyelin
 | Th1/Th17 neuroinflammation -> inflammatory lesions | DisMech | 0 | 5 | step 7, with the next row |
 | inflammatory lesions -> demyelination | hand | new | 6 | step 7 |
 | axonal damage -> cognitive impairment | hand | new | 5 | steps 2, 12, 13; the symptom |
-| axonal damage -> spasticity | hand | new | 5 | the symptom |
-| axonal damage -> muscle weakness | hand | new | 3 (5 before the lead's read) | the symptom |
+| axonal damage -> spasticity | hand | new | 3 | the symptom |
+| axonal damage -> muscle weakness | hand | new | 2 | the symptom |
 | compartmentalized CNS inflammation -> axonal damage | DisMech | 0 | 6 | step 8 |
-| compartmentalized CNS inflammation -> cognitive impairment | DisMech | 1 | 2 | (step 8 a second way) |
-| autophagic-mitophagic dysregulation -> demyelination | DisMech | 1 | 3 | step 9 |
+| compartmentalized CNS inflammation -> cognitive impairment | DisMech | 1 | 1 | one short |
+| autophagic-mitophagic dysregulation -> demyelination | DisMech | 1 | 2 | step 9 |
 | glial senescence -> demyelination | DisMech | 0 | 3 | step 10 |
 | EBNA1-GlialCAM mimicry -> inflammatory lesions | DisMech | 0 | 1 | one short (step 3) |
 | SEMA4A-driven Th1/Th17 skewing -> Th1/Th17 neuroinflammation | DisMech | 0 | 1 | one short (step 5) |
 
-- **Read.** Seeds only (`--max-papers 0`), Opus extracting, Haiku checking (131 quotes), then Opus rechecked
-  every one. The meanings of the seven DisMech links were not edited, so no earlier mark moved.
+- **Read.** Seeds only (`--max-papers 0`), Opus extracting, Haiku checking (132 quotes), then Opus rechecked
+  every one. The meanings of the seven DisMech links were not edited, so no mark went stale; but the recheck read
+  every quote on the eleven links, earlier ones too, and moved 11 earlier rows. Two of them, on glial senescence ->
+  demyelination (42909951, 40528299), went from not sound to sound and are 2 of the 3 papers that light step 10.
 - **Joined on, for example:** "Inflammatory lesions in the white matter lead to demyelination in EAE and MS" (42675529);
   "In MS, spasticity results from demyelination and axonal damage within central motor pathways" (42278959);
   "subcortical cognitive decline, largely driven by axonal damage" (40283462); "compartmentalized, smoldering
   inflammation within the CNS ... plays a central role in promoting neuroaxonal degeneration in MS" (42387307).
 - **Lead's read: two papers turned down** (`steps/rejected.tsv`) on axonal damage -> muscle weakness: 41755910 and
   40722336 say that demyelination, axonal injury and gliosis (or inflammation) "result in a broad spectrum of
-  neurological symptoms such as" a list. That ties axonal injury to weakness no more than to visual disturbance. The
-  link keeps 3 papers.
+  neurological symptoms such as" a list. That ties axonal injury to weakness no more than to visual disturbance.
+- **After the Carbon review** (one pass; Sol was out of credits). (1) The three axonal-damage meanings had listed
+  loose synonyms (spastic paraparesis, limb weakness, cognitive decline), against D5; they now ask for the sign
+  itself by its HPO name or an exact synonym, and the three links were reread (Haiku, then Opus). Spasticity went
+  5 -> 3 papers and muscle weakness 3 -> 2: the hereditary spastic paraplegia sentences that name lower-limb
+  spasticity or weakness no longer count. (2) Two more papers turned down by the lead: 42420786 on compartmentalized
+  inflammation -> cognitive impairment (it says "clinical/cognitive disability", from lesion-rim microglia), so that
+  link is back to one paper; and 40717814 on autophagic dysregulation -> demyelination (it names neither
+  oligodendrocyte precursors nor microglia). No figure moved.
 - **Still dark (4).** Step 3 (EBNA1-GlialCAM mimicry): one sound sentence (40430026, "leading to nervous tissue
   lesions"); most papers say the mimicry gives demyelination or neuroinflammation, not lesions. Step 5 (SEMA4A): one
   sound paper (42653016); the primary (32169103, Sema4A "augmenting Th17-mediated ... neuroinflammation") was turned
@@ -26439,16 +26449,19 @@ Europe PMC sentence searches for seeds: 14 searches (one, for step 4 -> demyelin
   sentence found from compartmentalized inflammation to NLRP3, or from microglial NLRP3 to axonal damage, in MS.
 - **Cautions.** No person has checked the marks. Almost every support is a review sentence, not a primary finding.
   Hedged: senescence -> demyelination ("could contribute", 42909951; one of its three papers is on Alzheimer's
-  disease, 40528299) and compartmentalized inflammation -> cognitive impairment ("possibly cognitive decline",
-  42651139; "clinical/cognitive disability", 42420786). Axonal damage -> spasticity and -> muscle weakness each rest
-  partly on hereditary spastic paraplegia sentences (42781124, 41537160), admitted as the same tracts in general.
+  disease, 40528299). **Thinnest joins:** muscle weakness, on 2 papers, one saying only "weakness" beside spasticity
+  and impaired coordination (40565860; Carbon read that as not the sign, both checkers kept it) and one on hereditary
+  spastic paraplegia (41537160); and step 9, on 2 papers, one of which (41995755, sound before this task) says
+  "impaired mitophagy" with no cell named, which Carbon would also turn down. Steps 9 and 10 count through their link
+  out to demyelination; neither has a sound link in (`g3.py --unlinked-steps`: 2 for MS), so the stricter step rule
+  proposed in G3.21a-d-i-t-d-a-a-c-a-a-a-a would drop them (7 of 13).
   The four hand links are this task's choice of where DisMech's dead ends continue; inflammatory lesions is grounded to
   GO's inflammatory response.
 - **Cost.** About $7.60 (seeds-only run $3.65, Opus recheck $3.99, both including the step 4 -> demyelination link this
-  task read before PR 628 landed and then dropped). Searches free.
+  task read before PR 628 landed and then dropped), plus about $0.50 for the reread after review. Searches free.
 
 Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` a scratch folder,
-`IDS` the eleven link ids of the table below the first row, comma-separated:
+`IDS` the eleven link ids in the table above, after its first row, comma-separated:
 
     SS=scripts/evidence/sentence_search.py; MS='("multiple sclerosis" OR "experimental autoimmune encephalomyelitis")'
     C='caus\w*|lead\w*|led to|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|explain\w*|underl\w*|driv\w*|induc\w*|mediat\w*|contribut\w*|give\w* rise|promot\w*|trigger\w*'

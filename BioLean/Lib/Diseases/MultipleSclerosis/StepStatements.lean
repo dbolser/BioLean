@@ -202,7 +202,6 @@ def st_compartmentalizedCNSInflammation_cognitiveImpairment : Statement where
   text := "compartmentalized cns inflammation raises cognitive impairment"
   claim := .effect s_compartmentalizedCNSInflammation .pos (.phenotype p_cognitiveImpairment)
   evidence := [
-    { pmid := 42420786, year := 2026, kind := .observational, polarity := .supports, note := "Both PRLs and CP enlargement reflect chronic compartmentalized inflammation that ultimately led to disability accrual. The persistent microglial activity at the rim of chronic active lesions contributes to neuroaxonal damage and clinical/cognitive disability [6]." },
     { pmid := 42651139, year := 2026, kind := .review, polarity := .supports, note := "Increasing evidence indicates that chronic, compartmentalized inflammation, often conceptualized as “smouldering MS”, contributes to tissue injury, brain atrophy, disability accumulation, and possibly cognitive decline [3,4]." }
   ]
 
@@ -211,7 +210,6 @@ def st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_de
   text := "oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation raises demyelination"
   claim := .effect s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation .pos (.phenotype s_demyelination)
   evidence := [
-    { pmid := 40717814, year := 2025, kind := .review, polarity := .supports, note := "Aberrant autophagic processes contribute to the accumulation of dysfunctional organelles and misfolded proteins, exacerbating neuroinflammation and demyelination." },
     { pmid := 41860040, year := 2026, kind := .review, polarity := .supports, note := "Excessive or dysregulated autophagy, particularly within T lymphocytes, microglia and neurons, can amplify immune-mediated damage, promote demyelination and exacerbate axonal injury." },
     { pmid := 41995755, year := 2026, kind := .review, polarity := .supports, note := "Impaired mitophagy not only perpetuates inflammatory signaling via mtDAMP release (detailed in Sect. 'cGAS–STING Pathway: Linking Mitochondrial Damage to Chronic Neuroinflammation') but also exerts primary metabolic effects that directly contribute to demyelination." }
   ]
@@ -280,7 +278,7 @@ def st_axonalDamage_cognitiveImpairment : Statement where
     { pmid := 39895880, year := 2025, kind := .observational, polarity := .supports, note := "Beyond GM, cognitive impairment in MS may result from injury to normal-appearing WM (NAWM) from demyelination and axonal loss leading to disconnections between cortical and subcortical structures." },
     { pmid := 40283462, year := 2025, kind := .review, polarity := .supports, note := "This can explain why subcortical cognitive decline, largely driven by axonal damage, is strongly associated with increased NfL levels in MS [10,12]." },
     { pmid := 41002932, year := 2025, kind := .observational, polarity := .supports, note := "Cognitive impairment affects up to 70% of people with MS (PwMS) at the time of clinical onset and is thought to be caused by a progressive accumulation of functional disconnection and of neuro-axonal damage, with cognitive reserve capacity failing to counteract brain damage [1]." },
-    { pmid := 41295433, year := 2025, kind := .observational, polarity := .supports, note := "Axonal damage underlies both physical disability and cognitive decline, reinforcing the need for neuroprotective and multidimensional strategies in MS management (Figure 2) [62]." },
+    { pmid := 41295433, year := 2025, kind := .observational, polarity := .supports, note := "Importantly, all these features—physical disability, cognitive dysfunction, fatigue, sleep disturbance, depression, and impaired quality of life—are ultimately linked to the underlying neuropathological hallmark of multiple sclerosis: axonal injury [37]. Axonal damage, resulting from inflammatory demyelination and neurodegenerative processes, represents the key driver of clinical symptoms and long-term neurological disability in MS." },
     { pmid := 43170059, year := 2026, kind := .review, polarity := .supports, note := "Multiple sclerosis represents a prototypical autoimmune disorder with direct CNS involvement, in which cognitive impairment arises chiefly from immune-mediated demyelination and axonal injury rather than systemic factors." }
   ]
 
@@ -291,9 +289,7 @@ def st_axonalDamage_spasticity : Statement where
   evidence := [
     { pmid := 40565860, year := 2025, kind := .review, polarity := .supports, note := "Declines in ambulation are strongly correlated with the progression of spinal cord atrophy and axonal loss, which contribute to weakness, spasticity, and impaired coordination [2]." },
     { pmid := 40642198, year := 2025, kind := .review, polarity := .supports, note := "White matter atrophy, notably in structures like the corpus callosum and corticospinal tracts, reflects the underlying demyelination and axonal degeneration that lead to motor impairments, including spasticity and gait disturbances [31,32]." },
-    { pmid := 41537160, year := 2026, kind := .review, polarity := .supports, note := "1 The hallmark clinical features, due to axonal degeneration of the longest descending motor pathways, are progressive lower limb spasticity, muscle weakness, and hyperreflexia, often accompanied by bladder dysfunction and gait abnormalities." },
-    { pmid := 42278959, year := 2026, kind := .observational, polarity := .supports, note := "In MS, spasticity results from demyelination and axonal damage within central motor pathways, leading to loss of inhibitory supraspinal control over spinal reflex circuits [8]." },
-    { pmid := 42781124, year := 2026, kind := .review, polarity := .supports, note := "Hereditary spastic paraplegia (HSP) includes genetically heterogeneous disorders that are caused by progressive distal axonal degeneration of the long corticospinal neurons, leading to spasticity and weakness in the lower limbs (Salinas et al. 2008)." }
+    { pmid := 42278959, year := 2026, kind := .observational, polarity := .supports, note := "In MS, spasticity results from demyelination and axonal damage within central motor pathways, leading to loss of inhibitory supraspinal control over spinal reflex circuits [8]." }
   ]
 
 def st_axonalDamage_muscleWeakness : Statement where
@@ -302,8 +298,7 @@ def st_axonalDamage_muscleWeakness : Statement where
   claim := .effect s_axonalDamage .pos (.phenotype p_muscleWeakness)
   evidence := [
     { pmid := 40565860, year := 2025, kind := .review, polarity := .supports, note := "Declines in ambulation are strongly correlated with the progression of spinal cord atrophy and axonal loss, which contribute to weakness, spasticity, and impaired coordination [2]." },
-    { pmid := 41537160, year := 2026, kind := .review, polarity := .supports, note := "1 The hallmark clinical features, due to axonal degeneration of the longest descending motor pathways, are progressive lower limb spasticity, muscle weakness, and hyperreflexia, often accompanied by bladder dysfunction and gait abnormalities." },
-    { pmid := 42781124, year := 2026, kind := .review, polarity := .supports, note := "Hereditary spastic paraplegia (HSP) includes genetically heterogeneous disorders that are caused by progressive distal axonal degeneration of the long corticospinal neurons, leading to spasticity and weakness in the lower limbs (Salinas et al. 2008)." }
+    { pmid := 41537160, year := 2026, kind := .review, polarity := .supports, note := "1 The hallmark clinical features, due to axonal degeneration of the longest descending motor pathways, are progressive lower limb spasticity, muscle weakness, and hyperreflexia, often accompanied by bladder dysfunction and gait abnormalities." }
   ]
 
 end BioLean.Diseases.MultipleSclerosis

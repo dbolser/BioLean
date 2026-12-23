@@ -1,6 +1,6 @@
 {
  "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 5 hand links (`hand`), which DisMech lacks.",
- "_notes": "G3.17g-a-next-2-ms-genes-c added the hand link Th1/Th17-mediated neuroinflammation (step 4) -> demyelination (step 1). G3.17g-a-next-2-ms-genes-c-steps added four more (`hand`), which DisMech lacks: inflammatory lesions (step 7) -> demyelination, so steps 3 and 7 can lie on a chain to a symptom (DisMech gives inflammatory lesions no link onward); and axonal damage (step 2) -> cognitive impairment, spasticity and muscle weakness, so the mtDNA chain (steps 13 -> 12 -> 2) and compartmentalized CNS inflammation (step 8 -> 2) can. Seeds for these four and for seven DisMech links came from Europe PMC sentence searches (`seed_sentences`; docs/g3-joins.md, \"G3.17g-a-next-2-ms-genes-c-steps\").",
+ "_notes": "G3.17g-a-next-2-ms-genes-c added the hand link Th1/Th17-mediated neuroinflammation (step 4) -> demyelination (step 1). G3.17g-a-next-2-ms-genes-c-steps added four more (`hand`), which DisMech lacks: inflammatory lesions (step 7) -> demyelination, so steps 3 and 7 can lie on a chain to a symptom (DisMech gives inflammatory lesions no link onward); and axonal damage (step 2) -> cognitive impairment, spasticity and muscle weakness, so the mtDNA chain (steps 12 -> 13 -> 2) and compartmentalized CNS inflammation (step 8 -> 2) can. Seeds for these four and for seven DisMech links came from Europe PMC sentence searches (`seed_sentences`; docs/g3-joins.md, \"G3.17g-a-next-2-ms-genes-c-steps\").",
  "context": "multiple sclerosis",
  "lean": {
   "imports": [
@@ -820,7 +820,7 @@
    "agent": "Axonal Damage",
    "effect": "raises",
    "target": "Cognitive Impairment",
-   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to cognitive impairment. D5: the quote must name axonal damage and cognitive impairment (cognitive decline, dysfunction or deficits), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
+   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to cognitive impairment. D5: the quote must name axonal damage and cognitive impairment itself, by that name or an exact synonym of the HPO term (a narrower or broader sign, such as one limited to a body part, does not count), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
    "seed_pmids": [
     "41295433",
     "41002932",
@@ -858,7 +858,7 @@
    "agent": "Axonal Damage",
    "effect": "raises",
    "target": "Spasticity",
-   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to spasticity. D5: the quote must name axonal damage and spasticity (spastic paresis or paraparesis, increased muscle tone), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
+   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to spasticity. D5: the quote must name axonal damage and spasticity itself, by that name or an exact synonym of the HPO term (a narrower or broader sign, such as one limited to a body part, does not count), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
    "seed_pmids": [
     "42278959",
     "40565860",
@@ -896,7 +896,7 @@
    "agent": "Axonal Damage",
    "effect": "raises",
    "target": "Muscle Weakness",
-   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to muscle weakness. D5: the quote must name axonal damage and muscle weakness (limb or motor weakness, paresis), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
+   "meaning": "In multiple sclerosis, axonal damage (axonal injury, loss, degeneration or transection; neuroaxonal damage) leads to muscle weakness. D5: the quote must name axonal damage and muscle weakness itself, by that name or an exact synonym of the HPO term (a narrower or broader sign, such as one limited to a body part, does not count), and say that the first causes, underlies or contributes to the second (in multiple sclerosis, or in general, as in another disease of the same tracts). The sentence may name demyelination beside axonal damage as a joint cause. A correlation with a marker (neurofilament light, atrophy), 'disability' or 'deficits' with no named sign, or a list of disease features side by side is not the link.",
    "seed_pmids": [
     "40565860",
     "42781124",

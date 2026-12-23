@@ -64,11 +64,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## Ready
 - **G3.17g-a-next-2-ms-genes-c-next MS symptoms are the floor (6 of 22, 27.3 percent)** (small; from
   G3.17g-a-next-2-ms-genes-c and -c-steps). Steps are 9 of 13 since -c-steps, which also joined cognitive impairment,
-  spasticity and muscle weakness off axonal damage. Sixteen checklist symptoms are uncovered. Eleven demyelination ->
-  symptom links sit at one sound paper (nystagmus, vertigo, dysphagia, ataxia, spasticity, dysesthesia, Lhermitte's
-  sign, fatigue, depression, pain, cognitive impairment): one free sentence search and a seeds-only read each, as
-  -c-steps did for steps (about $0.60 a link). Its axonal-damage search already found sentences for gait disturbance
-  (40642198, 40722336). Step out first: SemMedDB (`sentence_search.py semmed`) for sign-to-sign routes.
+  spasticity and muscle weakness off axonal damage. Sixteen checklist symptoms are uncovered. Nine of them have a
+  demyelination -> symptom link at one sound paper (nystagmus, vertigo, dysphagia, ataxia, dysesthesia, Lhermitte's
+  sign, fatigue, depression, pain): one free sentence search and a seeds-only read each, as -c-steps did for steps
+  (about $0.60 a link). Its axonal-damage search found one sentence naming gait disturbances (40642198). Muscle
+  weakness joined on 2 papers, one disputed in review: a second sentence naming "muscle weakness" would firm it.
+  Step out first: SemMedDB (`sentence_search.py semmed`) for sign-to-sign routes.
   `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-steps".
 - **G3.17g-a-next-2-ms-genes-c-steps-a MS: the four dark steps (3, 5, 6, 11)** (small, optional; from
   G3.17g-a-next-2-ms-genes-c-steps). Does not move MS's floor (symptoms set it). Step 5 (SEMA4A skewing -> step 4):

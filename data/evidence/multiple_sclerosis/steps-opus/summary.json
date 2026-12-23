@@ -554,15 +554,15 @@
    "link": "axonalDamage__cognitiveImpairment",
    "statement": "Axonal Damage raises Cognitive Impairment",
    "papers_read": null,
-   "quotes_proposed": 7,
-   "quotes_found_in_paper": 7,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
    "sound_supports": 6,
    "sound_refutes": 0,
    "papers_with_sound_support": 5,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.194052,
-   "cost_per_sound_quote_usd": 0.032342
+   "cost_checker_usd": 0.622989,
+   "cost_per_sound_quote_usd": 0.103832
   },
   {
    "link": "axonalDamage__spasticity",
@@ -570,13 +570,13 @@
    "papers_read": null,
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
-   "sound_supports": 6,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 5,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.155792,
-   "cost_per_sound_quote_usd": 0.025965
+   "cost_checker_usd": 0.446925,
+   "cost_per_sound_quote_usd": 0.148975
   },
   {
    "link": "axonalDamage__muscleWeakness",
@@ -584,21 +584,21 @@
    "papers_read": null,
    "quotes_proposed": 7,
    "quotes_found_in_paper": 7,
-   "sound_supports": 7,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 5,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.191186,
-   "cost_per_sound_quote_usd": 0.027312
+   "cost_checker_usd": 0.53472,
+   "cost_per_sound_quote_usd": 0.106944
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 3.822376,
- "links_not_run": 31,
+ "cost_checker_usd": 1.604634,
+ "links_not_run": 39,
  "links_waiting": 0,
- "sound_quotes": 78,
- "cost_total_usd": 3.822376,
+ "sound_quotes": 73,
+ "cost_total_usd": 1.604634,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
