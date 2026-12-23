@@ -2192,7 +2192,8 @@ and a long flat tapeworm (as a thin slab 1 mm thick, near 2,000 per metre) are e
 (as a cube, near 600 per metre). With "in most cases" back on `w` and `y`, the third round is still 3 of 3 whole. `x` needs no
 hedge: a cell 10 micrometres across has a ratio near 600,000 per metre as a sphere, and a flatter shape only raises it.
 
-**Other rows.** The new claims became candidates for 5 other rows; the selector kept 4 choices and added `y` to 3.3.1-3
+**Other rows.** The new claims became candidates for 4 other rows (a fifth, 3.1.4.1-5, was offered an old claim the
+retriever's ranking moved up); the selector kept 4 choices and added `y` to 3.3.1-3
 (surface area and heat loss). Its Haiku draws went from 3 of 3 whole to 2 of 3 (the in-part draw misses F3, endotherms
 in general rather than mammals and birds, which is not about `y`), so the Opus tie-break settles it: whole. Opus second
 judge: both rows whole.
