@@ -27597,3 +27597,74 @@ The 4 links already carry their `seed_pmids`/`seed_sentences`, so the pipeline i
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.30a-hemophilia-next-c: hemophilia A, intramuscular hematoma and the mucosal bleeds (no change, symptoms 9 of 24)
+
+**Hemophilia A: symptoms stay 9 of 24 (37.5 percent, its lowest share).** Genes 1 of 1, treatments 17 of 19 and steps
+4 of 6 as before. Two sentence searches asked for the poorly formed clot as the cause of an intramuscular hematoma,
+and of the mucosal and obstetric bleeds (menorrhagia, post-partum hemorrhage, epistaxis, gingival and oral cavity
+bleeding) in hemophilia carriers and women. Neither found a sentence about hemophilia A that names the clot as the
+cause of one of those bleeds. The shape question under Blocked on Dan is not decided; this works within G3.12i's
+clot-level rule.
+
+**Narrowed link meaning.** The skeleton link `unstableFibrinClotFormation__muscleHematomas` counts HP:0012233
+(intramuscular hematoma), but its meaning said "muscle bleeds or intramuscular haematomas" (Carbon F1 in
+G3.30a-hemophilia-next-b). It now asks for intramuscular haematomas only, and adds the D5 sentence the symptom links
+carry: the quote must name the haematoma itself, not muscle bleeding. Muscle bleeding has its own link (muscle
+hemorrhage, HP:0040242, joined in G3.30a-hemophilia-next-b). A seeds-only Opus recheck of the link's one quote
+(35873216, "defects in clot formation, resulting in hemorrhagic diathesis, affecting ... joints, and muscles") under
+the new meaning turns it down by itself ("never names an intramuscular or muscle haematoma"); before, only the lead's
+`rejected.tsv` row turned it down. The marks row carries the new link hash.
+
+**Step out (TODO rule 4).** As in G3.30a-hemophilia-next-a and -b: no import holds a clot-level cause for a named
+bleed, so PMC full-text sentence searches (`sentence_search.py`, free).
+
+**Searches.**
+
+| search | papers (full text) | kept sentences (papers) | about hemophilia A and the clot as cause of the bleed |
+|---|---|---|---|
+| hematoma: hemophilia, hematoma and a clot phrase in the query; sentence has a clot word, "hematoma" and a causal word | 309 (306) | 20 (11) | 0 |
+| hematoma, wider: hemophilia and a named muscle or iliopsoas hematoma in the query; clot or fibrinolysis word, "hematoma", causal word | 398 (395) | 8 (6) | 0 |
+| mucosal: hemophilia, carriers or women, a named mucosal or obstetric bleed, and a clot or fibrinolysis word in the query; sentence has a clot or fibrinolysis word, a mucosal bleed word and a causal word | 749 (747) | 73 (59) | 0 |
+| the wider hematoma and the mucosal queries, the causal word swapped for a hemophilia, FVIII or carrier word in the sentence | as above | 2 (2) and 29 (28) | 0 |
+
+- **What the sentences say.** The clot and fibrinolysis sentences beside a mucosal or obstetric bleed are about other
+  disorders (von Willebrand disease, factor XI, XIII and fibrinogen deficiency, PAI-1 and alpha-2-antiplasmin
+  deficiency, hyperfibrinolysis in bleeding of unknown cause), about post-partum hemorrhage in general (fibrinogen
+  consumption, early hyperfibrinolysis), or about tranexamic acid. The hematoma sentences are about stroke, liver
+  disease, catheters, surgery and factor XIII deficiency.
+- **Near misses, not seeded.** 43030532 (children with haemophilia): "Because oral tissues are highly vascular and
+  fibrinolytic, these patients are prone to intraoral bleeding"; the cause is the tissue's fibrinolysis, not the
+  hemophilic clot, the reason saliva's fibrinolysis was turned down in G3.30a-hemophilia-next-a. 42023397 (hemophilia
+  and hereditary angioedema): the hemophilia column of a comparison table puts "Thrombin deficiency → defective fibrin clot" under mechanism and
+  "hemarthroses, muscle hematomas" under manifestations; it lists both and says neither causes the other. 40417435:
+  hemophilia "is clinically characterized by an extended time to coagulate and profuse deep bleeding into the
+  muscles, mucosa" is a hallmark statement, and "mucosa" is broader than any checklist term (D5). 37130707 notes
+  bleeding in hemophilia A carriers and heavy menstrual bleeding in females with mild hemophilia, with no clot cause;
+  36119805 says hemophilia A carriers have a lower post-partum hemorrhage risk than women with von Willebrand disease,
+  as their factor levels normalize at delivery.
+- **Second read.** Two Opus readers, one generous and one strict, each read all 132 kept sentences in full without the
+  lead's verdicts; both found no sound quote.
+- **Checks.** `stamp_link_hash.py --only data/evidence/hemophilia_a`: 0 stale. `check_marks_current.py`: clean.
+  `docs/g3-figures.md` unchanged. No Lean file changes. Cost $0.05 in Opus calls (the recheck); the searches are free.
+
+    S=<scratch>; D=data/evidence/hemophilia_a; M=BioLean/Lib/Diseases/HemophiliaA
+    # CAUSE and CLOT as in G3.30a-hemophilia-next-b; CLOTF="$CLOT"'|fibrinoly\w*|clot (lysis|breakdown|dissolution)|lysis of (the )?(fibrin )?clots?|premature (lysis|breakdown)'
+    MUC='menorrhag\w*|heavy menstrual|menstrua\w*|post-?partum (h(a)?emorrhag|bleed)\w*|PPH\b|epistaxis|nose ?bleed\w*|gingival|gum bleed\w*|oral (cavity |mucosal )?(bleed|h(a)?emorrhag)\w*|mouth bleed\w*|mucosal (bleed|h(a)?emorrhag)\w*|mucocutaneous|mucosa\w*'
+    uv run python scripts/evidence/sentence_search.py search --n 1000 --out $S/hematoma.tsv \
+        --query '(hemophilia OR haemophilia) AND (hematoma OR haematoma OR haematomas OR hematomas) AND ("stable clot" OR "clot stability" OR "fibrin clot" OR "clot formation" OR "clot strength" OR "unstable clot" OR "weak clot" OR "form clots" OR "form a clot") AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --term "$CLOT" --term 'h(a)?ematoma\w*' --term "$CAUSE"
+    uv run python scripts/evidence/sentence_search.py search --n 1000 --out $S/hematoma2.tsv \
+        --query '(hemophilia OR haemophilia) AND ("muscle hematoma" OR "muscle hematomas" OR "muscle haematoma" OR "muscle haematomas" OR "intramuscular hematoma" OR "intramuscular hematomas" OR "intramuscular haematoma" OR "intramuscular haematomas" OR "iliopsoas hematoma" OR "iliopsoas haematoma") AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --term "$CLOTF" --term 'h(a)?ematoma\w*' --term "$CAUSE"
+    uv run python scripts/evidence/sentence_search.py search --n 1000 --out $S/mucosal.tsv \
+        --query '(hemophilia OR haemophilia) AND (carrier OR carriers OR women OR woman OR female OR females) AND (menorrhagia OR "heavy menstrual bleeding" OR "postpartum hemorrhage" OR "postpartum haemorrhage" OR "postpartum bleeding" OR epistaxis OR gingival OR "oral bleeding" OR "mucosal bleeding") AND ("clot" OR "clots" OR "fibrin" OR fibrinolysis OR fibrinolytic) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --term "$CLOTF" --term "$MUC" --term "$CAUSE"
+    # and the hematoma2 and mucosal queries again with --term 'h(a)?emophili\w*|factor VIII|FVIII|F8\b|carriers?' in place of "$CAUSE"
+    # the meaning of unstableFibrinClotFormation__muscleHematomas edited by hand in ${D}_links.json, then
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids unstableFibrinClotFormation__muscleHematomas \
+        --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --paragraphs 20 --batch 3 --full-text pmc \
+        --link-workers 2 --workers 2 --recheck $D/opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
