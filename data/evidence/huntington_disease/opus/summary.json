@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/huntington_disease/links/marks.tsv",
+ "quotes_from": "data/evidence/huntington_disease/all-quotes.tsv",
  "links": [
   {
    "link": "httCAGRepeatExpansion__mutantHuntingtinProteinAggregation",
@@ -1207,14 +1207,70 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.115294,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "httCAGRepeatExpansion__hyperactivity",
+   "statement": "HTT CAG Repeat Expansion raises Hyperactivity",
+   "papers_read": null,
+   "quotes_proposed": 25,
+   "quotes_found_in_paper": 25,
+   "sound_supports": 5,
+   "sound_refutes": 2,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.850581,
+   "cost_per_sound_quote_usd": 0.121512
+  },
+  {
+   "link": "httCAGRepeatExpansion__gliosis",
+   "statement": "HTT CAG Repeat Expansion raises Gliosis",
+   "papers_read": null,
+   "quotes_proposed": 34,
+   "quotes_found_in_paper": 34,
+   "sound_supports": 22,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 17,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 1.145599,
+   "cost_per_sound_quote_usd": 0.049809
+  },
+  {
+   "link": "mediumSpinyNeuronDegeneration__gliosis",
+   "statement": "Medium Spiny Neuron Degeneration raises Gliosis",
+   "papers_read": null,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.293499,
+   "cost_per_sound_quote_usd": 0.14675
+  },
+  {
+   "link": "mediumSpinyNeuronDegeneration__hyperactivity",
+   "statement": "Medium Spiny Neuron Degeneration raises Hyperactivity",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.057374,
+   "cost_per_sound_quote_usd": 0.057374
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 3.313387,
- "links_not_run": 81,
+ "cost_checker_usd": 2.347053,
+ "links_not_run": 86,
  "links_waiting": 0,
- "sound_quotes": 110,
- "cost_total_usd": 3.313387,
+ "sound_quotes": 143,
+ "cost_total_usd": 2.347053,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

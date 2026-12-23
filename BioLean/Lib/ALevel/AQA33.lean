@@ -14,11 +14,11 @@ def aqa_3_3_1_2_a : Statement where
   text := "The bigger an organism, the lower its surface area to volume ratio"
   claim := .effect e_BLN_body_size .neg (.phenotype e_BLN_sa_v_ratio)
   evidence := []
-/-- A large organism almost always has a lower ratio than a small one -/
+/-- A large organism usually has a lower ratio than a small one (a giant single cell such as Valonia, near 150 per metre, is below a flat tapeworm, near 2,000) -/
 def aqa_3_3_1_2_b : Statement where
   id := "aqa-3.3.1-2.b"
-  text := "A large organism almost always has a lower ratio than a small one"
-  claim := .quant .most (.less e_BLN_large_organism e_BLN_small_organism e_BLN_sa_v_ratio)
+  text := "A large organism usually has a lower ratio than a small one (a giant single cell such as Valonia, near 150 per metre, is below a flat tapeworm, near 2,000)"
+  claim := .quant .most (.quant .most (.less e_BLN_large_organism e_BLN_small_organism e_BLN_sa_v_ratio))
   evidence := []
 /-- A lower ratio means less exchange across the body surface for each unit of volume -/
 def aqa_3_3_1_2_c : Statement where
@@ -758,17 +758,17 @@ def aqa_3_3_1_3_k : Statement where
   text := "A larger animal loses heat more slowly for its mass"
   claim := .effect e_BLN_body_size .neg (.phenotype e_BLN_heat_loss_per_mass)
   evidence := []
-/-- A large animal loses heat more slowly per mass than a small one -/
+/-- A large animal usually loses heat more slowly per mass than a small one (a small animal in dormancy, such as a tardigrade, barely makes or loses heat) -/
 def aqa_3_3_1_3_l : Statement where
   id := "aqa-3.3.1-3.l"
-  text := "A large animal loses heat more slowly per mass than a small one"
-  claim := .quant .most (.less e_BLN_large_organism e_BLN_small_organism e_BLN_heat_loss_per_mass)
+  text := "A large animal usually loses heat more slowly per mass than a small one (a small animal in dormancy, such as a tardigrade, barely makes or loses heat)"
+  claim := .quant .most (.quant .most (.less (e_BLN_large_organism.inCtx { taxon := e_NCBITaxon_33208 }) (e_BLN_small_organism.inCtx { taxon := e_NCBITaxon_33208 }) e_BLN_heat_loss_per_mass))
   evidence := []
-/-- A large animal has a lower metabolic rate per mass than a small one -/
+/-- A large animal usually has a lower metabolic rate per mass than a small one (a small animal in dormancy, such as a tardigrade, is an exception) -/
 def aqa_3_3_1_3_m : Statement where
   id := "aqa-3.3.1-3.m"
-  text := "A large animal has a lower metabolic rate per mass than a small one"
-  claim := .quant .most (.less e_BLN_large_organism e_BLN_small_organism e_BLN_specific_metabolic_rate)
+  text := "A large animal usually has a lower metabolic rate per mass than a small one (a small animal in dormancy, such as a tardigrade, is an exception)"
+  claim := .quant .most (.quant .most (.less (e_BLN_large_organism.inCtx { taxon := e_NCBITaxon_33208 }) (e_BLN_small_organism.inCtx { taxon := e_NCBITaxon_33208 }) e_BLN_specific_metabolic_rate))
   evidence := []
 /-- A higher metabolic rate replaces the heat lost -/
 def aqa_3_3_1_3_n : Statement where

@@ -48,7 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.3 percent: 296 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 4 in part, 1 not at all, none without a claim since G1.9i-j (98.7 before: 14 comparisons hedged at both ends rejudged, and 3.6.2.2-3 split, Opus in part on a hedge already there, `docs/g1-judge.md`, "G1.9i-j"; 98.3 before G1.9l-a) (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the rows whose draws split on whole, 27 now (18 at G1.12h), take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,945 claims on 2,850 terms, 2,159 local (3 claims since G1.9i-c: small cells have a large ratio, and in most cases small organisms do and large organisms have a small one, so 3.3.1-1 was whole on 3 of 3 Haiku draws; since G1.9i-f, which hedged 3.3.2-1's single-celled-organism claims (a giant single cell such as Valonia has a small ratio; giant cells may not have a short diffusion distance) and moved the cell comparison to small cells, 3.3.1-1 and 3.3.2-1 are each whole on 1 of 3, both whole by the Opus tie-break; the rank chain of 3.4.5-3 on local taxa since G1.9j-a, TAXRANK dropped, whole on 3 of 3 draws; a rivalry since G1.9l-a: DNA and protein as rival carriers of genetic information, 3.1.5.1-6 whole on 3 of 3 draws; 5 revisions, a claim that states what scientists once held and what replaced it, since G1.9l: 3.1.4.2-6 whole on 3 of 3 draws, 98.0 percent before; 2 claims and a local genus taxon in G1.9j: 3.4 now says a species, not the rank, is a taxon), no claim has evidence yet (2 equations since G1.9i, PR 266: 3.5.3-5 and 3.5.3-7 whole on 3 of 3 draws, G1 unchanged; G1.9i-a adds products and quotients and 4 equations for 3.3.1-1, whole by the Opus tie-break, Haiku 1 of 3, 3 of 3 in G1.9i-c; 97.7 percent before). Of the 5 rows not whole: 3.2.1.1-1 (hedged claims for Haiku, G1.13v; Opus whole), 3.6.2.2-3 ("usually needs no summation" against "always", G1.9i-j), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 ("in some cases" against "often", G1.13q-a); Opus calls 3.8.2.3-1 whole. 98.0 percent before G1.13v (PR 206), which re-grounded 3 retired terms and judged 3 rows again; 96.7 percent before G1.13t, u (PR 200), which stated the facts the closure rebuild lost; 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.3 percent: 296 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 4 in part, 1 not at all, none without a claim since G1.9i-j (98.7 before: 14 comparisons hedged at both ends rejudged, and 3.6.2.2-3 split, Opus in part on a hedge already there, `docs/g1-judge.md`, "G1.9i-j"; 98.3 before G1.9l-a) (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the rows whose draws split on whole, 25 now (27 before G1.9i-g, 18 at G1.12h), take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 765 of them. 4,945 claims on 2,850 terms, 2,159 local (3 claims since G1.9i-c: small cells have a large ratio, and in most cases small organisms do and large organisms have a small one, so 3.3.1-1 was whole on 3 of 3 Haiku draws; since G1.9i-f, which hedged 3.3.2-1's single-celled-organism claims (a giant single cell such as Valonia has a small ratio; giant cells may not have a short diffusion distance) and moved the cell comparison to small cells, 3.3.1-1 and 3.3.2-1 are each whole on 1 of 3, both whole by the Opus tie-break; since G1.9i-g, which hedged the second end of 3 size comparisons and put 3.3.1-3's on animals, 3.3.1-1, -2 and -3 are whole on 3 of 3; the rank chain of 3.4.5-3 on local taxa since G1.9j-a, TAXRANK dropped, whole on 3 of 3 draws; a rivalry since G1.9l-a: DNA and protein as rival carriers of genetic information, 3.1.5.1-6 whole on 3 of 3 draws; 5 revisions, a claim that states what scientists once held and what replaced it, since G1.9l: 3.1.4.2-6 whole on 3 of 3 draws, 98.0 percent before; 2 claims and a local genus taxon in G1.9j: 3.4 now says a species, not the rank, is a taxon), no claim has evidence yet (2 equations since G1.9i, PR 266: 3.5.3-5 and 3.5.3-7 whole on 3 of 3 draws, G1 unchanged; G1.9i-a adds products and quotients and 4 equations for 3.3.1-1, whole by the Opus tie-break, Haiku 1 of 3, 3 of 3 in G1.9i-c; 97.7 percent before). Of the 5 rows not whole: 3.2.1.1-1 (hedged claims for Haiku, G1.13v; Opus whole), 3.6.2.2-3 ("usually needs no summation" against "always", G1.9i-j), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 ("in some cases" against "often", G1.13q-a); Opus calls 3.8.2.3-1 whole. 98.0 percent before G1.13v (PR 206), which re-grounded 3 retired terms and judged 3 rows again; 96.7 percent before G1.13t, u (PR 200), which stated the facts the closure rebuild lost; 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 46.2 percent, set by cells since G2.19a, b (PR 183; 46.0 before G2.17m, PR 407; 45.8 before G2.17k, PR 357; 45.3 before G2.16f round 2, PR 264; 44.6 before G2.18c lymphocyte and G2.18b round 3, PR 201; 44.4 before G2.18d batch 3 reviews, PR 196; 43.8 before G2.18b reviews round, PR 194; 42.7 before G2.18d batch 2 reviews and batch 3, PR 190; 42.2 before G2.18c phrase search, PR 189; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 266 of 576 (46.2; 213 without mouse evidence; 212 before G2.17m, PR 407, unchanged by G2.17k, PR 357; 211 before G2.19f batch 3, PR 283; 210 before G2.19f batch 2, PR 273; 209 before G2.19f batch 1, PR 231; 265 before G2.17m, PR 407; 264 before G2.17k, PR 357; 261 before G2.16f round 2, PR 264; 257 before G2.18c lymphocyte and G2.18b round 3, PR 201; 256 before G2.18d batch 3 reviews, PR 196; 252 before G2.18b reviews round, PR 194; unchanged by G2.18c marker round 2, PR 193; 246 before G2.18d batch 2 reviews and batch 3, PR 190; 243 before G2.18c phrase search, PR 189; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c reviews, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 387 of 662 (58.5; 384 before G2.19g-a; 364 before G2.19g, PR 288; 360 before G2.19f-a, PR 284; 354 before G2.19f batch 3, PR 283; 336 before G2.19f batch 2, PR 273; 314 before G2.19f batch 1, PR 231; 313 before G2.18d batch 3, PR 190; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,779 in full since G2.8h, PR 234, 246 of them through a class; 1,677 after G2.8b; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 510 of 559 (91.2; 509 before G2.13e, IL1R1 CRMO3 on its own subtype's papers; 510 before G2.9k, CTC1's DC/TBD-wide immunodeficiency dropped; 508 before G2.9l-a, hand seeds for C9 and RANBP2; 502 before G2.9l, second terms for G2.9f's empty rows; 501 before G2.9h-b last 4, RHOG; 489 before G2.9h-b batch 3, PR 286; 476 before G2.9h-b batch 2, PR 275; 466 before G2.9h batch 1, PR 271). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183, 187, 189, 190, 193, 194, 196, 201, 264, 271, 273, 275, 283, 284, 286 and 288 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
@@ -66,38 +66,28 @@ Each goal needs a measure that a script can compute. The measures below are prop
   rows allow the gene to join step 1 and tasimelteon step 4 (an MT1/MT2 agonist given at night stands in for the
   missing night melatonin: 41300589 and 35178313 have sentences on the melatonin plus beta-blocker regimen). Moves no
   figure; it makes the gene and drug reach the sleep signs. `docs/g3-joins.md`, "G3.43-d-a".
+- **G3.21a-d-i-t-d-c-d-b-a-a Friedreich ataxia nerve conduction: the two closed Pvalb-cKO papers** (tiny, low value;
+  from G3.21a-d-i-t-d-c-d-b-a). Free searches of both routes (frataxin loss; sensory neuropathy) found no sound
+  sentence for HP:0003134. The only leads are closed to the pipeline: Piguet 2018 (29853274, Pvalb-cKO mice) and
+  42572232 (miniFXN7 gene therapy, "normalization of H-reflex responses", abstract only). If either opens (check
+  `open_access`), search its full text for a nerve-electrophysiology sentence that names frataxin; an H-reflex alone is a
+  neighbouring sign. A join moves symptoms 21 -> 22 of 57. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b-a".
 - **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
   Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
   *Thiomargarita* and *Ostreococcus*. Chosen for no A-level row now; hedge only if one starts to rely on them.
-- **G3.21a-d-i-t-d-c-d-a-a-b-a-a Preserve matching partial link bindings in rechecks** (small; from PR 607).
-  An agreeing recheck with a matching hash and no statement can still clear the saved statement on a reason update.
-  Test preserving the missing field when the supplied field matches, and keep replacing the binding when it moves.
 - **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence** (tiny; from
   G3.21a-d-i-t-d-c-d-a-a, PR 601). The join rests on one restating quote (31371388). Wang 1999 (10200283, PMC16353)
   reports the G374R mice's short nasal bones beside wild-type skulls (Fig. 4), but PMC serves no XML for it, so the
   pipeline read only the abstract. Cut its sentence by hand into a seed TSV (as CDKN1A's `cdkn1a.cut.tsv`, PR 589),
   `sentence_search.py seed --from`, seeds-only run, Opus recheck. Moves no figure. `docs/g3-joins.md`,
   "G3.21a-d-i-t-d-c-d-a-a".
-- **G3.21a-d-i-t-d-b-b-b-b Steps share: count steps on a chain that ends at a step standing for a symptom?** (tiny, a
-  rules decision; from PR 600). `g3.py` keeps branches that end at a mapped step-symptom out of the steps share
-  ("its step stays a step", G3.15ad-b), so T1D's #11 increased lipolysis and #13 DKA stay uncovered though
-  lipolysis -> DKA (3 papers) now joins ketoacidosis: counting them makes T1D steps 5 -> 7 of 13. A rule for every
-  disease with such a row (cystic fibrosis, Fabry, T1D); put the choice to Dan, alongside G3.21a-d-i-t-d-a-a-c-a-a-a.
 - **G3.21a-d-i-t-d-b-b-c Does a drug-started chain cover a symptom?** (tiny, a rules check; Gemini Carbon F3 on PR 594).
   `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
   start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
   drug starts. Check whether any figure rests on a drug branch alone, and whether that is intended (levodopa ->
-  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`. A drug chain can also read wrong: since G3.21a-d-i-t-d-b-b-b-a, T1D derives "sotagliflozin lowers
-  hyperglycemia, so lowers decreased 1,5-anhydroglucitol", but SGLT2 inhibitors lower 1,5-AG themselves (glucosuria).
-- **G3.21a-d-i-t-d-a-a-c-a-a-b Huntington's #6 and #7: links in from correlations with repeat length** (tiny,
-  decision first; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). The juvenile imaging papers never say the expansion causes
-  the brain change; they report it within patients ("CAG repeat length was predictive only of white matter volume and
-  thalamic volume", 30971481; hypometabolism "correlates with CAG repeat expansion", 40908995) or compare juvenile and
-  adult groups. The searches are spent (562 and 591 papers read). The links pass only if a hand meaning accepts a
-  dose-response within carriers as the link (the cause is a germline repeat, so the direction is not in doubt), which
-  is a rule for every disease, not one link. Also #6 -> medium spiny neuron degeneration runs against the papers
-  (atrophy is read as the result of neuron loss); under DisMech's edge #6 can only light as an end step. Write both
-  up for Dan under "Blocked on Dan"; no more searching.
+  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`. A drug chain can also read wrong: since
+  G3.21a-d-i-t-d-b-b-b-a, T1D derives "sotagliflozin lowers hyperglycemia, so lowers decreased 1,5-anhydroglucitol",
+  but SGLT2 inhibitors lower 1,5-AG themselves (glucosuria).
 - **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
   `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
   guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most
@@ -116,19 +106,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `19800266`, names IgE not the step). One title/sentence search each, seeds-only, Opus recheck. **Low value:** both
   already count, and asthma's floor (genes 34 of 124) has ~92 unjoined genes GO places on no step that move it more.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-e-a".
-- **G3.21a-d-i-t-d-c-c Huntington: hyperactivity and gliosis off Htt knock-in seeds** (tiny; from G3.21a-d-i-t-d-c, PR
-  585). Both unplaced (12 open); Htt knock-ins show hyperactivity (7774020, 12223581, 12926013, 17239451) and gliosis
-  (11152661, 11494364, 25609071). Same route, but per PR 590 the seed papers are mostly abstract-only and gave
-  no kept quotes: search the gene's later open literature that restates the mouse result.
-  Conditional Htt deletions add seed papers for both since G3.21a-d-i-t-d-c-d (PR 593): 11062468, 27623015.
-- **G3.21a-d-i-t-d-c-d-b-a Friedreich ataxia: abnormal nerve conduction, the sign left from the conditional Fxn mice**
-  (tiny; from G3.21a-d-i-t-d-c-d-b, PR 606). HP:0003134 is placed under step 2 (frataxin deficiency) but has no sound
-  quote: no open paper reports nerve conduction in the neuron-deletion (NSE) mice, and the YG8R sentences (28009062)
-  give a correlation. Two routes left: the Pvalb-cKO mice (proprioceptive deletion; Piguet 2018 and its citers) for
-  a sentence that frataxin loss makes nerve conduction abnormal, or a sign-to-sign link from the joined sensory
-  neuropathy (HP:0000763) if a sentence says the neuropathy gives abnormal nerve conduction (not only small SNAPs,
-  which already count). One sentence search each, seeds-only run, Opus recheck; a join moves symptoms 21 -> 22 of 57.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b".
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
@@ -1019,21 +996,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A-level revisions carry none. Enter Avery 1944 and Hershey and Chase 1952 (DNA), Koshland 1958 (induced fit), each
   once, on the side it bears on, with quotes checked; then `settledBy` gives the year each revision was borne out, and
   the G1.9l-a rivalry (DNA against protein) its verdicts by year.
-- **G1.9i-g The second "every" in size comparisons (3.3.1-2.b, 3.3.1-3.l, m)** (small; from G1.9i-f, Carbon F1).
-  `.quant .most (.less @large_organism @small_organism q)` reads "most large multicellular organism is lower than every
-  very small or single-celled organism": the hedge weakens only the first "every", so a giant single cell such as
-  *Valonia* is still in the second (its ratio, about 150 per metre, is above a human's, about 30, but maybe not a
-  tree's with its leaves; heat loss and metabolic rate per mass of a mostly-vacuole cell are low). The `text` of `.l`,
-  `.m` says "animal", the claims say organism. Decide per claim: compare with small cells or `BLN:small_organism`
-  narrowed, or say "animal"; rejudge 3.3.1-1, -2, -3 (3 Haiku draws each). A second nested `.quant .most`
-  weakens the second "every" too (G1.9i-h, PR 608).
-- **G1.9i-i 3.3.1-1 and 3.3.2-1 whole only on the Opus tie-break** (low value; from G1.9i-f). Haiku 1 of 3 each since
-  the true hedges went in; the in-part draws read "in most cases" as weaker than the row. Only worth a try if the
+- **G1.9i-i 3.3.2-1 whole only on the Opus tie-break** (low value; from G1.9i-f). Haiku 1 of 3 since the true hedges
+  went in (3.3.1-1 is 3 of 3 again since G1.9i-g, PR 615; G1.9i-e, 3.3.1-3, settled there too); the in-part draws read "in most cases" as weaker than the row. Only worth a try if the
   judge prompt is changed for hedges in general (3.2.1.1-1 and 3.8.2.3-1 have the same objection, G1.13v, G1.13q-a; so has 3.6.2.2-3 since G1.9i-j, in part for Opus too: F6 says one impulse "always" fires a muscle fibre, the true claim "usually").
-- **G1.9i-e 3.3.1-3 whole only on the Opus tie-break** (small; from G1.9i-c). The selector added `aqa-3.3.1-1.y` there;
-  Haiku 2 of 3 (3 of 3 before). The in-part draw says F3 (SA:V and metabolic rate per mass in
-  endotherms) is stated only for mammals and birds, not endotherms in general. A claim on endotherms, or nothing:
-  low value unless the row flips.
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
 
@@ -1692,13 +1657,42 @@ Any time:
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-a Steps measure: count a covered step with no sound link in?** (tiny, decision; from
   G3.21a-d-i-t-d-a-a-c-a-a-a). A step counts once it lies on a compiled derivation to a symptom, so a step that only
   starts one counts with nothing sound joining it to its cause: Huntington's #7 counts on two sound links out
-  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 41
-  covered steps in 17 of 31 diseases (4 in Parkinson's since G3.21a-d-i-t-d-a-a-c-a-a-a-c, PR 605; 47 and 10 before) that DisMech links from another step but that no sound link reaches. Options:
-  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) moves four lowest
-  shares (Parkinson's no longer moves, PR 605): atypical HUS 90.5 -> 75.0 and cystic fibrosis 90.5 -> 89.7 fall below 90 (G3 small 4 -> 2 of 100),
-  Alzheimer's 68.6 -> 61.3, Duchenne 89.5 -> 84.2. Recommendation: (b), because the measure says "a derivation from
+  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 35
+  covered steps in 14 of 31 diseases (rerun 2026-12-23; 41 in 17 before the later link-in tasks, 47 at first) that DisMech links from another step but that no sound link reaches. Options:
+  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) now moves two lowest
+  shares: Alzheimer's 68.6 -> 61.3 and Duchenne 89.5 -> 84.2; G3 small stays 4 of 100 (atypical HUS and cystic
+  fibrosis no longer move: their unlinked steps have sound links in; Parkinson's no longer moves, PR 605). Recommendation: (b), because the measure says "a derivation from
   a cause to a symptom" and a branch starting mid-chain does not start at a cause. On (b), make it the default in
   `g3.py` and regenerate the figures. `changelog.d/2026-12-23-G3.21a-d-i-t-d-a-a-c-a-a-a.md`.
+- **G3.21a-d-i-t-d-a-a-c-a-a-b Huntington's #6 and #7: may a correlation with repeat length stand as the link in?**
+  (tiny, decision; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596; goes with the steps item above). Two juvenile-only steps,
+  #6 brain volume pattern (small striatum, large cerebellum) and #7 low brain glucose use, have no sound link in from
+  the long CAG repeat. The juvenile imaging papers never say the repeat causes either; they say the change tracks
+  repeat length among patients ("CAG repeat length was predictive only of white matter volume and thalamic volume",
+  30971481; hypometabolism "correlates with CAG repeat expansion", 40908995). 1,153 papers read; searching is spent.
+  Options: (a) keep the bar: a correlation is not a link, both stay unlinked; (b) new rule for every disease: when
+  the cause is an inherited variant, a dose-response among carriers counts as the link (the direction is not in
+  doubt). Figures: no lowest share moves either way (symptoms set Huntington's at 48.9). Steps stay 17 of 21 under
+  both, since #7 already counts on its links out and #6 has no sound way on to a symptom. Under the strict rule of
+  the item above, steps are 12 of 21 on (a) and 13 on (b) (#7 kept). Recommendation: (a). (b) buys one step in one
+  disease and loosens the bar everywhere; a correlation fixes direction but not the route (a longer repeat also means
+  earlier onset and faster disease, which could explain the imaging); and #7 itself is shaky (uptake in the one PET
+  cohort was "highly variable", 39367695). Second part, #6 -> medium spiny neuron degeneration: the papers run the
+  other way (atrophy is the result of neuron loss), so DisMech's edge cannot be evidenced. Options: leave #6 dark
+  (recommended; steps top out at 20 of 21), or turn the edge round by hand so neuron loss links into #6, which still
+  leaves #6 an end step that counts for nothing. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c-a-a".
+- **G3.21a-d-i-t-d-b-b-b-b Steps share: count steps on a chain that ends at a step standing for a symptom?** (tiny,
+  rules decision; from PR 600; goes with the steps item above). Some checklist symptoms are DisMech steps themselves
+  (T1D ketoacidosis is step #13; cystic fibrosis bronchiectasis; 11 diseases have such mapping rows). The symptom
+  counts once a sound link reaches the step, but `g3.py` does not treat that chain as ending at a symptom, so the
+  steps on it do not count as steps ("its step stays a step", G3.15ad-b). Options: (a) as now; (b) a chain that
+  reaches a step standing for a covered symptom counts as a chain to a symptom (drug-started chains excluded, as for
+  the symptom). Figures, (b) tried on a scratch copy across all diseases: only T1D moves, steps 5 -> 7 of 13 (38.5
+  -> 53.8; #11 increased lipolysis and #13 DKA); no lowest share and no G3 count moves (T1D is set by genes, 19.4);
+  the strict-rule figures of the item above do not change either. Recommendation: (b). The measure asks for a
+  derivation from a cause to a symptom, and insulin deficiency -> lipolysis -> DKA is one, on 6 and 3 sound papers;
+  as now the same chain covers the symptom yet leaves its own steps uncovered, which contradicts itself. On (b), a
+  small change in `g3.py` (add those branches to the symptom branches) and regenerate the figures.
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-c-b Parkinson's: two covered steps no search will link, and one reading** (tiny, decision; from G3.21a-d-i-t-d-a-a-c-a-a-a-c, PR 605).
   Only matters if the strict steps rule above is taken. (1) #34 pharyngeal nerve alpha-synuclein pathology: its DisMech
   link in is from alpha-synuclein aggregation, so the step is its parent in a place and papers say where the

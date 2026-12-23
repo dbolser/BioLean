@@ -1251,6 +1251,23 @@ def test_an_agreeing_recheck_leaves_an_undated_row_as_it_is() -> None:
     assert (row["statement"], row["link_hash"]) == ("A raises B", "bbbb")
 
 
+def test_an_agreeing_recheck_keeps_the_binding_field_it_leaves_blank() -> None:
+    """G3.21a-d-i-t-d-c-d-a-a-b-a-a (PR 607 review): a corrected recheck that agrees and records the row's link hash but
+    no statement updates the reason and keeps the statement; one that records another hash moves the binding as a pair."""
+    row = {"link": "X1", "pmid": "111", "quote": "Q.", "mark": "supports", "sound": "yes", "study_type": "human",
+           "says_link": "yes", "right_direction": "yes", "found_in": "abstract", "checker_model": "haiku",
+           "reason": "recheck (opus): first pass First checker (haiku) said supports, sound yes: ok",
+           "statement": "A raises B", "link_hash": "aaaa"}  # fmt: skip
+    recheck = {("X1", "111", "Q."): row | {"reason": "corrected", "checker_model": "opus", "statement": ""}}
+    [kept] = le.apply_recheck([dict(row)], recheck)
+    assert kept["reason"].startswith("recheck (opus): corrected")
+    assert (kept["statement"], kept["link_hash"]) == ("A raises B", "aaaa")
+    assert le.apply_recheck([dict(kept)], recheck) == [kept]
+    recheck["X1", "111", "Q."]["link_hash"] = "bbbb"
+    [moved] = le.apply_recheck([dict(row)], recheck)
+    assert (moved["statement"], moved["link_hash"]) == ("", "bbbb")
+
+
 def test_a_two_vote_folder_takes_no_recheck(tmp_path: pathlib.Path) -> None:
     """G2.20a: the cell and inborn-error marks are the first of two votes, joined to the recheck by cell_quotes.py and
     paper_steps.py; merging the recheck into them would let the recheck alone decide."""

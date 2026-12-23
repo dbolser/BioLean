@@ -25874,3 +25874,172 @@ Rerun (cached; `S` holds the search TSV):
         --symptoms $L $R/SymptomStatements.lean --joins data/evidence/type_1_diabetes_join_links.json $R/JoinStatements.lean --treatments \
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-c-d-b-a: Friedreich ataxia, abnormal nerve conduction finds no sound quote on either route (symptoms stay 21 of 57)
+
+**No join; Friedreich ataxia symptoms stay 21 of 57 (36.8 percent).** Abnormality of peripheral nerve conduction
+(HP:0003134), placed under step 2 (frataxin deficiency) by G3.21a-d-i-t-d-c-d-b, was searched by its two remaining
+routes. Neither gives a sentence that meets the link meaning, so nothing was seeded and no paid run was made (cost $0;
+the searches are free). The placement stays, unsupported. No link file, Lean module or figure changes.
+
+| route | searched | result |
+|---|---|---|
+| frataxin loss (Pvalb-cKO mice and others) -> abnormal nerve conduction | Piguet 2018 (29853274) and its 52 open citers; open frataxin mouse papers (conditional, knockdown, YG8R, KIKO, AAV gene therapy) naming nerve conduction, compound or sensory action potentials, H-reflex or nerve electrophysiology (several overlapping searches of 35 to 400 papers) | none sound |
+| sensory neuropathy -> abnormal nerve conduction (a new sign-to-sign link, as G3.30a's to slowed sensory conduction) | open Friedreich and frataxin papers naming a sensory neuropathy or neuronopathy and nerve conduction (116 and 468 papers); sensory neuropathy of any origin with conduction named abnormal or impaired (216 and 1,000 papers) | none sound; the link was not written |
+
+- **Pvalb-cKO mice.** Piguet 2018 (29853274, PMC6094869) is not open access; PMC serves only its front matter. Its
+  abstract and its citers that restore frataxin (33670433, 35668433, 36152050, 34114603, 38391932, 32466579) rescue the
+  "sensory neuropathy", a broader sign, and none names nerve conduction. The closest sentence is 42572232's abstract
+  (2026, AAV miniFXN7 in Pvalb-cKO mice): "Treated mice exhibited ... normalization of H-reflex responses". Turned down
+  by an adversarial check: it names no frataxin (only "treated mice"; the frataxin restoration is in earlier
+  sentences), and an H-reflex is a spinal reflex arc, a neighbouring sign, framed here as proprioceptive function.
+  42266079 (the same mice) reports reduced stretch sensitivity of single proprioceptive afferents: muscle spindle
+  function, not nerve conduction.
+- **Other frataxin-loss sentences.** Conduction defects in Fxn knockdown mice are cardiac (29257745, 36036008,
+  43089109), as are those in frataxin-deficient stem-cell heart cells (31286988 and others). 28009062 (YG8R mice)
+  stays out: its frataxin sentences are correlations, and its restoration of "sensory nerve compound potentials" is
+  by G-CSF and SCF, not frataxin. 16919418 (YG8 and YG22 rescue mice) finds lower sensory potentials and velocity in
+  old mice "although not to statistical significance" and no motor change. Optic (41002431) and auditory (37060174)
+  nerve conduction are not peripheral nerve conduction. Dst (39058787) and Fdxr (32499495, 42056225) mice are other genes.
+- **Sensory neuropathy.** Of 51 kept sentences none says a sensory neuropathy causes abnormal nerve conduction. They
+  describe ("sensory polyneuropathy, characterized by ... nerve conduction abnormalities", 42415224, Zika; 41010014,
+  COX20, motor-sensory), are diagnostic and run the other way ("nerve conduction studies show axonal sensory
+  neuropathy", 28050212; 38178884; 27668106), classify ("Sensory polyneuropathy (87.5%) was the most common nerve
+  conduction abnormality", 38751907), point the wrong way ("impaired nerve conduction, resulting in sensory
+  neuropathy", 40429877, doxorubicin), name a narrower sign (absent or small SNAPs, 31447934, 31414727, 33011895), or
+  name ganglion damage rather than a neuropathy as the cause (38383154, SCA2). The reason is plain: abnormal nerve
+  conduction is how a neuropathy is measured, so papers state it as the finding that shows the neuropathy, not as its
+  effect.
+- **What could still join.** The full text of 29853274 or 42572232, if either opens, may hold a nerve-electrophysiology
+  sentence that names frataxin. Both are closed to the pipeline today.
+
+Rerun (free, cached), `S=<scratch dir>`; the other searches vary the query wording the same way:
+
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:29853274' --query '(CITES:29853274_MED) AND OPEN_ACCESS:y AND HAS_FT:y' --n 1 --n 200 \
+        --term 'frataxin|\bFxn\b|\bFXN\b|Friedreich|\bFRDA\b|\bFA\b|Pvalb|AAV|gene therapy|knockout|cKO|mice' \
+        --term 'nerve conduction|conduction|compound (muscle |sensory |nerve )?action potential|\bSNAP|\bCMAP|H[- ]reflex|electrophysiolog|neurophysiolog|sensory action potential' --out $S/pvalb.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(frataxin OR Fxn) AND ("nerve conduction" OR "nerve action potential" OR "compound action potential" OR "H-reflex" OR "neurophysiological") AND (deficiency OR knockout OR knockdown OR deletion OR restoration OR "gene therapy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 \
+        --term 'frataxin|\bFxn\b|\bFXN\b' --term 'nerve conduction|conduction (abnormal|defect|deficit|stud)|nerve action potential|compound (sensory |nerve )?(action )?potential|H[- ]?reflex|neurophysiolog|electrophysiolog' \
+        --term 'defici|loss|lack|reduc|low|knock|delet|restor|rescu|caus|lead|result|due' --out $S/fxn_causal_nc.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia" OR frataxin) AND ("sensory neuropathy" OR "sensory neuronopathy" OR "sensory polyneuropathy" OR ganglionopathy) AND "nerve conduction" AND OPEN_ACCESS:y AND HAS_FT:y' --n 500 \
+        --term 'sensory (neuropath|neuronopath|polyneuropath|axonopath)|ganglionopath' --term 'conduction|compound (muscle |sensory |nerve )?action potential|\bSNAPs?\b|\bCMAPs?\b|electrophysiolog' \
+        --term 'caus|lead|result|due to|respons|underl|produc|give|account|explain|because|consequen|reflect' --out $S/fa_sn_ncs.tsv
+
+## G3.21a-d-i-t-d-c-c: Huntington disease, hyperactivity and gliosis join off the HTT CAG repeat expansion from Htt knock-in seeds (symptoms 23 -> 25 of 47)
+
+**Huntington disease symptoms 23 -> 25 of 47 (48.9 -> 53.2 percent), still its lowest share.** Genes 1 of 1,
+treatments 1 of 1 and steps 17 of 21 as before. Both signs were unplaced checklist signs that G3.21a-d-i-t-d-c's mouse
+seeds (`mouse_sign_seeds.tsv`) found in Htt knock-ins: hyperactivity (HP:0000752, from the juvenile subtype's Orphanet
+record) and gliosis (HP:0002171, OMIM). Paid cost $5.46: seeds-only run $3.11 (Opus reads, Haiku checks), Opus recheck
+of every quote of the four links $2.35. The searches are free.
+
+**Placement.** By hand, four links (`"hand": true` in `huntington_disease_links.json`), the two signs as entities in
+`HuntingtonDisease/HandEntities.lean`:
+
+| link | seeds | sound papers (Opus, after the lead's read) |
+|---|---:|---|
+| HTT CAG repeat expansion -> hyperactivity | 17 | 5 for, 1 against |
+| HTT CAG repeat expansion -> gliosis | 24 | 15 for, 1 against |
+| medium spiny neuron degeneration -> gliosis | 6 | 0 |
+| medium spiny neuron degeneration -> hyperactivity | 1 | 1 (32547369) |
+
+The expansion meanings accept patients or a model that carries the expansion (Htt knock-ins, mutant huntingtin
+transgenics) and a sentence that such animals show the sign against controls. They exclude loss of wild-type
+huntingtin. The gliosis meanings follow D5: gliosis confined to one site that HPO names separately (basal ganglia,
+substantia nigra, cerebellar, hypothalamic gliosis, hippocampal sclerosis) is a narrower sign. Gliosis in the brain,
+the cortex or several regions counts. Raised GFAP or microglial activation alone does not. Basal ganglia gliosis
+(HP:0006999) is not on Huntington's checklist, so a "striatal gliosis" sentence joins nothing.
+
+**Search.** Europe PMC, open full text:
+
+| search | papers read | sentences kept |
+|---|---:|---:|
+| huntingtin or Hdh, hyperactivity, a knock-in or transgenic word; and the open citers of the hyperactivity seeds | 1,087 | 137 in 106 papers |
+| huntingtin or Hdh, gliosis or astrocytosis, a mouse or model word; and the open citers of the gliosis seeds | 967 | 150 in 115 papers |
+| Huntington or striatal, gliosis, neuron loss, a causal word | 371 | 196 in 121 papers |
+| striatal lesion (quinolinic, kainic, 3-NP, excitotoxic), hyperactivity, a causal word | 500 | 25 in 19 papers |
+| the same lesion search on abstracts only | 600 | 0 |
+
+- **Hyperactivity.** Kept: the CAG140 knock-in seed's own abstract (12926013, "These mice displayed an increased
+  locomotor activity and rearing at 1 month of age"), the only MGI seed paper that gave a sound quote; Hdh140Q
+  knock-ins (20140187); and YAC128 mice named with their 128 CAG repeats or full-length mutant HTT (21720523, 24324398,
+  40425486). Opus turned down the R6/1, R6/2 and YAC128 sentences that name only the strain, and 32869871, which puts the
+  Q175 hyperactivity down to subthalamic dysfunction. **Against:** 23284644, "In both homo- and heterozygous zQ175 mice,
+  hyperactivity was not observed in the open field, even at the earliest time point (2 months)". It stands: early
+  hyperactivity in these models depends on the line. Five for and one against does not make the link
+  contested (0 contested of 51) (`g3.py`: 2 of 51 Huntington links now carry a sound quote against, both from this task).
+- **Gliosis.** Mostly reviews that restate the mouse result, and several plainly causal: "In HD mouse models and in
+  the HD brain, reactive astrocytosis occurs as a consequence of mutant htt expression" (22892315); "mHTT in astrocytes
+  caused astrogliosis" (38472255); "mutant HTT expression in microglial cells is sufficient to drive microgliosis"
+  (38594240). Primary or near-primary mouse data come from CAG140 (cortical gliosis, 38137552), HdhQ200 (20396376),
+  140Q knock-ins (32444599) and BAC226Q mice (41437984). **Against:** 16365166, "transgenic mice expressing mutant
+  htt only in cortical neurons do not have obvious gliosis" (narrow: mutant htt in one cell type).
+- **Medium spiny neuron degeneration.** The gliosis link has no sound quote: the general sentences (gliosis "in
+  response to neuronal injury", 17173700; Parkinson's astrogliosis "induced primarily by neuronal death", 42032208)
+  name injury or another disease, and both Opus-sound rows were turned down by the lead (below). The placement stays
+  as a home for a later quote. The hyperactivity link joins on one general rodent sentence, "the locomotor
+  hyperactivity induced by bilateral striatal lesions" (32547369); the symptom already counts through the expansion.
+- **Turned down by the lead (6 rows, `rejected.tsv`)**, after an independent Opus reread of every mark: 29163089's
+  BACHD rats "reduced locomotor activity, specifically restricted to the light phase" (the late hypoactivity of the
+  biphasic course, not a failure to show early hyperactivity); both 27221146 rows (wild-type hosts implanted with HD
+  patient cells carry no expansion, as Opus itself ruled on two sibling sentences); Lin 2001's seed abstract
+  (11152661, "reactive gliosis and ... inclusions predominating in the striatum": most likely basal ganglia gliosis,
+  D5); and both medium spiny neuron gliosis rows (33505246, "neuronal injury"; 36901907, striatal-only, which Opus
+  turned down on the other link). The reread also found Opus uneven on strain names: it passed HdhQ200 and HD140Q but
+  failed Q111, YAC128 and R6/2 sentences of the same form. Only turn-downs were applied; no failed row was promoted.
+- **Loss of wild-type huntingtin.** The conditional deletion seeds (11062468, 27623015) and their citers say the
+  deletion causes both signs ("Huntingtin knock-out results in astrocyte gliosis in the dorsal striatum", 42209021;
+  "The Emx-htt KO mice were persistently hyperactive", 29274742; also 28715425, 28339401, 33330988, 33674575). The
+  skeleton has no loss-of-function step, so none was seeded. A hand node for it would move no figure, since both signs
+  now join.
+- **Cautions.** (1) Hyperactivity in HPO is a human behavioural sign; every quote is mouse open-field or home-cage
+  locomotion (MGI's exact MP:0001399 match). (2) Hyperactivity rests on 5 papers, 3 of them on one line (YAC128), and
+  carries one sound quote against. (3) No person has checked the marks. `other_disease_reads.tsv` gains 20 rows: 19
+  "this" (each names mutant huntingtin, the expansion or an HD model) and 1 "general" (32547369).
+- **Checks.** `stamp_link_hash.py --only data/evidence/huntington_disease` (stale 0), `paper_versions.py --check` and
+  `check_marks_current.py` pass (the last prints the rheumatoid arthritis G-CCR6 warning this change does not touch).
+
+Rerun (cached), `S=<scratch dir>`:
+
+    HT='huntingtin|\bm?HTT\b|\bHdh|\bHtt\b|CAG|polyQ|polyglutamine|knock-?in|\bQ\d{2,3}\b|zQ175|YAC128|R6/[12]|BACHD|HD (mice|mouse|model)|mutant'
+    C='caus|result|lead|induc|due to|exhibit|show|display|develop|produc|consequence|trigger|underl|contribut|elicit|promot'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(huntingtin OR Huntington OR Hdh) AND (hyperactivity OR hyperactive OR "hyper-activity") AND (knock-in OR "knock in" OR HdhQ111 OR CAG140 OR Q175 OR zQ175 OR HdhQ92 OR YAC128 OR R6/2 OR BACHD OR transgenic OR mice) AND OPEN_ACCESS:y' \
+        --query '(CITES:12926013_MED OR CITES:17239451_MED OR CITES:7774020_MED OR CITES:12223581_MED OR CITES:27623015_MED OR CITES:11062468_MED) AND OPEN_ACCESS:y' \
+        --n 700 --n 700 --term 'hyper-?activ' --term "$HT" --term "$C" --out $S/hyper.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(huntingtin OR Huntington OR Hdh) AND (gliosis OR astrogliosis OR astrocytosis OR "reactive astrocytes") AND (knock-in OR "knock in" OR mice OR mouse OR transgenic OR model) AND OPEN_ACCESS:y' \
+        --query '(CITES:11152661_MED OR CITES:11494364_MED OR CITES:25609071_MED OR CITES:11062468_MED OR CITES:27623015_MED) AND OPEN_ACCESS:y' \
+        --n 700 --n 700 --term 'glios|astrocytosis|reactive astrocyt' --term "$HT" --term "$C" --out $S/glio.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND (gliosis OR astrogliosis OR astrocytosis) AND ("neuronal loss" OR "neuron loss" OR "neuronal death" OR degeneration) AND OPEN_ACCESS:y' \
+        --query '(gliosis OR astrogliosis) AND ("neuronal loss" OR "neuronal death" OR "neuron loss") AND (striatal OR striatum) AND OPEN_ACCESS:y' \
+        --n 500 --n 300 --term 'glios|astrocytosis|reactive astrocyt' \
+        --term 'neuron(al)? (loss|death|degenerat)|neurodegenerat|(loss|death|degeneration) of (medium spiny |striatal )?neurons|neuronal injury' \
+        --term 'secondary|response to|in reaction|consequence|follow|result|caus|lead|induc|trigger|due to|reactive' --out $S/glio_msn.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(striatal OR striatum OR caudate) AND (lesion OR "quinolinic acid" OR "3-nitropropionic" OR "kainic acid" OR excitotoxic) AND (hyperactivity OR "locomotor hyperactivity" OR hyperactive) AND OPEN_ACCESS:y' \
+        --n 500 --term 'hyper-?activ' --term 'striat|caudate|putamen|medium spiny|basal ganglia' \
+        --term 'lesion|degenerat|loss|quinolin|3-?NP|nitropropion|kain|excitotox|damage|atroph' \
+        --term 'caus|result|lead|induc|due to|produc|consequence|trigger|elicit|follow' --out $S/hyper_msn.tsv
+    # rows 9 26 33 50 61 66 78 80 97 99 101 109 112 131 of hyper.tsv -> hyper_htt.cut.tsv;
+    # rows 2 5 7 38 44 54 58 65 66 69 72 73 79 80 114 118 122 137 140 145 146 147 of glio.tsv and row 76 of glio_msn.tsv -> glio_htt.cut.tsv;
+    # rows 71 118 147 of glio.tsv and 18 70 75 156 of glio_msn.tsv -> glio_msn.cut.tsv; row 19 of hyper_msn.tsv -> hyper_msn.cut.tsv
+    D=data/evidence/huntington_disease; L=${D}_links.json; M=BioLean/Lib/Diseases/HuntingtonDisease
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id httCAGRepeatExpansion__hyperactivity --from $S/hyper_htt.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id httCAGRepeatExpansion__hyperactivity 12926013 17239451 12223581
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id httCAGRepeatExpansion__gliosis --from $S/glio_htt.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id httCAGRepeatExpansion__gliosis 11152661 11494364 25609071
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id mediumSpinyNeuronDegeneration__gliosis --from $S/glio_msn.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id mediumSpinyNeuronDegeneration__hyperactivity --from $S/hyper_msn.cut.tsv
+    IDS=httCAGRepeatExpansion__hyperactivity,httCAGRepeatExpansion__gliosis,mediumSpinyNeuronDegeneration__gliosis,mediumSpinyNeuronDegeneration__hyperactivity
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/links --searcher-model opus \
+        --extractor-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier --rejected $D/rejected.tsv \
+        --paragraphs 20 --batch 3 --link-workers 2 --workers 3
+    # append the run's new rows (these four links) to $D/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $IDS --quotes $D/all-quotes.tsv --out $D/opus \
+        --checker-model opus --full-text pmc --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus --rejected $D/rejected.tsv \
+        --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
