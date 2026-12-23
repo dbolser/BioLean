@@ -366,10 +366,10 @@ class PubMed:
         self.limit.wait()
         return self.fetch(url)
 
-    def search(self, query: str, n: int) -> tuple[list[dict[str, Any]], list[str]]:
-        """The first `n` PubMed hits with an abstract, in PubMed's relevance order, and the URLs asked.
-        PubMed has no most-cited order, so Europe PMC's "CITED desc" also gets relevance order."""
-        term = f"({pubmed_query(query)}) AND hasabstract"
+    def search(self, query: str, n: int, abstract: bool = True) -> tuple[list[dict[str, Any]], list[str]]:
+        """The first `n` PubMed hits with an abstract (any hit, with `abstract=False`), in PubMed's relevance order,
+        and the URLs asked. PubMed has no most-cited order, so Europe PMC's "CITED desc" also gets relevance order."""
+        term = f"({pubmed_query(query)}) AND hasabstract" if abstract else pubmed_query(query)
         s_url = self.url("esearch", db="pubmed", term=term, retmax=n, sort="relevance", retmode="json")
         body = self.get(s_url)
         ids = json.loads(body)["esearchresult"].get("idlist", []) if body else []
@@ -453,33 +453,39 @@ class EuropePMC:
         self.cache.put("http", _key(url), {"url": url, "body": body})
         return body
 
-    def search(self, query: str, n: int, sort: str = "") -> list[dict[str, Any]]:
-        """Europe PMC's relevance order (sort ""), or e.g. sort "CITED desc" for most cited first."""
-        q = f"({query}) AND SRC:MED AND HAS_ABSTRACT:Y"
+    def search(self, query: str, n: int, sort: str = "", abstract: bool = True) -> list[dict[str, Any]]:
+        """Europe PMC's relevance order (sort ""), or e.g. sort "CITED desc" for most cited first. Only papers with an
+        abstract, unless `abstract=False`."""
+        q = f"({query}) AND SRC:MED" + (" AND HAS_ABSTRACT:Y" if abstract else "")
         params = {"query": q, "resultType": "core", "pageSize": n, "format": "json"}
         if sort:
             params["sort"] = sort
         url = f"{EPMC}/search?" + urllib.parse.urlencode(params)
         if self.down and self._cached(url) is None:
-            return self._from_pubmed(url, query, n)
+            return self._from_pubmed(url, query, n, abstract)
         try:
             body = self._get(url)
         except NET_ERRORS as e:  # HTTPError is a URLError
             if not is_down(e):
                 raise
             self._went_down(e)
-            return self.search(query, n, sort)  # now down: a PubMed answer cached earlier stands, else PubMed is asked
+            return self.search(query, n, sort, abstract)  # now down: a PubMed answer cached earlier stands, else PubMed is asked
         return json.loads(body)["resultList"]["result"] if body else []
 
-    def _from_pubmed(self, url: str, query: str, n: int) -> list[dict[str, Any]]:
-        hits, via = self.pubmed.search(query, n)
+    def _from_pubmed(self, url: str, query: str, n: int, abstract: bool = True) -> list[dict[str, Any]]:
+        hits, via = self.pubmed.search(query, n, abstract)
         body = json.dumps({"resultList": {"result": hits}})
         self.cache.put("http", _key(url), {"url": url, "body": body, "source": "pubmed", "via": via})
         return hits
 
     def paper(self, pmid: str) -> dict[str, Any] | None:
-        hits = self.search(f"EXT_ID:{pmid}", 1)
-        return hits[0] if hits and str(hits[0].get("pmid")) == str(pmid) else None
+        """The paper's record. One without an abstract (a letter, a clinical report: Boone 2011, G3.43-d-a-a) is
+        asked for again without `HAS_ABSTRACT:Y` and kept when it is in PMC, whose full text can then be read."""
+        for abstract in (True, False):
+            hits = self.search(f"EXT_ID:{pmid}", 1, abstract=abstract)
+            if hits and str(hits[0].get("pmid")) == str(pmid) and (abstract or hits[0].get("pmcid")):
+                return hits[0]
+        return None
 
     def full_text(self, pmcid: str) -> str | None:
         """The full-text XML, or None when neither Europe PMC nor PMC can serve it (the abstract is then all we read).
@@ -694,7 +700,7 @@ class Paper:
 
     def context_for(self, quote: str) -> str:
         """What the checker reads beside a quote: the abstract, and the full-text paragraph holding it."""
-        out = f"Abstract: {self.abstract}"
+        out = f"Abstract: {self.abstract or '(none)'}"
         q = norm(quote).strip(" .")
         for p in self.full_text:
             if q and q in norm(p):
@@ -882,7 +888,7 @@ def extract_prompt(link: Link, papers: list[Paper]) -> str:
     parts = [link_text(link), ""]
     for p in papers:
         parts.append(f"=== PMID {p.pmid} ({p.year}): {p.title}")
-        parts.append(f"Abstract: {p.abstract}")
+        parts.append(f"Abstract: {p.abstract or '(none)'}")
         if p.full_text:
             parts.append("Full text (selected paragraphs):\n" + "\n\n".join(p.full_text))
         parts.append("")
@@ -1117,7 +1123,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
         return apply_rejections(apply_recheck(rows, recheck or {}), rejected or {})
 
     seeds = [Paper.from_epmc(r) for r in (epmc.paper(p) for p in dict.fromkeys(link.seed_pmids)) if r]
-    seeds = [p for p in seeds if p.pmid and p.abstract]
+    seeds = [p for p in seeds if p.pmid and (p.abstract or p.pmcid)]  # no abstract: read in PMC (G3.43-d-a-a)
     old = []  # earlier quotes, checked first so those from seed papers count toward settling the link
     if earlier:  # checked against copies holding just their quotes' full-text paragraphs (G3.15m, C21), so the
         # seeds' extraction below reads the same paragraphs with or without `--keep-earlier`
@@ -1129,6 +1135,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
             load_full_text(epmc, p, link, 0, [c.quote for c in earlier if c.pmid == pmid])
         old = review(check_cands(link, have, list(earlier), checker, a, costs))
     load_seed_texts(epmc, seeds, link, a)
+    seeds = [p for p in seeds if p.abstract or p.full_text]  # nothing to read: PMC served no body either
     rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen)) if seeds else []
     seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need

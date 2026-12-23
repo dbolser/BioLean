@@ -377,6 +377,58 @@ def test_seed_papers_are_read_first_and_can_settle_a_link(tmp_path: pathlib.Path
     assert not [u for u in web.calls if "EXT_ID" not in urllib.parse.unquote_plus(u) and "fullTextXML" not in u]
 
 
+class NoAbstractWeb(FakeWeb):
+    """Europe PMC as it is: a paper with no abstract is not returned while the query asks `HAS_ABSTRACT:Y`."""
+
+    def __call__(self, url: str) -> str | None:
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("query", [""])[0]
+        if "HAS_ABSTRACT:Y" in q and "EXT_ID:" in q:
+            pmid = q.split("EXT_ID:")[1].split(")")[0]
+            if pmid in self.records and not self.records[pmid]["abstractText"]:
+                self.calls.append(url)
+                return json.dumps({"resultList": {"result": []}})
+        if url.endswith("/PMC444/fullTextXML"):
+            self.calls.append(url)
+            return FULL_TEXT
+        return super().__call__(url)
+
+
+def test_a_paper_without_an_abstract_is_found_when_in_pmc() -> None:
+    """G3.43-d-a-a: Boone 2011 has no abstract; `paper()` asks again without `HAS_ABSTRACT:Y` and keeps a PMC paper."""
+    web = NoAbstractWeb()
+    web.records["444"] = epmc_record("444", "", oa=True)
+    web.records["555"] = epmc_record("555", "")  # not in PMC: nothing to read, still not found
+    epmc = le.EuropePMC(le.Cache(None), web)
+    assert epmc.paper("444")["pmcid"] == "PMC444"
+    assert [("HAS_ABSTRACT:Y" in urllib.parse.unquote_plus(u)) for u in web.calls] == [True, False]
+    assert epmc.paper("555") is None
+    n = len(web.calls)
+    assert epmc.paper("111")["pmid"] == "111" and len(web.calls) == n + 1  # a paper with an abstract: asked once
+
+
+def test_a_seed_without_an_abstract_is_read_from_its_full_text(tmp_path: pathlib.Path) -> None:
+    web = NoAbstractWeb()
+    web.records["444"] = epmc_record("444", "", oa=True)
+    quote = "lysosome failure drives synuclein aggregation in neurons"
+
+    def answer(system: str, prompt: str) -> dict:
+        assert system != le.QUERY_SYSTEM, "--max-papers 0: seeds only"
+        assert "Abstract: (none)" in prompt and quote in prompt
+        return {"quotes": [{"pmid": "444", "quote": quote, "stance": "support"}]}
+
+    def check(system: str, prompt: str) -> dict:
+        return {"study_type": "cell", "says_link": "yes", "right_direction": "yes", "mark": "supports", "sound": True,
+                "reason": "states it"}  # fmt: skip
+
+    s, c = FakeModel("searcher", answer), FakeModel("checker", check)
+    summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["444"]), max_papers=0), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    link = summary["links"][0]
+    assert (link["seed_papers_read"], link["seed_papers_with_sound_support"]) == (1, 1)
+    marks = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert [(r["pmid"], r["found_in"], r["sound"]) for r in marks] == [("444", "full text", "yes")]
+
+
 def test_kept_seed_quotes_still_settle_a_link(tmp_path: pathlib.Path) -> None:
     """`--keep-earlier` with a new extractor: the earlier seed quotes count before the search decision (Codex, PR 94)."""
     web = FakeWeb()
