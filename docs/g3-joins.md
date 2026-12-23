@@ -25833,6 +25833,64 @@ Prompts for papers with an abstract are unchanged, so cached answers stand.
 
 **Cost about $0.10** of new Opus calls (the run summary's $0.48 counts cached calls again).
 
+## G3.43-d-a-a-a: the links whose seed papers had no abstract, rerun (no G3 figure moves)
+
+**No G3 figure moves.** Each link G3.43-d-a-a listed was rerun on its seeds only (Opus searcher and extractor, Haiku
+check, then an Opus recheck of the new rows, each disease's own folders). Of the 9 seeds, 8 serve a short body from PMC
+(4 to 15 paragraphs); Gaucher's `42175618` is a congress abstract book (4,361 paragraphs). `39314969` (type 1
+diabetes) and `38903088` (immune cells) do have an abstract in Europe PMC, so they were read before; neither gives a
+quote now either.
+
+| disease | seed | links | new quotes | sound (Opus) | what moves |
+|---|---|---|---:|---:|---|
+| rheumatoid arthritis | `40290798`, `39070924` | `S-nodule`, `S-noduleAutoimmune` | 5 (2 from the seeds, 3 from other seeds) | 4 | B cell and plasma cell responses -> subcutaneous nodule reaches 2 papers (qualifying links 128 -> 129); the autoimmune link 2 -> 5 papers |
+| inborn errors | `31987846` | `ITPKB-ITPKB_deficiency.AR` | 2 | 2 | ITPKB deficiency -> SCID stands on its own case report too (2 papers; the row already counted, 510 of 559) |
+| chronic granulomatous disease | `30312704` | splenomegaly, lymphadenopathy, recurrent pneumonia | 1 (another seed) | 0 | nothing |
+| Huntington disease | `36334065`, `37979315` | juvenile CAG -> morphometric divergence, divergence -> medium spiny neuron loss, juvenile CAG -> hypometabolic state | 2 (other seeds) | 0 | nothing |
+| Gaucher disease | `42175618` | GBA1 alpha-synuclein proteostasis -> depression | 1 | 0 | nothing |
+| type 1 diabetes | `39314969` | environmental triggers -> islet enteroviral infection | 0 | 0 | nothing |
+| immune cells | `38903088` | `CL_0000779-function` | 0 | 0 | nothing (scratch run, nothing committed) |
+
+- **Kept (lead read, D5).** `37123690` (an intra-articular nodule case report, background): "repetitive trauma to the
+  small vessels that may result in the accumulation of rheumatoid factors and other immune complexes, resulting in the
+  activation of inflammation and fibrin deposition", on both nodule links; the sentence is about nodule formation in
+  general, not the intra-articular site. `40290798`: interferon-gamma and IL-6 "contribute to the formation of
+  rheumatoid nodules, potentially through macrophage and T cell activation". `39070924`: tofacitinib "may function to
+  reduce or inhibit inflammatory pathways that lead to rheumatoid nodule formation", after naming macrophage
+  polarization and granulomatous inflammation; it is a drug sentence, kept because it states the pathway's role.
+  `31987846`: "We report the first patient with ITPKB deficiency associated with a T-B+NK+ severe combined
+  immunodeficiency phenotype."
+- **Not sound.** CGD `30255005` names lung infection, not the killing defect, as the cause of lymphadenopathy. The
+  Gaucher abstract book's one quote is an alpha-synuclein fibril mouse with depressive-like behaviour, no GBA1.
+- **Cautions.** All four rheumatoid nodule quotes are background sentences in case reports or a review, citing the
+  field's view. No person has checked the marks.
+- **Tool snags (G3.43-d-a-a-a-a, Ready).** `link_evidence.py check --ids X --out D` rewrites D's rows for X from
+  `--quotes` alone, so rows for X that were never copied into the quotes file are dropped (21 of Huntington's
+  `opus/marks.tsv` rows here, restored from git before the review).
+
+**Cost:** at most about $5 by the run summaries, which count cached calls again (a first CGD try with the Opus checker
+in `run` was thrown away: it rewrote the reasons on old rows).
+
+    E=data/evidence; RUN="uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus \
+        --checker-model haiku --max-papers 0 --keep-earlier --full-text pmc"
+    # rheumatoid arthritis (CGD, Huntington, Gaucher alike, with their own folders)
+    D=$E/rheumatoid_arthritis; R=BioLean/Lib/Diseases/RheumatoidArthritis
+    $RUN --links ${D}_symptom_links.json --ids S-nodule,S-noduleAutoimmune --out $D/symptoms --rejected $D/symptoms/rejected.tsv
+    # the 5 new rows into $D/symptoms-opus-g3.43-d-a-a-a/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids S-nodule,S-noduleAutoimmune \
+        --quotes $D/symptoms-opus-g3.43-d-a-a-a/all-quotes.tsv --out $D/symptoms-opus-g3.43-d-a-a-a --checker-model opus --full-text pmc
+    # its rows appended to $D/symptoms-opus/marks.tsv, then
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms/rejected.tsv --lean $R/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_symptom_links.json $R/SymptomStatements.lean $R/SymptomJoins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${D}_step_links.json $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean --out $R/Chains.lean
+    # inborn errors: the same run into data/immunology/symptom_papers/haiku (--ids ITPKB-ITPKB_deficiency.AR, only its
+    # rows kept), Opus check of the 2 new rows appended to symptom_papers/opus/marks.tsv, then
+    uv run python scripts/immunology/symptom_papers.py sound && uv run python scripts/immunology/symptom_papers.py pin
+    uv run python scripts/immunology/import_iei.py
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.21a-d-i-t-d-b-b-b-a: type 1 diabetes, decreased 1,5-anhydroglucitol joined off hyperglycemia (symptoms 5 -> 6 of 8)
 
 **Type 1 diabetes symptoms 5 -> 6 of 8 (62.5 -> 75.0 percent). Genes (6 of 31, 19.4 percent) still set the floor, so
