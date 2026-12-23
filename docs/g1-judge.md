@@ -2187,10 +2187,10 @@ cell type, `BLN:small_cell` "small cell":
 **Small cells, not cells.** A first round had `x` as "in most cases: cell has characteristic large ratio". All 3 Haiku
 draws were in part, each saying the claims name cells in general, not small cells (two also named the hedges): 0 of 3
 whole. On small cells, all 3 draws stated F4. A second round left `w` and `y` unhedged too (3 of 3 whole), but review
-showed both false as universals: a giant single cell such as *Valonia* (a sphere up to about 4 cm across, SA:V near 150
-per metre) and a long flat tapeworm (about 1 mm thick, near 2,000 per metre) are exceptions next to a compact 1 cm beetle
-(near 600 per metre). With "in most cases" back on `w` and `y`, the third round is still 3 of 3 whole. `x` needs no
-hedge: a cell of 10 micrometres has a ratio near 600,000 per metre, whatever its shape.
+showed both false as universals: a giant single cell such as *Valonia* (for example a 4 cm sphere, SA:V near 150 per metre)
+and a long flat tapeworm (as a thin slab 1 mm thick, near 2,000 per metre) are exceptions next to a compact 1 cm beetle
+(as a cube, near 600 per metre). With "in most cases" back on `w` and `y`, the third round is still 3 of 3 whole. `x` needs no
+hedge: a cell 10 micrometres across has a ratio near 600,000 per metre as a sphere, and a flatter shape only raises it.
 
 **Other rows.** The new claims became candidates for 5 other rows; the selector kept 4 choices and added `y` to 3.3.1-3
 (surface area and heat loss). Its Haiku draws went from 3 of 3 whole to 2 of 3 (the in-part draw misses F3, endotherms
