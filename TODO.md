@@ -85,25 +85,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or glucosuria (glucose blocks its renal reabsorption):
   a hand link and a sentence search; diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and
   step #6, so decide whether a mapping row is honest there (ask Dan). Genes set the floor, so none moves it.
-- **G3.21a-d-i-t-d-b-b-b-b Steps share: count steps on a chain that ends at a step standing for a symptom?** (tiny, a
-  rules decision; from PR 600). `g3.py` keeps branches that end at a mapped step-symptom out of the steps share
-  ("its step stays a step", G3.15ad-b), so T1D's #11 increased lipolysis and #13 DKA stay uncovered though
-  lipolysis -> DKA (3 papers) now joins ketoacidosis: counting them makes T1D steps 5 -> 7 of 13. A rule for every
-  disease with such a row (cystic fibrosis, Fabry, T1D); put the choice to Dan, alongside G3.21a-d-i-t-d-a-a-c-a-a-a.
 - **G3.21a-d-i-t-d-b-b-c Does a drug-started chain cover a symptom?** (tiny, a rules check; Gemini Carbon F3 on PR 594).
   `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
   start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
   drug starts. Check whether any figure rests on a drug branch alone, and whether that is intended (levodopa ->
   dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`.
-- **G3.21a-d-i-t-d-a-a-c-a-a-b Huntington's #6 and #7: links in from correlations with repeat length** (tiny,
-  decision first; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). The juvenile imaging papers never say the expansion causes
-  the brain change; they report it within patients ("CAG repeat length was predictive only of white matter volume and
-  thalamic volume", 30971481; hypometabolism "correlates with CAG repeat expansion", 40908995) or compare juvenile and
-  adult groups. The searches are spent (562 and 591 papers read). The links pass only if a hand meaning accepts a
-  dose-response within carriers as the link (the cause is a germline repeat, so the direction is not in doubt), which
-  is a rule for every disease, not one link. Also #6 -> medium spiny neuron degeneration runs against the papers
-  (atrophy is read as the result of neuron loss); under DisMech's edge #6 can only light as an end step. Write both
-  up for Dan under "Blocked on Dan"; no more searching.
 - **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
   `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
   guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most
@@ -1670,13 +1656,42 @@ Any time:
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-a Steps measure: count a covered step with no sound link in?** (tiny, decision; from
   G3.21a-d-i-t-d-a-a-c-a-a-a). A step counts once it lies on a compiled derivation to a symptom, so a step that only
   starts one counts with nothing sound joining it to its cause: Huntington's #7 counts on two sound links out
-  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 41
-  covered steps in 17 of 31 diseases (4 in Parkinson's since G3.21a-d-i-t-d-a-a-c-a-a-a-c, PR 605; 47 and 10 before) that DisMech links from another step but that no sound link reaches. Options:
-  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) moves four lowest
-  shares (Parkinson's no longer moves, PR 605): atypical HUS 90.5 -> 75.0 and cystic fibrosis 90.5 -> 89.7 fall below 90 (G3 small 4 -> 2 of 100),
-  Alzheimer's 68.6 -> 61.3, Duchenne 89.5 -> 84.2. Recommendation: (b), because the measure says "a derivation from
+  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 35
+  covered steps in 14 of 31 diseases (rerun 2026-12-23; 41 in 17 before the later link-in tasks, 47 at first) that DisMech links from another step but that no sound link reaches. Options:
+  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) now moves two lowest
+  shares: Alzheimer's 68.6 -> 61.3 and Duchenne 89.5 -> 84.2; G3 small stays 4 of 100 (atypical HUS and cystic
+  fibrosis no longer move: their unlinked steps have sound links in; Parkinson's no longer moves, PR 605). Recommendation: (b), because the measure says "a derivation from
   a cause to a symptom" and a branch starting mid-chain does not start at a cause. On (b), make it the default in
   `g3.py` and regenerate the figures. `changelog.d/2026-12-23-G3.21a-d-i-t-d-a-a-c-a-a-a.md`.
+- **G3.21a-d-i-t-d-a-a-c-a-a-b Huntington's #6 and #7: may a correlation with repeat length stand as the link in?**
+  (tiny, decision; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596; goes with the steps item above). Two juvenile-only steps,
+  #6 brain volume pattern (small striatum, large cerebellum) and #7 low brain glucose use, have no sound link in from
+  the long CAG repeat. The juvenile imaging papers never say the repeat causes either; they say the change tracks
+  repeat length among patients ("CAG repeat length was predictive only of white matter volume and thalamic volume",
+  30971481; hypometabolism "correlates with CAG repeat expansion", 40908995). 1,153 papers read; searching is spent.
+  Options: (a) keep the bar: a correlation is not a link, both stay unlinked; (b) new rule for every disease: when
+  the cause is an inherited variant, a dose-response among carriers counts as the link (the direction is not in
+  doubt). Figures: no lowest share moves either way (symptoms set Huntington's at 48.9). Steps stay 17 of 21 under
+  both, since #7 already counts on its links out and #6 has no sound way on to a symptom. Under the strict rule of
+  the item above, steps are 12 of 21 on (a) and 13 on (b) (#7 kept). Recommendation: (a). (b) buys one step in one
+  disease and loosens the bar everywhere; a correlation fixes direction but not the route (a longer repeat also means
+  earlier onset and faster disease, which could explain the imaging); and #7 itself is shaky (uptake in the one PET
+  cohort was "highly variable", 39367695). Second part, #6 -> medium spiny neuron degeneration: the papers run the
+  other way (atrophy is the result of neuron loss), so DisMech's edge cannot be evidenced. Options: leave #6 dark
+  (recommended; steps top out at 20 of 21), or turn the edge round by hand so neuron loss links into #6, which still
+  leaves #6 an end step that counts for nothing. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c-a-a".
+- **G3.21a-d-i-t-d-b-b-b-b Steps share: count steps on a chain that ends at a step standing for a symptom?** (tiny,
+  rules decision; from PR 600; goes with the steps item above). Some checklist symptoms are DisMech steps themselves
+  (T1D ketoacidosis is step #13; cystic fibrosis bronchiectasis; 11 diseases have such mapping rows). The symptom
+  counts once a sound link reaches the step, but `g3.py` does not treat that chain as ending at a symptom, so the
+  steps on it do not count as steps ("its step stays a step", G3.15ad-b). Options: (a) as now; (b) a chain that
+  reaches a step standing for a covered symptom counts as a chain to a symptom (drug-started chains excluded, as for
+  the symptom). Figures, (b) tried on a scratch copy across all diseases: only T1D moves, steps 5 -> 7 of 13 (38.5
+  -> 53.8; #11 increased lipolysis and #13 DKA); no lowest share and no G3 count moves (T1D is set by genes, 19.4);
+  the strict-rule figures of the item above do not change either. Recommendation: (b). The measure asks for a
+  derivation from a cause to a symptom, and insulin deficiency -> lipolysis -> DKA is one, on 6 and 3 sound papers;
+  as now the same chain covers the symptom yet leaves its own steps uncovered, which contradicts itself. On (b), a
+  small change in `g3.py` (add those branches to the symptom branches) and regenerate the figures.
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-c-b Parkinson's: two covered steps no search will link, and one reading** (tiny, decision; from G3.21a-d-i-t-d-a-a-c-a-a-a-c, PR 605).
   Only matters if the strict steps rule above is taken. (1) #34 pharyngeal nerve alpha-synuclein pathology: its DisMech
   link in is from alpha-synuclein aggregation, so the step is its parent in a place and papers say where the
