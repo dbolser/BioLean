@@ -57,6 +57,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
+  ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
+  misses them and `--no-merged` lists them as if open. Four local branches are also locked by orphaned worktree
+  registrations under `~/.t3/worktrees/BioLean/` whose dirs are gone or belong to settled zombie threads (duchenne,
+  g2-18b, alzheimers-cass4, huntington). Safe recipe: for each `t3/*` branch, look up its PR state with `gh pr list
+  --head <branch> --state all`; delete local+remote only where the PR is merged or closed. Prune orphaned worktrees
+  (`git worktree prune`, or `git worktree remove --force` for ones whose thread is settled). Do NOT batch-delete by
+  `--no-merged`. Leave branches with an open PR or no PR and unmerged commits.
+- **G3.21a-d-i-t-e-b-a-a-a-a-a Alzheimer's: CASS4 and TSPAN14, rerun the searches in March 2027** (tiny, later; from
+  G3.21a-d-i-t-e-b-a-a-a-a). Both one paper short; the 2026-12-23 searches found no citer and no new primary. Rerun the
+  4 searches in `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a-a" (two `CITES:` and two dated gene searches, from
+  2026-12-23). Only a study that changes CASS4 and measures amyloid-beta, or changes TSPAN14 in microglia and measures
+  cytokines, counts. Genes 35 -> 36 of 51 per join.
 - **G3.42-b-a-a Duchenne: a Duchenne or general sentence for hypotonia** (tiny, optional; from G3.42-b-a). Hypotonia
   joins on one Pompe sentence (28624186, muscle wasting "resulting in hypotonia"), so the G3.15s line drops it (36 of
   39). Hyporeflexia and hamstring contractures: searched twice (G3.42-b, G3.42-b-a), only listed, never caused; stop.
@@ -102,13 +115,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   parietal bossing, severe platyspondyly, megalencephaly, and (G3.21a-d-i-t-d-c-d-a-a-a-a) polyhydramnios, so
   premature rupture of membranes too: searched and empty, stop. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
-- **G3.17h-steps-a T1D step #5: interferon-driven beta cell response -> autoimmune destruction** (small; from
-  G3.17h-steps, PR 644). 0 sound of 12 quotes; the default meaning asks for the words "beta cell response". Write a
-  hand meaning (type I interferon signalling in beta cells: HLA class I hyperexpression, CXCL10, raising their
-  recognition and killing by CD8 T cells), then read the search already written down (200 sentences in 100 papers;
-  e.g. 42974164) and run seeds-only. Joins step #5 (steps 7 -> 8 of 13); lighting #5 also opens #3 enteroviral
-  infection -> #5, whose papers so far report association only. No lowest-share move: genes (12 of 31, 38.7) set
-  T1D's floor, so **G3.17h-a-next-2-genes-a is the item that moves T1D**. `docs/g3-joins.md`, "G3.17h-steps".
+- **G3.17h-steps-a-next T1D step #3: enteroviral infection -> interferon-driven beta cell response** (small; from
+  G3.17h-steps-a). Step #5 is now lit (steps 8 of 13), so a sound #3 -> #5 link would light step #3 too. The step #5
+  search (`ifn.tsv`, cached) already holds causal candidate sentences, read but not seeded: 38446892 ("CVB infection
+  triggers a type I IFN response ... induce the secondary HLA-I hyperexpression ... in islets of patients with T1D"),
+  40090995 (the link's own seed: enterovirus "could trigger IFN responses, leading to ... the hyperexpression of HLA-I
+  molecules") and 32635205 (enterovirus-infected β-cells "synthesize IFN-α/β"). Write a hand meaning (enterovirus /
+  coxsackievirus infection of beta cells induces a type I IFN response: HLA-I hyperexpression, CXCL10, ISGs) and run
+  seeds-only. No floor move (genes, 13 of 31, set it). `docs/g3-joins.md`, "G3.17h-steps-a".
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
   review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351
@@ -264,12 +278,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   broad terms (CD226 on type 1
   diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
   only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.
-- **G3.21a-d-i-t-e-b-a-a-a-a Alzheimer's: genes 35 of 51, CASS4 and TSPAN14 wait on papers** (small, later; from
-  G3.21a-d-i-t-e-b-a-a-a, PR 566). Genes 35 of 51 (68.6) are still the floor. Mapped but uncovered: CASS4, CTSH
-  (Dan, G3.21a-d-i-q-a), SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. CASS4 has one primary (`42944718`) and no citer;
-  TSPAN14's 9 citers of `40715455` never name it. Next step: rerun `CITES:42944718_MED` and `CITES:40715455_MED`
-  in late January 2027; if a TSPAN14 phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link
-  may replace the cytokine one. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a".
 - **G3.21a-d-i-t-d-a-b CAD: 2 TCF7L2 rows against the link but marked for** (tiny; from G3.21a-d-i-t-d-a). 22719219's
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
