@@ -53,10 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-c-d-a Mouse seeds: uPheno term pairs that share one species-neutral class** (Sol 6.2, branch t3/g3-21a-d-i-t-d-c-d-a-upheno, 2026-12-22).
-  **Next step:** PR 595 passed pytest and Codex review. Check Lean CI and CodeRabbit, then merge and log unplaced signs seeded 23 -> 28 of 401. Follow-up papers are listed in the PR changelog fragment.
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (Opus 5.5, branch t3/g1-9i-c-sa-v-f4, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
+  595). Coronary artery disease elevated LDL cholesterol (APOB, APOE, LDLR, LIPA, SCARB1 models; 19 PMIDs, highest
+  value), adrenoleukodystrophy abnormal spinal cord morphology (15489218), neurofibromatosis ataxia (11279521), Rett
+  failure to thrive (16467389, 17936729, 30402709), achondroplasia short nasal bridge (10200283, 19086028). Seeds are
+  in `data/diseases/joins/mouse_sign_seeds.tsv` (`mapping_source` = `shared_upheno`). Per PR 590 seed papers are often
+  abstract-only: go to their open citers (`CITES:`). Seeds-only run, Opus recheck. Each join is one symptom.
+  `changelog.d/2026-12-23-G3.21a-d-i-t-d-c-d-a.md`.
 - **G3.21a-d-i-t-d-b-b-a T1D: a second paper for insulin deficiency -> impaired glucose utilization** (tiny; from
   G3.21a-d-i-t-d-b-b, PR 594). The link has 1 sound paper (42368513); a second would put step #9 on the sound chain to
   polyphagia (5 papers): steps 4 -> 5 of 13. Seed from a sentence search (insulin deficiency + glucose uptake or
@@ -117,15 +122,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (11152661, 11494364, 25609071). Same route, but per PR 590 the seed papers are mostly abstract-only and gave
   no kept quotes: search the gene's later open literature that restates the mouse result.
   Conditional Htt deletions add seed papers for both since G3.21a-d-i-t-d-c-d (PR 593): 11062468, 27623015.
-- **G3.21a-d-i-t-d-c-d-a Mouse seeds: uPheno term pairs that share one species-neutral class** (tiny, code; from
-  G3.21a-d-i-t-d-c-d, PR 593). `upheno-species-independent.sssom.tsv` at the uPheno commit `mouse_phenotypes.py`
-  already pins maps MP and HPO terms to species-neutral classes; 314 MP-HPO pairs share a class and are missing from the
-  pinned cross-species file. Joined through the class they seed 5 more unplaced signs (coronary artery disease elevated
-  LDL cholesterol off APOB, APOE, LDLR, LIPA, SCARB1; adrenoleukodystrophy abnormal spinal cord morphology;
-  neurofibromatosis ataxia; Rett failure to thrive; achondroplasia short nasal bridge) and 2 placed. In a random 20 of
-  the 314, 19 are the same phenotype and 1 is its opposite (decreased bone resorption given as osteolysis). Add them
-  with a column that tells them from the exact matches, or read all 314 first and keep a deny list. Changes the `genes`
-  mode table too. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d".
 - **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn
   mice** (tiny; from G3.21a-d-i-t-d-c-d, PR 593). New seeds in `mouse_sign_seeds.tsv` (`conditional` = yes):
   abnormality of peripheral nerve conduction (unplaced; neuron deletion, Eno2-cre, 11175786), cardiomyopathy and
