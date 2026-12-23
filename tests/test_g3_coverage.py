@@ -571,6 +571,9 @@ def test_sound_link_reaches_rule() -> None:
     assert not sound_link_reaches({"s_drugged"}, stmts, 1, {"drug"})  # a drug's link is no sign the step occurs
     assert not sound_link_reaches({"s_kind"}, stmts, 1, {"drug"})  # isA is not an effect link
     assert not sound_link_reaches({"s_a"}, stmts, 1, {"drug"})  # only ever an agent
+    inner = {"in": quoted("in", "s_x", "s_y", 5)}
+    assert not sound_link_reaches({"s_x", "s_y"}, inner, 1, set())  # a link inside the step does not reach it
+    assert sound_link_reaches({"s_y"}, inner, 1, set())
 
 
 def test_parse_skeleton_step_links() -> None:
@@ -595,6 +598,17 @@ def test_real_repo_unlinked_covered_steps(capsys: pytest.CaptureFixture[str]) ->
     out = capsys.readouterr().out
     assert "huntington_disease" in out and "57.1% (12/21)" in out
     assert "G3 at 90 or more, now -> strict:" in out
+
+
+def test_real_repo_unlinked_steps_parkinsons() -> None:
+    # PR 598 review: program 12's Parkinson's model does not import its DisMech skeleton, so the step links are
+    # read from `skeleton_module` by step name. #10 has a DisMech link in from neuroinflammation and none stated.
+    report = compute_g3_report(repo_root=REPO_ROOT, disease_filter="parkinsons")
+    steps = report.large_diseases[0].checklists["steps"]
+    assert "#10 Complement C3-C3aR Activation in Depression" in steps.unlinked_items
+    assert "#24 Nigral Cellular Senescence" in steps.unlinked_items  # parent alpha-synuclein aggregation
+    assert not any(item.startswith("#1 ") for item in steps.unlinked_items)  # a DisMech root
+    assert set(steps.unlinked_items) <= set(steps.covered_items)
 
 
 def test_drop_unreached_sign_branches() -> None:

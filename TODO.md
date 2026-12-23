@@ -63,6 +63,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   aggregation and microthrombus formation, and cystic fibrosis #9 (macrophage CFTR dysfunction) from CFTR
   dysfunction. One sound paper each (small diseases) keeps both at 90 under the strict rule. Seeds-only run, Opus
   recheck; check with `uv run python scripts/coverage/g3.py --unlinked-steps`.
+- **G3.21a-d-i-t-d-a-a-c-a-a-a-c Parkinson's: sound links in for its 10 unlinked covered steps** (small; from PR 598's
+  review). With the skeleton's step links read by name, `g3.py --unlinked-steps` lists 10 Parkinson's steps (#10, 15,
+  16, 19, 20, 21, 24, 30, 34, 35) covered only by links out; under the strict rule steps go 35 -> 25 of 38 and the
+  lowest share 69.2 -> 65.8. Search each DisMech link in (`BioLean/Lib/Diseases/Parkinsons.lean`) for 2 sound papers,
+  as G3.16a, b did (`data/evidence/parkinsons_step_links.json`, `render_step_chains.py`). Seeds-only run, Opus recheck.
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
   595). Coronary artery disease elevated LDL cholesterol (APOB, APOE, LDLR, LIPA, SCARB1 models; 19 PMIDs, highest
   value), adrenoleukodystrophy abnormal spinal cord morphology (15489218), neurofibromatosis ataxia (11279521), Rett
@@ -1654,10 +1659,10 @@ Any time:
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-a Steps measure: count a covered step with no sound link in?** (tiny, decision; from
   G3.21a-d-i-t-d-a-a-c-a-a-a). A step counts once it lies on a compiled derivation to a symptom, so a step that only
   starts one counts with nothing sound joining it to its cause: Huntington's #7 counts on two sound links out
-  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 37
-  covered steps in 16 of 31 diseases that DisMech links from another step but that no sound link reaches. Options:
-  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) moves four lowest
-  shares: atypical HUS 90.5 -> 75.0 and cystic fibrosis 90.5 -> 89.7 fall below 90 (G3 small 4 -> 2 of 100),
+  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 47
+  covered steps in 17 of 31 diseases (10 in Parkinson's) that DisMech links from another step but that no sound link reaches. Options:
+  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) moves five lowest
+  shares: Parkinson's 69.2 -> 65.8, atypical HUS 90.5 -> 75.0 and cystic fibrosis 90.5 -> 89.7 fall below 90 (G3 small 4 -> 2 of 100),
   Alzheimer's 68.6 -> 61.3, Duchenne 89.5 -> 84.2. Recommendation: (b), because the measure says "a derivation from
   a cause to a symptom" and a branch starting mid-chain does not start at a cause. On (b), make it the default in
   `g3.py` and regenerate the figures. `changelog.d/2026-12-23-G3.21a-d-i-t-d-a-a-c-a-a-a.md`.

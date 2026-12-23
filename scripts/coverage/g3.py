@@ -791,6 +791,19 @@ def _parse_skeleton(
     return steps, link_count, step_links
 
 
+def load_skeleton_step_name_links(module: str, repo_root: Path = REPO_ROOT) -> list[tuple[str, str]]:
+    """DisMech's step-to-step links in a skeleton module, as (parent step name, child step name).
+
+    For a model that does not load its skeleton (Parkinson's is program 12's hand-written model): its
+    entities are not the skeleton's, so the links join it by DisMech step name, as the checklist does."""
+    decls = _split_top_level_defs(strip_lean_comments(module_to_lean_path(module, repo_root).read_text(encoding="utf-8")))
+    entities: dict[str, LeanEntity] = {}
+    _parse_entities(decls, module, entities)
+    steps, _, links = _parse_skeleton(decls, entities)
+    name_of = {ent: sname for sname, ent in steps.items()}
+    return [(name_of[a], name_of[t]) for a, t in links if a in name_of and t in name_of and a != t]
+
+
 def load_lean_disease_model(
     root_modules: list[str],
     repo_root: Path = REPO_ROOT,
@@ -1093,7 +1106,8 @@ def sound_link_reaches(
     min_quotes: int,
     drug_entities: set[str],
 ) -> bool:
-    """Some effect link at the quote bar, not from a drug, has one of `step_entities` as its target.
+    """Some effect link at the quote bar, from neither a drug nor the step itself, has one of `step_entities`
+    as its target.
 
     A step can be covered (it starts a derivation to a symptom) with nothing sound joining it to its cause
     (Huntington's #7, G3.21a-d-i-t-d-a-a-c-a-a). This reads only the statements, not whether the link lies on a
@@ -1103,6 +1117,7 @@ def sound_link_reaches(
         and st.claim.kind == "effect"
         and st.claim.target in step_entities
         and st.claim.agent not in drug_entities
+        and st.claim.agent not in step_entities
         and len(st.sound_support_pmids) >= min_quotes
         for st in statements.values()
     )
@@ -1308,6 +1323,21 @@ def evaluate_disease(
             covered_steps: list[str] = []
             mapped_uncov_steps: list[str] = []
             unlinked_steps: list[str] = []
+            # A model that does not load its DisMech skeleton names it in `skeleton_module`; its step links
+            # join the checklist by DisMech step name (Parkinson's #10 from neuroinflammation, PR 598).
+            name_parents: dict[str, set[str]] = {}
+            skeleton_module = (model_cfg or {}).get("skeleton_module")
+            if skeleton_module:
+                for parent, child in load_skeleton_step_name_links(skeleton_module, repo_root):
+                    name_parents.setdefault(child, set()).add(parent)
+            idx_by_name = {r.get("name", "").strip(): i for i, r in step_rows_by_idx.items()}
+
+            def outside(parent: str, ent_names: set[str]) -> bool:
+                """A parent step by name is another step unless all its entities are the child's."""
+                pidx = idx_by_name.get(parent)
+                pents = _resolve_item_entities("steps", pidx, [], mappings, model) if pidx else set()
+                return not pents or bool(pents - ent_names)
+
             for idx, r in sorted(
                 step_rows_by_idx.items(),
                 key=lambda kv: int(kv[0]) if kv[0].isdigit() else kv[0],
@@ -1318,7 +1348,9 @@ def evaluate_disease(
                     continue
                 if any(br.nodes & ent_names for br in symptom_branches):
                     covered_steps.append(f"#{idx} {label}")
-                    has_parent = any(model.skeleton_step_parents.get(e, set()) - ent_names for e in ent_names)
+                    has_parent = any(
+                        model.skeleton_step_parents.get(e, set()) - ent_names for e in ent_names
+                    ) or any(outside(p, ent_names) for p in name_parents.get(label, ()))
                     if has_parent and not sound_link_reaches(
                         ent_names, model.statements, min_quotes, drug_entities
                     ):
