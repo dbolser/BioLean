@@ -255,7 +255,7 @@ def test_sign_seeds_mark_readability_from_cached_papers() -> None:
         ("HP:p", "MGI:g1"): ("", "no", "yes"),
     }
     assert summary[0]["unplaced_hit"] == 3
-    assert summary[0]["unplaced_hit_readable"] == 2
+    assert summary[0]["unplaced_hit_readable"] == 3  # PMC4 is not open access but its full text is readable
     assert summary[0]["placed_hit"] == 1
     assert summary[0]["placed_hit_readable"] == 1
     assert summary[0]["pmids_unplaced"] == 4
@@ -283,7 +283,7 @@ def test_committed_sign_counts_are_nested_and_match_rows() -> None:
             by = {c: {r["hpo_id"] for r in d if r["placement"] == kind and r["conditional"] == c} for c in ("yes", "no")}
             assert n[f"{kind}_hit_conditional_only"] == len(by["yes"] - by["no"])
             readable = {r["hpo_id"] for r in d if r["placement"] == kind
-                        and (r["open_access"] == "yes" or r["abstract_names_sign"] == "yes")}
+                        and (r["pmcids"] or r["abstract_names_sign"] == "yes")}
             assert n[f"{kind}_hit_readable"] == len(readable)
         assert len(d) == n["rows"] == len({(r["hpo_id"], r["gene"], r["genotype"]) for r in d})
         assert len({r["hpo_id"] for r in d if r["placement"] == "unplaced"}) == n["unplaced_hit"]

@@ -47,8 +47,9 @@ sentence search. Seeds, not joins.
   (cached locally in `$XDG_CACHE_HOME/biolean/diseases/mouse_sign_epmc.json` so reruns and tests stay offline):
   `pmcids` (the row's PMIDs that have a PMC id), `open_access` (`yes` when at least one PMID on the row is open
   access in Europe PMC), and `abstract_names_sign` (`yes` when at least one PMID's abstract names the sign by its
-  HPO label or a non-widening exact synonym, whole words). A row is readable when `open_access` or
-  `abstract_names_sign` is `yes`; otherwise a hand task should go straight to the seed's open citers (`CITES:`).
+  HPO label or a non-widening exact synonym, whole words). A row is readable when it has a PMC id (`link_evidence.py`
+  fetches full text for any PMCID, author manuscripts included, open access or not) or `abstract_names_sign` is
+  `yes`; otherwise a hand task should go straight to the seed's open citers (`CITES:`).
 
 Writes `mouse_sign_seeds.tsv` (one row per disease, symptom, joined gene and genotype) and
 `mouse_sign_seeds_summary.tsv`.
@@ -260,7 +261,7 @@ def apply_readability(rows: list[dict], summary: list[dict], papers: Mapping[str
         def readable_hits(kind: str) -> int:
             return len({r["hpo_id"] for r in d_rows
                         if r["placement"] == kind
-                        and (r["open_access"] == "yes" or r["abstract_names_sign"] == "yes")})
+                        and (r["pmcids"] or r["abstract_names_sign"] == "yes")})
 
         u_pmids = {p for r in d_rows if r["placement"] == "unplaced" for p in r["pmids"].split("|") if p}
         s["unplaced_hit_readable"] = readable_hits("unplaced")
