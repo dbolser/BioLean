@@ -67,6 +67,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/achondroplasia-nasal-bridge-symptoms`, 2026-12-23). List the 15 by what each
   lacks, then do the cheapest one or two.
 ## Ready
+- **G3.D5-count How many joins would each D5 option add, across all diseases?** (small, study; coordinator step-out,
+  2026-12-23). Many recent runs end "no sound sentence, unchanged" (Gaucher 70 of 147, hemophilia 9 of 24) because
+  quotes name an HPO child or parent sign. Before more sentence searches, scan the turned-down rows in every disease's
+  `check` output: count those that name an HPO descendant of the checklist sign, split by target side and cause side,
+  and give the symptom count each disease would reach under D5 options (b) and (c). Write the table into the
+  Blocked-on-Dan D5 item so Dan decides with numbers. No rule change.
 - **G3.17h-steps-a T1D step #5: interferon-driven beta cell response -> autoimmune destruction** (small; from
   G3.17h-steps, PR 644). 0 sound of 12 quotes; the default meaning asks for the words "beta cell response". Write a
   hand meaning (type I interferon signalling in beta cells: HLA class I hyperexpression, CXCL10, raising their
