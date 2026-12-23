@@ -406,8 +406,9 @@ def render_claim(tree: list) -> str:
             return f"{render_entity(args[0])} equals {render_formula(args[1])}"
         case ".quant":
             # The quantifier weakens the inner claim's "every"; elsewhere it qualifies the whole claim.
-            # Nested, each weakens the next "every" in turn: `.quant .most (.quant .most (.less a b q))` is
-            # "most a is lower than most b", for a comparison that fails at both ends (G1.9i-h).
+            # Nested, each weakens the next "every" in turn, the innermost first: `.quant .most (.quant .most
+            # (.less a b q))` is "most a is lower than most b" (G1.9i-h), and `.quant .some (.quant .most ...)`
+            # "most a is lower than some b", the reverse of the usual reading of nested quantifiers.
             word = {".some": "some", ".most": "most"}[args[0]]
             inner = render_claim(args[1:])
             if "every " in inner:

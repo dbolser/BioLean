@@ -2269,9 +2269,10 @@ uv run python scripts/coverage/g1.py
 before, and for the Opus second judge (`written-3.2-opus.tsv`), which notes only that "far" in "far smaller" is not
 stated.
 
-**The claim.** `aqa-3.2.1.2-1.a` was false as a universal at both ends. Giant bacteria such as *Thiomargarita* (up to
-about 0.75 mm) and *Epulopiscium* are larger than many eukaryotic cells, and the eukaryote *Ostreococcus* (about 1
-micrometre) is smaller than most bacteria (*Escherichia coli* is about 1 by 2 micrometres). One `.quant .most` weakens
+**The claim.** `aqa-3.2.1.2-1.a` was false as a universal at both ends. Giant bacteria such as *Thiomargarita* (about 0.75 mm
+in *T. namibiensis*, up to about 2 cm in *T. magnifica*) and *Epulopiscium* are larger than many eukaryotic cells,
+and the eukaryote *Ostreococcus* (about 1 micrometre) is smaller than many bacteria (*Escherichia coli* is about 1
+by 2 micrometres). One `.quant .most` weakens
 only the first "every", leaving "most prokaryotic cell is lower than every eukaryotic cell", still false by
 *Ostreococcus*; so both are weakened, with a second `.quant .most` inside the first.
 
