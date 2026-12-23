@@ -176,11 +176,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (vascular endothelial storage), as arrhythmia was in G3.30a-fabry-next-b, then a sign-to-sign link to optic atrophy;
   one sentence search each (general sentences on ischaemic optic neuropathy giving optic atrophy are common), seeds-only
   Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
-- **G3.30a-fabry-next-e Fabry is at its ceiling (71.6): spend the next small-disease searches elsewhere** (note; from
-  G3.30a-fabry-next-c). All 19 unjoined Fabry terms have had a sentence search with no sound sentence
-  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 27 of 36 (6 short,
-  no route left under D5: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
-  both are worked out.
 - **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
   study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
   HdhQ200 and R6/2 mice, no human paper), 5 against (cerebellum spared or enlarged in YAC128, HdhQ150, zQ175 and
@@ -1652,7 +1647,7 @@ Any time:
 ## Blocked on Dan
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
   (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
-  leave no route: ADHD, the last identified one, is unreachable under D5 after four searches (G3.12w-c-a; it would join
+  leave no route: ADHD, the last identified one, found no sound sentence in four searches, so it is unreachable under D5 for now (G3.12w-c-a; it would join
   only if "ADHD symptoms" may stand for ADHD, quote 39339712, 28 of 36, 77.8); cerebral
   calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), compulsive behaviour and self-mutilation only
   associations, hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are

@@ -21403,7 +21403,7 @@ quotes.
 - **Turned down by the lead (D5, `rejected.tsv`):** 42040349 (fly mutants lacking 5-HT production lose locomotor and
   olfactory behaviour; cognition is only the authors' inference) and 23158229 (worms "may" deprive the host of
   tyrosine, which "may in turn impact on dopamine synthesis", twice hedged). Opus's other turn-downs stand: dopamine
-  or serotonin levels or depletion named in place of synthesis (24371792, 30367646, 41515262), and "may explain
+  or serotonin levels or depletion named in place of synthesis (24371792, 34017006, 41515262), and "may explain
   neuropsychiatric symptoms" (41274966).
 - **Cautions.** None of the six monoamine quotes is about classic PKU itself: one is BH4 deficiency, one a cited
   hypothesis, three other causes of low synthesis (iron, PCPA, tryptophan loss). The residual-activity link's third
@@ -21563,15 +21563,18 @@ but on BH4 deficiency, a cited hypothesis and other causes of low synthesis. Two
 | search | sentences kept | what they say |
 |---|---|---|
 | PKU or Pah-enu2, "serotonin synthesis" or "dopamine synthesis", a memory or learning word | 17 in 15 of 122 papers | correlations (42290942: gains "correlated with increased serotonin synthesis"), excess tyrosine, other diseases, and G3.12w-a's own quotes (34220424, 42249944) |
-| PKU or ENU2, 5-HTP or brain amines, a memory or learning word | 44 in 24 of 110 | the 5-HTP rescue in ENU2 mice (21040618) and the reviews citing it (40264019), naming 5-HT levels, never synthesis |
+| PKU or ENU2, 5-HTP or brain amines, a memory or learning word | 44 in 24 of 110 | the 5-HTP rescue in ENU2 mice (21040618) and the reviews citing it (40264019), naming 5-HT levels for cognition; synthesis only for locomotion or neurodevelopment |
 
 - **Nearest, not seeded:** Andolina et al. 2011 (21040618, Pah-enu2 mice): "early 5-HTP treatment reverses cognitive
   deficits in spatial and object recognition tests", and "low brain 5-HT levels during this critical period could be
-  the major cause of cognitive ... abnormalities observed in adult ENU2 mice". The experiment is the right one (5-HTP
+  the major cause of cognitive ... abnormalities observed in adult ENU2 mice"; its body also has "Phe interference with
+  brain 5-HT synthesis could be a major cause of neurodevelopmental disturbances", a hypothesis on a broader target.
+  The experiment is the right one (5-HTP
   bypasses tryptophan hydroxylase), but the sentences name 5-HT levels, hedged, and Opus turned down levels or
-  depletion named in place of synthesis in G3.12w-a (24371792, 30367646, 41515262). Dopamine: only "reducing the amount
+  depletion named in place of synthesis in G3.12w-a (24371792, 34017006, 41515262; G3.12w-a had
+  30367646 for 34017006, corrected here). Dopamine: only "reducing the amount
   of dopamine in the prefrontal cortex is thought to be the cause of memory disruption" (27057246) and "impaired
-  dopamine transmission ... due to reduced availability of the precursor tyrosine" (22447154), the same objection.
+  dopamine (DA) transmission ... due to reduced availability of the precursor tyrosine" (22447154), the same objection.
 - **The same group's open-access ENU2 papers** (28850618, 24376837, 29615849, 41677594, read by PMID): reduced 5-HT
   synthesis is explained by tryptophan transport (28850618), and tied to reduced locomotor activity (29615849), not to
   cognition.
@@ -21582,7 +21585,7 @@ but on BH4 deficiency, a cited hypothesis and other causes of low synthesis. Two
   Neither would pass D5; the search for a classic-PKU quote can stop.
 
 **G3.12w-c-a, ADHD off a sentence outside PKU.** One search, no PKU term: ADHD or hyperactivity, "dopamine synthesis"
-or "dopamine production", and tyrosine hydroxylase, BH4, tyrosine depletion or iron deficiency (20 sentences in 18 of
+or "dopamine production", and tyrosine hydroxylase, BH4, tyrosine depletion or iron deficiency (19 sentences in 18 of
 300 papers). Nearly all are iron deficiency and ADHD.
 
 - **Nearest:** "As a cofactor of tyrosine hydroxylase, its [iron's] deficiency leads to lower dopamine production,
@@ -21591,9 +21594,10 @@ or "dopamine production", and tyrosine hydroxylase, BH4, tyrosine depletion or i
   The rest name iron's "role in dopamine synthesis" beside ADHD, or "may" or "potentially" (42832553, 42219438).
 - **Against:** "ADHD ... is biologically attributable to impaired dopaminergic signaling rather than impaired dopamine
   synthesis" (38001993, a review).
-- **So ADHD is unreachable under D5.** Four searches (G3.12w-c's three and this one) found no sentence saying reduced
-  dopamine synthesis, or brain phenylalanine, causes ADHD. It would join only if D5 lets "ADHD symptoms" stand for
-  ADHD; then 39339712 is the quote to read first. Phenylketonuria's ceiling under today's rules is its 27 of 36.
+- **So ADHD is unreachable under D5 for now.** Four searches (G3.12w-c's three and this one, each at most 300 papers)
+  found no sentence saying reduced dopamine synthesis, or brain phenylalanine, causes ADHD. That bounds, not proves, the
+  absence: the cause-word filters leave out "produces", and closed-access papers are not read. It would join only if D5 lets "ADHD symptoms" stand for
+  ADHD; then 39339712 is the quote to read first. Phenylketonuria's reachable count under today's rules, as far as the searches go, is its 27 of 36.
 
 **Cost.** None: the searches are free.
 
