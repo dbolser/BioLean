@@ -56,6 +56,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.12w-e-a-a and the CGD alias note of G3.43-b-b-a: PKU and CGD aliases in `other_disease_quotes.py`** (Claude
+  Sonnet 5.6, thread 3b80c77d sub-agent, branch `t3/pku-cgd-quote-aliases`, 2026-12-23).
 ## Ready
 - **G3.17h-a-next-2-genes T1D genes are its floor (6 of 31, 19.4 percent): try the MS genes route** (small; from
   the coordinator, 2026-12-23). MS genes went 1 -> 8 of 15 (G3.17g-a-next-2-ms-genes, -a) by joining genes onto one
@@ -98,9 +100,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
   route for MS's unjoined genes (TNFSF14, GATA3, CD86, IL2RA, RGS1, TNFRSF1A, BACH2). Caveat: the step-4 meaning turns
   down susceptibility alone, so the papers must also name a Th1/Th17 or CNS inflammation readout.
-- **G3.12w-e-a-a `other_disease_quotes.py` has no phenylketonuria alias** (tiny, code; from G3.12w-e-a review, F1).
-  `ALIASES` lacks `phenylketonuria` (e.g. `\bPKU\b`, hyperphenylalaninaemia), so 16 PKU joining quotes show as unread
-  though most name PKU in the title or quote. Add the alias, rerun `--write`; moves no figure.
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
