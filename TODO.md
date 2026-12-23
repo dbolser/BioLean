@@ -491,15 +491,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   immunodeficiency, XIAP deficiency, SH2D1A deficiency, immunodeficiency 49, autosomal agammaglobulinemia, Griscelli
   2, lymphoproliferative syndrome 1, hyper-IgE 4A. `dismech_skeleton.py` (add them to `SMALL_ADDED`), then
   `scripts/dev/lake.sh build` each module.
-- **G3.32-n-a Malaria gait imbalance: a route the model does not hold** (tiny, design; from G3.32-n). Gait imbalance
-  (HP:0002141) is placed off step 5 (blood-brain barrier dysfunction) but three sentence searches and a 24-paper
-  search found no sentence giving imbalance to any step: only case reports of delayed cerebellar ataxia after
-  falciparum malaria (37867542, "a sense of imbalance ... while walking"; cause the infection as a whole, thought
-  immune-mediated) and mefloquine's "loss of balance" (25057461). Either add a post-malaria cerebellar (immune) step,
-  or leave it dark. The last malaria lever: symptoms (14 of 15, 93.3) are malaria's floor since G3.32-o lit the steps,
-  so joining it takes malaria to 100. Also worth a person's
-  look: G3.32-n read "brain injury" and "neuropathology" as the morphological CNS abnormality itself (D5).
-  `docs/g3-joins.md`, "G3.32-n".
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
@@ -1644,6 +1635,15 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.32-n-b Malaria: does "brain injury" count as a morphological CNS abnormality?** (tiny, D5 call; from
+  G3.32-n-a). Malaria is at 90 or more (symptoms 14 of 15, 93.3) only because G3.32-n read "brain injury" as the
+  sign HP:0002011 (HPO: a structural abnormality of the CNS). Recommendation: keep it; it is the reading G3.32-l used
+  for abnormality of blood, and two unhedged sentences carry it (37593329, 43066088). Under a strict reading (the
+  quote must say structural or morphological) malaria falls to 13 of 15 (86.7) and G3 small goes 4 to 3. Gait
+  imbalance, the 15th sign, stays dark (G3.32-n-a: no sentence gives it, or ataxia, to a step; a post-malaria immune
+  step was turned down). The one lead left is the paywalled full text of 8480858 (sequestration in cerebellar
+  vessels); if Dan can supply it, a sentence naming ataxia would join gait imbalance through the existing ataxia ->
+  gait imbalance link and take malaria to 100. `docs/g3-joins.md`, "G3.32-n-a".
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
   (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
   leave no route: ADHD, the last identified one, found no sound sentence in four searches, so it is unreachable under D5 for now (G3.12w-c-a; it would join

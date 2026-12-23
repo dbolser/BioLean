@@ -19632,6 +19632,65 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=in
         ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
 
+## G3.32-n-a: malaria, gait imbalance stays dark; no honest route through ataxia or a post-malaria step
+
+**Decision: leave gait imbalance (HP:0002141) dark. Malaria stays at symptoms 14 of 15 (93.3 percent), its floor; no
+figure moved, no link, meaning or Lean file changed.** Two routes were tried; neither has a sentence that gives the
+sign, or ataxia, to a step the model holds.
+
+- **Route 1, ataxia as an intermediate sign (new here).** The model already holds a sound link ataxia -> gait
+  imbalance on general sentences (Friedreich ataxia, G3.30a-friedreich-next: 40898875, 21595125). So malaria needs
+  only one more link: a malaria step -> ataxia (HP:0001251, added as a `HAND_NODE`). A sentence search over 445
+  open-access papers (malaria with ataxia; a step word or the cerebellum; a causal word) gave 184 sentences in 73
+  papers. None gives ataxia to a step:
+  - mouse-model sentences list ataxia beside sequestration or barrier loss with no causal word reaching it
+    (36694092, 32788672, 39621736: "develops neurologic symptoms such as ataxia ... associated with brain vascular
+    damage, loss of BBB integrity");
+  - reviews list cerebellar ataxia among neurological complications (35699901, 39734558, 23984986);
+  - case reports give delayed cerebellar ataxia to the infection as a whole ("due to P. falciparum infection",
+    37867542; 35359522), not to a step.
+  A further scan of Europe PMC abstracts, not only open access, found the closest sentence: more sequestration in
+  cerebellar than cerebral microvessels "explain[s] the varied neurologic manifestations that result from cerebral
+  and cerebellar dysfunction in human cerebral malaria" (8480858, 1993). It names neither ataxia nor imbalance, so
+  D5 turns it down. Its full text is not open access.
+- **Route 2, a post-malaria cerebellar (immune) step (the board's option a): turned down.** A second search (48
+  open-access papers on post-malaria neurological syndrome or delayed cerebellar ataxia, 68 sentences) shows why:
+  - **The papers rule out the model's own steps.** "Obstruction of microvasculature does not seem plausible due to
+    the potentially long delay between malaria episode and PMNS" (30666615; the same in 35699901). So hanging the
+    delayed ataxia off sequestration or the blood-brain barrier would go against the sources.
+  - **The mechanism is a hypothesis, not a finding.** "The exact mechanism of delayed cerebellar ataxia is unknown"
+    (36147173); immune mediation is "the most corroborated hypothesis", beside transient ischaemia and cytokine storm
+    (33228672). One case report states it flatly ("attributable to an immune mechanisms that include elevated levels
+    of ... IL-2, IL-6 and TNF-alpha", 37867542).
+  - **No sentence says which malaria step starts it.** The trigger is always the infection as a whole, weeks after
+    the parasites are cleared. A new step would have no sourced link in, so it would be a free-standing node made
+    only to carry one sign. Placing it off the paroxysm's cytokine burst (step 3) would read cerebrospinal-fluid
+    cytokines weeks later as the blood-stage burst, which no paper says.
+  - **It is the wrong size.** Orphanet marks gait imbalance frequent (30 to 79 percent of patients); delayed
+    cerebellar ataxia is rare (one 1980s Sri Lankan series of 74, then case reports).
+- **What would change this.** One sentence that gives ataxia (by name) in cerebral malaria to sequestration or the
+  barrier. Then add `HAND_NODE` HP:0001251 under malaria, place it off that step, hang gait imbalance off it and
+  seed the two Friedreich papers. The paywalled full text of 8480858 is the best place left to look.
+- **The G3.32-n D5 read (a second opinion, not a person's).** Reading "brain injury" as the morphological CNS
+  abnormality is the same class-word-for-class-term reading G3.32-l used for abnormality of blood, and it holds on
+  the unhedged step 5 quotes alone (37593329, 43066088). "Neuropathology" (43065649, 40457525, step 4) is weaker:
+  one is a mouse discussion sentence, one is hedged ("potentially"); the join does not need them. Under a strict
+  reading (the quote must say structural or morphological) the sign goes dark and malaria falls to 13 of 15 (86.7),
+  out of the 90 group. That is Dan's call (Blocked on Dan, G3.32-n-b).
+- **Cost.** No model calls; sentence searches only.
+
+Rerun (scratch output, nothing committed):
+
+    C='caus|lead|led to|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role|explain|manifest|present'
+    uv run python scripts/evidence/sentence_search.py search --n 300 --n 300 \
+        --query 'malaria AND (ataxia OR ataxic) AND (sequestration OR cytoadherence OR "blood-brain barrier" OR cerebellum OR cerebellar) AND OPEN_ACCESS:y' \
+        --query '"cerebral malaria" AND (ataxia OR ataxic) AND OPEN_ACCESS:y' \
+        --term 'atax' --term 'sequest|cytoadher|blood.brain barrier|BBB|microvascul|endotheli|obstruct|Purkinje|cerebell' --term "$C" --out ataxia.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 200 \
+        --query '("post-malaria neurological syndrome" OR "post-malarial neurological syndrome" OR "delayed cerebellar ataxia" OR "post-malarial ataxia" OR "post-malaria cerebellar") AND OPEN_ACCESS:y' \
+        --term 'atax|PMNS|DCA|post.malaria' --term 'immun|antibod|cytokine|TNF|sequest|blood.brain barrier|BBB|Purkinje|T.cell|mimicry|vascul|endotheli' \
+        --term 'caus|lead|led to|result|contribut|due to|because|respons|produc|induc|trigger|underl|secondary to|attribut|mediat|explain|pathogen|mechanism' --out pmns.tsv
+
 ## G3.32-n: malaria, morphological CNS abnormality joined; malaria 86.7 to 93.3, the fourth small disease at 90
 
 **Malaria symptoms 13 to 14 of 15 (86.7 to 93.3 percent). Since G3.32-o lit the steps (14 of 14), symptoms set the
