@@ -63,6 +63,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lived plasma cell, peripheral blood lymphocyte, mesangial phagocyte, GALT macrophage; DN4 thymocyte and CD103-positive
   DC need a quote for their CL marker (pre-TCR; CD103 is in the name). Most need Dan's place-or-state call (G2.18e) more
   than more search. Method: `changelog.d/2026-12-23-G2.18b-round4.md`.
+- **G3.41-a-b-a-a Huntington: a second, non-Alzheimer sentence for agitation off cortical neuron loss** (tiny, later;
+  from G3.41-a-b-a). Agitation joins (symptoms 35 of 47) on one hedged Alzheimer review sentence (37784171), so the
+  strict G3.15s line would take it off. Look for a general or HD sentence that loss of frontal or cingulate cortical
+  neurons causes agitation (frontotemporal dementia papers often say "behavioural variant"; keep to the plain sign,
+  not psychomotor agitation), seed it on `corticalNeuronDegeneration__agitation` and run seeds-only.
+  `docs/g3-joins.md`, "G3.41-a-b-a".
 - **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
   ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
   misses them and `--no-merged` lists them as if open. Four local branches are also locked by orphaned worktree
@@ -400,16 +406,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
-- **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
-  sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
-  delusions in general) and say the cause of HD sexual change is unknown (29883458). Since G3.41-a-a-b the model has a
-  cortical neuron degeneration node (reached from the CAG expansion), so a hand link off it costs no new node; but its
-  searches found no sound sentence for the psychotic signs: 33094209 names "psychosis" (the HPO parent, D5), 34024231
-  only "correlates with" delusions, 35667848 blames thalamic input for hallucinations, and 32532978 gives somatic and
-  misidentification delusions to right frontal *lesions*. Next: a general search (not HD) for cortical neuron loss or
-  neurodegeneration causing hallucinations or delusions (Lewy body and Alzheimer cortical pathology), seeded off the
-  node; a dopamine-excess step still carries psychosis only. Agitation may hang off irritability as aggression does.
-  `docs/g3-joins.md`, "G3.41-a-b" and "G3.41-a-a-b".
 - **G3.41-a-a-b-a Huntington: an HD sentence under hyperreflexia** (tiny, later; from G3.41-a-a-b). Hyperreflexia
   joins off the cortical neuron degeneration node on 4 upper motor neuron sentences, all general or about ALS (2
   general by the other-disease read). Look for an HD corticospinal sentence (motor cortex pyramidal loss, corticospinal
