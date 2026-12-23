@@ -76,12 +76,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lived plasma cell, peripheral blood lymphocyte, mesangial phagocyte, GALT macrophage; DN4 thymocyte and CD103-positive
   DC need a quote for their CL marker (pre-TCR; CD103 is in the name). Most need Dan's place-or-state call (G2.18e) more
   than more search. Method: `changelog.d/2026-12-23-G2.18b-round4.md`.
-- **G3.41-a-b-a-a Huntington: a second, non-Alzheimer sentence for agitation off cortical neuron loss** (tiny, later;
-  from G3.41-a-b-a). Agitation joins (symptoms 35 of 47) on one hedged Alzheimer review sentence (37784171), so the
-  strict G3.15s line would take it off. Look for a general or HD sentence that loss of frontal or cingulate cortical
-  neurons causes agitation (frontotemporal dementia papers often say "behavioural variant"; keep to the plain sign,
-  not psychomotor agitation), seed it on `corticalNeuronDegeneration__agitation` and run seeds-only.
-  `docs/g3-joins.md`, "G3.41-a-b-a".
 - **G3.21a-d-i-t-e-b-a-a-a-a-a Alzheimer's: CASS4 and TSPAN14, rerun the searches in March 2027** (tiny, later; from
   G3.21a-d-i-t-e-b-a-a-a-a). Both one paper short; the 2026-12-23 searches found no citer and no new primary. Rerun the
   4 searches in `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a-a" (two `CITES:` and two dated gene searches, from

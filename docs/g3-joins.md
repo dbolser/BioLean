@@ -28980,3 +28980,43 @@ $0.02, Opus recheck $0.06.
 
 `skeleton_chains.py` needs `--mapping`: G3.42-b's command above leaves it out, and run that way it drops the chains that
 end at progressive muscle degeneration (a checklist symptom through the mapping).
+
+## G3.41-a-b-a-a: Huntington disease, no second sentence for agitation off cortical neuron loss (symptoms stay 35 of 47)
+
+**No figure moves.** Agitation still joins on its one hedged Alzheimer review sentence (37784171), so under the strict
+G3.15s line (Blocked on Dan) it would still drop to 34 of 47. Eleven free Europe PMC sentence searches (3,500 papers
+read, about 140 kept sentences), two seeds, one seeds-only run, one Opus check: no new sound quote.
+
+**What the searches found.** Almost every sentence tying agitation to frontal, cingulate or insular cortex says only
+that the two go together, which the meaning excludes: "agitation is associated with volume loss in the frontal cortex,
+cingulate cortex, insula ..." (32823921, 32995467, 34099005, 31632342, 27391771, 25133184, 33778998, 37834132), mostly
+from Alzheimer disease imaging cohorts (Trzepacz 2013, Bruen 2008, Rosenberg 2015). The causal ones name a dysfunction,
+not a loss: "The pathophysiological mechanism underlying agitation is represented by a frontal lobe dysfunction, mostly
+involving the anterior cingulate cortex (ACC) and the orbitofrontal cortex (OFC)" (33935943, dementia in general, an
+abstract); "frontal lobe circuit dysfunction, possibly involving tau-mediated pathology, could be a cause of agitation
+in dementia" (25298777); "agitation and frontal symptoms have been proposed to arise within a 'dysexecutive syndrome'
+due to fronto-subcortical circuit dysfunction" (33188391); "Agitation and aggression may therefore be due to the
+default of this frontotemporal network" (33746732). Frontotemporal dementia papers list agitation as a symptom and give
+no cause; Huntington disease papers give none tied to cortex.
+
+**Seeds and marks.** The two plainest causal sentences, 33935943 and 25298777, were seeded on
+`corticalNeuronDegeneration__agitation`. Haiku and Opus both turned them down: the agent end is "dysfunction", not loss,
+degeneration or atrophy of cortical neurons or regions. 37784171 stays sound on the Opus check.
+
+- **Lead's read (D5).** Agrees with the turndowns. Widening the meaning to "dysfunction" would let a functional cause
+  stand in for neuron loss, which is the link's whole claim; not done.
+- **Next, if wanted.** A frontal-dysfunction node (G3 step) between cortical neuron loss and agitation would take
+  33935943 and 33188391, but needs its own sound loss-to-dysfunction link; not worth it for one sign.
+
+**Cost $0.19:** Opus extraction $0.10, Haiku check $0.005, Opus check $0.08. The searches are free.
+
+    S=<scratch>; D=data/evidence/huntington_disease
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|give rise|account|stem|arise|consequen'
+    uv run python scripts/evidence/sentence_search.py search --query '("frontotemporal dementia" OR "frontotemporal lobar
+        degeneration") AND agitation AND OPEN_ACCESS:y' --n 600 --sort 'CITED desc' --term '\bagitat' \
+        --term 'cortic|cortex|frontal|orbitofrontal|cingulate|fronto|lobe' --term "$C" --out $S/b9.tsv
+    # likewise "Huntington" AND agitation; (dementia OR neurodegenerative) AND agitation AND (neurobiology OR
+    # neuroanatomy OR "neural basis" OR "neural correlates"); agitation with FTD, orbitofrontal or anterior cingulate or
+    # prefrontal, Huntington cortex, dementia neuronal loss, "behavioural variant", each with atrophy or loss words
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id corticalNeuronDegeneration__agitation --from $S/agit-cut.tsv
+    # then run, append rows 02 and 03 to all-quotes.tsv, Opus check, review, skeleton_chains as in G3.41-a-b-a
