@@ -29801,3 +29801,38 @@ The 3 links carry their `seed_pmids`/`seed_sentences`, so the pipeline is the ru
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-b-a-b-a: chronic granulomatous disease, step 8 placements no longer ask for granulomatous inflammation (symptoms stay 27 of 60)
+
+**No G3 figure moves.** The fix is in the script; the two signs it was meant to unblock still have no quote.
+Paid cost $0.13 (seeds-only run, Opus searcher; no quote reached the checker); no web search.
+
+**The bug.** `symptom_placement.step_wording` took a step's wording from the first skeleton link out of it, matching
+"In <disease>, (.+?) leads to ". CGD's step 8 links are worded "... forms granulomas, so patients have granulomatous
+inflammation", with no "leads to" in the first sentence, so the match ran on into the granuloma link's own demand on its
+target ("The quote must name granulomatous inflammation or granulomatosis ... itself and say that ... causes or") and
+every step 8 placement inherited it. The match now stays inside the first sentence; a link whose first sentence has no
+"leads to" gives no wording, and the step's own name stands in. The same overrun hit 8 other steps' wordings
+(colorectal cancer 3, CGD's respiratory burst step, multiple sclerosis 1, neurofibromatosis type 1 1, type 1 diabetes 2); none of them
+words an existing placed link (meanings are kept by link id, and a full `links` rerun of each disease changed no link),
+so only new placements change. One test.
+
+**Meanings.** Hepatomegaly and Crohn's disease rewritten (`links --new-meaning`, then the first-end sentence the CRP and
+ESR links got by hand): any dysregulated, excessive, chronic or prolonged inflammation, hyperinflammation, granulomas or
+granulomatous inflammation (for hepatomegaly, in the liver or in general) names the first end. The sign must still be
+named itself: "Crohn-like" or "Crohn's-like disease" is a neighbouring sign (D5). Splenomegaly and inflammation of the
+large intestine carry the old wording too but already join; left.
+
+**Seeds-only run** on the cached seeds: hepatomegaly 24991462 (1 paper, 0 quotes); Crohn's disease 30361506 and
+41664758 (2 papers, 0 quotes). G3.43-b-a-a-a's searches had already found only lists, co-occurrence and "Crohn-like"
+sentences for both, so the old wording was not what kept them out.
+
+Rerun (cached):
+
+    D=data/evidence/chronic_granulomatous_disease
+    IDS=dysregulatedInflammationAndGranulomaFormation__hepatomegaly,dysregulatedInflammationAndGranulomaFormation__crohnSDisease
+    uv run python scripts/diseases/symptom_placement.py links chronic_granulomatous_disease --ids $IDS --new-meaning
+    # the first-end sentence added by hand, "crohn's" capitalised
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
