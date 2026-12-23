@@ -25305,7 +25305,6 @@ Rerun (cached; `S` holds the search TSV):
         --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean --treatments \
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
-||||||| parent of 4a1f2e9e (G3.21a-d-i-t-d-c-d-a-a: elevated LDL-C (CAD, symptoms 8 -> 9 of 13) and short nasal bridge (achondroplasia, 47 -> 48 of 63) join from uPheno seeds; three seeds find no quote)
 
 ## G3.21a-d-i-t-d-c-d-a-a: the five signs the uPheno classes newly seed; elevated LDL-C (coronary artery disease) and short nasal bridge (achondroplasia) join, three do not
 
