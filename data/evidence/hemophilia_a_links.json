@@ -144,8 +144,30 @@
       "target": "Prolonged Bleeding",
       "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of prolonged or spontaneous bleeding. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by prolonged or spontaneous bleeding — a disease-level or hallmark statement that does not name the clot — does NOT count.",
       "seed_pmids": [
-        "27890816"
+        "27890816",
+        "41080604",
+        "36798897",
+        "39990738",
+        "40368339",
+        "43006037"
       ],
+      "seed_sentences": {
+        "41080604": [
+          "The deficiency or dysfunction of FVIII impairs the formation of a stable fibrin clot, leading to prolonged bleeding episodes."
+        ],
+        "36798897": [
+          "Hemophilia stems from the deficiency of factor (F)VIII or FIX that results in insufficient thrombin generation, leading to an unstable clot and excessive bleeding [[1], [2], [3]]."
+        ],
+        "39990738": [
+          "A key difficulty in treating hemophilic wounds is the inability to form effective clots, which leads to prolonged bleeding."
+        ],
+        "40368339": [
+          "10 In hemophilia patients, insufficient thrombin production due to FVIII or FIX deficiency results in inadequate clot formation, which leads to excessive bleeding."
+        ],
+        "43006037": [
+          "Hemophilia is a genetically inherited disorder characterized by an inability to clot blood in a typical way, causing prolonged bleeding."
+        ]
+      },
       "lean": {
         "name": "st_unstableFibrinClotFormation_prolongedBleeding",
         "text": "blood coagulation, fibrin clot formation lowers abnormal bleeding",
@@ -204,8 +226,18 @@
       "target": "Prolonged Bleeding After Surgery",
       "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of prolonged bleeding after surgery or an invasive procedure. A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by prolonged bleeding after surgery or an invasive procedure — a disease-level or hallmark statement that does not name the clot — does NOT count.",
       "seed_pmids": [
-        "20301578"
+        "20301578",
+        "38792643",
+        "34614267"
       ],
+      "seed_sentences": {
+        "38792643": [
+          "Hemophilia is a genetic bleeding disorder characterized by the inability of blood to clot properly, which leads to prolonged bleeding following injury or surgery [1,2]."
+        ],
+        "34614267": [
+          "Unexpected bleeding during the postoperative period of major procedures is common due to the normal lysis of the fibrin mesh following a period of apparent successful haemostasis."
+        ]
+      },
       "lean": {
         "name": "st_unstableFibrinClotFormation_prolongedBleedingAfterSurgery",
         "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding after surgery",
@@ -233,7 +265,14 @@
       "effect": "raises",
       "target": "Oral Cavity Bleeding",
       "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of oral or mouth bleeding (gums, tongue, frenulum). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by oral or mouth bleeding (gums, tongue, frenulum) — a disease-level or hallmark statement that does not name the clot — does NOT count.",
-      "seed_pmids": [],
+      "seed_pmids": [
+        "39370935"
+      ],
+      "seed_sentences": {
+        "39370935": [
+          "These haemorrhages result from a lack of local haemostasis due to the instability of the blood clot and are favoured by local factors (proximity to vascular structures, local inflammation, invasiveness of the procedure or prolonged operative duration) or systemic factors such as congenital coagulation disorders (haemophilia and von Willebrand disease) or acquired conditions (antithrombotic therapy, renal or hepatic insufficiency, malignant hematologic disorders and drug‐induced aplasia) (Garispe et al., 2024; Lockhart et al., 2003)."
+        ]
+      },
       "lean": {
         "name": "st_unstableFibrinClotFormation_oralCavityBleeding",
         "text": "blood coagulation, fibrin clot formation lowers oral cavity bleeding",

@@ -1938,6 +1938,10 @@ Any time:
   **G3.30a-hemophilia-next, 2026-12-19:** 6 more clot -> bleed links (gingival bleeding, subcutaneous hemorrhage,
   spontaneous hematomas and 3 trauma/procedure bleeds) found 0 sound at 24 to 27 papers each, so 18 such links now
   stand at 0; under (b) these 7 would be searched again at disease level.
+  **G3.30a-hemophilia-next-a, 2026-12-23:** a clot-level sentence search joined the general link (unstable clot ->
+  prolonged bleeding, i.e. abnormal bleeding; symptoms 5 -> 6 of 24, 25.0 percent, steps 3 -> 4 of 6): "impairs the
+  formation of a stable fibrin clot, leading to prolonged bleeding" (41080604). The 18 named bleeds still have none;
+  for them papers write "the inability of blood to clot properly, which leads to [bleed]", which the checker turns down.
   **Coordinator, 2026-12-17:** the same wall now holds colorectal at its lowest share (symptoms 5.6 percent; abdominal
   pain and fatigue are only ever stated as presenting symptoms, G3.21a-j) and slows Alzheimer's symptoms. Option (b),
   as one general rule (a disease-level "presents with" link counts a checklist symptom when no mechanistic link joins
