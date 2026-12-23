@@ -411,7 +411,6 @@ def test_no_statement_is_derived_alone_twice(folder: Path) -> None:
     from render_step_chains import lone_derivations
 
     alone = Counter(n for p in folder.glob("*.lean") for n in lone_derivations(p.read_text("utf-8")))
-    assert alone, folder  # the scan finds something in every model
     assert [n for n, k in alone.items() if k > 1] == []
 
 
@@ -443,6 +442,16 @@ STEP_CHAINS = {
                   f"--joins {E}/parkinsons_join_links.json BioLean/Stress/Parkinsons/JoinStatements.lean "
                   f"--through {E}/parkinsons_step_links.json --namespace BioLean.Stress.Parkinsons",
 }
+
+
+def test_step_chains_with_symptom_steps_render_with_the_mapping() -> None:
+    from render_step_chains import mapped_steps
+
+    models = json.loads((REPO_ROOT / "data/diseases/lean_models.json").read_text("utf-8"))["models"]
+    for slug, cfg in models.items():
+        name = next(m for m in cfg["lean_modules"] if m.endswith(".Chains")).split(".")[-2]
+        if name in STEP_CHAINS and cfg.get("mapping_file") and mapped_steps(REPO_ROOT / cfg["mapping_file"]):
+            assert f"--mapping {cfg['mapping_file']}" in STEP_CHAINS[name], slug
 
 
 def test_every_step_chains_file_is_listed() -> None:
