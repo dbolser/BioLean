@@ -1,0 +1,6 @@
+id	link	pmid	quote	stance
+CL_4033070-marker-03	CL_4033070-marker	38318373	We carried out clustering analysis that identified five DC clusters: MThi DC by marker gene MT-ND2, cDC2 by CLEC10A, type 1 conventional dendritic cell (cDC1) by CLEC9A, plasmacytoid dendritic cell (pDC) by LILRA4, proliferating DC by TUBA1B, and LAMP3+ DC by LAMP3 (Figures 3F and 3G).	support
+CL_4033070-marker-05	CL_4033070-marker	38099574	DC/Mac cells: moDC (MRC1, CD11c/ITGAX), cDC1 (CLEC9A, XCR1); cDC2 (CD1C, CLEC10A); pDC (IRF4, CLEC4C); LC (CD1C, CD1A, CD207); mmDC (LAMP3, CCR7); proliferating DC (CD11c/ITGAX, MKI67, STMN1); Mac (CD68, HLA-DR, CD1C-, CD11c-).	support
+CL_4033072-marker-01	CL_4033072-marker	42074506	The C3_TOP2A γδT cell subset was characterized by a high expression of mitotic-related genes (TOP2A, UBE2C, MKI67).	support
+CL_0000975-marker-01	CL_0000975-marker	41393858	antibody-secreting SLPCs (CD19+CD20−CD27+CD138+CD38highHLA-DRhigh)	support
+CL_4030030-marker-01	CL_4030030-marker	28413196	In contrast, peripheral blood lymphocytes express low levels of S1P1, due to its downregulation by internalization in response to the high S1P concentration in the blood.	support

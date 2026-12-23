@@ -525,7 +525,7 @@ CL:2000085	mononuclear cell of umbilical cord	2	0	0	0	0	0	0	0	0	0	0	0	0
 CL:3000001	Hofbauer cell	1	0	0	0	0	0	0	0	0	0	0	1	1	30429548|30498493|34745147|35438172
 CL:4030002	effector memory CD45RA-positive, alpha-beta T cell, terminally differentiated	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:4030029	blood lymphocyte	2	0	0	0	0	0	0	0	0	0	0	0	0	
-CL:4030030	peripheral blood lymphocyte	1	0	0	0	0	0	0	0	0	0	0	0	1	31092833
+CL:4030030	peripheral blood lymphocyte	1	0	0	0	0	0	0	0	0	0	0	1	1	31092833
 CL:4030058	TCR-positive macrophage	1	1	0	0	0	0	0	0	0	0	0	0	2	26074923
 CL:4033038	lung resident memory CD4-positive, alpha-beta T cell	1	0	0	0	0	0	0	0	0	0	0	1	1	24064670|31265968
 CL:4033039	lung resident memory CD8-positive, alpha-beta T cell	1	0	0	0	0	0	0	0	0	0	0	2	2	28418771|31265968
@@ -538,9 +538,9 @@ CL:4033064	uterine resident macrophage	1	0	0	0	0	0	0	0	0	0	0	2	1	36113384
 CL:4033065	preplasmablast	2	0	0	0	0	0	0	0	0	0	0	1	1	21918187|30755708|33150420
 CL:4033068	cycling B cell	1	0	1	0	0	0	0	0	0	13	0	0	0	31348891
 CL:4033069	cycling T cell	1	0	1	0	0	0	0	0	0	0	0	1	0	37291214
-CL:4033070	cycling dendritic cell	2	0	1	0	0	0	0	0	0	0	0	0	0	32066951
+CL:4033070	cycling dendritic cell	2	0	1	0	0	0	0	0	0	0	0	2	0	32066951
 CL:4033071	cycling natural killer cell	1	0	1	0	0	0	0	0	0	0	0	1	0	34062119
-CL:4033072	cycling gamma-delta T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	32066951
+CL:4033072	cycling gamma-delta T cell	2	0	1	0	0	0	0	0	0	0	0	1	0	32066951
 CL:4033073	cycling monocyte	3	0	1	0	0	0	0	0	0	0	0	2	0	31348891
 CL:4033074	cycling CD8-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	2	0	34062119
 CL:4033075	cycling CD4-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	1	0	34062119
