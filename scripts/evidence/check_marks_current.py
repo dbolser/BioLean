@@ -126,7 +126,10 @@ def stale_rows(pair: Pair, root: Path = ROOT, files: dict | None = None) -> list
 
 
 def stale_commands(pair: Pair, d: Drift) -> list[str]:
-    """One `review` per recheck a stale row needs (any recheck, so the first, for a row only a rejection changes)."""
+    """One `review` per recheck a stale row needs (any recheck, so the first, for a row only a rejection changes). None
+    while rechecks disagree on a row: a `review` with either would write its verdict there, settling the reading unseen."""
+    if d.conflicts:
+        return []
     used = {rc or pair.rechecks[0] for _, _, rc in d.stale}
     return [pair.command(rc) for rc in pair.rechecks if rc in used]
 
@@ -214,8 +217,9 @@ def main() -> int:
             for r, rcs in d.conflicts[:5]:
                 print(f"    {r['id'] or r['link']} ({r['pmid']}): {', '.join(rc.name for rc in rcs)}")
         if d.stale:
-            cmds = "\n  ".join(stale_commands(p, d))
-            print(f"{p.out}: {len(d.stale)} rows behind {', '.join(rc.name for rc in p.rechecks)}; run\n  {cmds}")
+            behind = ", ".join(sorted({rc.name if rc else "its rejections" for _, _, rc in d.stale}))
+            todo = "settle the disagreements first" if d.conflicts else "run\n  " + "\n  ".join(stale_commands(p, d))
+            print(f"{p.out}: {len(d.stale)} rows behind {behind}; {todo}")
             for a, b, _ in d.stale[:5]:
                 print(f"    {a['id'] or a['link']} ({a['pmid']}): {a['mark']}, sound {a['sound']}, study {a['study_type']} -> "
                       f"{b['mark']}, sound {b['sound']}, study {b['study_type']}")
@@ -229,7 +233,7 @@ def main() -> int:
             cmd = render_command(out, files, lean)
             print(f"{out}: behind its marks: {', '.join(stale)}" + (f"; run\n  {cmd}" if cmd else ""))
     print(f"{bad} folders out of date" if bad else "every marks folder is up to date with its recheck")
-    print(f"{drift} folders' Lean file or summary behind their marks" if renders
+    print(f"{renders} folders' Lean file or summary behind their marks" if renders
           else "every Lean file and summary matches its marks")
     return 1 if bad or renders else 0
 

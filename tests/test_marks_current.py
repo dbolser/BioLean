@@ -90,6 +90,8 @@ def test_a_task_suffixed_recheck_is_checked_and_disagreeing_rechecks_are_named(t
     le.write_marks(d / "joins-opus-g10" / "marks.tsv", [dict(_row(link, "supports", "yes", "human"), checker_model="opus")])
     got = cmc.drift(p, tmp_path, files)
     assert (got.stale, [rcs for _, rcs in got.conflicts]) == ([], [[e / "joins-opus-g10", e / "joins-opus-g9"]])
+    # no `review` is offered while a reading is open, even for another stale row: it would write either verdict there
+    assert cmc.stale_commands(p, cmc.Drift([(after, after, e / "joins-opus-g10")], got.conflicts)) == []
     # unless a reviewer rejected the row, which neither recheck then changes
     le.write_marks(d / "joins" / "marks.tsv", [dict(after, sound="no", reason="rejected in review (x): off-tissue.")])
     assert cmc.drift(p, tmp_path, files) == cmc.Drift([], [])
