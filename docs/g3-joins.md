@@ -29520,11 +29520,13 @@ seeded on the 6 links (`seed --from`); proptosis also kept the 5 earlier quoted 
 - **Turned down by Opus:** paraparesis, 23812910's "non-malignant spinal tumours" (broader than neurofibroma; Haiku had
   passed it) and 42548028's "paraparesis due to neurofibroma" (not said to be spinal); paresthesia and leg weakness,
   37217995's "spinal tumor leads to ... paresthesias" (an NF2 sentence) and 35251852's (the tumour is an MPNST).
-- **Cautions.** Abnormality of vision has no HPO synonym; "vision problems", "visual disturbances" and "visual
-  dysfunction" were taken as plain wordings of it, which is a judgement. 35140902 gives a deformed spine or the
+- **Cautions.** HPO's exact synonyms for abnormality of vision are "vision issue" and "abnormality of sight" (the
+  placement's name list missed them); "vision problems" is close to the first, and "visual disturbances" and "visual
+  dysfunction" were taken as plain wordings of it, not a narrower sign. 41069021 says only "glioma" (an intraorbital
+  one, in practice an optic nerve glioma); the link has 7 other papers. 35140902 gives a deformed spine or the
   neurofibroma as the cause, and says paravertebral, read as spinal (G3.43-c-a read para-spinal the same way); it is
   the only paper for that join. No person has checked the marks.
-- **Other-disease reads (G3.15s).** 9 rows added to `other_disease_reads.tsv`; all 16 new joining quotes are about NF1.
+- **Other-disease reads (G3.15s).** 9 rows added to `other_disease_reads.tsv`; all 16 new rows (link and paper) are about NF1.
 
 Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
 

@@ -68,7 +68,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-c-a-d-a NF1: paraparesis and paresthesia, a sentence naming a spinal neurofibroma** (tiny; from G3.43-c-a-d).
   Both are placed off Spinal neurofibroma; the only causal sentences found name "non-malignant spinal tumours" (23812910,
   broader), a plain "neurofibroma" (42548028) or an NF2 or MPNST tumour. Try the citers of a familial spinal NF paper
-  (OMIM:162210, e.g. `CITES:<pmid>_MED`) or "cord compression" with neurofibroma. `docs/g3-joins.md`, "G3.43-c-a-d".
+  (OMIM:162210, e.g. `CITES:<pmid>_MED`) or "cord compression" with neurofibroma. The same search can firm lower
+  limb muscle weakness, which joins on one cited either/or sentence (35140902). `docs/g3-joins.md`, "G3.43-c-a-d".
 - **G3.43-c-a-d-b NF1: the 17q11.2 microdeletion signs** (tiny, decision; from G3.43-c-a-d). About 13 of NF1's
   remaining checklist signs (tall stature, overgrowth, coarse face, hypertelorism, large hands, long foot, joint
   hypermobility and others) come from the microdeletion syndromes the checklist merges in (ORPHA:97685, OMIM:613675,
