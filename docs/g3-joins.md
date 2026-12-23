@@ -16068,8 +16068,8 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
 **Gaucher disease symptoms 67 to 70 of 147 (45.6 to 47.6 percent), still its lowest share: supranuclear gaze palsy
 and cerebral atrophy join off neuronal dysfunction and loss, on general and other-disease sentences, and increased
 circulating immunoglobulin concentration joins off lysolipid-reactive B-cell stimulation, on 2 Gaucher papers.** That
-last link is the first sound link out of step 18 (lysolipid-reactive B-cell stimulation), so steps go 18 to 19 of 21
-(90.5 percent). Gene 1 of 1 and treatments 4 of 5 as before. 152 chains (145). Under the line proposed in G3.15s
+last link is the first sound link from step 18 (lysolipid-reactive B-cell stimulation) to a checklist symptom (its
+monoclonal gammopathy link is off the filtered checklist), so steps go 18 to 19 of 21 (90.5 percent). Gene 1 of 1 and treatments 4 of 5 as before. 152 chains (145). Under the line proposed in G3.15s
 (Blocked on Dan), gaze palsy drops (two other-disease papers, PSP and SPG7) and the other two stay:
 `other_disease_quotes.py` gives 59 of 147 (40.1 percent; 57 before).
 
@@ -16106,16 +16106,16 @@ recheck: $1.62.
   hedged). Both readers turned down "Failure of brainstem supranuclear saccade centers results in a brainstem-mediated
   supranuclear gaze palsy" (28878733: a failing centre, not neuron loss) and the PSP signs "linked to the severity of
   ... neuronal loss" (35943202, an association).
-- **Cerebral atrophy.** "generalized cerebral atrophy can be observed in the AD brain as the result of massive neuronal
-  loss" (39726013), "cerebral atrophy, resulting from the massive loss of neurons and synapses" (42711740),
+- **Cerebral atrophy.** "generalized cerebral atrophy can be observed in the AD brain as the result of massive
+  neuronal loss" (39726013), "cerebral atrophy, resulting from the massive loss of neurons and synapses" (42711740),
   "Neurodegeneration is primarily driven by the gradual deterioration of neuronal function, ultimately leading to
   cerebral atrophy" (41597211, general), "diffuse cerebral atrophy (due to neurodegeneration)" (38975443, XP),
   "Cerebral atrophy, likely a consequence of neuron loss" (38694926, general, hedged) and "persistent neuronal damage,
-  which may have contributed to the development of cerebral atrophy" (42433961, a FIRES case, hedged). Opus also took
-  two MRI readings, "cerebral atrophy ... reflecting neuronal loss" (42433961's figure legend) and "reflecting
-  substantial neuronal loss" (41226002); Haiku turned both down and so does the lead: "reflecting" says what the scan
-  shows, not that the loss causes it. Quote-level rows in `symptoms-rejected.tsv` turn those two quotes down;
-  42433961 stays sound on its other quote.
+  which may have contributed to the development of cerebral atrophy" (42433961, a child with prolonged febrile
+  seizure-associated encephalopathy, hedged). Opus also took two MRI readings, "cerebral atrophy ... reflecting
+  neuronal loss" (42433961's FIRES figure legend) and "reflecting substantial neuronal loss" (41226002); Haiku turned
+  both down and so does the lead: "reflecting" says what the scan shows, not that the loss causes it. Quote-level rows
+  in `symptoms-rejected.tsv` turn those two quotes down; 42433961 stays sound on its other quote.
 - **Increased circulating immunoglobulin.** "hypergammaglobulinemia is observed in GD, not only due to the chronic
   inflammatory state of these patients, but also due to the chronic antigenic stimulation of the B lymphocytes caused
   by lyso-Gb1" (38474117, hedged: "allow us to further hypothesize") and "Lyso-GL1 specific NK T cells induce B cell
@@ -16124,12 +16124,13 @@ recheck: $1.62.
   or the NKT cells, with germinal-centre B cells listed beside the hypergammaglobulinaemia), "monoclonal and polyclonal
   gammopathies" from "lipid storage" (28933361: neither end exactly) and the glucosylceramide-to-TFH chain (34957117).
 - **Other-disease reads** (`other_disease_reads.tsv`): 8 rows. 38694926 and 41597211 are "general"; the other 6 are
-  "other" (PSP, SPG7, XP, Alzheimer's twice, FIRES). The two immunoglobulin papers name Gaucher disease.
+  "other" (PSP, SPG7, XP, Alzheimer's twice, febrile seizure-associated encephalopathy). The two immunoglobulin papers
+  name Gaucher disease.
 - **Checks.** `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
   `check_marks_current.py`: every folder current. `skeleton_chains.py` needs `--mapping
   data/diseases/mappings/gaucher_disease.tsv` (the recipe below had left it out; `test_skeleton_chains.py` catches it).
 - **Cautions.** No person has checked the marks. Gaze palsy and cerebral atrophy rest on general and other-disease
-  sentences; three kept quotes are hedged.
+  sentences; four kept quotes are hedged.
 - **Next.** 77 of the 147 symptoms are still unjoined: 21 placed terms with no sound quote, 56 unplaced. A Gaucher
   sentence that puts the horizontal gaze palsy on brainstem neuron loss would keep gaze palsy under the G3.15s line.
 
