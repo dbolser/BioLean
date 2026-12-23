@@ -26384,6 +26384,97 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.17g-a-next-2-ms-genes-c-steps: multiple sclerosis, steps 2 -> 9 of 13 on four more hand links and eleven seeded reads
+
+**Multiple sclerosis's lowest share 13.6 -> 27.3 percent, still set by symptoms (6 of 22).** Steps 2 -> 9 of 13 (15.4 ->
+69.2), symptoms 3 -> 6 of 22 (13.6 -> 27.3; cognitive impairment, spasticity and muscle weakness join off axonal
+damage). Genes 5 of 15 and treatments 13 of 27 unchanged. Step chains 30 -> 129, gene chains 120 -> 195
+(`render_step_chains.py`). This task and G3.17g-a-next-2-ms-genes-c (PR 628: the hand link step 4 -> demyelination,
+steps 1 -> 2) were given to two agents at once; this one was rebuilt on top of PR 628 and keeps its link and marks
+as merged.
+
+**Why the steps were dark.** A step counts when it lies on a compiled chain to a symptom. In DisMech's 37 links only
+demyelination (step 1) has links to symptoms (PR 628 added step 4 -> demyelination); inflammatory lesions (step 7) and axonal damage (step 2) have no link
+onward at all, so no step behind them (3, 7, 8, 11, 12, 13) could count whatever was found. The sound mtDNA chain
+(13 -> 12 -> 2) ended there.
+
+**Step out (rule 4): nothing imports these links.** DisMech is the source of the 37 and lacks them. Reactome, GO-CAM
+and SIGNOR have no multiple sclerosis lesion or axon model with these ends (the steps are local ids, G3.3). SemMedDB
+(`sentence_search.py semmed`) takes HPO signs at both ends, and the agents here are steps. HPO and Monarch give
+symptom lists, not what causes each. So four hand links (`"hand": true`, G3.15m), each with a D5 meaning, and free
+Europe PMC sentence searches for seeds: 14 searches (one, for step 4 -> demyelination, not used after PR 628), 300 to 400 open-access papers each, kept sentences cut by hand to
+3 to 6 a link.
+
+| link | kind | sound papers before | now | lights |
+|---|---|---|---|---|
+| Th1/Th17 neuroinflammation -> demyelination | hand (PR 628) | 4 | 4, not reread | step 4, already lit |
+| Th1/Th17 neuroinflammation -> inflammatory lesions | DisMech | 0 | 5 | step 7, with the next row |
+| inflammatory lesions -> demyelination | hand | new | 6 | step 7 |
+| axonal damage -> cognitive impairment | hand | new | 5 | steps 2, 12, 13; the symptom |
+| axonal damage -> spasticity | hand | new | 5 | the symptom |
+| axonal damage -> muscle weakness | hand | new | 3 (5 before the lead's read) | the symptom |
+| compartmentalized CNS inflammation -> axonal damage | DisMech | 0 | 6 | step 8 |
+| compartmentalized CNS inflammation -> cognitive impairment | DisMech | 1 | 2 | (step 8 a second way) |
+| autophagic-mitophagic dysregulation -> demyelination | DisMech | 1 | 3 | step 9 |
+| glial senescence -> demyelination | DisMech | 0 | 3 | step 10 |
+| EBNA1-GlialCAM mimicry -> inflammatory lesions | DisMech | 0 | 1 | one short (step 3) |
+| SEMA4A-driven Th1/Th17 skewing -> Th1/Th17 neuroinflammation | DisMech | 0 | 1 | one short (step 5) |
+
+- **Read.** Seeds only (`--max-papers 0`), Opus extracting, Haiku checking (131 quotes), then Opus rechecked
+  every one. The meanings of the seven DisMech links were not edited, so no earlier mark moved.
+- **Joined on, for example:** "Inflammatory lesions in the white matter lead to demyelination in EAE and MS" (42675529);
+  "In MS, spasticity results from demyelination and axonal damage within central motor pathways" (42278959);
+  "subcortical cognitive decline, largely driven by axonal damage" (40283462); "compartmentalized, smoldering
+  inflammation within the CNS ... plays a central role in promoting neuroaxonal degeneration in MS" (42387307).
+- **Lead's read: two papers turned down** (`steps/rejected.tsv`) on axonal damage -> muscle weakness: 41755910 and
+  40722336 say that demyelination, axonal injury and gliosis (or inflammation) "result in a broad spectrum of
+  neurological symptoms such as" a list. That ties axonal injury to weakness no more than to visual disturbance. The
+  link keeps 3 papers.
+- **Still dark (4).** Step 3 (EBNA1-GlialCAM mimicry): one sound sentence (40430026, "leading to nervous tissue
+  lesions"); most papers say the mimicry gives demyelination or neuroinflammation, not lesions. Step 5 (SEMA4A): one
+  sound paper (42653016); the primary (32169103, Sema4A "augmenting Th17-mediated ... neuroinflammation") was turned
+  down because it names the Th17 arm only and the meaning has no "any one of them" line for "Th1/Th17". Step 6
+  (semaphorin-impaired precursor recruitment): not run; the sentences found say remyelination fails (39384784,
+  35822550), which the meaning "leads to demyelination" does not admit as written. Step 11 (microglial NLRP3): no
+  sentence found from compartmentalized inflammation to NLRP3, or from microglial NLRP3 to axonal damage, in MS.
+- **Cautions.** No person has checked the marks. Almost every support is a review sentence, not a primary finding.
+  Hedged: senescence -> demyelination ("could contribute", 42909951; one of its three papers is on Alzheimer's
+  disease, 40528299) and compartmentalized inflammation -> cognitive impairment ("possibly cognitive decline",
+  42651139; "clinical/cognitive disability", 42420786). Axonal damage -> spasticity and -> muscle weakness each rest
+  partly on hereditary spastic paraplegia sentences (42781124, 41537160), admitted as the same tracts in general.
+  The four hand links are this task's choice of where DisMech's dead ends continue; inflammatory lesions is grounded to
+  GO's inflammatory response.
+- **Cost.** About $7.60 (seeds-only run $3.65, Opus recheck $3.99, both including the step 4 -> demyelination link this
+  task read before PR 628 landed and then dropped). Searches free.
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` a scratch folder,
+`IDS` the eleven link ids of the table below the first row, comma-separated:
+
+    SS=scripts/evidence/sentence_search.py; MS='("multiple sclerosis" OR "experimental autoimmune encephalomyelitis")'
+    C='caus\w*|lead\w*|led to|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|explain\w*|underl\w*|driv\w*|induc\w*|mediat\w*|contribut\w*|give\w* rise|promot\w*|trigger\w*'
+    TH='Th1\b|Th17|T helper[- ]?(1|17)|T[Hh]1/T[Hh]17|IL-?17[- ]producing|encephalitogenic T'
+    # one search a link end pair; e.g. step 4 -> inflammatory lesions, and axonal damage -> a symptom
+    uv run python $SS search --n 300 --query "(Th17 OR Th1) AND (\"inflammatory lesions\" OR \"lesion formation\" OR \"CNS lesions\") AND $MS AND OPEN_ACCESS:y" \
+        --term "$TH" --term 'lesion\w*' --term "$C" --out $S/th_les.tsv
+    uv run python $SS search --n 400 --query '("axonal damage" OR "axonal loss" OR "axonal injury" OR "axonal degeneration") AND "multiple sclerosis" AND (spasticity OR weakness OR "cognitive impairment" OR ataxia OR gait OR fatigue OR disability) AND OPEN_ACCESS:y' \
+        --term 'axon\w* (damage|loss|injury|degeneration|transection|dysfunction)|loss of axons|neuroaxonal (damage|loss|injury|degeneration)' \
+        --term 'spastic\w*|weakness|paresis|cognitive (impairment|decline|dysfunction|deficit)\w*|ataxi\w*|gait|fatigue|memory|pain|bladder|tremor' --term "$C" --out $S/axon_sym.tsv
+    # the four hand links written into ${L}_links.json ("hand": true; `_notes`), then
+    uv run python scripts/diseases/skeleton_links.py multiple_sclerosis      # keeps them; 42 links
+    # each search TSV cut to the chosen sentences (the links' seed_sentences), then, a link:
+    uv run python $SS seed --links ${L}_links.json --id axonalDamage__spasticity --from $S/cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --ids $IDS --out $L/steps \
+        --lean $M/StepStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $L/steps/rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 4 \
+        --recheck $L/steps-opus
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --ids $IDS --quotes $L/steps/marks.tsv \
+        --out $L/steps-opus --checker-model opus --workers 6 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps \
+        --recheck $L/steps-opus --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures
 ## G3.17g-a-next-2-ms-genes-c: a hand step 4 -> Demyelination link lights step 4 (MS steps 1 -> 2 of 13)
 
 **Multiple sclerosis steps 1 -> 2 of 13 (7.7 -> 15.4 percent); MS's lowest share rises 7.7 -> 13.6 percent, now set by

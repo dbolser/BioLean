@@ -22,9 +22,6 @@ between agents. Keep each item to one or two lines with a pointer to where the d
 5. **Model choice.** Deep design or research: Fable, Carbon or Astra. Code: Opus or Sol (Neon when
    Sol is out of usage). Tedious bulk work: Hydrogen, Terra, Sonnet or Haiku, after a small
    validation sample shows the cheap model is good enough. Record the sample result here.
-   Reviews (sol-loop): if a Sol child still says "starting" after 5 minutes, Codex is out of credits;
-   cancel it and get the review from Carbon (gemini-4-carbon) or Opus. Don't wait on it (2026-12-23: three
-   agents stalled 20-30 min this way).
 6. **One Lean build at a time on this machine; run every lake command as `scripts/dev/lake.sh`**
    (e.g. `scripts/dev/lake.sh build`, `scripts/dev/lake.sh env lean F.lean`). A single `lean` process
    can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8; 6.2 GB since C16), and parallel builds have
@@ -65,30 +62,30 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `docs/g3-joins.md`, "G3.41-b".
   **Claimed:** Fable 5.2, branch `t3/huntington-cerebellar-ataxia-node`, 2026-12-23.
 ## Ready
-- **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
-  later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
-  mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or
-  list the sign, and neutrophil depletion or "neutrophil activity" is not a killing defect. None is on the filtered
-  checklist, so this moves no figure. If a review says why CGD patients get brain, joint or perianal abscesses
-  (catalase-positive organisms, Aspergillus spread), seed it; otherwise leave. Also: `other_disease_quotes.py`
-  `ALIASES` has no CGD entry, so 4 earlier CGD quotes show unread. `docs/g3-joins.md`, "G3.43-b-b".
-- **G3.17g-a-next-2-ms-genes-a-a BACH2's join is the weakest of the three (two review/genetics sentences)** (tiny,
-  optional; from G3.17g-a-next-2-ms-genes-a). BACH2 passes step 4 at the 2-paper bar on `40887501` (encephalitogenic
-  Th17) and `41540890` (reduced BACH2 skews Th17 to pathogenic Th1-like, tied to MS); the Opus checker turned down the
-  Th17-chromatin primary `39009838` (right direction, not placed in EAE/MS) and `42218600`. If a BACH2 EAE-knockout or
-  BACH2-conditional primary with a CNS/encephalitogenic Th17 readout turns up (or `39009838` opens full text), seed it
-  so the join does not rest on reviews. Moves no figure (BACH2 already joins). `docs/g3-joins.md`,
-  "G3.17g-a-next-2-ms-genes-a".
-- **G3.17g-a-next-2-ms-genes-c-next MS symptoms are now the floor (3 of 22, 13.6 percent)** (small; from
-  G3.17g-a-next-2-ms-genes-c). Step 4 now lights through a hand step 4 -> Demyelination link, so steps rise to 2 of 13
-  and symptoms (3 of 22) set MS's lowest share. 19 HPO checklist symptoms are mapped but uncovered; demyelination
-  reaches all of them in the skeleton, but only optic neuritis, internuclear ophthalmoplegia and paresthesia have 2
-  sound demyelination -> symptom quotes. A demyelination -> symptom quote search (as the steps run did) is the nearest
-  lever. `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c".
-- **G3.17g-a-next-2-ms-genes-c-steps Light more MS steps via the dysregulation route** (small, optional; from
-  G3.17g-a-next-2-ms-genes-c). Seed and search step 4 -> Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic
-  Dysregulation (0 sound now) to 2 sound, and the dysregulation -> Demyelination link (1 sound) to 2; both at the bar
-  would light step #9 as well. Does not move MS's floor (symptoms set it), so do only when steps become the floor again.
+- **G3.17g-a-next-2-ms-genes-c-next MS symptoms are the floor (6 of 22, 27.3 percent)** (small; from
+  G3.17g-a-next-2-ms-genes-c and -c-steps). Steps are 9 of 13 since -c-steps, which also joined cognitive impairment,
+  spasticity and muscle weakness off axonal damage. Sixteen checklist symptoms are uncovered. Eleven demyelination ->
+  symptom links sit at one sound paper (nystagmus, vertigo, dysphagia, ataxia, spasticity, dysesthesia, Lhermitte's
+  sign, fatigue, depression, pain, cognitive impairment): one free sentence search and a seeds-only read each, as
+  -c-steps did for steps (about $0.60 a link). Its axonal-damage search already found sentences for gait disturbance
+  (40642198, 40722336). Step out first: SemMedDB (`sentence_search.py semmed`) for sign-to-sign routes.
+  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-steps".
+- **G3.17g-a-next-2-ms-genes-c-steps-a MS: the four dark steps (3, 5, 6, 11)** (small, optional; from
+  G3.17g-a-next-2-ms-genes-c-steps). Does not move MS's floor (symptoms set it). Step 5 (SEMA4A skewing -> step 4):
+  one sound paper; the primary (32169103) was turned down because it names the Th17 arm only, so add the "any one of
+  them" line to the meaning for "Th1/Th17" (as the generator writes for names joined by "and") and reread from the
+  cache. Step 3 (EBNA1-GlialCAM mimicry -> inflammatory lesions): one sound paper; five found sentences say the
+  mimicry gives demyelination, so a hand link mimicry -> demyelination would likely join. Step 6 (semaphorin-impaired
+  precursor recruitment -> demyelination): papers say remyelination fails (39384784, 35822550); decide whether the
+  meaning admits lesions that stay demyelinated. Step 11 (microglial NLRP3): no sentence found; a new search or dark.
+- **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
+  G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
+  (`29051763`); it needs a second that names the Th1/Th17 response or CNS inflammation in p35-deficient or p35-treated
+  mice (the knockout papers found say only "susceptible"). BACH2 has no link: write one on step 4, lowers, seeds
+  `40887501` ("loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells") and `41540890`, plus
+  the primaries they cite. TNFRSF1A has no link: DisMech lists it on step 7 (Inflammatory Lesions), raises; the search
+  found only disease-level sentences, so seed the TNFR1 knockout EAE primaries by title. Commands in
+  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes". About $2 a gene.
 - **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (small, import; from
   G3.17g-a-next-2-ms-genes). `mouse_phenotype_seeds.tsv` has no MS rows. MGI annotates knockouts with increased or
   decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
@@ -316,6 +313,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
   (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
   HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
+- **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
+  G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
+  turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
+  the filtered checklist except colitis, which joins already through IL-1 beta, so this moves no figure; do it only
+  for the steps' completeness.
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
@@ -772,6 +774,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Lever (c) done (G3.17g-a-next-2-ms-genes): MS genes 1 -> 5 of 15; lowest 6.7 -> 7.7 percent, now set by steps.**
   CBLB, CD5, CD40 and TAGAP join on step 4 (Th1/Th17-Mediated Neuroinflammation); the per-gene table and what is left
   are in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes", and the -a, -b, -c tasks above.
+  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, and -c-steps): MS steps 1 -> 9 of 13, symptoms 3 -> 6 of 22;
+  lowest 27.3 percent, set by symptoms.** Hand links continue DisMech's dead ends (step 4 and inflammatory lesions ->
+  demyelination; axonal damage -> three symptoms).
   **Gene full-text rerun done (G3.17g-a-next-2 genes, PR 307): no lift.** MS CBLB/GATA3/TNFSF14 and T1D CTSH/IL10/PTPN2
   reread with PMC full text (`--full-text pmc`, 24 papers, Opus recheck); each still one sound support (PTPN2 0), none
   reaching the 2-paper bar, so MS genes stay 1 of 15 and T1D genes 2 of 31 (both lowest shares unchanged). The
