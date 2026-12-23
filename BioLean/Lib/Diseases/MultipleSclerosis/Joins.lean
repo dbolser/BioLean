@@ -6,15 +6,16 @@ One derivation per checklist gene, treatment or symptom whose link has a stateme
 namespace BioLean.Diseases.MultipleSclerosis
 open Derivation
 
-def join_gene_CBLB_demyelination : Derivation (.effect g_cblb .neg (.phenotype s_demyelination)) := lit gene_CBLB_demyelination
--- gene_CD40_ebna1GlialCAMMolecularMimicry: no statement, no join.
--- gene_CD5_demyelination: no statement, no join.
+def join_gene_CBLB_th1Th17MediatedNeuroinflammation : Derivation (.effect g_cblb .neg (.phenotype s_th1Th17MediatedNeuroinflammation)) := lit gene_CBLB_th1Th17MediatedNeuroinflammation
+def join_gene_CD40_th1Th17MediatedNeuroinflammation : Derivation (.effect g_cd40 .pos (.phenotype s_th1Th17MediatedNeuroinflammation)) := lit gene_CD40_th1Th17MediatedNeuroinflammation
+def join_gene_CD5_th1Th17MediatedNeuroinflammation : Derivation (.effect g_cd5 .pos (.phenotype s_th1Th17MediatedNeuroinflammation)) := lit gene_CD5_th1Th17MediatedNeuroinflammation
 -- gene_CD86_demyelination: no statement, no join.
 def join_gene_GATA3_demyelination : Derivation (.effect g_gata3 .pos (.phenotype s_demyelination)) := lit gene_GATA3_demyelination
-def join_gene_IL12A_demyelination : Derivation (.effect g_il12a .pos (.phenotype s_demyelination)) := lit gene_IL12A_demyelination
+def join_gene_IL12A_th1Th17MediatedNeuroinflammation : Derivation (.effect g_il12a .neg (.phenotype s_th1Th17MediatedNeuroinflammation)) := lit gene_IL12A_th1Th17MediatedNeuroinflammation
 -- gene_IL2RA_demyelination: no statement, no join.
 def join_gene_IL7R_demyelination : Derivation (.effect g_il7r .pos (.phenotype s_demyelination)) := lit gene_IL7R_demyelination
 def join_gene_TNFSF14_demyelination : Derivation (.effect g_tnfsf14 .pos (.phenotype s_demyelination)) := lit gene_TNFSF14_demyelination
+def join_gene_TAGAP_th1Th17MediatedNeuroinflammation : Derivation (.effect g_tagap .pos (.phenotype s_th1Th17MediatedNeuroinflammation)) := lit gene_TAGAP_th1Th17MediatedNeuroinflammation
 -- drug_alemtuzumab_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_cladribine_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_corticotropin_demyelination: a treatment stated directly on its target; the statement is the join.

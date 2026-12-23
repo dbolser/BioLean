@@ -17,6 +17,7 @@ def g_cd5 : Entity .gene := ⟨"HGNC:1685", "CD5"⟩
 def g_cd86 : Entity .gene := ⟨"HGNC:1705", "CD86"⟩
 def g_gata3 : Entity .gene := ⟨"HGNC:4172", "GATA3"⟩
 def g_il12a : Entity .gene := ⟨"HGNC:5969", "IL12A"⟩
+def g_tagap : Entity .gene := ⟨"HGNC:15669", "TAGAP"⟩
 def g_tnfsf14 : Entity .gene := ⟨"HGNC:11930", "TNFSF14"⟩
 
 -- Checklist treatments placed on step 1 (Demyelination) (task G3.17g-a-next-2).
