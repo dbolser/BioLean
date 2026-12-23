@@ -710,6 +710,24 @@ def aqa_3_3_1_1_v : Statement where
   text := "A cell is almost always smaller than a large organism"
   claim := .quant .most (.less e_CL_0000000 e_BLN_large_organism e_PATO_0000117)
   evidence := []
+/-- A very small or single-celled organism has a large ratio -/
+def aqa_3_3_1_1_w : Statement where
+  id := "aqa-3.3.1-1.w"
+  text := "A very small or single-celled organism has a large ratio"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_small_organism e_BLN_high_sa_v
+  evidence := []
+/-- A small cell has a large ratio -/
+def aqa_3_3_1_1_x : Statement where
+  id := "aqa-3.3.1-1.x"
+  text := "A small cell has a large ratio"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_small_cell e_BLN_high_sa_v
+  evidence := []
+/-- A large organism has a small ratio -/
+def aqa_3_3_1_1_y : Statement where
+  id := "aqa-3.3.1-1.y"
+  text := "A large organism has a small ratio"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_large_organism e_BLN_low_sa_v
+  evidence := []
 /-- Respiration produces heat -/
 def aqa_3_3_1_3_g : Statement where
   id := "aqa-3.3.1-3.g"
