@@ -250,6 +250,9 @@ def test_a_hand_root_is_a_variant_cause_that_starts_its_own_chains(tmp_path, mon
     assert f'def v_contiguousGeneDeletionAt1q1 : Entity .variant := ⟨"{root_id}", "Contiguous-Gene Deletion at 1q1"⟩' \
         in lean
     assert sc.chains(data["links"], {limb["lean"]["name"]}) == [(limb["lean"]["name"], f"lit {limb['lean']['name']}")]
+    monkeypatch.setitem(sp.DROPPED, "x", {"contiguousGeneDeletionAt1q1__limbPain"})  # every link of the root dropped
+    data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, {}, {}, {})
+    assert data["links"] == [] and "v_contiguousGeneDeletionAt1q1" not in lean
 
 
 def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():

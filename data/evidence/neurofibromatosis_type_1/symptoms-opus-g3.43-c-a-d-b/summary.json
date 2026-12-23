@@ -10,13 +10,13 @@
    "papers_read": null,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 4,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 4,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.126361,
-   "cost_per_sound_quote_usd": 0.03159
+   "cost_checker_usd": 3.924845,
+   "cost_per_sound_quote_usd": 1.308282
   },
   {
    "link": "contiguousGeneDeletionAt17q112__largeHands",
@@ -24,13 +24,13 @@
    "papers_read": null,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
-   "sound_supports": 2,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.069119,
-   "cost_per_sound_quote_usd": 0.03456
+   "cost_checker_usd": 0.170604,
+   "cost_per_sound_quote_usd": 0.170604
   },
   {
    "link": "contiguousGeneDeletionAt17q112__jointHypermobility",
@@ -38,17 +38,31 @@
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.036982,
-   "cost_per_sound_quote_usd": 0.036982
+   "cost_checker_usd": 0.082929,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "contiguousGeneDeletionAt17q112__overgrowth",
    "statement": "Contiguous-Gene Deletion at 17q11.2 raises Overgrowth",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.62702,
+   "cost_per_sound_quote_usd": 0.156755
+  },
+  {
+   "link": "contiguousGeneDeletionAt17q112__abnormalFacialShape",
+   "statement": "Contiguous-Gene Deletion at 17q11.2 raises Abnormal facial shape",
    "papers_read": null,
    "quotes_proposed": 8,
    "quotes_found_in_paper": 8,
@@ -57,30 +71,16 @@
    "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.25454,
-   "cost_per_sound_quote_usd": 0.042423
-  },
-  {
-   "link": "contiguousGeneDeletionAt17q112__abnormalFacialShape",
-   "statement": "Contiguous-Gene Deletion at 17q11.2 raises Abnormal facial shape",
-   "papers_read": null,
-   "quotes_proposed": 8,
-   "quotes_found_in_paper": 8,
-   "sound_supports": 7,
-   "sound_refutes": 1,
-   "papers_with_sound_support": 4,
-   "meets_g3_large_bar": true,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.247385,
-   "cost_per_sound_quote_usd": 0.030923
+   "cost_checker_usd": 0.625312,
+   "cost_per_sound_quote_usd": 0.104219
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.734387,
+ "cost_checker_usd": 5.43071,
  "links_not_run": 35,
  "links_waiting": 0,
- "sound_quotes": 21,
- "cost_total_usd": 0.734387,
+ "sound_quotes": 14,
+ "cost_total_usd": 5.43071,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
