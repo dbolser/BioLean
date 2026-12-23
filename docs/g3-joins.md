@@ -29736,7 +29736,6 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts:
         --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
     # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
     # other_disease_quotes.py --write (3 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
-||||||| 4837d72b
 
 ## G3.17g-a-next-2-ms-treatments-b: multiple sclerosis, the 3 interferons join on their EAE / lesion primaries (treatments 19 -> 22 of 27)
 
