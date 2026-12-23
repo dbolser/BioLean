@@ -61,6 +61,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A is lower than every B"; 3 of them are G1.9i-g. Per claim, check the second end; where it fails, nest a second
   `.quant .most` as G1.9i-h did for 3.2.1.2-1.a (`docs/g1-judge.md`, "G1.9i-h") and rejudge the rows (3 Haiku draws).
   Low value for G1 unless a row flips.
+  **Next step:** PR 612 is open, with the work done, tests green locally and the branch rebased. Wait for Codex and Gemini to review and CI to pass,
+  merge, delete the branch and worktree, then take this item out of In progress on main.
 ## Ready
 - **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
   Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
