@@ -1277,6 +1277,8 @@ cell_wall_biogenesis	process	GO:0042546	cell wall biogenesis
 metabolism	process	GO:0008152	metabolic process
 unicellular_organism	taxon	BLN:unicellular_organism	single-celled organism
 high_sa_v	phenotype	BLN:high_sa_v	large ratio of surface area to volume
+low_sa_v	phenotype	BLN:low_sa_v	small ratio of surface area to volume
+small_cell	cellType	BLN:small_cell	small cell
 short_diffusion	phenotype	BLN:short_diffusion	short diffusion distance
 gas_diffusion	process	BLN:gas_diffusion	diffusion of oxygen and carbon dioxide
 insecta	taxon	NCBITaxon:50557	Insecta

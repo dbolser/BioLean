@@ -2164,3 +2164,50 @@ uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.4.
 # one subagent per call, then `uv run python -m biolean.model_calls fill --model haiku|opus PENDING ANSWERS` and the two runs again
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.9i-c: 3.3.1-1 whole without the tie-break (F4 said plainly)
+
+**Answer: 3.3.1-1 whole on 3 of 3 Haiku draws** (1 of 3 before, whole only on the Opus tie-break). G1 unchanged at
+98.7 percent (297 of 301); facts stated on pinned rows stay 766 of 780.
+
+**The gap.** F4: small organisms and small cells have a large surface area to volume ratio, large organisms a small
+one. The claims compared cells and small organisms with large ones (`.less`) and said a cell is smaller than a large
+organism; no claim gave a small cell a large ratio.
+
+**Claims.** Three, in the form 3.3.2-1.a already uses ("single-celled organism has characteristic large ratio"), RO
+has characteristic, on one new local quality, `BLN:low_sa_v` "small ratio of surface area to volume", and one new local
+cell type, `BLN:small_cell` "small cell":
+
+| id | read-back |
+|---|---|
+| `aqa-3.3.1-1.w` | in most cases: very small or single-celled organism has characteristic large ratio of surface area to volume |
+| `aqa-3.3.1-1.x` | small cell has characteristic large ratio of surface area to volume |
+| `aqa-3.3.1-1.y` | in most cases: large multicellular organism has characteristic small ratio of surface area to volume |
+
+**Small cells, not cells.** A first round had `x` as "in most cases: cell has characteristic large ratio". All 3 Haiku
+draws were in part, each saying the claims name cells in general, not small cells (two also named the hedges): 0 of 3
+whole. On small cells, all 3 draws stated F4. A second round left `w` and `y` unhedged too (3 of 3 whole), but review
+showed both false as universals: a giant single cell such as *Valonia* (for example a 4 cm sphere, SA:V near 150 per metre)
+and a long flat tapeworm (as a thin slab 1 mm thick, near 2,000 per metre) are exceptions next to a compact 1 cm beetle
+(as a cube, near 600 per metre). With "in most cases" back on `w` and `y`, the third round is still 3 of 3 whole. `x` needs no
+hedge: a cell 10 micrometres across has a ratio near 600,000 per metre as a sphere, and a flatter shape only raises it.
+
+**Other rows.** The new claims became candidates for 4 other rows (a fifth, 3.1.4.1-5, was offered an old claim the
+retriever's ranking moved up); the selector kept 4 choices and added `y` to 3.3.1-3
+(surface area and heat loss). Its Haiku draws went from 3 of 3 whole to 2 of 3 (the in-part draw misses F3, endotherms
+in general rather than mammals and birds, which is not about `y`), so the Opus tie-break settles it: whole. Opus second
+judge: both rows whole.
+
+**Not done.** Surface area (PATO:0001323) still reads back as "area"; no draw objected.
+
+**Route.** Subagents only ($0 API): 1 + 5 Haiku selector calls, 9 Haiku judge draws on 3.3.1-1 (three rounds), 9 on
+3.3.1-3, 3 Opus tie-breaks or second-judge calls.
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku --pending P/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending P/jh.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.3.1-1,3.3.1-3 --draws 1 --out data/alevel/judge/written-3.3-opus.tsv --pending P/jo.json
+# model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
+uv run python scripts/coverage/g1.py
+```
