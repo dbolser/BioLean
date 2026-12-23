@@ -81,15 +81,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   pipeline read only the abstract. Cut its sentence by hand into a seed TSV (as CDKN1A's `cdkn1a.cut.tsv`, PR 589),
   `sentence_search.py seed --from`, seeds-only run, Opus recheck. Moves no figure. `docs/g3-joins.md`,
   "G3.21a-d-i-t-d-c-d-a-a".
-- **G3.21a-d-i-t-d-b-b-b-a T1D: the 3 checklist symptoms left** (small; from G3.21a-d-i-t-d-b-b-b, PR 600). Decreased
-  1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or glucosuria (glucose blocks its renal reabsorption):
-  a hand link and a sentence search; diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and
-  step #6, so decide whether a mapping row is honest there (ask Dan). Genes set the floor, so none moves it.
 - **G3.21a-d-i-t-d-b-b-c Does a drug-started chain cover a symptom?** (tiny, a rules check; Gemini Carbon F3 on PR 594).
   `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
   start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
   drug starts. Check whether any figure rests on a drug branch alone, and whether that is intended (levodopa ->
-  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`.
+  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`. A drug chain can also read wrong: since
+  G3.21a-d-i-t-d-b-b-b-a, T1D derives "sotagliflozin lowers hyperglycemia, so lowers decreased 1,5-anhydroglucitol",
+  but SGLT2 inhibitors lower 1,5-AG themselves (glucosuria).
 - **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
   `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
   guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most
@@ -1619,6 +1617,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.21a-d-i-t-d-b-b-b-a-a T1D: count diabetes mellitus and autoimmunity on the symptoms checklist?** (tiny, decision;
+  from G3.21a-d-i-t-d-b-b-b-a). HPO lists both for type 1 diabetes; each names the disease or a step, not a sign beside
+  it. (1) Autoimmunity (HP:0002960) is the parent of step #6, autoimmune destruction of beta cells. A mapping row, as
+  ketoacidosis -> DKA, would join it once a sound link reaches the step. Recommendation: yes, the step is an autoimmune
+  reaction, so the row is honest. (2) Diabetes mellitus (HP:0000819) is the disease itself; HPO defines it by
+  hyperglycemia, so a row to the hyperglycemia step would join it at once, but it counts hyperglycemia's evidence a
+  second time and says nothing new. Recommendation: no row; leave it unjoined (T1D symptoms then top out at 7 of 8).
+  Now 6 of 8; genes (19.4 percent) set the floor either way.
 - **G3.43-d-a-c Smith-Magenis: a light-input step between RAI1 loss and the melatonin rhythm?** (tiny, decision; from
   G3.43-d-a). Recommendation: no, not now. Four papers raise impaired light input (melanopsin ganglion cells) as the
   route, all hedged and all inferred from the melatonin rhythm itself (31330985 "could be partly involved", 28548639

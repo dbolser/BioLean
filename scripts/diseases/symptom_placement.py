@@ -676,6 +676,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                               "leptin) as starvation"),
                        ("Impaired Glucose Utilization", "cells that cannot take up glucose starve, and the energy "
                                                         "deficit drives eating")],
+        # G3.21a-d-i-t-d-b-b-b-a: decreased serum 1,5-anhydroglucitol. Glucose filtered above the renal threshold
+        # competes with 1,5-AG for tubular reabsorption, so 1,5-AG is lost in the urine and its serum level falls. The
+        # skeleton has no glucosuria step, so the link hangs off hyperglycemia (#8).
+        "HP:0410050": [("Hyperglycemia", "glucose filtered above the renal threshold blocks the tubular "
+                                         "reabsorption of 1,5-anhydroglucitol, which is lost in the urine")],
     },
     # G3.15k-a: alpha-mannosidosis's decreased circulating immunoglobulin, which a targeted query found two
     # alpha-mannosidosis sentences for (enzyme deficiency lowers serum IgG; oligosaccharide storage causes the
@@ -1077,7 +1082,8 @@ HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
 # Bronchiectasis, so clubbing hangs off the sign), unless listed here: then the step is the agent, so the link
 # continues the chains that reach the step.
 HAND_STEP_AGENT: set[tuple[str, str]] = {("cystic_fibrosis", "CF-Related Diabetes"),
-                                         ("phenylketonuria", "Hyperphenylalaninemia")}
+                                         ("phenylketonuria", "Hyperphenylalaninemia"),
+                                         ("type_1_diabetes", "Hyperglycemia")}
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
 # by hand (G3.12n). Every link's hand seeds go after its other seeds.
