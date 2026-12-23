@@ -2279,7 +2279,8 @@ only the first "every", leaving "most prokaryotic cell is lower than every eukar
 |---|---|---|
 | `aqa-3.2.1.2-1.a` | every prokaryotic cell is lower than every eukaryotic cell in size | most prokaryotic cell is lower than most eukaryotic cell in size |
 
-**Selector.** The changed claim is a candidate for 4 rows; every row kept its choice.
+**Selector.** The changed claim is a candidate for 2 rows (3.2.1.2-1, 3.2.2-2); every row kept its choice. The
+candidate lists of 3 rows (3.2.2-2, 3.4.2-5, 3.8.2.2-5) changed order, which the selector's input hash does not see.
 
 **Not done.** `aqa-3.4.1-1.c` and `aqa-3.4.1-3.g`, `.h` (most prokaryotic, mitochondrial or chloroplast DNA is shorter
 than every eukaryotic nuclear DNA) have the same second "every": yeast chromosome I is about 230 kb, ciliate
