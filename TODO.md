@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.41-b** Huntington: the 12 checklist symptoms not in the model (Opus 5.5, delegated thread, 2026-12-23; in review).
 ## Ready
 - **G3.43-d-a-a-a-a `link_evidence.py check --ids` drops recheck rows missing from `--quotes`** (tiny, code; from
   G3.43-d-a-a-a). `check --ids X --out D` rewrites D's marks for X from the quotes file alone, so X's rows that were
@@ -2040,7 +2041,9 @@ Any time:
   rule (one line in `write_disease_checklists`). Recommendation: undo the rule, list the junk ones.
 - **Tuberculosis has no gene checklist under D12** (PR 102): Open Targets has no gene at 0.7 (5 at 0.5) and no
   Mendelian gene, so TB can never count. Options: a lower cut for TB alone, or host susceptibility genes from GenCC's
-  Moderate class, or accept it.
+  Moderate class, or accept it. Step-out (coordinator, 2026-12-23): a fourth option is the IUIS Mendelian
+  susceptibility to mycobacterial disease genes (IL12RB1, IFNGR1, IFNGR2, STAT1, IRF8, ...), already in
+  G2's inborn-error list (`data/immunology/`), as TB's gene checklist.
 - **Person check of 20 rows of required facts (D16).** Read each row's paraphrase (`data/alevel/spec.tsv`) and its
   facts (`data/alevel/required_facts.tsv`); mark any fact wrong, off the row or missing. About 30 minutes. Chosen to
   span 3.2 and 3.3, the merge route's first output; 3.1 was hand-written and reviewed. 3.2: 3.2.1.1-1 (organelles),
