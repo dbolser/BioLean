@@ -167,6 +167,15 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0009592": [("Glial Progenitor Hyperproliferation", "NF1-null glial progenitors overgrow and form "
                                                                "astrocytomas")],
         "HP:0009733": [("Glial Progenitor Hyperproliferation", "NF1-null glial progenitors overgrow and form gliomas")],
+        # G3.43-c-a-d: signs a tumour gives by where it grows, off the tumour (a skeleton sign, or a placed one that
+        # joins): optic pathway glioma and orbital plexiform neurofibroma push the eye forward and harm vision; spinal
+        # neurofibromas compress the cord or nerve roots.
+        "HP:0000504": [("Optic Pathway Glioma", "the glioma damages the optic nerve and so vision")],
+        "HP:0000520": [("Optic Pathway Glioma", "an intraorbital optic nerve glioma pushes the eye forward"),
+                       ("Plexiform Neurofibromas", "an orbital plexiform neurofibroma pushes the eye forward")],
+        "HP:0002385": [("Spinal neurofibroma", "spinal neurofibromas compress the cord and weaken both legs")],
+        "HP:0007340": [("Spinal neurofibroma", "spinal neurofibromas compress the cord and weaken the legs")],
+        "HP:0003401": [("Spinal neurofibroma", "spinal neurofibromas compress nerve roots and give paresthesia")],
     },
     # G3.42-a: Duchenne muscular dystrophy's checklist signs the skeleton lacks hang off the step clinical papers blame:
     # the motor and orthopaedic signs off progressive muscle degeneration, the breathing ones off respiratory muscle

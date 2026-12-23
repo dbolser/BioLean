@@ -1,5 +1,5 @@
 {
- "_about": "29 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "35 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "neurofibromatosis type 1",
  "lean": {
   "imports": [
@@ -751,6 +751,256 @@
     "name": "st_osteoblastOsteoclastRemodelingDefect_sphenoidWingDysplasia",
     "text": "osteoblast-osteoclast remodeling defect raises sphenoid wing dysplasia",
     "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_sphenoidWingDysplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "opticPathwayGlioma__abnormalityOfVision",
+   "agent": "Optic Pathway Glioma",
+   "effect": "raises",
+   "target": "Abnormality of vision",
+   "checklist": "symptoms",
+   "item_id": "HP:0000504",
+   "placed_by": "hand (G3.12m): the glioma damages the optic nerve and so vision",
+   "meaning": "In neurofibromatosis type 1, optic pathway glioma (an optic nerve, chiasm or tract glioma) leads to abnormality of vision (or: abnormal vision, visual abnormalities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of vision itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41971934",
+    "40331046",
+    "38804352",
+    "27923908"
+   ],
+   "seed_sentences": {
+    "41971934": [
+     "Annual clinical screening for common NF1-related conditions is recommended to prevent complications such as vision problems due to OPG or stroke from vascular abnormalities (3,5,7)."
+    ],
+    "40331046": [
+     "One of the most common brain tumors in NF1 patients is optic pathway gliomas, which are slow-growing pilocytic astrocytomas that can involve the optic nerves, chiasm, or tracts, often leading to vision problems [3, 18]."
+    ],
+    "38804352": [
+     "OPGs can occur anywhere along the optic pathway, from the optic nerve to the optic chiasm, and they can cause visual disturbances that can be either anatomical (strabismus-eye misalignment) or functional (by decreasing the visual field or visual acuity) [17]."
+    ],
+    "27923908": [
+     "In children with NF1, optical coherence tomography (OCT) is often used to monitor visual dysfunction secondary to OPG (Fisher et al., 2012)."
+    ]
+   },
+   "lean": {
+    "name": "st_opticPathwayGlioma_abnormalityOfVision",
+    "text": "optic nerve glioma raises abnormality of vision",
+    "claim": ".effect p_opticPathwayGlioma .pos (.phenotype p_abnormalityOfVision)"
+   },
+   "need": 1
+  },
+  {
+   "id": "opticPathwayGlioma__proptosis",
+   "agent": "Optic Pathway Glioma",
+   "effect": "raises",
+   "target": "Proptosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000520",
+   "placed_by": "hand (G3.12m): an intraorbital optic nerve glioma pushes the eye forward",
+   "meaning": "In neurofibromatosis type 1, optic pathway glioma (an optic nerve glioma, usually intraorbital) leads to proptosis (or: exophthalmos, ocular proptosis, anterior bulging of the globe). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proptosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42006260",
+     "27257370",
+     "42491403",
+     "41341331",
+     "40274012"
+    ]
+   },
+   "seed_pmids": [
+    "42006260",
+    "27257370",
+    "42491403",
+    "41341331",
+    "40274012",
+    "41069021",
+    "37465080",
+    "34566848",
+    "34909339",
+    "35791167",
+    "32014052"
+   ],
+   "seed_sentences": {
+    "41069021": [
+     "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma."
+    ],
+    "37465080": [
+     "However, due to their location within the optic pathway, ~20-30% of those harboring NF1-OPGs will experience symptoms, including progressive vision loss, proptosis, diplopia, and precocious puberty."
+    ],
+    "34566848": [
+     "The majority of OPG patients suffer in childhood, younger than 7 years of age, and this lesion, localized within the optic pathway or brainstem, can result in unilateral proptosis, visual acuity loss, or field defects (100)."
+    ],
+    "40274012": [
+     "Symptomatically, optic pathway gliomas can cause proptosis and vision loss if located along the optic nerve."
+    ],
+    "34909339": [
+     "LGOPGs can be asymptomatic or unprogressive; over time, however, it can lead to eye proptosis, vision loss, and precocious puberty in about 50% of pediatric patients with females affected three to five times more than males [8]."
+    ],
+    "35791167": [
+     "Ocular manifestations include iris Lisch nodules (do not interfere with vision), and optic nerve gliomas (causing vision loss and proptosis).[1]"
+    ],
+    "32014052": [
+     "OPG can cause a rapid onset of proptosis associated with moderate-to-severe visual loss in the affected eye; or to abnormal ophthalmological examinations without any visual symptoms [123, 127, 129].."
+    ],
+    "27257370": [
+     "Optic nerve glioma may cause strabismus and proptosis, and palpebral neurofibroma may reach considerable size and occasionally show malignant transformation."
+    ]
+   },
+   "lean": {
+    "name": "st_opticPathwayGlioma_proptosis",
+    "text": "optic nerve glioma raises proptosis",
+    "claim": ".effect p_opticPathwayGlioma .pos (.phenotype p_proptosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "plexiformNeurofibromas__proptosis",
+   "agent": "Plexiform Neurofibromas",
+   "effect": "raises",
+   "target": "Proptosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000520",
+   "placed_by": "hand (G3.12m): an orbital plexiform neurofibroma pushes the eye forward",
+   "meaning": "In neurofibromatosis type 1, plexiform neurofibromas (here an orbital, periorbital or orbitotemporal plexiform neurofibroma) lead to proptosis (or: exophthalmos, ocular proptosis, anterior bulging of the globe). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proptosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42006260",
+     "27257370",
+     "42491403",
+     "41341331",
+     "40274012"
+    ]
+   },
+   "seed_pmids": [
+    "42006260",
+    "27257370",
+    "42491403",
+    "41341331",
+    "40274012",
+    "41069021",
+    "41323161",
+    "40551856"
+   ],
+   "seed_sentences": {
+    "41069021": [
+     "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma."
+    ],
+    "42491403": [
+     "Upper eyelid plexiform neurofibromas are an important manifestation of NF1 and can lead to facial disfigurement, ptosis, visual obstruction, and even proptosis and compressive optic neuropathy in severe cases."
+    ],
+    "41323161": [
+     "It may also cause symptoms such as proptosis, pulsatile exophthalmos and strabismus, which are often associated with OPPNs [2]."
+    ],
+    "40551856": [
+     "PN represent a less common manifestation of NF1 and can cause ptosis, strabismus, proptosis, and decreased vision [6, 7].",
+     "Aside from the esthetic deformities, PNs can cause a variety of functional issues, such as ptosis, strabismus, proptosis, and decreased vision."
+    ]
+   },
+   "lean": {
+    "name": "st_plexiformNeurofibromas_proptosis",
+    "text": "plexiform neurofibroma raises proptosis",
+    "claim": ".effect p_plexiformNeurofibromas .pos (.phenotype p_proptosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "spinalNeurofibroma__paraparesis",
+   "agent": "Spinal neurofibroma",
+   "effect": "raises",
+   "target": "Paraparesis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002385",
+   "placed_by": "hand (G3.12m): spinal neurofibromas compress the cord and weaken both legs",
+   "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord) leads to paraparesis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "9529361",
+    "42548028",
+    "23812910"
+   ],
+   "seed_sentences": {
+    "42548028": [
+     "In 1974, Witwicki et al [10] described the first reported case, involving a 22-year-old woman with heart disease, paraparesis due to neurofibroma, and coexisting MFS and NF1."
+    ],
+    "23812910": [
+     "The large burden of morbidity identified to date in this patient group is due to the effects of non-malignant spinal tumours, with high rates of pain, reduced mobility and paraparesis."
+    ]
+   },
+   "lean": {
+    "name": "st_spinalNeurofibroma_paraparesis",
+    "text": "spinal neurofibroma raises paraparesis",
+    "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_paraparesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "spinalNeurofibroma__paresthesia",
+   "agent": "Spinal neurofibroma",
+   "effect": "raises",
+   "target": "Paresthesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0003401",
+   "placed_by": "hand (G3.12m): spinal neurofibromas compress nerve roots and give paresthesia",
+   "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord or nerve roots) leads to paresthesia (or: paresthesias). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paresthesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42491403"
+    ]
+   },
+   "seed_pmids": [
+    "42491403",
+    "37217995",
+    "35251852"
+   ],
+   "seed_sentences": {
+    "37217995": [
+     "Vestibular schwannoma can present with hearing loss, dizziness, and tinnitus, while spinal tumor leads to debilitating pain, muscle weakness, or paresthesias."
+    ],
+    "35251852": [
+     "Many patients will suffer from nerve-related symptoms such as paresthesia or weakness, which may be due to local compression or infiltration by the tumor [3,4]."
+    ]
+   },
+   "lean": {
+    "name": "st_spinalNeurofibroma_paresthesia",
+    "text": "spinal neurofibroma raises paresthesia",
+    "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_paresthesia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "spinalNeurofibroma__lowerLimbMuscleWeakness",
+   "agent": "Spinal neurofibroma",
+   "effect": "raises",
+   "target": "Lower limb muscle weakness",
+   "checklist": "symptoms",
+   "item_id": "HP:0007340",
+   "placed_by": "hand (G3.12m): spinal neurofibromas compress the cord and weaken the legs",
+   "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord or nerve roots) leads to lower limb muscle weakness (or: weakness of the legs). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lower limb muscle weakness itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "35140902",
+    "37217995"
+   ],
+   "seed_sentences": {
+    "35140902": [
+     "In addition to deformity affecting appearance and movement, symptoms such as pain, lower extremity numbness, lower extremity weakness, and urinary disturbance cauda equina compression are also the reasons why patients are seen, often because of a deformed spine or a paravertebral neurofibroma compressing the spinal canal and nerve roots inward [6]."
+    ],
+    "37217995": [
+     "Vestibular schwannoma can present with hearing loss, dizziness, and tinnitus, while spinal tumor leads to debilitating pain, muscle weakness, or paresthesias."
+    ]
+   },
+   "lean": {
+    "name": "st_spinalNeurofibroma_lowerLimbMuscleWeakness",
+    "text": "spinal neurofibroma raises lower limb muscle weakness",
+    "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_lowerLimbMuscleWeakness)"
    },
    "need": 1
   }

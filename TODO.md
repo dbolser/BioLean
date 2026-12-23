@@ -56,6 +56,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-c-a-d NF1: the 45 unplaced checklist signs** (small; from G3.43-c-a). Claimed: Opus 5.5, branch t3/nf1-unplaced-checklist-signs, 2026-12-23. Mostly facial, growth and non-specific
+  signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
+  mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
+  Lisch nodules (G3.43-c-c) are tracked there.
 ## Ready
 - **C-step-out Import HPOA to pre-seed "unplaced checklist signs"?** (study, step-out; coordinator 2026-12-23). The
   "N unplaced checklist signs" grind recurs per disease (NF1 G3.43-c-a-d, CGD G3.43-b-a-b-c, Smith-Magenis G3.43-d-c-a,
@@ -332,10 +336,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-c-a-c NF1: firm the one-paper and general joins** (tiny, optional; from G3.43-c-a). Intellectual disability
   and one glioma quote are general sentences; recurrent fractures rests on "fracture reoccurrence" in tibial
   pseudarthrosis; spinal neurofibroma on "para-spinal neurofibroma". A second, NF1-specific paper each would firm them.
-- **G3.43-c-a-d NF1: the 45 unplaced checklist signs** (small; from G3.43-c-a). Mostly facial, growth and non-specific
-  signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
-  mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
-  Lisch nodules (G3.43-c-c) are tracked there.
 - **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
