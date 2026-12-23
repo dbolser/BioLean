@@ -54,6 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **G3.21a-d-i-t-d-c-d-a Mouse seeds: uPheno term pairs that share one species-neutral class** (Sol 6.2, branch t3/g3-21a-d-i-t-d-c-d-a-upheno, 2026-12-22).
+  **Next step:** PR 595 passed pytest and Codex review. Check Lean CI and CodeRabbit, then merge and log unplaced signs seeded 23 -> 28 of 401. Follow-up papers are listed in the PR changelog fragment.
 - **G3.21a-d-i-t-d-a-a-c-a-a Huntington's: the two juvenile-only steps** (Fable 5.2, branch t3/g3-hd-juvenile-steps, 2026-12-22).
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (Opus 5.5, branch t3/g1-9i-c-sa-v-f4, 2026-12-22).
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
