@@ -28620,3 +28620,57 @@ Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.17h-steps-a: type 1 diabetes, step #5 (interferon-driven beta cell response) joins destruction (steps 7 -> 8 of 13)
+
+**Type 1 diabetes steps 7 -> 8 of 13 (53.8 -> 61.5 percent); lowest share unchanged at 41.9 percent, still set by genes
+(13 of 31).** Lighting step #5 does not move T1D's floor; it is forward progress on the model. Cost: one seeds-only
+Opus+Haiku run ($0.62) and one Opus recheck ($1.43); the search (`ifn.tsv`, below) was written down in G3.17h-steps and
+is cached, so it reran free.
+
+**The hand meaning.** The default meaning ("must name both", with the words "beta cell response") scored 0 of 12
+quotes. The new meaning for `interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells`: the quote must name
+type I interferon (IFN-alpha, IFN-beta, IFN-I, type I/type 1 IFN or T1-IFN) acting on beta cells — or beta cells
+mounting a type I IFN response — that produces HLA (MHC) class I hyperexpression, CXCL10 or other chemokine release, or
+an interferon-stimulated antigen-presentation signature in the islet; and say this raises the recognition, targeting,
+attack, cytotoxicity or killing of beta cells by cytotoxic CD8+ T cells (immune-mediated/autoimmune beta-cell
+destruction, insulitis). An IFN-gamma-only quote (type II), a bare correlation with no causal verb, a figure legend or
+methods line, or an effect that stops at antigen presentation does not count.
+
+**Seeds and result.** 13 seeds were cut by hand from the 200-sentence search; Haiku found 13 sound papers, the Opus
+recheck 12 distinct sound papers.
+
+| link | sound papers kept | what the papers say |
+|---|---|---|
+| interferon-driven beta cell response raises autoimmune destruction of beta cells | 12: 42974164, 42072684, 41153754, 41200280, 41026533, 40966855, 38926794, 36289205, 35650334, 34335595, 33679609, 32226409 | "type I interferons and T-cell-derived IFN-γ ... increase β-cell HLA class I expression, enhancing recognition by cytotoxic CD8+ T cells" (42974164); "IFN-α ... upregulates MHC class I expression on pancreatic β-cells, enhancing their visibility to CD8+ T cells; ... stimulates autoimmune reactivity against β-cells; ... β-cell dysfunction and destruction" (41153754); "locally released IFN‐I induces aberrantly high expression of ... (HLA‐I) on islet cells, facilitating T‐cell activation and ultimately leading to β‐cell destruction" (41200280); "type 1 interferon signalling, improving HLA class I expression on β-cells, thus enhancing cytotoxic CD-8 T cell-mediated destruction" (38926794) |
+
+- **Lead read (D5).** Opus did the strict reads and turned down 25574400 (says only "IFNs", never type I) and the
+  paragraph quotes it pulled that name only IFN-gamma (16306347, 10342808, 42430551), only the disease as a whole
+  (42072684's first quote, 42430551), or neutrophil chemotaxis rather than CD8 killing (36171907). No further turndown
+  by hand.
+- **Cautions.** No person has checked the marks. Every sound quote is a review or background sentence (one human and
+  two cell-line studies among them), none a study of this link; several state the chain as a believed mechanism
+  ("could promote", "may"), which the meaning allows. 33679609's first clause is correlational, its second causal.
+- **Not done (checked, not forced).** The #3 enteroviral-infection -> #5 link
+  (`persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse`) has causal candidate sentences in
+  the same search — 38446892 ("CVB infection triggers a type I IFN response ... induce the secondary HLA-I
+  hyperexpression ... in islets of patients with T1D"), 40090995 (its seed: enterovirus "could trigger IFN responses,
+  leading to ... the hyperexpression of HLA-I molecules") and 32635205 (enterovirus-infected β-cells "synthesize
+  IFN-α/β") — which read as cause, not only association. Left unseeded for a dedicated task (G3.17h-steps-a-next, Ready).
+
+Rerun (cached). The step #5 search (`ifn.tsv`) is the third command in the G3.17h-steps rerun block above. Then, with
+its chosen sentences cut into `ifn5_cut.tsv` (`D=data/evidence/type_1_diabetes; L=${D}_links.json;
+R=BioLean/Lib/Diseases/Type1Diabetes; ID=interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells`):
+
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from $S/ifn5_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc \
+        --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv \
+        --out $D/steps-opus --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus \
+        --rejected $D/steps/rejected.tsv --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
+        --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    uv run python scripts/coverage/g3.py --write-figures

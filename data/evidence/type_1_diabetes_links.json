@@ -218,8 +218,63 @@
    "agent": "Interferon-Driven Beta Cell Response",
    "effect": "raises",
    "target": "Autoimmune Destruction of Beta Cells",
-   "meaning": "In type 1 diabetes mellitus, interferon-driven beta cell response leads to autoimmune destruction of beta cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "meaning": "In type 1 diabetes mellitus, the beta cells' response to type I interferon raises their autoimmune destruction. The quote must name type I interferon (IFN-alpha, IFN-beta, IFN-I, type I/type 1 IFN or T1-IFN) acting on beta cells, or beta cells mounting a type I IFN response, that produces HLA (MHC) class I hyperexpression, CXCL10 or other chemokine release, or an interferon-stimulated antigen-presentation signature in the islet; and say that this raises the recognition, targeting, attack, cytotoxicity or killing of beta cells by cytotoxic CD8+ T cells (or immune-mediated / autoimmune beta-cell destruction, insulitis). An IFN-gamma-only quote (type II), a bare correlation or association with no causal verb, a figure legend or methods line, or an effect that stops at antigen presentation without reaching T-cell recognition or killing does not count.",
+   "seed_pmids": [
+    "42072684",
+    "42974164",
+    "41153754",
+    "40966855",
+    "38926794",
+    "41200280",
+    "35650334",
+    "33679609",
+    "34335595",
+    "41026533",
+    "36289205",
+    "32226409",
+    "25574400"
+   ],
+   "seed_sentences": {
+    "42072684": [
+     "Mechanistic studies in human β cells have shown that IFN-α enhances antigen presentation, induces chemokine production such as CXCL10, and promotes cellular stress pathways that increase β-cell visibility to autoreactive CD8+ T cells [69,70,71]."
+    ],
+    "42974164": [
+     "This interaction becomes self-reinforcing as type I interferons and T-cell-derived IFN-γ activate JAK–STAT signaling and increase β-cell HLA class I expression, enhancing recognition by cytotoxic CD8+ T cells."
+    ],
+    "41153754": [
+     "Specifically, IFN-α (1) upregulates MHC class I expression on pancreatic β-cells, enhancing their visibility to CD8+ T cells; (2) induces the production of chemokines that attract cytotoxic T lymphocytes (CTLs) and natural killer (NK) cells to the islets; (3) stimulates autoimmune reactivity against β-cells; (4) promotes endoplasmic reticulum (ER) stress; and (5) inhibits insulin synthesis, further contributing to β-cell dysfunction and destruction [168]."
+    ],
+    "40966855": [
+     "IFN-α expression was detected in islets from individuals with type 1 diabetes and there is evidence for a type I IFN signature before the onset of the disease, suggesting its relevant role in early stages of type 1 diabetes.4 This cytokine directly induces endoplasmic reticulum (ER) stress, chemokine release and the overexpression of HLA class I proteins in human beta cells, three hallmarks of type 1 diabetes7,8 that contribute to beta cell recognition and islet infiltration by CD8+ T cells, eventually causing beta cell death.2"
+    ],
+    "38926794": [
+     "In T1DM susceptible individuals, both normal or activated antiviral responses could trigger apoptosis of infected pancreatic β cells, which express an elevated quantity of IFIH1 RNA, and lead to type 1 interferon signalling, improving HLA class I expression on β-cells, thus enhancing cytotoxic CD-8 T cell-mediated destruction [36]."
+    ],
+    "41200280": [
+     "Specifically, locally released IFN‐I induces aberrantly high expression of human leukocyte antigen class I (HLA‐I) on islet cells, facilitating T‐cell activation and ultimately leading to β‐cell destruction [290]."
+    ],
+    "35650334": [
+     "Furthermore, overexpression of HLA-I molecules mediated by local IFNα production enhances the presentation of viral antigens and/or islet autoantigens, which could promote the recruitment and activation of pre-existing specific autoreactive T cells in genetically predisposed individuals, as well as β-cell destruction145,165–168."
+    ],
+    "33679609": [
+     "The presence of IFNα/β is correlated with characteristic MHC class I (MHC-I) hyperexpression found in the islets of patients with T1D, suggesting that T1-IFNs enhance β cell recognition by autoreactive cytotoxic CD8+ T lymphocytes and insulin-producing pancreatic β cells through increasing MHC I expression (48)."
+    ],
+    "34335595": [
+     "It is known that pancreatic IFN-α upregulates the expression of MHC I and costimulatory molecules on the pancreatic β cells in T1D patients, leading to autoantigen presentation and activation of cytotoxic CD8+ T cells, which is considered as the early event of T1D (46, 47)."
+    ],
+    "41026533": [
+     "Evidence from human and mouse studies demonstrated that IFN-α can enhance HLA class I expression in islets, promoting β cell antigen presentation and CD8+ T cell–mediated cytotoxicity in T1D (29, 30)."
+    ],
+    "36289205": [
+     "IFN-Ι signalling is involved in the aetiology of T1D through upregulation of MHC Class Ι expression and antigen presentation, which leads to the targeting of cytotoxic autoimmunity towards β-cells5,6."
+    ],
+    "32226409": [
+     "Additionally, the IFN-α-triggered overexpression of MHC-| (major histocompatibility complex class I) can evoke more efficient self-antigen presentation and render beta-cells more easily attacked by autoreactive immune cells (35)."
+    ],
+    "25574400": [
+     "Normally islet β-cells express low levels of IFNs, but viral infections may result in high levels of IFN production, which further increase MHC I expression leading to high susceptibility to cytotoxic CD8+ T-cell recognition and destruction [91]."
+    ]
+   },
    "lean": {
     "name": "st_interferonDrivenBetaCellResponse_autoimmuneDestructionOfBetaCells",
     "text": "interferon-driven beta cell response raises autoimmune destruction of beta cells",
