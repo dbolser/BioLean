@@ -27150,7 +27150,8 @@ from NCBI by hand.
   (daytime melatonin under room light "suggests that the expected suppression of melatonin secretion by light is
   abnormal"). The one patient whose light suppression `19530184` measured was normal, but so was her melatonin
   rhythm, so she settles nothing. No measurement of light response in a patient with the inverted rhythm was found. A light-input step is a decision for Dan (Blocked on Dan), recommendation: no.
-- **Still open.** The RAI1 gene join and tasimelteon both sit on step 3, which reaches no sign (G3.43-d-a-b, Ready).
+- **Done (G3.43-d-a-b).** The RAI1 gene join was moved to step 1 and tasimelteon to step 4, so both now reach the
+  sleep signs; before, both sat on step 3, which reaches no sign. No figure moves.
 - **Cautions.** All three kept quotes are background or review sentences reporting the field's view; none is the
   primary result. No person has checked the marks.
 
@@ -27256,6 +27257,63 @@ in `run` was thrown away: it rewrote the reasons on old rows).
     uv run python scripts/immunology/symptom_papers.py sound && uv run python scripts/immunology/symptom_papers.py pin
     uv run python scripts/immunology/import_iei.py
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-d-a-b: Smith-Magenis syndrome, RAI1 and tasimelteon re-placed so they reach the sleep signs (no figure moves)
+
+**No figure moves: symptoms 19 of 109 (17.4 percent, the floor), genes 1 of 1, treatments 1 of 1, steps 4 of 5.** Both
+joins already counted at the 1-paper bar; what changes is where they sit. Before, RAI1 and tasimelteon both joined
+step 3 (circadian clock transcriptional dysregulation), which reaches no sign -- no sound sentence takes step 3 to the
+melatonin rhythm (G3.43-d-a), so neither the gene nor the drug reached a symptom. Since G3.43-d-a the inverted melatonin
+rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1) directly, so step 1 and step 4 each reach the sleep signs.
+
+- **RAI1 -> step 1 (RAI1 haploinsufficiency).** RAI1 is the dosage-sensitive gene whose haploinsufficiency *is* step 1
+  and the molecular lesion of SMS; intragenic RAI1 point mutations cause SMS without a deletion, so the gene joins
+  DisMech's own step-1 node. `gene_steps.tsv` has no curated GO row for RAI1, so this is a hand placement. Off step 1
+  the gene reaches the sleep signs (step 1 -> step 4 -> sleep disturbance, sleep-wake cycle disturbance, abnormal
+  pineal melatonin secretion) and the other step-1 signs. 3 papers sound (Opus), 6 quotes: `34316024`
+  ("haploinsufficiency of RAI1 is the primary cause of the neurobehavioral and metabolic phenotype in SMS"; "The
+  17p11.2 deletion encompasses RAI1, leading to haploinsufficiency, which is considered the primary cause for most
+  features of SMS"), `39126013` ("Smith-Magenis Syndrome is caused by a de novo deletion of the RAI1 gene ... leading
+  to haploinsufficiency") and `40437981` ("SMS results from RAI1 haploinsufficiency, typically due to 17p11.2 deletions
+  ... or pathogenic mutations").
+- **Tasimelteon -> step 4 (inverted circadian melatonin rhythm).** A dual melatonin MT1/MT2 receptor agonist taken at
+  night supplies the nocturnal melatonin-receptor signal the inverted SMS rhythm lacks (melatonin peaks by day, is
+  absent at night), standing in for the missing night melatonin. `chembl_target_steps.tsv` maps its target (melatonin
+  receptor) to GO:0042752 regulation of circadian rhythm = step 3, but tasimelteon acts on the melatonin pathway
+  (step 4), not on clock-gene transcription, so step 4 is both the more faithful home and the one that reaches the
+  sleep signs. 3 papers sound (Opus): `34316024`, `38033548` and `40971945`, each naming tasimelteon as an MT1/MT2
+  melatonin agonist that entrains circadian sleep phase timing and improves night-time sleep.
+- **The quotes that fell out (Opus).** The bare receptor-only sentence (`34316024`, "Tasimelteon is a melatonin
+  receptor agonist ... MT1 and MT2 receptors" with nothing on the night or circadian action) is irrelevant; the
+  "circadian regulator ... reset the ... SCN" sentence (`40971945`) does not name the drug as a melatonin agonist. The
+  short "Both conditions are caused by alterations in the dosage of the RAI1 gene" (`40437981`) is not sound:
+  "alterations" covers overexpression (Potocki-Lupski) and does not name SMS or reduced dosage; the paper's fuller
+  sentence is sound instead.
+- **Cautions.** The tasimelteon quotes describe its circadian-entraining and sleep action, not a measured change in
+  melatonin secretion; the step-4 placement reads a nighttime MT1/MT2 agonist as standing in for the absent nocturnal
+  melatonin signal (tasimelteon does not change endogenous melatonin secretion). The same quotes would also fit a
+  step-3 (clock) reading; step 4 was chosen because the drug's target is the melatonin receptor, not clock-gene
+  transcription, and because step 4 reaches the signs. The RAI1 quotes are background or review sentences. `35178313`
+  (named in the task as a melatonin-plus-beta-blocker seed) is in fact a case report of evening-dosed methylphenidate
+  and was not used; `41300589` (the melatonin plus beta-blocker regimen in SMS children) supports the "replace the
+  night melatonin" logic but names no tasimelteon, so it was not seeded. No person has checked the marks.
+
+**Cost about $0.65** (Opus searcher and extractor on the seeds, Haiku check, Opus recheck; the run summaries count
+cached calls again). The sentence reads were free.
+
+    D=data/evidence/smith_magenis_syndrome; K=${D}_join_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome
+    # rewrite G-RAI1 (dismech_step 1, target RAI1 Haploinsufficiency, claim .phenotype s_rai1Haploinsufficiency) and
+    # T-tasimelteon (dismech_step 4, Inverted Circadian Melatonin Rhythm, .phenotype s_invertedCircadianMelatoninRhythm)
+    # in $K with their seed_sentences; clear their old rows from joins{,-opus}/marks.tsv and joins-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model haiku \
+        --max-papers 0 --full-text pmc --link-workers 2 --workers 4 --links $K --ids G-RAI1,T-tasimelteon \
+        --out $D/joins --rejected $D/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --checker-model opus --links $K --ids G-RAI1,T-tasimelteon \
+        --quotes $D/joins/marks.tsv --out $D/joins-opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $K --out $D/joins --recheck $D/joins-opus \
+        --rejected $D/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $K $M/JoinStatements.lean $M/Joins.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.SmithMagenisSyndrome.Joins && uv run python scripts/coverage/g3.py
 
 ## G3.21a-d-i-t-d-b-b-b-a: type 1 diabetes, decreased 1,5-anhydroglucitol joined off hyperglycemia (symptoms 5 -> 6 of 8)
 

@@ -7,25 +7,24 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.SmithMagenisSyndrome
 
-def gene_RAI1_circadianClockDysregulation : Statement where
-  id := "gene_RAI1_circadianClockDysregulation"
-  text := "RAI1 lowers circadian clock transcriptional dysregulation (it raises CLOCK transcription)"
-  claim := .effect g_rai1 .neg (.phenotype s_circadianClockTranscriptionalDysregulation)
+def gene_RAI1_haploinsufficiency : Statement where
+  id := "gene_RAI1_haploinsufficiency"
+  text := "RAI1 lowers RAI1 haploinsufficiency (loss of one RAI1 copy is the haploinsufficiency of Smith-Magenis syndrome)"
+  claim := .effect g_rai1 .neg (.phenotype s_rai1Haploinsufficiency)
   evidence := [
-    { pmid := 24519454, year := 2015, kind := .observational, polarity := .supports, note := "Several studies points to RAI1 functioning as a transactivator (Seranski et al. 2001; Bi et al. 2004; Carmona-Mora et al. 2010) and it induces expression of the central circadian circadian locomotor output cycles kaput (CLOCK) gene while haploinsufficiency of RAI1 disrupts many circadian genes (Williams et al. 2012)." },
-    { pmid := 34316024, year := 2021, kind := .observational, polarity := .supports, note := "ChIP-Chip and reporter studies suggest that RAI1 binds, directly or in a complex, to the first intron of CLOCK, enhancing transcriptional activity; thus, reduced expression of RAI1 results in reduced CLOCK expression in both animal models and SMS patient-derived cells [8]." },
-    { pmid := 39765625, year := 2024, kind := .review, polarity := .supports, note := "It has been found that RAI1 binds to the CLOCK gene promoter in human cell lines, and the knockdown of RAI1 in human cell cultures led to decreased expression of several core clock genes, as well as a reduced amplitude and shortened period of the BMAL1 reporter oscillation [147]." },
-    { pmid := 39765625, year := 2024, kind := .review, polarity := .refutes, note := "However, the mouse model (Rai1+/− mice) does not show the sleep and rhythm disturbance observed in humans. An earlier study reported generally similar circadian rhythms between Rai1+/− and wild-type (WT) mice [144]." }
+    { pmid := 34316024, year := 2021, kind := .observational, polarity := .supports, note := "haploinsufficiency of RAI1 is the primary cause of the neurobehavioral and metabolic phenotype in SMS" },
+    { pmid := 39126013, year := 2024, kind := .observational, polarity := .supports, note := "Smith-Magenis Syndrome is caused by a de novo deletion of the RAI1 gene on chromosome band 17p11.2, leading to haploinsufficiency." },
+    { pmid := 40437981, year := 2025, kind := .review, polarity := .supports, note := "SMS results from RAI1 haploinsufficiency, typically due to 17p11.2 deletions (most commonly ~3.7 Mb) or pathogenic mutations, whereas PTLS is caused by RAI1 overexpression resulting from 17p11.2 microduplications (0.25–11.2 Mb) (Supplementary Material 3)." }
   ]
 
-def drug_tasimelteon_circadianClockDysregulation : Statement where
-  id := "drug_tasimelteon_circadianClockDysregulation"
-  text := "tasimelteon lowers circadian clock transcriptional dysregulation (it entrains the circadian clock through MT1 and MT2)"
-  claim := .effect tasimelteon .neg (.phenotype s_circadianClockTranscriptionalDysregulation)
+def drug_tasimelteon_invertedMelatoninRhythm : Statement where
+  id := "drug_tasimelteon_invertedMelatoninRhythm"
+  text := "tasimelteon lowers the inverted circadian melatonin rhythm (an MT1/MT2 agonist at night stands in for the missing night melatonin)"
+  claim := .effect tasimelteon .neg (.phenotype s_invertedCircadianMelatoninRhythm)
   evidence := [
-    { pmid := 34316024, year := 2021, kind := .observational, polarity := .supports, note := "By acting upon the MT1 and MT2 receptors, tasimelteon acts by entraining circadian sleep phase timing and has been shown to improve nighttime sleep as well as daytime sleepiness and functioning [18–20]." },
+    { pmid := 34316024, year := 2021, kind := .observational, polarity := .supports, note := "Tasimelteon is a melatonin receptor agonist that demonstrates high affinity for both the human melatonin MT1 and MT2 receptors. By acting upon the MT1 and MT2 receptors, tasimelteon acts by entraining circadian sleep phase timing and has been shown to improve nighttime sleep as well as daytime sleepiness and functioning [18–20]." },
     { pmid := 38033548, year := 2023, kind := .observational, polarity := .supports, note := "In binding to the MT1 and MT2 receptors, tasimelteon acts by entraining circadian sleep phase timing and has been shown to improve nighttime sleep as well as daytime sleepiness and functioning." },
-    { pmid := 40971945, year := 2025, kind := .observational, polarity := .supports, note := "Tasimelteon is a circadian regulator that can reset the circadian pacemaker in the suprachiasmatic nucleus (SCN) [20]." }
+    { pmid := 40971945, year := 2025, kind := .observational, polarity := .supports, note := "Tasimelteon is a dual MT1/MT2 melatonin agonist that at least in part exerts it s sleep promoting effect as a circadian regulator [14]." }
   ]
 
 end BioLean.Diseases.SmithMagenisSyndrome
