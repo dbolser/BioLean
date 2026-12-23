@@ -53,6 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t-d-b-b-b-a T1D: the 3 checklist symptoms left** (small; from G3.21a-d-i-t-d-b-b-b, PR 600). Opus 5.5, t3/t1d-anhydroglucitol-symptom, 2026-12-23: 1,5-anhydroglucitol only; the other two go to Blocked on Dan. Decreased
+  1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or glucosuria (glucose blocks its renal reabsorption):
+  a hand link and a sentence search; diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and
+  step #6, so decide whether a mapping row is honest there (ask Dan). Genes set the floor, so none moves it.
 ## Ready
 - **G3.43-d-a-a link_evidence: read a paper that has no abstract** (tiny, code; from G3.43-d-a). `EuropePMC.search`
   adds `HAS_ABSTRACT:Y`, so `paper()` finds no record for an abstract-less paper and its quotes are marked "paper not
@@ -78,10 +82,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   pipeline read only the abstract. Cut its sentence by hand into a seed TSV (as CDKN1A's `cdkn1a.cut.tsv`, PR 589),
   `sentence_search.py seed --from`, seeds-only run, Opus recheck. Moves no figure. `docs/g3-joins.md`,
   "G3.21a-d-i-t-d-c-d-a-a".
-- **G3.21a-d-i-t-d-b-b-b-a T1D: the 3 checklist symptoms left** (small; from G3.21a-d-i-t-d-b-b-b, PR 600). Decreased
-  1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or glucosuria (glucose blocks its renal reabsorption):
-  a hand link and a sentence search; diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and
-  step #6, so decide whether a mapping row is honest there (ask Dan). Genes set the floor, so none moves it.
 - **G3.21a-d-i-t-d-b-b-b-b Steps share: count steps on a chain that ends at a step standing for a symptom?** (tiny, a
   rules decision; from PR 600). `g3.py` keeps branches that end at a mapped step-symptom out of the steps share
   ("its step stays a step", G3.15ad-b), so T1D's #11 increased lipolysis and #13 DKA stay uncovered though
