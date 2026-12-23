@@ -56,9 +56,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
 ## Ready
+- **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
+  from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
+  its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
+  or a second NOD GATA3-Treg primary (NOT `29033948`, which has no GATA3). FTO (step 3, raises): a second on-target
+  islet-enterovirus paper (`CITES:39744389_MED` when citers appear). SIRPG (step 6, lowers): unlikely — human-only, one
+  hedged review (`34603322`), and the risk-variant direction is contested (`34603322` vs `42827453`). KCNQ1 stays
+  contested (sign both ways). A join moves genes 13 -> 14 of 31 (T1D's floor); genes need 17 of 31 before steps (53.8)
+  take over. Separately (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it
+  `.hypothesis` (0) — same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`. `docs/g3-joins.md`,
+  "G3.17h-a-next-2-genes-b".
 - **G3.30a-friedreich-next-a Friedreich ataxia: pes cavus and hammertoe off neuropathy with muscle imbalance** (small,
   design; from G3.30a-friedreich-next). Step 9 (Progressive Skeletal Deformity) cannot take a cause sentence for its own
   members: pes cavus is itself a skeletal deformity, and sentence searches (279 sentences, 122 papers) name neuropathy
