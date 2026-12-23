@@ -56,12 +56,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.42-b-a Duchenne: hypotonia, hyporeflexia, hamstring contractures** (small, low priority; from G3.42-b, which
-  joined mild intellectual disability from G3.42-a-a). Symptoms are 36 of 39 (92.3), above the bar; steps set the floor.
-  Free sentence searches (Duchenne and any myopathy, causal-word regexes) find these signs only in symptom lists or
-  "the disease causes hypotonia". Try `CITES:<pmid>_MED` on a textbook-style review, or leave them. `docs/g3-joins.md`, "G3.42-b".
-  Claimed: Opus 5.5 (claude-opus-5-5), branch t3/duchenne-hypotonia-hyporeflexia-contractures, 2026-12-23.
 ## Ready
+- **G3.42-b-a-a Duchenne: a Duchenne or general sentence for hypotonia** (tiny, optional; from G3.42-b-a). Hypotonia
+  joins on one Pompe sentence (28624186, muscle wasting "resulting in hypotonia"), so the G3.15s line drops it (36 of
+  39). Hyporeflexia and hamstring contractures: searched twice (G3.42-b, G3.42-b-a), only listed, never caused; stop.
+  Steps (17 of 19) set the floor and wait on G3.42-c-a. `docs/g3-joins.md`, "G3.42-b-a".
 - **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
   from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
   its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,

@@ -28620,3 +28620,74 @@ Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.42-b-a: Duchenne muscular dystrophy, hypotonia joined on a Pompe sentence; hyporeflexia and hamstring contractures stay unjoined (symptoms 36 -> 37 of 39)
+
+**Duchenne muscular dystrophy symptoms 36 to 37 of 39 (92.3 to 94.9 percent); steps (17 of 19, 89.5) still set its
+lowest share.** Under the G3.15s line (a Duchenne or general quote only) symptoms stay 36 of 39: the one sound quote is
+about Pompe disease.
+
+**Sentence searches (free).** Duchenne, muscular dystrophy or myopathy in title or abstract, `OPEN_ACCESS:y`, 400
+hits a sign, each sentence kept only if it names the sign and a cause word:
+
+| sign | search | kept | chosen |
+|---|---|---|---|
+| hypotonia | "hypotonia" or "low muscle tone", most cited first | 524 sentences in 282 papers | 3 in 2 papers |
+| hyporeflexia | "tendon reflexes", hyporeflexia or areflexia | 282 in 173 | 2 in 2 |
+| hamstring contractures | hamstring, then (no `OPEN_ACCESS`) neuromuscular too and "knee flexion contracture", 300 hits | 9 in 9; 320 in 113 | none |
+
+Nearly every sentence lists the sign among a myopathy's findings ("weakness, hypotonia, hyporeflexia") with no cause.
+Seeded: for hypotonia, 28624186 (Pompe, "severe skeletal muscle wasting resulting in hypotonia") and 28367954 (MDC1A and
+Leigh syndrome, "muscle weakness that leads to hypotonia"); for hyporeflexia, 40909457 (rhabdomyolysis, "critically ill
+patients may transiently lose reflexes due to severe myopathy or sedation") and 39082045 (OPMD, loss of tendon reflexes
+"depending on the severity and progression of the myopathy"). Seeds-only run, then an Opus recheck of the new
+Haiku-sound quotes.
+
+| quotes sound | |
+|---|---|
+| Haiku, new seeds | 2 of 3 (hypotonia), 0 of 2 (hyporeflexia) |
+| Opus recheck of the 2 | 1 (28624186) |
+| after the lead's read | 1 |
+
+- **Joined: hypotonia** off progressive muscle degeneration, on 28624186: "Classic infantile patients are characterized
+  by ... severe skeletal muscle wasting resulting in hypotonia and respiratory failure". The meaning names muscle wasting
+  as the cause "in general", and the sentence states that cause. It is background in an iPSC paper about Pompe disease
+  (a glycogen storage myopathy, not a dystrophy), so a row in `other_disease_reads.tsv` marks it other, and the G3.15s
+  line drops it. The evidence kind is in vitro, from the paper's own design.
+- **Turned down by Opus:** 28367954 (weakness, not degeneration, named as the cause; and "the diseases" include Leigh
+  syndrome, a neurometabolic disease). Haiku turned down 40909457 ("severe myopathy" names neither degeneration nor
+  wasting) and 39082045 (lists reflex loss as a late feature, no cause).
+- **Hyporeflexia and hamstring contractures stay unjoined.** No sentence in either search names a muscle cause for
+  them. The hamstring sentences that give a cause name knee flexion contractures from quadriceps and hamstring imbalance
+  (35906570) or a chain from the calf to "hip/knee flexion contractures" (41752033). Both are about the knee joint, not
+  the hamstring, which is a narrower term (D5).
+- **Cautions.** The hypotonia join rests on one other-disease sentence. A Duchenne or general sentence would keep it
+  under the G3.15s line. No person has checked the marks.
+
+**Cost $0.57:** Opus extraction on the 4 new seeds (the 9 earlier hypotonia seeds were cached) $0.49, Haiku check
+$0.02, Opus recheck $0.06.
+
+    D=data/evidence/duchenne_muscular_dystrophy; M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Duchenne" OR ABSTRACT:"Duchenne" OR
+        TITLE:"muscular dystrophy" OR ABSTRACT:"muscular dystrophy" OR TITLE:"myopathy" OR ABSTRACT:"myopathy") AND
+        (hypotonia OR "low muscle tone") AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' --term 'hypoton|muscle tone' \
+        --term 'weak|degenerat|wasting|loss of muscle|atroph|fib(re|er)s|because|due to|result|secondary|caus|reflect' --out $S/hypotonia.tsv
+    # the same for reflexes and hamstring; cut each TSV to the chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id progressiveMuscleDegeneration__hypotonia --from $S/cut/hypotonia.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id progressiveMuscleDegeneration__hyporeflexia --from $S/cut/reflex.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --ids progressiveMuscleDegeneration__hypotonia,progressiveMuscleDegeneration__hyporeflexia \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    # keep the header and the new Haiku-sound rows (hypotonia-07, -09) in $S/sound-sym.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids progressiveMuscleDegeneration__hypotonia \
+        --quotes $S/sound-sym.tsv --out $D/symptoms-opus --checker-model opus --full-text pmc --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/duchenne_muscular_dystrophy.tsv
+    # add the other_disease_reads.tsv row, then
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
+`skeleton_chains.py` needs `--mapping`: G3.42-b's command above leaves it out, and run that way it drops the chains that
+end at progressive muscle degeneration (a checklist symptom through the mapping).
