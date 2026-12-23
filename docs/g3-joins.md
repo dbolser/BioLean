@@ -26401,7 +26401,7 @@ the hyperphenylalaninaemia route stays dark.
 | PKU abstracts (300): adult, late-onset or untreated, with the same words | 7 sentences, 3 papers | none on PKU (adult leukodystrophy panels, HHH syndrome) |
 | hyperreflexia with white matter, leukodystrophy or the corticospinal tract and a cause word, any disease (two searches: full text, 400; then 400 leukodystrophy papers) | 43 and 19 sentences | 3 white-matter-to-hyperreflexia sentences, below; the rest name spinal compression, upper motor neuron loss or a stroke |
 
-So the PKU literature does not say the white matter lesions cause the brisk reflexes; the link's meaning allows the
+So these searches found no PKU sentence saying the white matter lesions cause the brisk reflexes; the link's meaning allows the
 cause named in general. Five papers seeded with `seed --from` (the three below, a cervical myelopathy review, 40035695,
 and the PKU guidelines' co-listing, 29025426). Read seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an
 Opus recheck of all 7 quotes.
