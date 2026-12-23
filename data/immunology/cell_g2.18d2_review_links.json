@@ -76,8 +76,7 @@
    "effect": "marker",
    "targets": [
     "MKI67",
-    "PTPRC",
-    "HLA-DRA"
+    "PTPRC"
    ],
    "need": 1,
    "meaning": "A fully differentiated plasma cell that lives for months.",
@@ -91,10 +90,6 @@
     "PTPRC": {
      "rel": "RO:0002292",
      "curie": "HGNC:9666"
-    },
-    "HLA-DRA": {
-     "rel": "RO:0002292",
-     "curie": "HGNC:4947"
     }
    }
   },

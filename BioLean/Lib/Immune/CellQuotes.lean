@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-456 statements on 214 cells. No person has checked these marks. -/
+455 statements on 214 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -2050,8 +2050,7 @@ def quoted_CL_3000001 : List Statement × List Statement × List Statement :=
 /-- peripheral blood lymphocyte: lineage, markers, functions -/
 def quoted_CL_4030030 : List Statement × List Statement × List Statement :=
   ([],
-   [qExpressesGene CL_4030030 HGNC_3165
-    [quote 28413196 2017 "In contrast, peripheral blood lymphocytes express low levels of S1P1, due to its downregulation by internalization in response to the high S1P concentration in the blood." "not stated"]],
+   [],
    [qCapableOfProcess CL_4030030 GO_0046651
     [quote 2005386 1991 "2-ME enhanced both IL-2-induced proliferation of PBL and CD3- large granular lymphocytes (LGL) and OKT-3 mAb-induced proliferation of CD3+ T cells." "human",
      quote 17671216 2007 "Proliferation of healthy donor peripheral blood lymphocytes in response to IL-2 was inhibited by tumor exosomes." "human",

@@ -27,6 +27,30 @@
    }
   },
   {
+   "id": "CL_4030030-marker",
+   "kind": "cell",
+   "agent": "peripheral blood lymphocyte",
+   "effect": "marker",
+   "targets": [
+    "receptor-type tyrosine-protein phosphatase C",
+    "S1PR1"
+   ],
+   "need": 1,
+   "meaning": "A blood lymphocyte located in the flowing, circulating blood of the body.",
+   "seed_pmids": [],
+   "cell": "CL:4030030",
+   "objects": {
+    "receptor-type tyrosine-protein phosphatase C": {
+     "rel": "RO:0002292",
+     "curie": "PR:000001006"
+    },
+    "S1PR1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:3165"
+    }
+   }
+  },
+  {
    "id": "CL_4042004-marker",
    "kind": "cell",
    "agent": "choroid epiplexus macrophage",
