@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.8g-ms** Multiple sclerosis gene links by plain sentence search (Opus 5.5, g3.8g-ms, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a-b-a-a Preserve matching partial link bindings in rechecks** (small; from PR 607).
   An agreeing recheck with a matching hash and no statement can still clear the saved statement on a reason update.
@@ -1550,6 +1551,8 @@ Days 6 to 10:
   diseases with genes and steps: asthma 32 of 124 genes reach a step (19 with a seed paper), coronary artery disease 37
   of 154 (27), type 1 diabetes 5 of 31, multiple sclerosis 9 of 15, COPD 5 of 29 (`gene_steps_summary.tsv`). Write
   their gene links from it as G3.8d did for RA, seeds from the `pmids` column.
+  - **G3.8g-ms** MS: the 8 unjoined placed genes (G3.17g-a searched them; IL7R only) by the G3.21a-d-i-t-b-a-a-a
+    plain sentence search, seeds-only, Opus recheck. Claimed in In progress.
 - **G3.8h RA treatments still short after trial seeds** (small; from G3.8d). One paper short: oxaprozin, ibuprofen,
   piroxicam, tolmetin, ketoprofen, diflunisal. Trial abstracts say "pain", the link's meaning asks for joint pain, and
   Opus turned down 4 such quotes. Either loosen the NSAID meaning to "pain in patients with RA" (a measure question for
