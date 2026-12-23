@@ -26209,95 +26209,6 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/fabry_disease.tsv \
         $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
-<<<<<<< HEAD
-## G3.17g-a-next-2-ms-genes: multiple sclerosis, the 14 unjoined genes audited; CBLB, CD5, CD40 and TAGAP join on the Th1/Th17 step (genes 1 -> 5 of 15)
-
-**Multiple sclerosis genes 1 -> 5 of 15 (6.7 -> 33.3 percent). Genes no longer set MS's lowest share: it rises 6.7 ->
-7.7 percent and is now set by steps (1 of 13).** Three earlier passes (G3.17g-a-next-2 genes, -next-3, G3.8g-ms) kept
-every gene on step 1, whose GO phrase asks a quote to name "autoreactive T cell activation that drives demyelination",
-and found that the EAE knockout papers name Th17 cells, GM-CSF or CNS infiltration instead. The model already has the
-step those papers name: step 4, Th1/Th17-Mediated Neuroinflammation, on which DisMech itself lists IL7R, IL2RA and CD40.
-Five genes were moved there by `gene_link_decisions.tsv` rows (the G3.21a-d-i-m re-anchoring route), not by loosening
-step 1's meaning. The step-4 meaning still turns down a change in EAE incidence or clinical score alone, and T cell
-function outside MS and EAE; that is the decision G3.8g-ms-a left with Dan, and it is untouched.
-
-**Step out (rule 4): no import seeds these.** Open Targets: the checklist is its genetic-association score, and
-`gene_sources.tsv` shows what lies behind it for these 15 genes: GWAS credible sets and Europe PMC co-mention (plus
-clinical precedence for 5), no curated mechanism paper; G3.25 already declined it as a seed source. GWAS Catalog:
-association only, which every link meaning excludes. DisMech: gives placement (genes listed on steps 4 and 7), which is
-what this task used, but no paper per gene. GO-CAM: `gene_routes.tsv` has a model for CD86 only, on general T cell
-activation. MGI mouse phenotypes (`mouse_phenotype_seeds.tsv`) have no MS rows; MGI's EAE-susceptibility phenotype
-terms could seed the remaining genes and have not been tried (G3.17g-a-next-2-ms-genes-b, Ready). So: one Europe PMC
-full-text sentence search a gene (`sentence_search.py`, free), then a seeds-only Opus read.
-
-| gene | before | why it was unjoined | now | sound papers for (against) | result |
-|---|---|---|---|---|---|
-| **CBLB** | #1, lowers | one paper short; quotes named Th17 or GM-CSF, not the step-1 phrase | #4, lowers | 4 (`36185364`, `30349541`, `39726027`, `41126242`) | **joins** |
-| **CD5** | #1, raises | quotes unsound (EAE severity, or IL-17 cells called a neighbour) | #4, raises | 3 (`22904299`, `28030587`, `23483035`) | **joins, one group** |
-| **CD40** | #3, raises | no seed papers (GO put it on B cell activation) | #4, raises | 4 (`30471110`, `29312317`, `40462656`, `41479156`) | **joins** |
-| **TAGAP** | no step | GO places it on no step | #4, raises | 3 (`41058702`, `42048163`, `29904389`) | **joins, on citing papers** |
-| IL12A | #1, raises | refuted (2 sound quotes against) | #4, *lowers* | 1 (`29051763`) | one paper short |
-| GATA3 | #1, raises | contested direction: 1 for (`37449212`), 1 against (`24463292`) | not moved | 1 (1) | one paper short; sign is Dan's (G3.8g-ms-a) |
-| TNFSF14 | #1, raises | one paper short (`23720813`) | not moved | 1 | the search found no LIGHT knockout sentence in EAE (26 sentences, nearly all the plain word "light") |
-| IL2RA | #1, lowers | quotes unsound (antibody depletes a cell population; Treg sentences name no gene change) | not moved | 0 | needs a regulatory T cell step, or step 4 with a sign ruling |
-| CD86 | #1, raises | quotes unsound; anti-CD86 worsens EAE | not moved | 0 | sign is Dan's (G3.8g-ms-a) |
-| TNFRSF1A | no link | in the skeleton (DisMech lists it on step 7), GO places it on no step | not linked | not run | only disease-level sentences found ("TNFR1-deficient mice were protected from EAE") |
-| BACH2 | no link | in the skeleton, GO places it on no step | not linked | not run | 2 review sentences for *lowers* on step 4 (`40887501`, `41540890`); Ready |
-| RGS1 | no step | no model step it could join; no causal sentence | not linked | not run | 52 sentences; those skimmed are expression changes, none a knockout or overexpression in EAE |
-| CD58 | no step | no mouse ortholog, so no EAE knockout; its one mechanism is regulatory T cell function | not linked | not run | needs a regulatory T cell step (proposed) |
-| CYP24A1 | no step | no vitamin D step in the model | not linked | not run | needs a vitamin D step (proposed) |
-
-- **CBLB lowers the step.** Three primaries: mice lacking Cbl-b in macrophages "develop severe EAE and a heightened
-  pathogenic Th17 response" (`36185364`); "Cblb knockout mice demonstrated ... augmented T cell infiltration into the
-  central nervous system (CNS) and strongly increased production of GM-CSF in T cells" (`30349541`); overexpression of
-  CBL or Cbl-b "decreased the proportion of Th17 cells in the spinal cord of EAE mice" (`39726027`, turned down on step 1
-  as a neighbour).
-- **CD5 raises it, on one group's work.** "The CNS of CD5-CK2 signaling deficient mice with EAE also contained fewer
-  IL-17 expressing Th Cells" (`22904299`); the same group's later summary (`28030587`) and a review (`23483035`). The
-  mice carry a CD5 that cannot activate casein kinase 2, not a CD5 knockout.
-- **CD40 raises it.** "Myeloid-specific deletion of CD40 resulted in a significant reduction in EAE severity, reduced
-  CNS inflammation and demyelination", and fewer leukocytes and T cells infiltrated the CNS of CD40-/- mice
-  (`30471110`); three reviews restate Becher 2001 and the anti-CD40L work.
-- **TAGAP raises it, on three citing sentences.** "TAGAP is required for Th17 cell differentiation and ... TAGAP
-  depletion ameliorates the pathological features of experimental autoimmune encephalomyelitis" (`42048163`). None of
-  the three is the primary. The one primary read (`32312989`) reproduced the milder EAE but "did not find the in vitro
-  Th17 differentiation defect"; Opus marked that not sound as a quote against (an in vitro result). This is the
-  weakest of the four joins.
-- **IL12A, sign flipped, still short.** p35 "conferred protection ... by inhibiting the expansion of pathogenic Th17
-  and Th1 cells" (`29051763`). The knockout papers say only that p35-/- mice are susceptible or worse (`12471147`,
-  `35005590`, `17289553`), which the meaning turns down as disease-level.
-- **Model steps proposed, not added (Blocked on Dan).** A regulatory T cell step would host CD58, IL2RA and BACH2; a
-  vitamin D step would host CYP24A1. Neither is in DisMech's 13 steps.
-- **What the joins reach.** Step 4 has no sound link onward (its link to Inflammatory Lesions has no seed), so the four
-  genes reach a step and no symptom; `Chains.lean` loses the 60 CBLB and IL12A chains that ran through step 1.
-- **Cautions.** No person has checked the marks. Every support is a mouse model or a review of one. CD5 rests on one
-  group, TAGAP on citing sentences. Cost about $10.70 (one seeds-only Opus run with `--keep-earlier`; searches free).
-
-Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` a scratch folder:
-
-    # one search a gene; e.g. CBLB (the others swap the gene query and first --term)
-    uv run python scripts/evidence/sentence_search.py search --n 120 \
-        --query '(CBLB OR "Cbl-b") AND ("experimental autoimmune encephalomyelitis" OR EAE OR "multiple sclerosis") AND OPEN_ACCESS:y' \
-        --term '\bCBL-?B\b' --term 'Th1\b|Th17|IL-?17|IFN|GM-CSF|encephalitogenic|neuroinflam|CNS|EAE|myelin|inflammat|T[- ]?reg' \
-        --term 'reduc|decreas|increas|knock|loss|delet|deficien|promot|inhibit|exacerbat|ameliorat|resist|suscept|-/-' --out $S/CBLB.tsv
-    # the 5 links rewritten by hand onto step 4 (target, meaning, basis, lean; decision rows in gene_link_decisions.tsv),
-    # g_tagap added to JoinEntities.lean; each TSV cut to the chosen sentences, then
-    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-CBLB --from $S/CBLB.cut.tsv
-    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
-        --ids G-CBLB,G-CD5,G-CD40,G-IL12A,G-TAGAP --out $L/joins-opus --full-text pmc --keep-earlier --max-papers 0 \
-        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 5 \
-        --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
-    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
-        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
-    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
-        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder, or test_marks_current fails
-    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
-    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
-        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
-    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
-    uv run python scripts/coverage/g3.py --write-figures
-||||||| 6b00e284
-=======
 ## G3.41-b: Huntington disease, the 12 checklist symptoms not in the model placed (symptoms 25 -> 31 of 47)
 
 **Huntington disease's lowest share 53.2 to 66.0 percent; symptoms (25 to 31 of 47) still set it.** Genes, treatments
@@ -26390,4 +26301,90 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean \
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
->>>>>>> origin/main
+
+## G3.17g-a-next-2-ms-genes: multiple sclerosis, the 14 unjoined genes audited; CBLB, CD5, CD40 and TAGAP join on the Th1/Th17 step (genes 1 -> 5 of 15)
+
+**Multiple sclerosis genes 1 -> 5 of 15 (6.7 -> 33.3 percent). Genes no longer set MS's lowest share: it rises 6.7 ->
+7.7 percent and is now set by steps (1 of 13).** Three earlier passes (G3.17g-a-next-2 genes, -next-3, G3.8g-ms) kept
+every gene on step 1, whose GO phrase asks a quote to name "autoreactive T cell activation that drives demyelination",
+and found that the EAE knockout papers name Th17 cells, GM-CSF or CNS infiltration instead. The model already has the
+step those papers name: step 4, Th1/Th17-Mediated Neuroinflammation, on which DisMech itself lists IL7R, IL2RA and CD40.
+Five genes were moved there by `gene_link_decisions.tsv` rows (the G3.21a-d-i-m re-anchoring route), not by loosening
+step 1's meaning. The step-4 meaning still turns down a change in EAE incidence or clinical score alone, and T cell
+function outside MS and EAE; that is the decision G3.8g-ms-a left with Dan, and it is untouched.
+
+**Step out (rule 4): no import seeds these.** Open Targets: the checklist is its genetic-association score, and
+`gene_sources.tsv` shows what lies behind it for these 15 genes: GWAS credible sets and Europe PMC co-mention (plus
+clinical precedence for 5), no curated mechanism paper; G3.25 already declined it as a seed source. GWAS Catalog:
+association only, which every link meaning excludes. DisMech: gives placement (genes listed on steps 4 and 7), which is
+what this task used, but no paper per gene. GO-CAM: `gene_routes.tsv` has a model for CD86 only, on general T cell
+activation. MGI mouse phenotypes (`mouse_phenotype_seeds.tsv`) have no MS rows; MGI's EAE-susceptibility phenotype
+terms could seed the remaining genes and have not been tried (G3.17g-a-next-2-ms-genes-b, Ready). So: one Europe PMC
+full-text sentence search a gene (`sentence_search.py`, free), then a seeds-only Opus read.
+
+| gene | before | why it was unjoined | now | sound papers for (against) | result |
+|---|---|---|---|---|---|
+| **CBLB** | #1, lowers | one paper short; quotes named Th17 or GM-CSF, not the step-1 phrase | #4, lowers | 4 (`36185364`, `30349541`, `39726027`, `41126242`) | **joins** |
+| **CD5** | #1, raises | quotes unsound (EAE severity, or IL-17 cells called a neighbour) | #4, raises | 3 (`22904299`, `28030587`, `23483035`) | **joins, one group** |
+| **CD40** | #3, raises | no seed papers (GO put it on B cell activation) | #4, raises | 4 (`30471110`, `29312317`, `40462656`, `41479156`) | **joins** |
+| **TAGAP** | no step | GO places it on no step | #4, raises | 3 (`41058702`, `42048163`, `29904389`) | **joins, on citing papers** |
+| IL12A | #1, raises | refuted (2 sound quotes against) | #4, *lowers* | 1 (`29051763`) | one paper short |
+| GATA3 | #1, raises | contested direction: 1 for (`37449212`), 1 against (`24463292`) | not moved | 1 (1) | one paper short; sign is Dan's (G3.8g-ms-a) |
+| TNFSF14 | #1, raises | one paper short (`23720813`) | not moved | 1 | the search found no LIGHT knockout sentence in EAE (26 sentences, nearly all the plain word "light") |
+| IL2RA | #1, lowers | quotes unsound (antibody depletes a cell population; Treg sentences name no gene change) | not moved | 0 | needs a regulatory T cell step, or step 4 with a sign ruling |
+| CD86 | #1, raises | quotes unsound; anti-CD86 worsens EAE | not moved | 0 | sign is Dan's (G3.8g-ms-a) |
+| TNFRSF1A | no link | in the skeleton (DisMech lists it on step 7), GO places it on no step | not linked | not run | only disease-level sentences found ("TNFR1-deficient mice were protected from EAE") |
+| BACH2 | no link | in the skeleton, GO places it on no step | not linked | not run | 2 review sentences for *lowers* on step 4 (`40887501`, `41540890`); Ready |
+| RGS1 | no step | no model step it could join; no causal sentence | not linked | not run | 52 sentences; those skimmed are expression changes, none a knockout or overexpression in EAE |
+| CD58 | no step | no mouse ortholog, so no EAE knockout; its one mechanism is regulatory T cell function | not linked | not run | needs a regulatory T cell step (proposed) |
+| CYP24A1 | no step | no vitamin D step in the model | not linked | not run | needs a vitamin D step (proposed) |
+
+- **CBLB lowers the step.** Three primaries: mice lacking Cbl-b in macrophages "develop severe EAE and a heightened
+  pathogenic Th17 response" (`36185364`); "Cblb knockout mice demonstrated ... augmented T cell infiltration into the
+  central nervous system (CNS) and strongly increased production of GM-CSF in T cells" (`30349541`); overexpression of
+  CBL or Cbl-b "decreased the proportion of Th17 cells in the spinal cord of EAE mice" (`39726027`, turned down on step 1
+  as a neighbour).
+- **CD5 raises it, on one group's work.** "The CNS of CD5-CK2 signaling deficient mice with EAE also contained fewer
+  IL-17 expressing Th Cells" (`22904299`); the same group's later summary (`28030587`) and a review (`23483035`). The
+  mice carry a CD5 that cannot activate casein kinase 2, not a CD5 knockout.
+- **CD40 raises it.** "Myeloid-specific deletion of CD40 resulted in a significant reduction in EAE severity, reduced
+  CNS inflammation and demyelination", and fewer leukocytes and T cells infiltrated the CNS of CD40-/- mice
+  (`30471110`); three reviews restate Becher 2001 and the anti-CD40L work.
+- **TAGAP raises it, on three citing sentences.** "TAGAP is required for Th17 cell differentiation and ... TAGAP
+  depletion ameliorates the pathological features of experimental autoimmune encephalomyelitis" (`42048163`). None of
+  the three is the primary. The one primary read (`32312989`) reproduced the milder EAE but "did not find the in vitro
+  Th17 differentiation defect"; Opus marked that not sound as a quote against (an in vitro result). This is the
+  weakest of the four joins.
+- **IL12A, sign flipped, still short.** p35 "conferred protection ... by inhibiting the expansion of pathogenic Th17
+  and Th1 cells" (`29051763`). The knockout papers say only that p35-/- mice are susceptible or worse (`12471147`,
+  `35005590`, `17289553`), which the meaning turns down as disease-level.
+- **Model steps proposed, not added (Blocked on Dan).** A regulatory T cell step would host CD58, IL2RA and BACH2; a
+  vitamin D step would host CYP24A1. Neither is in DisMech's 13 steps.
+- **What the joins reach.** Step 4 has no sound link onward (its link to Inflammatory Lesions has no seed), so the four
+  genes reach a step and no symptom; `Chains.lean` loses the 60 CBLB and IL12A chains that ran through step 1.
+- **Cautions.** No person has checked the marks. Every support is a mouse model or a review of one. CD5 rests on one
+  group, TAGAP on citing sentences. Cost about $10.70 (one seeds-only Opus run with `--keep-earlier`; searches free).
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` a scratch folder:
+
+    # one search a gene; e.g. CBLB (the others swap the gene query and first --term)
+    uv run python scripts/evidence/sentence_search.py search --n 120 \
+        --query '(CBLB OR "Cbl-b") AND ("experimental autoimmune encephalomyelitis" OR EAE OR "multiple sclerosis") AND OPEN_ACCESS:y' \
+        --term '\bCBL-?B\b' --term 'Th1\b|Th17|IL-?17|IFN|GM-CSF|encephalitogenic|neuroinflam|CNS|EAE|myelin|inflammat|T[- ]?reg' \
+        --term 'reduc|decreas|increas|knock|loss|delet|deficien|promot|inhibit|exacerbat|ameliorat|resist|suscept|-/-' --out $S/CBLB.tsv
+    # the 5 links rewritten by hand onto step 4 (target, meaning, basis, lean; decision rows in gene_link_decisions.tsv),
+    # g_tagap added to JoinEntities.lean; each TSV cut to the chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-CBLB --from $S/CBLB.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-CBLB,G-CD5,G-CD40,G-IL12A,G-TAGAP --out $L/joins-opus --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 5 \
+        --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder, or test_marks_current fails
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures

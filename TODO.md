@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-<<<<<<< HEAD
 - **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
   G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
   (`29051763`); it needs a second that names the Th1/Th17 response or CNS inflammation in p35-deficient or p35-treated
@@ -72,19 +71,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.17g-a-next-2-ms-genes). Genes are 5 of 15. Four genes now join step 4, which has no sound link onward: its link
   to Inflammatory Lesions has no seed. A sound step 4 -> Inflammatory Lesions (or -> Demyelination) link would light
   step 4 and let the four genes reach symptoms. See also G3.17g-a-next-2 lever (a).
-- **G3.43-d-a-a-a-a `link_evidence.py check --ids` drops recheck rows missing from `--quotes`** (tiny, code; from
-  G3.43-d-a-a-a). `check --ids X --out D` rewrites D's marks for X from the quotes file alone, so X's rows that were
-  checked in later rounds but never copied into `all-quotes.tsv` vanish (21 Huntington `opus/marks.tsv` rows in
-  G3.43-d-a-a-a, restored from git). Keep D's rows for X that `--quotes` does not hold, or refuse with a message.
-  Moves no figure. `docs/g3-joins.md`, "G3.43-d-a-a-a".
-||||||| 6b00e284
-- **G3.43-d-a-a-a-a `link_evidence.py check --ids` drops recheck rows missing from `--quotes`** (tiny, code; from
-  G3.43-d-a-a-a). `check --ids X --out D` rewrites D's marks for X from the quotes file alone, so X's rows that were
-  checked in later rounds but never copied into `all-quotes.tsv` vanish (21 Huntington `opus/marks.tsv` rows in
-  G3.43-d-a-a-a, restored from git). Keep D's rows for X that `--quotes` does not hold, or refuse with a message.
-  Moves no figure. `docs/g3-joins.md`, "G3.43-d-a-a-a".
-=======
->>>>>>> origin/main
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
