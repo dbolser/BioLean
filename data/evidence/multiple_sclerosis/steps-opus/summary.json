@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/multiple_sclerosis/steps/marks.tsv",
+ "quotes_from": "data/evidence/multiple_sclerosis/steps-opus/haiku-sound.tsv",
  "links": [
   {
    "link": "demyelination__opticNeuritis",
@@ -355,6 +355,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "th1Th17MediatedNeuroinflammation__demyelination",
+   "statement": "Th1/Th17-Mediated Neuroinflammation raises Demyelination",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.110286,
+   "cost_per_sound_quote_usd": 0.027571
+  },
+  {
    "link": "th1Th17MediatedNeuroinflammation__oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation",
    "statement": "Th1/Th17-Mediated Neuroinflammation raises Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
    "papers_read": null,
@@ -524,11 +538,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.657652,
- "links_not_run": 35,
+ "cost_checker_usd": 0.110286,
+ "links_not_run": 37,
  "links_waiting": 0,
- "sound_quotes": 28,
- "cost_total_usd": 0.657652,
+ "sound_quotes": 32,
+ "cost_total_usd": 0.110286,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
