@@ -965,7 +965,8 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                             "writing")],
         "HP:0001123": [("Optic Atrophy", "lost optic nerve fibres leave gaps in the visual field")],
         # G3.30a-friedreich-next: hammertoe under step 9 beside its pes cavus link (the same foot deformity from
-        # muscle imbalance), searched with it.
+        # muscle imbalance), searched with it. G3.30a-friedreich-next-a: neither it nor pes cavus is re-placed; the cause
+        # sentences name a motor neuropathy (CMT), not this sensory one, and spasticity has one hedged TCS sentence.
         "HP:0001765": [("Progressive Skeletal Deformity", "the progressive foot deformity of a growing skeleton "
                                                           "bends the toes into hammertoes")],
         "HP:0003115": [("Hypertrophic Cardiomyopathy", "the thickened, remodelled myocardium gives an abnormal ECG"),

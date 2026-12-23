@@ -17117,6 +17117,75 @@ search and Haiku, $0.92 Opus recheck: $1.49.
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia   # then the reads by hand
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-friedreich-next-a: pes cavus and hammertoe stay unjoined; no route the sentences name holds for Friedreich ataxia
+
+**Decision: leave both. Friedreich ataxia symptoms stay 23 of 57 (40.4 percent).** The task offered three routes:
+peripheral neuropathy (a skeleton symptom), a muscle-imbalance `HAND_NODE`, or none. A fourth, spasticity (a joined
+skeleton symptom), was also searched. None holds against the papers and D5. No behaviour or Lean change (one comment in `symptom_placement.py`).
+
+**Step out (TODO rule 4).** As in "G3.30a (Friedreich ataxia)": no import gives a cause for these signs.
+
+**Search.** PMC full-text sentence searches (`sentence_search.py`), read by the lead, no model pass. Friedreich ataxia
+and the foot signs: 120 sentences in 82 of 198 papers. Spasticity or hereditary spastic paraplegia and the foot signs:
+41 sentences in 36 of 400 papers, then 52 in 47 of 674. Cost $0 (no model calls).
+
+- **Friedreich ataxia papers never give a cause.** The query also returns papers on other diseases that mention
+  Friedreich ataxia (CMT, ARSACS, SCAR29). The Friedreich ataxia sentences list pes cavus, foot deformity or hammertoes
+  beside the other features ("non-neurological manifestations such as scoliosis, foot deformities, cardiomyopathy, and
+  diabetes", 41070559), give a prevalence (55 to 75 percent, 41002373), link its frequency to repeat size (28451558),
+  or discuss trial stratification or orthoses. None says what causes it.
+- **Peripheral neuropathy: no.** In this model, peripheral neuropathy is the dorsal root ganglion neuronopathy's
+  sensory neuropathy. Its step quotes say "neuropathy of sensory nerves" (23334592) and "a severe large fiber sensory
+  neuropathy" (41447358), and the mapping row puts it on the checklist's Sensory neuropathy (G3.15x). The sentences
+  that make neuropathy the cause of the foot signs are about Charcot-Marie-Tooth disease, a motor and sensory
+  neuropathy ("Prolonged untreated neuropathy in CMT can also lead to foot deformities, such as pes cavus and hammer
+  toes", 42326309; "an imbalance in muscle innervation", 41621017; "chronic denervation and long-standing muscle
+  imbalance", 41551139). The working part is motor. A SCAR29 case report says so directly: pes cavus "raised the
+  possibility of peripheral neuropathy", but preserved motor conduction velocities "argu[e] against peripheral
+  neuropathy as the underlying cause" (42656169). A link off this node would read a motor-neuropathy sentence as if it
+  were about a sensory neuronopathy. G3.30a refused that for sensory neuropathy, and the same reasoning applies here.
+- **Muscle-imbalance node: no.** The node would need its own link from a Friedreich step, and no sentence found says
+  that dorsal root ganglion, corticospinal or muscle pathology produces muscle imbalance in the foot. The node would add
+  a step with no quote, and the sentences from it to the foot signs are the same CMT sentences as above. It is not
+  better than a direct link.
+- **Spasticity: no.** Corticospinal tract degeneration -> spasticity is joined, so a sentence saying spasticity causes
+  pes cavus would chain. One sentence comes close: "spasticity leading to progressive joint contracture or progressive
+  cavus or cavovarus foot deformities may be indicative of TCS" (40382509, tethered cord in spina bifida). It is a
+  single sentence, hedged and about another disease. Most other spasticity sentences name equinovarus or spastic varus
+  foot (21156075), which are not pes cavus (D5), and claw toes (41150208), which the hammertoe meaning turns down. No
+  sentence names spasticity as a cause of hammertoe. The biology fits poorly too: Friedreich weakness "is related to
+  upper motor neuron issues ... and occurs late in the disease" (41447358), while pes cavus is listed among the
+  features of early-onset cases (38751907).
+- **Muscle weakness: not reached.** "Myopathy, and muscular weakness, thus leading to ... pes cavus" (38710625,
+  familial hypobetalipoproteinemia) names a cause, but muscle weakness is not covered in Friedreich ataxia. The only
+  quote on its step link refutes it: "This does not typically lead to weakness; most weakness is related to upper motor
+  neuron issues in FRDA" (41447358). That same sentence points to the upper motor neuron (corticospinal)
+  route for muscle weakness, a link the skeleton lacks. It is not yet a sound quote for it: it says "upper motor neuron
+  issues", not the step, and bare "weakness" with "is related to". (Opus turned down "corticospinal tract dysfunction"
+  for the spasticity link, `opus/marks.tsv`.) See Next.
+- **Checks.** `uv run pytest`: 851 passed, 6 skipped.
+- **Next.** (1) Link muscle weakness (HP:0001324, on the checklist, mapped but not covered) off corticospinal tract
+  degeneration. It is a skeleton symptom, so this is a hand link (`"hand": true`) in `friedreich_ataxia_links.json`,
+  seeded with 41447358 and a `sentence_search.py` search for corticospinal tract degeneration with "muscle weakness"
+  or "muscular weakness". Write its meaning by hand, deciding whether upper motor neuron pathology names the step
+  (annotated CL:4023052). Then run a seeds-only `run --max-papers 0`, which `check` needs for its rows, then Opus
+  `check`, `review` and `skeleton_chains.py --mapping`. Symptoms 23 -> 24 of 57 if it joins. (2) Only after that, and
+  only if a sentence names weakness as the cause of pes cavus itself, not "foot deformities" (D5), revisit pes cavus off
+  muscle weakness, weighing the timing objection above.
+
+    W=<scratch>; S=scripts/evidence; C='caus|lead|result|due to|because|contribut|attribut|second|predispos|owing|reflect|consequen|underl|produc|explain|imbalance|weakness'
+    uv run python $S/sentence_search.py search \
+        --query 'Friedreich AND ("pes cavus" OR "foot deformity" OR "foot deformities" OR cavus OR hammertoe OR "hammer toe" OR "hammer toes") AND OPEN_ACCESS:y' \
+        --n 400 --term 'hammer.?toe|claw.?toe|pes cavus|cavus|high.?arched|foot deformit' --term "$C" --out $W/frda_foot.tsv
+    C='caus|lead|result|due to|because|contribut|attribut|second|owing|consequen|underl|produc|explain'
+    uv run python $S/sentence_search.py search \
+        --query '(spasticity OR spastic OR pyramidal OR "upper motor neuron") AND ("pes cavus" OR "cavus foot" OR hammertoe OR "hammer toes" OR "claw toes") AND OPEN_ACCESS:y' \
+        --n 400 --term 'hammer.?toe|claw.?toe|pes cavus|cavus|foot deformit' --term 'spastic|pyramidal|upper motor' --term "$C" --out $W/spas_foot.tsv
+    uv run python $S/sentence_search.py search \
+        --query '(spasticity OR spastic) AND ("pes cavus" OR "cavus foot" OR "cavovarus" OR hammertoe OR hammertoes OR "hammer toe" OR "hammer toes") AND OPEN_ACCESS:y' \
+        --query '"hereditary spastic paraplegia" AND ("pes cavus" OR "foot deformity" OR "foot deformities") AND OPEN_ACCESS:y' \
+        --n 600 --n 300 --term 'hammer.?toe|pes cavus|cavus|cavovarus|high.?arched|foot deformit' --term 'spastic' --term "$C" --out $W/spas2.tsv
+
 ## G3.30a (alpha-mannosidosis): sign-to-sign hand links from the G3.30 candidate list
 
 **Alpha-mannosidosis symptoms 21 to 23 of 92 (22.8 to 25.0 percent), still its lowest share: recurrent bacterial
