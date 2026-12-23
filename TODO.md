@@ -70,12 +70,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   one-disease pilot (NF1) before generalising. G3.43-c-a-d: it does, in part. `symptom_placement.kept_terms` reads the
   checklist's HPOA rows (`hpoa_pmids` column of `data/diseases/joins/symptom_placement.tsv`) and seeds each placed
   link with them; most NF1 signs have none (31 of the 49 unplaced had no PMID), and the ones cited are lists or cases.
-- **G3.43-c-a-d-b NF1: the 17q11.2 microdeletion signs** (tiny, decision; from G3.43-c-a-d). About 13 of NF1's
-  remaining checklist signs (tall stature, overgrowth, coarse face, hypertelorism, large hands, long foot, joint
-  hypermobility and others) come from the microdeletion syndromes the checklist merges in (ORPHA:97685, OMIM:613675,
-  ORPHA:137634, DECIPHER:15) and follow from losing NF1's neighbours (SUZ12 and others), not NF1. Options: a hand step
-  "17q11.2 contiguous gene deletion" (as Smith-Magenis has one for 17p11.2), or leave the checklist as it is and accept
-  the ceiling. Recommendation: the step, if a SUZ12 overgrowth sentence exists. `docs/g3-joins.md`, "G3.43-c-a-d".
+- **G3.43-c-a-d-b-a NF1: the 10 microdeletion signs with no causal sentence** (small, decision; from G3.43-c-a-d-b).
+  Coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral fissures, long foot,
+  proportionate tall stature, hearing impairment, large hands and joint hypermobility are 17q11.2 microdeletion signs
+  that NF1 records annotate too. Two searches (87 full-text and 13 abstract sentences) found them only in feature
+  lists, or the cause given for "facial dysmorphism" as a whole; large hands and joint hypermobility had one sentence,
+  about a child whose deletion spares NF1 (36544348, Imagawa-Matsumoto syndrome), so not NF1 (Carbon review). The
+  deletion root (`HAND_ROOT`) and the links for large hands and joint hypermobility are ready. Untried: NF1
+  microdeletion cohort papers (Mautner 2010, 20543202, is the links' HPOA seed) for a sentence giving a single sign a
+  cause; else a checklist call on these rows. `docs/g3-joins.md`, "G3.43-c-a-d-b".
 - **G3.43-c-a-d-c NF1: hypertension and brain imaging abnormality want steps the skeleton lacks** (small, later; from
   G3.43-c-a-d). Hypertension: an NF1 vasculopathy step (renal artery stenosis); brain imaging abnormality: the T2
   hyperintensities (myelin vacuolation). Headache, aqueductal stenosis and ataxia might hang off Glioma or Optic

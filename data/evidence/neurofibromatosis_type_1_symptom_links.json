@@ -1,5 +1,5 @@
 {
- "_about": "35 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "40 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "neurofibromatosis type 1",
  "lean": {
   "imports": [
@@ -1014,6 +1014,196 @@
     "name": "st_spinalNeurofibroma_lowerLimbMuscleWeakness",
     "text": "spinal neurofibroma raises lower limb muscle weakness",
     "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_lowerLimbMuscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17q112__tallStature",
+   "agent": "Contiguous-Gene Deletion at 17q11.2",
+   "effect": "raises",
+   "target": "Tall stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0000098",
+   "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted SUZ12 or RNF135 makes patients tall",
+   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to tall stature (or: tall-for-age stature, being taller than others, increased linear growth), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to tall stature itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists tall stature among the features of the deletion syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "20543202",
+    "28213670",
+    "17632510",
+    "34566848",
+    "31652930"
+   ],
+   "seed_sentences": {
+    "28213670": [
+     "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)."
+    ],
+    "17632510": [
+     "17q11 microdeletions that encompass NF1 cause 5%-10% of cases of neurofibromatosis type 1, and individuals with microdeletions are typically taller than individuals with intragenic NF1 mutations, suggesting that deletion of a neighboring gene might promote human growth."
+    ],
+    "34566848": [
+     "In addition, both loss-of-function mutations of ring finger protein 135 (RNF135) and microdeletion of NF1-REPa to REPb including RNF135 contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features, and variable additional features in NF1 patients (38)."
+    ],
+    "31652930": [
+     "RNF135 loss-of-function mutations, as well as an NF1-REPa to NF1-REPb deletion including this gene, have been implicated in an overgrowth syndrome which includes tall stature, macrocephaly, dysmorphic features, and variable additional features, including learning disability [39]."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17q112_tallStature",
+    "text": "contiguous-gene deletion at 17q11.2 raises tall stature",
+    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_tallStature)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17q112__largeHands",
+   "agent": "Contiguous-Gene Deletion at 17q11.2",
+   "effect": "raises",
+   "target": "Large hands",
+   "checklist": "symptoms",
+   "item_id": "HP:0001176",
+   "placed_by": "hand (G3.12m): SUZ12 haploinsufficiency gives large hands",
+   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to large hands (or: disproportionately large hands), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to large hands itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists large hands among the features of the deletion syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "20543202",
+    "38448973",
+    "35885913"
+   ],
+   "seed_sentences": {
+    "38448973": [
+     "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]."
+    ],
+    "35885913": [
+     "NF1 whole-gene deletion, affecting approximately 4% of NF1 patients, causes severe form of the disease, characterized by cutaneous neurofibromas earlier in life, development of larger number of tumors, including MPNSTs, more frequent and more severe cognitive abnormalities, somatic overgrowth, large hands and feet, and dysmorphic facial features [25,26,27,28]."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17q112_largeHands",
+    "text": "contiguous-gene deletion at 17q11.2 raises large hands",
+    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_largeHands)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17q112__jointHypermobility",
+   "agent": "Contiguous-Gene Deletion at 17q11.2",
+   "effect": "raises",
+   "target": "Joint hypermobility",
+   "checklist": "symptoms",
+   "item_id": "HP:0001382",
+   "placed_by": "hand (G3.12m): SUZ12 haploinsufficiency gives joint laxity",
+   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to joint hypermobility (or: joint laxity, joint hyperlaxity, hyperextensible joints), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to joint hypermobility itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists joint hypermobility among the features of the deletion syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "20543202",
+    "38448973"
+   ],
+   "seed_sentences": {
+    "38448973": [
+     "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17q112_jointHypermobility",
+    "text": "contiguous-gene deletion at 17q11.2 raises joint hypermobility",
+    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_jointHypermobility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17q112__overgrowth",
+   "agent": "Contiguous-Gene Deletion at 17q11.2",
+   "effect": "raises",
+   "target": "Overgrowth",
+   "checklist": "symptoms",
+   "item_id": "HP:0001548",
+   "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted SUZ12 or RNF135 gives overgrowth",
+   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to overgrowth (or: somatic overgrowth, childhood or postnatal overgrowth), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to overgrowth itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists overgrowth among the features of the deletion syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34604833"
+    ]
+   },
+   "seed_pmids": [
+    "34604833",
+    "34535841",
+    "34681033",
+    "38448973",
+    "28213670",
+    "17632510"
+   ],
+   "seed_sentences": {
+    "34535841": [
+     "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene."
+    ],
+    "34681033": [
+     "Thus, it may be inferred that the heterozygous loss of SUZ12 resulting in SUZ12 haploinsufficiency is likely to contribute to the overgrowth phenotype observed in patients with type 1 NF1 microdeletions."
+    ],
+    "38448973": [
+     "Altogether, SUZ12 haploinsufficiency can more certainly be at least in part responsible for the learning disabilities and the overgrowth phenotype observed in some NF1-deleted patients."
+    ],
+    "28213670": [
+     "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)."
+    ],
+    "17632510": [
+     "These data identify RNF135 as causative of a new overgrowth syndrome and demonstrate that RNF135 haploinsufficiency contributes to the phenotype of NF1 microdeletion cases."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17q112_overgrowth",
+    "text": "contiguous-gene deletion at 17q11.2 raises overgrowth",
+    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_overgrowth)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17q112__abnormalFacialShape",
+   "agent": "Contiguous-Gene Deletion at 17q11.2",
+   "effect": "raises",
+   "target": "Abnormal facial shape",
+   "checklist": "symptoms",
+   "item_id": "HP:0001999",
+   "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted genes (SUZ12, RNF135) gives the facial dysmorphism",
+   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to abnormal facial shape (or: facial dysmorphism, dysmorphic facial features, dysmorphic facies), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to abnormal facial shape itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists abnormal facial shape among the features of the deletion syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42088742",
+     "41987183"
+    ]
+   },
+   "seed_pmids": [
+    "42088742",
+    "41987183",
+    "34535841",
+    "34681033",
+    "28213670",
+    "28981936"
+   ],
+   "seed_sentences": {
+    "34535841": [
+     "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene."
+    ],
+    "34681033": [
+     "Hemizygosity of SUZ12 is likely to contribute to the facial dysmorphic features of patients with type 1 NF1 deletions."
+    ],
+    "28213670": [
+     "A dysmorphic facial appearance is the most commonly observed feature in patients with NF1 microdeletions (Table 1) and is probably caused by haploinsufficiency for a gene or genes located within the deletion interval."
+    ],
+    "28981936": [
+     "Conclusion The de novo 17q11.2 microdeletion probably underlies the facial abnormalities and neurofibromatosis in the patient."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17q112_abnormalFacialShape",
+    "text": "contiguous-gene deletion at 17q11.2 raises abnormal facial shape",
+    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_abnormalFacialShape)"
    },
    "need": 1
   }

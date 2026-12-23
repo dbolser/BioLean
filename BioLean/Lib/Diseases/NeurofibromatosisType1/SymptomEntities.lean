@@ -5,15 +5,21 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.NeurofibromatosisType1
 
+def v_contiguousGeneDeletionAt17q112 : Entity .variant := ⟨"BIOLEAN:neurofibromatosis_type_1.contiguous_gene_deletion_17q11_2", "Contiguous-Gene Deletion at 17q11.2"⟩
+def p_tallStature : Entity .phenotype := ⟨"HP:0000098", "Tall stature"⟩
 def p_abnormalityOfVision : Entity .phenotype := ⟨"HP:0000504", "Abnormality of vision"⟩
 def p_proptosis : Entity .phenotype := ⟨"HP:0000520", "Proptosis"⟩
 def p_pectusExcavatum : Entity .phenotype := ⟨"HP:0000767", "Pectus excavatum"⟩
 def p_cafeAuLaitSpot : Entity .phenotype := ⟨"HP:0000957", "Cafe-au-lait spot"⟩
+def p_largeHands : Entity .phenotype := ⟨"HP:0001176", "Large hands"⟩
 def p_intellectualDisability : Entity .phenotype := ⟨"HP:0001249", "Intellectual disability"⟩
 def p_hypotonia : Entity .phenotype := ⟨"HP:0001252", "Hypotonia"⟩
 def p_mildIntellectualDisability : Entity .phenotype := ⟨"HP:0001256", "Mild intellectual disability"⟩
 def p_globalDevelopmentalDelay : Entity .phenotype := ⟨"HP:0001263", "Global developmental delay"⟩
+def p_jointHypermobility : Entity .phenotype := ⟨"HP:0001382", "Joint hypermobility"⟩
 def p_freckling : Entity .phenotype := ⟨"HP:0001480", "Freckling"⟩
+def p_overgrowth : Entity .phenotype := ⟨"HP:0001548", "Overgrowth"⟩
+def p_abnormalFacialShape : Entity .phenotype := ⟨"HP:0001999", "Abnormal facial shape"⟩
 def p_memoryImpairment : Entity .phenotype := ⟨"HP:0002354", "Memory impairment"⟩
 def p_paraparesis : Entity .phenotype := ⟨"HP:0002385", "Paraparesis"⟩
 def p_skeletalDysplasia : Entity .phenotype := ⟨"HP:0002652", "Skeletal dysplasia"⟩
