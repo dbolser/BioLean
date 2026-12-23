@@ -58,6 +58,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
+- **G3.30a-friedreich-next Friedreich ataxia's four short sign-to-sign links and the foot deformities** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/g3-30a-friedreich-sign-links`, 2026-12-23).
 ## Ready
 - **G3.30a-gaucher-next-f Gaucher: does pathology in a neuron name neuronal dysfunction?** (tiny, design; from
   G3.30a-gaucher-next-e). Two Gaucher type 3 quotes are turned down only because they say neurons are "affected"
@@ -615,15 +617,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is cystinosis (8 of 15 searched joined, 3 dropped before search; "G3.30a (cystinosis)"), and so are the ten small
   groups (10 of 13 searched joined, 11 of 22 dropped before search; "G3.30a (remaining diseases)"). The list is done;
   what is left is in the `-next` items.
-- **G3.30a-friedreich-next Friedreich ataxia's four short sign-to-sign links and the foot deformities** (small; from
-  G3.30a (Friedreich ataxia)). Abnormal EKG off hypertrophic cardiomyopathy: 5 quotes, all prevalence or diagnosis
-  sentences; a sentence search for "repolarization" or "T-wave inversion" with "hypertrophy" and a causal word. Gait
-  imbalance and poor fine motor coordination off ataxia: 0 quotes at 24 papers; one sentence search each ("ataxia"
-  with "balance", "handwriting" or "fine motor"). Decreased sensory nerve conduction velocity off sensory neuropathy:
-  Friedreich's neuronopathy keeps velocities near normal (31178521 against), so likely leave it. Pes cavus and
-  hammertoe were dropped as foot deformity from muscle imbalance: place hammertoe under Progressive Skeletal Deformity
-  and search it with step 9's own pes cavus link. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a (Friedreich
-  ataxia)".
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
