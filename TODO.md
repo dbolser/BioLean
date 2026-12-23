@@ -55,7 +55,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (Opus 5.5, branch t3/upheno-new-seed-joins, 2026-12-23).
 - **G3.21a-d-i-t-d-b-b-a T1D: a second paper for insulin deficiency -> impaired glucose utilization** (Opus 5.5, branch t3/t1d-step9-second-paper, 2026-12-23).
-- **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (Opus 5.5, branch t3/g1-9i-c-sa-v-f4, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c-a-a-a Steps measure: a step with a parent in DisMech but no sound link in** (Opus 5.5, branch t3/report-unlinked-covered-steps, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
@@ -1017,11 +1016,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A-level revisions carry none. Enter Avery 1944 and Hershey and Chase 1952 (DNA), Koshland 1958 (induced fit), each
   once, on the side it bears on, with quotes checked; then `settledBy` gives the year each revision was borne out, and
   the G1.9l-a rivalry (DNA against protein) its verdicts by year.
-- **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (small; from G1.9i-a). Haiku draws: in part, whole, in part;
-  the two in-part draws say F4 ("small organisms and small cells have a large ratio") is not stated, though claims
-  say cells and small organisms beat large ones and (new) a cell is smaller than a large organism. Also, surface area
-  (PATO:0001323) reads back as "area". **Next step:** a claim that small cells have a high ratio in their own words, or
-  a local label "surface area"; rejudge. Low value unless the row flips back.
+- **G1.9i-d Unhedged universals the Valonia case breaks (3.3.1-1 q, 3.3.2-1 a, b)** (small; from G1.9i-c, Carbon review
+  of PR 599). `aqa-3.3.2-1.a` and `.b` say every single-celled organism has a large surface area to volume ratio and a short
+  diffusion distance, and `aqa-3.3.1-1.q` reads "most large multicellular organism is lower than every cell". A giant
+  single cell such as *Valonia* (a 4 cm sphere, about 150 per metre) is lower than a flat tapeworm (about 2,000 per
+  metre). Put `.quant .most` on 3.3.2-1.a and .b and move `.q` to small cells (`BLN:small_cell`, G1.9i-c); rejudge
+  3.3.1-1, 3.3.2-1 and whatever selected them (3 Haiku draws each).
+- **G1.9i-e 3.3.1-3 whole only on the Opus tie-break** (small; from G1.9i-c). The selector added `aqa-3.3.1-1.y` there;
+  Haiku 2 of 3 (3 of 3 before). The in-part draw says F3 (surface area to volume ratio and metabolic rate in
+  endotherms) is stated only for mammals and birds, not endotherms in general. A claim on endotherms, or nothing:
+  low value unless the row flips.
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
 
