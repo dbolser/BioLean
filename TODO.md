@@ -127,13 +127,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dalfampridine act on no step; dexamethasone, ofatumumab, prednisolone have no candidate quote; four interferon or
   steroid rows have only unsound candidates; ocrelizumab's one sound quote refutes. `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-treatments".
-- **G3.17g-a-next-2-ms-genes-c-next-a-a MS: intention tremor needs one more sound paper** (tiny; from
-  G3.17g-a-next-2-ms-genes-c-next-a). `demyelination__intentionTremor` has 1 sound paper (35095448: the intention tremor
-  component is due to MS plaques in cerebellar outflow pathways). Five PMC searches found MS tremor papers that blame
-  "lesions in the cerebellum and its connections" (37445583, 34395055, 33053877), which the meaning does not count as
-  demyelination. Leads: Alusi et al. 2001 (Brain, the tremor-in-MS study 35095448 cites) or a pathology paper on MS
-  cerebellar plaques; or decide (design) whether a lesion "in MS" names demyelination, then reread those three from the
-  cache. Moves symptoms 21 -> 22 of 22, not the floor (genes since PR 642). `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a".
+- **G3.17g-a-next-2-ms-genes-c-next-a-b MS: decide whether intention tremor's meaning may widen** (tiny, design; from
+  G3.17g-a-next-2-ms-genes-c-next-a-a). `demyelination__intentionTremor` stays at 1 sound paper (35095448) after a sixth
+  search (400 papers, no OA limit); Alusi 2001's abstract gives no cause. Candidates exist only if the meaning widens:
+  "tremor" in an MS cerebellar-demyelination sentence as intention tremor (37492129, 40196423), or an MS lesion as
+  demyelination (37445583, 34395055, 33053877). Fable or Carbon decides; then reread from the cache and seed. Moves MS
+  symptoms 21 -> 22 of 22, not the floor. `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a-a".
 - **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
   later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
   mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or

@@ -27592,6 +27592,33 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next-a-a: multiple sclerosis, intention tremor stays at 1 sound paper (no change)
+
+**No change: multiple sclerosis symptoms stay 21 of 22; `demyelination__intentionTremor` stays at 1 sound paper
+(35095448).** One focused Europe PMC sentence search, not limited to open access, for MS tremor papers that name
+plaques or demyelination beside the cerebellum or its outflow (400 papers, 373 with full text; 39 sentences in 26
+papers) found no second sentence that names both ends of the meaning. Nothing was seeded and no model was run ($0).
+
+What came back: 35095448 again (abstract and body). The rest name tremor in general, not intention tremor: 40196423
+("demyelinating lesions that affect the cerebellum and its output pathways might play important roles in tremor
+generation", a DBS mini-review, already noted in G3.17g-a-next-2-ms-genes-c-next-a), 37492129 (cerebellar demyelinating
+lesions "causing ... tremor, ataxia, and dysarthria"), 40523174 (cerebellar demyelination "manifesting as tremors"),
+34395055 (demyelination tied to dysmetria, not tremor), 36910419; or Holmes tremor (43066393, 42097154, 40867132,
+42016633), neuropathic tremor (43066288, 34413826) or mouse models (41981455, 42185264). The lead, Alusi et al. 2001
+(PMID 11287372, Brain, not open access), has an abstract on prevalence and subtypes of MS tremor (12 percent isolated
+intention tremor) that gives no cause; its plaque statement is only as 35095448 cites it.
+
+**Next.** A second paper needs either a design decision or a paywalled read: whether "tremor" in an MS paper about
+cerebellar demyelination may count as intention tremor (37492129 and 40196423 would then be candidates), or whether a
+lesion "in MS" names demyelination (37445583, 34395055, 33053877 in the earlier cache). Both widen the meaning; neither
+is taken here.
+
+Rerun (cached). `S=scripts/evidence`:
+
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv|respons|explain|manifest|associated with|from|origin'
+    uv run python $S/sentence_search.py search --n 400 --query '"multiple sclerosis" AND tremor AND (plaque OR plaques OR demyelinating OR demyelination) AND (cerebellar OR cerebellum OR dentate OR thalamus OR "cerebellar peduncle" OR dentatorubrothalamic)' \
+        --term 'tremor' --term 'demyelin|plaque' --term "$C" --out tremor6.tsv
+
 ## G3.17g-a-next-2-ms-genes-c-next-a: multiple sclerosis, diplopia joins off internuclear ophthalmoplegia; intention tremor one paper short (symptoms 20 -> 21 of 22)
 
 **Multiple sclerosis symptoms 20 -> 21 of 22 (90.9 -> 95.5 percent).** Diplopia joins through a new hand link,
