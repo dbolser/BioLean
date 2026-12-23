@@ -1392,6 +1392,52 @@
     "claim": ".effect p_chronicOtitisMedia .pos (.phenotype p_hearingImpairment)"
    },
    "need": 1
+  },
+  {
+   "id": "hearingImpairment__infantileFormDelayedSpeechAndLanguageDevelopment",
+   "hand": true,
+   "agent": "Hearing impairment",
+   "effect": "raises",
+   "target": "Infantile form delayed speech and language development",
+   "meaning": "In alpha-mannosidosis, hearing impairment leads to delayed speech and language development. A symptom-to-symptom link (G3.30a, after G3.10e): hearing impairment of any origin (hearing loss of any kind or degree, deafness), in any disease or in general. DisMech lists the speech symptom under one form of the disease; the quote need not name the form. The quote must name both ends and say that the first causes, leads to or contributes to the second. A list of features that names both, a co-occurrence, an association or a time order alone is not the link. The quote must name the delay itself (delayed speech or language development, speech delay, language delay, delayed language acquisition, or a plain synonym), not only poorer language outcomes, a speech disorder or an articulation problem.",
+   "seed_pmids": [
+    "42819540",
+    "39830545",
+    "42272992",
+    "42990643",
+    "38488524",
+    "42758704",
+    "38962342"
+   ],
+   "seed_sentences": {
+    "42819540": [
+     "Hearing impairment is an important and potentially manageable cause of speech and language delay."
+    ],
+    "39830545": [
+     "The role of early and intact hearing in the development of language and speech is critical, as hearing loss during early childhood can lead to significant delays in speech and language skills."
+    ],
+    "42272992": [
+     "49 One well-established cause of speech delay is hearing loss."
+    ],
+    "42990643": [
+     "If left untreated, hearing loss may lead to a range of adverse health outcomes, including delayed speech and language development in children,2 as well as cognitive impairment and psychiatric disorders in adults.3 The etiology of hearing loss is multifactorial, involving genetic susceptibility, noise exposure, age-related degeneration, ototoxic medications, and comorbid or secondary diseases.4,5 Due to its complex pathophysiological mechanisms, no effective targeted pharmacological treatment has been established to date."
+    ],
+    "38488524": [
+     "Speech and language delay are reported as the most frequent initial symptoms of MPS IIIB, and hearing impairment, also observed in a significant fraction of our patients, may contribute to the speech and language delay (Shapiro et al., 2017)."
+    ],
+    "42758704": [
+     "Even mild hearing loss can lead to delays in the development of speech and language skills, academic challenges, and a lack of vocational and employment opportunities later in life."
+    ],
+    "38962342": [
+     "Undiagnosed hearing loss of any severity or unilateral, can lead to delays in speech and language development in children 3,18."
+    ]
+   },
+   "lean": {
+    "name": "st_hearingImpairment_infantileFormDelayedSpeechAndLanguageDevelopment",
+    "text": "hearing impairment raises delayed speech and language development",
+    "claim": ".effect p_hearingImpairment .pos (.phenotype p_infantileFormDelayedSpeechAndLanguageDevelopment)"
+   },
+   "need": 1
   }
  ]
 }

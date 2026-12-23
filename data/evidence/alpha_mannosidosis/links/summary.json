@@ -1170,14 +1170,32 @@
    "seed_papers_read": 16,
    "seed_papers_with_sound_support": 16,
    "settled_by_seeds": true
+  },
+  {
+   "link": "hearingImpairment__infantileFormDelayedSpeechAndLanguageDevelopment",
+   "statement": "Hearing impairment raises Infantile form delayed speech and language development",
+   "papers_read": 7,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 9,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 7,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.206785,
+   "cost_checker_usd": 0.011303,
+   "cost_per_sound_quote_usd": 0.024232,
+   "seed_pmids": 7,
+   "seed_papers_read": 7,
+   "seed_papers_with_sound_support": 7,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.393538,
- "cost_checker_usd": 0.032265,
- "links_not_run": 76,
+ "cost_searcher_usd": 0.206785,
+ "cost_checker_usd": 0.011303,
+ "links_not_run": 79,
  "links_waiting": 0,
- "sound_quotes": 69,
- "cost_total_usd": 0.425803,
+ "sound_quotes": 78,
+ "cost_total_usd": 0.218088,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
