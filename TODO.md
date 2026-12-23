@@ -65,11 +65,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the 4 one-short treatments (alemtuzumab, monomethyl fumarate, ponesimod, prednisone), then audit the other 10.
 - **G3.30a-gaucher-next-d Gaucher: hypometric horizontal saccades and the seizure links off neuronal dysfunction and
   loss** (Claude Opus 5.5, thread 3b80c77d sub-agent, branch `t3/gaucher-saccades-seizure-links`, 2026-12-23).
+- **G3.17h-steps T1D: steps set the floor (5 of 13, 38.5 percent)** (Claude Fable 5.2,
+  thread 3b80c77d sub-agent, branch `t3/g3-17h-t1d-steps-floor`, 2026-12-23). List the 8 dark steps by what each
+  lacks, then do the cheapest one or two.
 ## Ready
-- **G3.17h-steps T1D: steps set the floor (5 of 13, 38.5 percent)** (small, study then do; coordinator, 2026-12-23).
-  Genes (12 of 31) and steps now tie near T1D's floor; no Ready item works the 8 dark steps. List each dark step by what
-  it lacks (no outgoing link to a symptom, an unsound incoming link, no sentence found, a ruling needed such as step #6
-  autoimmunity), then do the cheapest one or two. `docs/g3-joins.md`, "G3.21a-d-i-t-d-b-b-a, -b-b-b".
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
   review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351
