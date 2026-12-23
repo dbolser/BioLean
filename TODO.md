@@ -56,14 +56,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (Claude Opus 4.8,
-  thread 3b80c77d sub-agent, branch `t3/g3-17h-a-t1d-genes-next-2`, 2026-12-23). Leads: UBASH3A second insulitis paper,
-  link BACH2 / IL2RA (PTPN22 sign contested — record, don't guess), CTSH second sound paper.
 - **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-e-sentence-search`, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-a-a-a-a Achondroplasia polyhydramnios, then premature rupture of membranes** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/g3-21a-achondroplasia-polyhydramnios-prom`, 2026-12-23).
 ## Ready
+- **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (small; from
+  G3.17h-a-next-2-genes-a). Genes stay T1D's floor (13 of 31, 41.9 percent); steps are next at 53.8 (7 of 13), so a
+  gene joined still moves T1D up to 16 of 31 (where steps become the floor). ~18 genes are unjoined. The four leads
+  from -a are spent on open-access PMC and recorded (PR 649, `docs/g3-joins.md` "G3.17h-a-next-2-genes-a"): IL2RA
+  joined; BACH2 (0 sound), UBASH3A (still only 32694640) and CTSH (its one candidate 2nd paper runs against the sign)
+  are short; PTPN22 is sign-contested and not linked. Next: audit the other unjoined genes for a DisMech/GO or hand
+  placement with seedable NOD/insulitis primaries; the seeds-only Opus run reads author manuscripts too (`--full-text
+  pmc`), so a non-open-access functional paper for UBASH3A or BACH2 could still close those.
 - **G3.30a-hemophilia-next-e `other_disease_quotes.py` misses some factor VIII phrasings** (tiny, optional; from
   G3.30a-hemophilia-next-d, Gemini Carbon C3, C4). `_FVIII_DEFICIENCY` misses "factor VIII (FVIII) deficiency" and
   "deficiency of coagulation factor VIII", and blanking "hemophilia B" drops the shared noun in "hemophilia B and A".
