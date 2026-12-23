@@ -36,7 +36,14 @@ def gene_IL10_autoimmuneDestructionOfBetaCells : Statement where
     { pmid := 25998958, year := 2015, kind := .mechanistic, polarity := .supports, note := "In conclusion, the present study demonstrated that IL‑10 gene transfer reduced the expression of the inflammatory cytokines, attenuated pancreatic insulitis and inhibited β cell apoptosis." }
   ]
 
--- gene_PTPN2_interferonDrivenBetaCellResponse: no sound quote, no statement.
+def gene_PTPN2_interferonDrivenBetaCellResponse : Statement where
+  id := "gene_PTPN2_interferonDrivenBetaCellResponse"
+  text := "PTPN2 lowers the type I interferon response that drives beta cell injury"
+  claim := .effect g_ptpn2 .neg (.phenotype s_interferonDrivenBetaCellResponse)
+  evidence := [
+    { pmid := 35044456, year := 2022, kind := .inVitro, polarity := .supports, note := "Mechanistically, we demonstrated that PTPN2 inactivation in β-cells exacerbates type I and type II interferon signaling networks and the potential progression toward autoimmunity." },
+    { pmid := 40966855, year := 2025, kind := .inVitro, polarity := .supports, note := "PTPN2 is essential to regulate early immune responses in beta cells, including viral and type I and II IFN responses, protecting beta cells from excessive cytotoxic signalling in a pro-inflammatory context by directly regulating the JAK/STAT signalling pathway." }
+  ]
 
 def gene_TYK2_interferonDrivenBetaCellResponse : Statement where
   id := "gene_TYK2_interferonDrivenBetaCellResponse"
@@ -185,6 +192,69 @@ def gene_TCF7L2_hyperglycemia : Statement where
     { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .supports, note := "Collectively, these data suggest that reduced Tcf7l2 expression leads to beta cell depletion and malfunction, hyperglycemia and T2D-like phenotypes." },
     { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .refutes, note := "Mice homozygous for a Tcf7l2 null allele are born with dramatically low blood glucose levels and die perinatally partially due to hypoglycemia (9,15,16)." },
     { pmid := 28851992, year := 2017, kind := .mechanistic, polarity := .supports, note := "In this latter test, we could reveal a significant increase of blood glucose level in tcf7l2 exI/+ heterozygous animals compared with tcf7l2 +/+ controls (Fig. 1A) indicating that in zebrafish, under specific nutritional contexts, partial loss of tcf7l2 activity can lead to an increase of blood glucose, a condition that somehow mimics T2D." }
+  ]
+
+def gene_UBASH3A_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_UBASH3A_autoimmuneDestructionOfBetaCells"
+  text := "UBASH3A lowers autoimmune destruction of beta cells"
+  claim := .effect g_ubash3a .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 32694640, year := 2020, kind := .mechanistic, polarity := .supports, note := "In both 10-week-old females and males, significantly more advanced insulitis was observed in UBASH3A-deficient than in wild-type NOD mice. Consistently, UBASH3A-deficient NOD mice developed accelerated T1D in both sexes, which was associated with increased accumulation of β-cell autoreactive T cells in the spleen and pancreatic lymph node." }
+  ]
+
+def gene_CD226_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_CD226_autoimmuneDestructionOfBetaCells"
+  text := "CD226 raises autoimmune destruction of beta cells"
+  claim := .effect g_cd226 .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 33013915, year := 2020, kind := .mechanistic, polarity := .supports, note := "CD226 knockout (KO) NOD mice displayed decreased disease incidence and insulitis in comparison to wild-type (WT) controls." },
+    { pmid := 37625150, year := 2023, kind := .mechanistic, polarity := .supports, note := "We generated a novel Treg-conditional knockout (TregΔCd226) strain that displayed decreased insulitis and diabetes incidence." },
+    { pmid := 39636437, year := 2025, kind := .mechanistic, polarity := .supports, note := "Compared with isotype-treated controls, anti-CD226-treated NOD mice showed reduced insulitis severity (0.84-fold, p=0.0002) at 12 weeks and decreased disease incidence (HR 0.41, p=0.015) at 30 weeks." },
+    { pmid := 40723878, year := 2025, kind := .review, polarity := .supports, note := "Functional studies in NOD mice models have shown that CD226 deficiency or blockade delays insulitis onset and reduces diabetes incidence by inhibiting effector T cell activation and enhancing Treg function [99,100]." }
+  ]
+
+def gene_SH2B3_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_SH2B3_autoimmuneDestructionOfBetaCells"
+  text := "SH2B3 lowers autoimmune destruction of beta cells"
+  claim := .effect g_sh2b3 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 40048557, year := 2025, kind := .mechanistic, polarity := .supports, note := "Using the rat insulin promoter-membrane-bound ovalbumin (RIP-mOVA) model, we found CD8+ T cells lacking SH2B3 promoted early islet destruction and diabetes without requiring CD4+ T cell help." },
+    { pmid := 41027725, year := 2025, kind := .mechanistic, polarity := .supports, note := "We found that Lnk -/- mice showed increased susceptibility to diabetes following treatment with fairly low doses of streptozotocin, manifested by hyperglycemia and insulitis accompanied by accumulation of CD8 + T-cells and loss of pancreatic β cells." }
+  ]
+
+def gene_ICOS_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_ICOS_autoimmuneDestructionOfBetaCells"
+  text := "ICOS raises autoimmune destruction of beta cells"
+  claim := .effect g_icos .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 18292537, year := 2008, kind := .mechanistic, polarity := .supports, note := "The presence of ICOS was indispensable for the development of insulitis and hyperglycemia in NOD mice." },
+    { pmid := 20544729, year := 2010, kind := .mechanistic, polarity := .supports, note := "Our data further show that protection from diabetes results from defective activation of autoimmune diabetogenic effector T cells in ICOS(-/-) NOD mice, whereas acceleration of diabetes in BDC2.5 ICOS(-/-) NOD mice is induced by a dominant defect in Treg." },
+    { pmid := 25946021, year := 2015, kind := .mechanistic, polarity := .refutes, note := "Furthermore, co-transfer of ICOS+ Treg cells, but not their ICOS- or icos deficient (ICOS-/-) counterparts, protects lymphopenic NOD recipients from Teff cell-induced insulitis and disease." },
+    { pmid := 28424681, year := 2017, kind := .mechanistic, polarity := .supports, note := "In this model, defective activation of diabetogenic effector ICOS−/−T-cells and a defect in Treg cells result in the protection of ICOS−/− NOD mice from diabetes (14)." },
+    { pmid := 28424681, year := 2017, kind := .mechanistic, polarity := .refutes, note := "However, an accelerated form of diabetes was observed in BDC2.5 ICOS−/− transgenic NOD mice, indicating both that diabetogenic BDC2.5 effectors were ICOS-independent and that the ICOS/ICOSL interaction was central in the activation of regulatory T-cells." }
+  ]
+
+def gene_CTLA4_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_CTLA4_autoimmuneDestructionOfBetaCells"
+  text := "CTLA4 lowers autoimmune destruction of beta cells"
+  claim := .effect g_ctla4 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 9449722, year := 1998, kind := .mechanistic, polarity := .supports, note := "When injected into young mice, months before they would normally become diabetic, anti-CTLA-4 induced diabetes rapidly and essentially universally; this was not the result of a global activation of T lymphocytes, but did reflect a much more aggressive T cell infiltrate in the pancreatic islets." },
+    { pmid := 15210748, year := 2004, kind := .mechanistic, polarity := .supports, note := "Histological examination of the pancreas from adoptive transfer recipients showed severe insulitis with massive infiltration of DO.11 cells only when CTLA-4−/− T cells were transferred into RIP-mOVA/Rag−/− mice (Fig. 2, E and F) or when wild-type DO.11 cells received a priming signal with OVA peptide and IFA (Fig. 2, C and D)." },
+    { pmid := 19109158, year := 2009, kind := .mechanistic, polarity := .supports, note := "Collectively, these data suggest that the proliferation of Treg in the periphery is tuned by CTLA-4 signals and that Treg expression of CTLA-4 is required for regulation of pancreas autoimmunity." },
+    { pmid := 23293354, year := 2013, kind := .mechanistic, polarity := .supports, note := "Using this approach, we showed that increasing li-CTLA-4 expression to levels observed in B6 mice decreases insulitis in the replete NOD mouse and significantly reduced diabetes incidence in the cyclophosphamide model of T1D to levels comparable to those observed in NOD.Idd5.1-congenic mice (40)." },
+    { pmid := 24494586, year := 2014, kind := .mechanistic, polarity := .supports, note := "Mice treated to produce liCTLA-4 at the time of elevated blood glucose levels exhibited a significant reduction in the incidence of insulitis and diabetes, whereas a marked increase in the incidence of both was observed in animals treated to produce sCTLA-4." },
+    { pmid := 35950451, year := 2022, kind := .review, polarity := .supports, note := "In addition, li-Ctla-4 Tg nonobese diabetic (NOD) mice show protection against autoimmune diabetes and insulitis (Stumpf et al., 2013)." }
+  ]
+
+def gene_INS_hyperglycemia : Statement where
+  id := "gene_INS_hyperglycemia"
+  text := "INS lowers hyperglycemia"
+  claim := .effect g_ins .neg (.phenotype s_hyperglycemia)
+  evidence := [
+    { pmid := 27656411, year := 2016, kind := .mechanistic, polarity := .supports, note := "As expected, GcgrHet/InsKO pups were hyperglycemic compared to controls." },
+    { pmid := 32252216, year := 2020, kind := .observational, polarity := .supports, note := "Neonatal diabetes mellitus is defined as hyperglycemia lasting for more than 2 weeks and occurring within the first 6 months of life [1]. Two main clinical types of neonatal diabetes exist; permanent neonatal diabetes and transient neonatal diabetes [2]. Insulin gene (INS) mutation is a rare cause of permanent neonatal diabetes and mature-onset diabetes of the young (MODY10) [3]." },
+    { pmid := 39104009, year := 2025, kind := .mechanistic, polarity := .supports, note := "The C96Y mutation in Ins2 reported in Akita mice, which is inherited as an autosomal dominant trait, is known to cause hyperglycemia and severe diabetes in homozygous and heterozygous mice." }
   ]
 
 end BioLean.Diseases.Type1Diabetes

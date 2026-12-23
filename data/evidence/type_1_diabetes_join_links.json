@@ -121,7 +121,10 @@
     "claim": ".effect g_ptpn2 .neg (.phenotype s_interferonDrivenBetaCellResponse)"
    },
    "seed_pmids": [
-    "11909529"
+    "11909529",
+    "35044456",
+    "40966855",
+    "38015772"
    ],
    "need": 2
   },
@@ -411,6 +414,159 @@
     ]
    },
    "need": 2
+  },
+  {
+   "id": "G-UBASH3A",
+   "checklist": "genes",
+   "item_id": "HGNC:12462",
+   "item_label": "UBASH3A",
+   "dismech_step": "6",
+   "agent": "UBASH3A (Ubiquitin-associated and SH3 domain-containing protein A; STS-2)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "UBASH3A (Ubiquitin-associated and SH3 domain-containing protein A; STS-2): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). UBASH3A restrains T cell receptor signalling; Ubash3a-deficient NOD mice develop insulitis and diabetes faster, so its normal product lowers the step. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. The quote must name that attack (insulitis, islet infiltration, islet-reactive or diabetogenic T cells, islet autoimmunity, or autoimmune or immune-mediated beta cell destruction) in type 1 diabetes or one of its models; a change in diabetes incidence or onset alone, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes decision): GO places it on no step; placed by hand on step 6, sign lowers: UBASH3A (STS-2) restrains T cell receptor signalling, and Ubash3a deficiency in NOD mice accelerates insulitis and diabetes, so its normal product lowers the step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_UBASH3A_autoimmuneDestructionOfBetaCells",
+    "text": "UBASH3A lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_ubash3a .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "32694640",
+    "34205929",
+    "40707988",
+    "37240014",
+    "28607106"
+   ]
+  },
+  {
+   "id": "G-CD226",
+   "checklist": "genes",
+   "item_id": "HGNC:16961",
+   "item_label": "CD226",
+   "dismech_step": "6",
+   "agent": "CD226 (CD226 antigen; DNAM-1)",
+   "effect": "raises",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "CD226 (CD226 antigen; DNAM-1): its normal product raises autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). CD226 is an activating costimulatory receptor on T and NK cells; Cd226 knockout or CD226 blockade in NOD mice lowers insulitis and effector T cell function, so its normal product raises the step. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. The quote must name that attack (insulitis, islet infiltration, islet-reactive or diabetogenic T cells, islet autoimmunity, or autoimmune or immune-mediated beta cell destruction) in type 1 diabetes or one of its models; a change in diabetes incidence or onset alone, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes decision): GO places it on no step; placed by hand on step 6, sign raises: CD226 (DNAM-1) is an activating costimulatory receptor, and Cd226 knockout or anti-CD226 blockade in NOD mice reduces insulitis and diabetes, so its normal product raises the step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_CD226_autoimmuneDestructionOfBetaCells",
+    "text": "CD226 raises autoimmune destruction of beta cells",
+    "claim": ".effect g_cd226 .pos (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "33013915",
+    "39636437",
+    "37625150",
+    "40723878"
+   ]
+  },
+  {
+   "id": "G-SH2B3",
+   "checklist": "genes",
+   "item_id": "HGNC:29605",
+   "item_label": "SH2B3",
+   "dismech_step": "6",
+   "agent": "SH2B3 (SH2B adapter protein 3; LNK)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "SH2B3 (SH2B adapter protein 3; LNK): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). SH2B3 (LNK) is an adaptor that restrains cytokine signalling in lymphocytes; reduced SH2B3 function in mice worsens autoimmune insulitis, so its normal product lowers the step. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. The quote must name that attack (insulitis, islet infiltration, islet-reactive or diabetogenic T cells, islet autoimmunity, or autoimmune or immune-mediated beta cell destruction) in type 1 diabetes or one of its models; a change in diabetes incidence or onset alone, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes decision): GO places it on no step; placed by hand on step 6, sign lowers: SH2B3 (LNK) is a negative regulator of cytokine signalling in lymphocytes, and Lnk/Sh2b3 loss or the hypomorphic risk variant worsens autoimmune insulitis in mice, so its normal product lowers the step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_SH2B3_autoimmuneDestructionOfBetaCells",
+    "text": "SH2B3 lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_sh2b3 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "41027725",
+    "40048557",
+    "36622793"
+   ]
+  },
+  {
+   "id": "G-ICOS",
+   "checklist": "genes",
+   "item_id": "HGNC:5351",
+   "item_label": "ICOS",
+   "dismech_step": "6",
+   "agent": "ICOS (Inducible T-cell costimulator)",
+   "effect": "raises",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "ICOS (Inducible T-cell costimulator): its normal product raises autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). ICOS costimulates effector T cells; ICOS-deficient NOD mice are protected from insulitis and diabetes, so its normal product raises the step. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. The quote must name that attack (insulitis, islet infiltration, islet-reactive or diabetogenic T cells, islet autoimmunity, or autoimmune or immune-mediated beta cell destruction) in type 1 diabetes or one of its models; a change in diabetes incidence or onset alone, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes decision): GO places it on no step; placed by hand on step 6, sign raises: ICOS costimulates islet-reactive effector T cells, and ICOS or ICOS ligand deficiency protects NOD mice from insulitis and diabetes (their autoimmunity deviates to nerve and muscle), so its normal product raises the step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_ICOS_autoimmuneDestructionOfBetaCells",
+    "text": "ICOS raises autoimmune destruction of beta cells",
+    "claim": ".effect g_icos .pos (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "18292537",
+    "20544729",
+    "17889619",
+    "28424681",
+    "25946021"
+   ]
+  },
+  {
+   "id": "G-CTLA4",
+   "checklist": "genes",
+   "item_id": "HGNC:2505",
+   "item_label": "CTLA4",
+   "dismech_step": "6",
+   "agent": "CTLA4 (Cytotoxic T-lymphocyte protein 4)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "CTLA4 (Cytotoxic T-lymphocyte protein 4): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). CTLA-4 is an inhibitory receptor on T cells and is needed for regulatory T cell function; CTLA-4 blockade or loss unleashes insulitis and diabetogenic T cells, so its normal product lowers the step. CTLA4-Ig (abatacept), which blocks CD28 costimulation, is a drug and is not evidence about the CTLA4 gene. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. The quote must name that attack (insulitis, islet infiltration, islet-reactive or diabetogenic T cells, islet autoimmunity, or autoimmune or immune-mediated beta cell destruction) in type 1 diabetes or one of its models; a change in diabetes incidence or onset alone, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes decision): in the DisMech skeleton, GO places it on no step; placed by hand on step 6, sign lowers: CTLA-4 is the inhibitory T cell receptor, and CTLA-4 blockade or loss in NOD or BDC2.5 mice provokes aggressive insulitis and diabetes, so its normal product lowers the step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_CTLA4_autoimmuneDestructionOfBetaCells",
+    "text": "CTLA4 lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_ctla4 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "9449722",
+    "19109158",
+    "23293354",
+    "19783679",
+    "24494586",
+    "15210748",
+    "22069290",
+    "35950451"
+   ]
+  },
+  {
+   "id": "G-INS",
+   "checklist": "genes",
+   "item_id": "HGNC:6081",
+   "item_label": "INS",
+   "dismech_step": "8",
+   "agent": "INS (Insulin; mouse Ins1 and Ins2)",
+   "effect": "lowers",
+   "target": "Hyperglycemia (the step Hyperglycemia)",
+   "meaning": "INS (Insulin; mouse Ins1 and Ins2): its normal product lowers hyperglycemia (the step Hyperglycemia, HP:0003074). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function of the insulin gene (knockout of Ins1, Ins2 or both, a loss-of-function or misfolding mutation such as Ins2 Akita or a human INS neonatal-diabetes mutation, reduced gene dosage) counts when the loss raises blood glucose; evidence from restoring the gene counts when it lowers blood glucose. Mouse and human evidence both count. The quote itself must name the insulin gene or the mutant animals or patients by it (Ins1, Ins2, INS, insulin knockout, insulin-deficient by gene deletion, Akita) and the sign itself (hyperglycemia, hyperglycaemia, raised or increased blood, plasma, serum or fasting glucose, or diabetes stated as raised glucose), and say that changing the gene changes it. Insulin given as a drug lowering glucose is the treatment links' evidence, not this link's. Insulin deficiency caused by something other than the insulin gene (streptozotocin, autoimmune beta cell loss) is not the link. Diabetes named with no glucose level is not the sign. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes decision): in the DisMech skeleton, GO places it on no step; placed by hand on step 8 (Hyperglycemia), sign lowers, by the G3.21a-d-i-t-d-b route (D1): insulin is the hormone that lowers blood glucose, and mice lacking the insulin genes or carrying a misfolding insulin mutation (Ins2 Akita), like people with loss-of-function INS mutations, are hyperglycemic. The statement is the general one; it does not say how INS variants raise the risk of autoimmunity (thymic insulin expression); see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_INS_hyperglycemia",
+    "text": "INS lowers hyperglycemia",
+    "claim": ".effect g_ins .neg (.phenotype s_hyperglycemia)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "27656411",
+    "26696124",
+    "29029025",
+    "39104009",
+    "39294474",
+    "22509386",
+    "17855560",
+    "32252216"
+   ]
   }
  ]
 }

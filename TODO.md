@@ -65,13 +65,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   seeds-only run on persistent bleeding after trauma and prolonged bleeding following procedure. Skip if Dan picks
   option (b) of the hemophilia item under Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next".
   **Claimed:** Opus 5.5, branch t3/hemophilia-a-rebleeding-search, 2026-12-23.
-- **G3.17h-a-next-2-genes T1D genes are its floor (6 of 31, 19.4 percent): try the MS genes route** (small; from
-  the coordinator, 2026-12-23). MS genes went 1 -> 8 of 15 (G3.17g-a-next-2-ms-genes, -a) by joining genes onto one
-  well-quoted immune step with seeds-only reads. Do the same for T1D's 25 unjoined genes on its autoimmune destruction
-  step (#6) or the step a gene's papers name: pick the genes with a seed paper in `gene_steps_summary.tsv` first, write
-  their links, run a seeds-only read with the Opus recheck. Commands in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-a".
-  **Claimed:** Claude Fable 5.2, branch `t3/t1d-genes-join-route`, 2026-12-23.
 ## Ready
+- **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
+  (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
+  IL2RA and PTPN22** are not yet linked; PTPN22's sign is contested (it is a negative T cell regulator, but the T1D risk
+  variant is reported as both loss and gain of function). (c) **CTSH** is still at 1 sound paper (`39470488`, a review);
+  its beta-cell cytokine-apoptosis primaries fail the step-6 meaning. Steps are now the floor
+  at 5 of 13 (38.5 percent), so genes above that (12 of 31, 38.7) no longer move T1D's lowest share. `docs/g3-joins.md`,
+  "G3.17h-a-next-2-genes".
 - **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
   later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
   mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or

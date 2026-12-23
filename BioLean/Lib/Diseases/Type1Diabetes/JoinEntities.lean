@@ -21,6 +21,12 @@ def g_hnf1a : Entity .gene := ⟨"HGNC:11621", "HNF1A"⟩
 def g_glis3 : Entity .gene := ⟨"HGNC:28510", "GLIS3"⟩
 def g_tcf7l2 : Entity .gene := ⟨"HGNC:11641", "TCF7L2"⟩
 
+-- Checklist genes placed by hand on step 6 (autoimmune destruction of beta cells), task G3.17h-a-next-2-genes.
+def g_ubash3a : Entity .gene := ⟨"HGNC:12462", "UBASH3A"⟩
+def g_cd226 : Entity .gene := ⟨"HGNC:16961", "CD226"⟩
+def g_sh2b3 : Entity .gene := ⟨"HGNC:29605", "SH2B3"⟩
+def g_icos : Entity .gene := ⟨"HGNC:5351", "ICOS"⟩
+
 -- Checklist treatments, step and sign from ChEMBL mechanism of action
 -- (data/diseases/joins/type_1_diabetes_treatment_mechanisms.tsv), task G3.17h-a-next-2.
 def insulinGlargine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201497", "insulin glargine"⟩
