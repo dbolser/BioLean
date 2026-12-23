@@ -55,7 +55,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G1.9i-f Unhedged universals the Valonia case breaks** (Opus 5.5, branch t3/g1-9i-f-valonia, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (Opus 5.5, branch t3/upheno-new-seed-joins, 2026-12-23).
-- **G3.21a-d-i-t-d-b-b-a T1D: a second paper for insulin deficiency -> impaired glucose utilization** (Opus 5.5, branch t3/t1d-step9-second-paper, 2026-12-23).
 - **G3.21a-d-i-t-d-a-a-c-a-a-a Steps measure: a step with a parent in DisMech but no sound link in** (Opus 5.5, branch t3/report-unlinked-covered-steps, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
@@ -65,15 +64,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   in `data/diseases/joins/mouse_sign_seeds.tsv` (`mapping_source` = `shared_upheno`). Per PR 590 seed papers are often
   abstract-only: go to their open citers (`CITES:`). Seeds-only run, Opus recheck. Each join is one symptom.
   `changelog.d/2026-12-23-G3.21a-d-i-t-d-c-d-a.md`.
-- **G3.21a-d-i-t-d-b-b-a T1D: a second paper for insulin deficiency -> impaired glucose utilization** (tiny; from
-  G3.21a-d-i-t-d-b-b, PR 594). The link has 1 sound paper (42368513); a second would put step #9 on the sound chain to
-  polyphagia (5 papers): steps 4 -> 5 of 13. Seed from a sentence search (insulin deficiency + glucose uptake or
-  utilization + a causal verb), seeds-only run into `steps-opus`. `docs/g3-joins.md`, "G3.21a-d-i-t-d-b-a, -b-b".
-- **G3.21a-d-i-t-d-b-b-b T1D: the other 4 checklist symptoms** (small; from G3.21a-d-i-t-d-b-b, PR 594). Ketoacidosis
-  (HP:0001993) could take a mapping row to step #13 DKA, but the step is reached by no sound link yet (hyperglycemia ->
-  DKA, lipolysis -> DKA need papers); decreased 1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or
-  glucosuria (glucose blocks its renal reabsorption); diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name
-  the disease and step #6, so decide whether a mapping row is honest there. Genes set the floor, so none moves it.
+- **G3.21a-d-i-t-d-b-b-b-a T1D: the 3 checklist symptoms left** (small; from G3.21a-d-i-t-d-b-b-b, PR 600). Decreased
+  1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or glucosuria (glucose blocks its renal reabsorption):
+  a hand link and a sentence search; diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and
+  step #6, so decide whether a mapping row is honest there (ask Dan). Genes set the floor, so none moves it.
+- **G3.21a-d-i-t-d-b-b-b-b Steps share: count steps on a chain that ends at a step standing for a symptom?** (tiny, a
+  rules decision; from PR 600). `g3.py` keeps branches that end at a mapped step-symptom out of the steps share
+  ("its step stays a step", G3.15ad-b), so T1D's #11 increased lipolysis and #13 DKA stay uncovered though
+  lipolysis -> DKA (3 papers) now joins ketoacidosis: counting them makes T1D steps 5 -> 7 of 13. A rule for every
+  disease with such a row (cystic fibrosis, Fabry, T1D); put the choice to Dan, alongside G3.21a-d-i-t-d-a-a-c-a-a-a.
+- **G3.21a-d-i-t-d-b-b-b-c Chain renderers: lone links and mapped end steps elsewhere** (small, code; Gemini Carbon F1,
+  F2 on PR 600). `render_step_chains.py` renders no lone derivation for a `p_` symptom link, assuming a joins file
+  does; true for RA and Parkinson's, not for T1D, T2D, asthma or MS, so a sound `p_` link off a step with no sound link
+  in gets no derivation. `skeleton_chains.py` still ends chains only at `p_`, so small skeleton diseases whose mapping
+  files map a symptom to a terminal `s_` step (phenylketonuria, chronic granulomatous disease, COPD, Gaucher) may miss
+  joins; port the `--mapping` flag and rerun their figures.
 - **G3.21a-d-i-t-d-b-b-c Does a drug-started chain cover a symptom?** (tiny, a rules check; Gemini Carbon F3 on PR 594).
   `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
   start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
