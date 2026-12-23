@@ -53,14 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G1.9i-g The second "every" in size comparisons (3.3.1-2.b, 3.3.1-3.l, m)** (small; from G1.9i-f, Carbon F1). Opus 5.5, t3/second-every-size-claims, 2026-12-23.
-  `.quant .most (.less @large_organism @small_organism q)` reads "most large multicellular organism is lower than every
-  very small or single-celled organism": the hedge weakens only the first "every", so a giant single cell such as
-  *Valonia* is still in the second (its ratio, about 150 per metre, is above a human's, about 30, but maybe not a
-  tree's with its leaves; heat loss and metabolic rate per mass of a mostly-vacuole cell are low). The `text` of `.l`,
-  `.m` says "animal", the claims say organism. Decide per claim: compare with small cells or `BLN:small_organism`
-  narrowed, or say "animal"; rejudge 3.3.1-1, -2, -3 (3 Haiku draws each). A second nested `.quant .most`
-  weakens the second "every" too (G1.9i-h, PR 608).
 ## Ready
 - **G3.43-d-a-a link_evidence: read a paper that has no abstract** (tiny, code; from G3.43-d-a). `EuropePMC.search`
   adds `HAS_ABSTRACT:Y`, so `paper()` finds no record for an abstract-less paper and its quotes are marked "paper not
@@ -1028,13 +1020,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A-level revisions carry none. Enter Avery 1944 and Hershey and Chase 1952 (DNA), Koshland 1958 (induced fit), each
   once, on the side it bears on, with quotes checked; then `settledBy` gives the year each revision was borne out, and
   the G1.9l-a rivalry (DNA against protein) its verdicts by year.
-- **G1.9i-i 3.3.1-1 and 3.3.2-1 whole only on the Opus tie-break** (low value; from G1.9i-f). Haiku 1 of 3 each since
-  the true hedges went in; the in-part draws read "in most cases" as weaker than the row. Only worth a try if the
+- **G1.9i-i 3.3.2-1 whole only on the Opus tie-break** (low value; from G1.9i-f). Haiku 1 of 3 since the true hedges
+  went in (3.3.1-1 is 3 of 3 again since G1.9i-g, PR 615; G1.9i-e, 3.3.1-3, settled there too); the in-part draws read "in most cases" as weaker than the row. Only worth a try if the
   judge prompt is changed for hedges in general (3.2.1.1-1 and 3.8.2.3-1 have the same objection, G1.13v, G1.13q-a; so has 3.6.2.2-3 since G1.9i-j, in part for Opus too: F6 says one impulse "always" fires a muscle fibre, the true claim "usually").
-- **G1.9i-e 3.3.1-3 whole only on the Opus tie-break** (small; from G1.9i-c). The selector added `aqa-3.3.1-1.y` there;
-  Haiku 2 of 3 (3 of 3 before). The in-part draw says F3 (SA:V and metabolic rate per mass in
-  endotherms) is stated only for mammals and birds, not endotherms in general. A claim on endotherms, or nothing:
-  low value unless the row flips.
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
 
