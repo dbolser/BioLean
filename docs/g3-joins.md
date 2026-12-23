@@ -26487,7 +26487,8 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean \
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
-||||||| cc6bf3e7
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes-c-steps: multiple sclerosis, steps 2 -> 9 of 13 on four more hand links and eleven seeded reads
 
 **Multiple sclerosis's lowest share 13.6 -> 27.3 percent, still set by symptoms (6 of 22).** Steps 2 -> 9 of 13 (15.4 ->
