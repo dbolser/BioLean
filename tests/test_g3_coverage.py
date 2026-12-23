@@ -487,8 +487,8 @@ def test_drug_lowering_a_symptom_does_not_cover_it(tmp_path: Path) -> None:
     # the drug (treatments) but is a treatment effect: it covers neither the symptom nor the step on the way.
     _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
     lean = tmp_path / "BioLean" / "TestDisease.lean"
-    src = lean.read_text(encoding="utf-8").replace('"CHEBI:12345"', '"CHEMBL.COMPOUND:CHEMBL999"')
-    src = src.replace(
+    # drug1 keeps its CHEBI curie: the treatments mapping row alone marks it a drug.
+    src = lean.read_text(encoding="utf-8").replace(
         "def toSym : Derivation (.effect g1 .pos (.phenotype sym1)) :=\n  viaProcess (lit gene_step) (lit step_sym)",
         "def toSym : Derivation (.effect drug1 .neg (.phenotype sym1)) :=\n  viaProcess (lit drug_step) (lit step_sym)",
     )

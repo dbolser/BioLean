@@ -1218,6 +1218,12 @@ def evaluate_disease(
     # Collect all qualifying derivation branches and qualifying direct statements.
     qualifying_branches: list[LeanDerivationBranch] = []
     qualifying_statements: list[LeanStatement] = []
+    # Drugs: ChEMBL entities, and any entity a treatments mapping row names (it may carry a CHEBI curie).
+    drug_entities: set[str] = set()
+    if model is not None:
+        drug_entities = {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")}.union(
+            *(_resolve_item_entities("treatments", i, [], mappings, model) for k, i in mappings if k == "treatments")
+        )
     if model is not None:
         for deriv in model.derivations.values():
             for br in deriv.branches:
@@ -1241,19 +1247,13 @@ def evaluate_disease(
             qualifying_branches,
             model.entities,
             steps,
-            {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")},
+            drug_entities,
         )
 
     # First pass: load symptoms so we know which Lean entities are symptoms of this disease.
     results: dict[str, ChecklistCoverage] = {}
     disease_symptom_entities: set[str] = set()
     skeleton_step_entities: set[str] = set(model.skeleton_steps.values()) if model is not None else set()
-    drug_entities: set[str] = (
-        {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")}
-        if model is not None
-        else set()
-    )
-
     # Branches that can show a symptom occurs; the treatments share still reads every qualifying branch.
     sign_branches = (
         [br for br in qualifying_branches if shows_symptom(br, model.statements, drug_entities)]
