@@ -584,6 +584,7 @@ def test_shows_symptom_rule() -> None:
         _stmt("x_raises", "effect", "p_x", "p_sym"),
         _stmt("x_lowers", "effect", "p_x", "p_sym", sign="neg"),
         _stmt("is_a", "rel", "drug", "p_sym", "isA"),
+        _stmt("restores", "effect", "drug", "s_deficiency", "activity"),
         _stmt("gene_lowers", "effect", "g_gene", "p_sym", sign="neg"),
     ]}
     drugs = {"drug"}
@@ -595,6 +596,7 @@ def test_shows_symptom_rule() -> None:
     raising_chain = _branch(("lowers_x", "drug", "p_x"), ("x_lowers", "p_x", "p_sym"))
     assert not shows_symptom(raising_chain, stmts, drugs)
     assert not shows_symptom(_branch(("is_a", "drug", "p_sym")), stmts, drugs)  # not an effect link
+    assert not shows_symptom(_branch(("restores", "drug", "s_deficiency")), stmts, drugs)  # enzyme replacement
     assert shows_symptom(_branch(("gene_lowers", "g_gene", "p_sym")), stmts, drugs)  # any sign from a non-drug
     assert shows_symptom(raising_chain, stmts, set())  # only a drug start is read this way
 

@@ -1082,7 +1082,8 @@ def shows_symptom(
     """Whether a qualifying branch can show that the symptom it ends at occurs (G3.21a-d-i-t-d-b-b-c).
 
     A branch from anything but a drug can. A branch from a drug can only as one link by which the drug raises
-    the symptom: the drug causes it, on quotes that name both (levodopa raises dyskinesia, G3.13c). A drug lowering
+    a phenotype: the drug causes it, on quotes that name both (levodopa raises dyskinesia, G3.13c). A drug raising
+    an activity or process is no sign: enzyme replacement raises the activity whose deficiency is the step. A drug lowering
     a symptom is a treatment effect, not a sign the symptom occurs. A longer chain from a drug is the treatment read
     through the model, with no quote naming the drug and the symptom (D5), and it can read wrong: sotagliflozin lowers
     hyperglycemia, so the chain says it lowers decreased 1,5-anhydroglucitol, yet SGLT2 inhibitors lower
@@ -1092,7 +1093,7 @@ def shows_symptom(
     if len(branch.axioms) != 1:
         return False
     claim = statements[branch.axioms[0]].claim
-    return claim is not None and claim.kind == "effect" and claim.sign == "pos"
+    return claim is not None and claim.kind == "effect" and claim.sign == "pos" and claim.target_kind == "phenotype"
 
 
 def step_symptom_reached(
@@ -1298,7 +1299,7 @@ def evaluate_disease(
                     br.end_entity in sym_ents and br.end_target_kind in EFFECT_TARGET_KINDS
                     for br in sign_branches
                 ) or any(
-                    step_symptom_reached(st, qualifying_branches, model.statements, drug_entities)
+                    step_symptom_reached(st, sign_branches, model.statements, drug_entities)
                     for st in step_ents
                 ):
                     covered_sym.append(f"{hid} ({label})" if label else hid)

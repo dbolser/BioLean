@@ -175,6 +175,12 @@ One line each: what is wrong, the fix, and where it was found.
   `symptom_placement.kept_terms`); the three can drift. Fix: one shared helper in `g3.py`. Found in G3.21a-d-i-t-d-c
   (Sol F1).
 
+## scripts/coverage/g3.py (`evaluate_disease`, drug entities)
+
+- The drug-entity set (`base_curie` starts with `CHEMBL`) is built twice in `evaluate_disease`, and a drug mapped to
+  a treatments row by a mapping file under another curie is not a drug for the symptom and step rules. Fix: build it
+  once, from ChEMBL curies plus the treatments mapping rows. Found in G3.21a-d-i-t-d-b-b-c (Carbon F1).
+
 ## scripts/coverage/g3.py (`_split_top_level_defs`)
 
 - A `def` chunk runs to the next `def`, trimming `#guard`, `end`, `theorem` and the like but not `open`, `namespace`,
