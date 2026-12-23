@@ -29287,23 +29287,25 @@ disease as a whole, a protection-direction sentence, an effect that stops at "in
 response" or at bare insulitis, and transcript / cell-frequency measurements with no stated causal chain do not count;
 a hedged mechanism (may, could) is allowed when it states the chain to destruction.
 
-**Seeds and result.** The 13 cached quotes gave 1 sound (30158926). A fresh PMC full-text sentence search (`gut.tsv`,
-125 sentences in 82 papers of 400 read) was cut to six seed papers; a seeds-only run and Opus recheck read them. Three
-distinct sound papers kept:
+**Seeds and result.** The 13 cached quotes gave 1 sound (30158926, later rejected). A fresh PMC full-text sentence
+search (`gut.tsv`, 125 sentences in 82 papers of 400 read) was cut to six seed papers; a seeds-only run and Opus
+recheck read them. Two distinct sound papers kept:
 
 | link | sound papers | what the papers say |
 |---|---|---|
-| gut-pancreas lymph node crosstalk raises autoimmune destruction of beta cells | 3: 40607421, 42356291, 30158926 | "a 'leaky' gut ... [with] bacterial 16S DNA in the pancreatic-draining lymph nodes ... may exacerbate T1D ... by activating dendritic cells and promoting autoreactive, cytotoxic T-cell responses in the pancreatic islets" (40607421, the only quote naming the pancreatic-draining lymph nodes); "translocation of microbial components and luminal antigens that can activate islet-reactive T cells and promote autoimmune responses involved in β-cell destruction" (42356291); "Macromolecules derived from diet and microbial antigens ... pass through the epithelial barrier and consequently trigger intestinal inflammation that could lead to pancreatic beta cell attack" (30158926) |
+| gut-pancreas lymph node crosstalk raises autoimmune destruction of beta cells | 2: 40607421, 42356291 | "a 'leaky' gut ... [with] bacterial 16S DNA in the pancreatic-draining lymph nodes ... may exacerbate T1D ... by activating dendritic cells and promoting autoreactive, cytotoxic T-cell responses in the pancreatic islets" (40607421, the only quote naming the pancreatic-draining lymph nodes); "translocation of microbial components and luminal antigens that can activate islet-reactive T cells and promote autoimmune responses involved in β-cell destruction" (42356291) |
 
-- **Lead read (D5).** Opus passed a fourth paper, 41884636, turned down (`steps/rejected.tsv`): an off-model source (an
-  engineered-bacteria review for metabolic / cardiovascular / cerebrovascular disease, not a T1D study) stating
-  *antibody*-mediated beta-cell destruction, which misrepresents T1D's T-cell-mediated mechanism. Opus turned down the
-  cached near-misses: 26269193 (effect stops at insulitis / T1D progression), 25849657 (agent is general gut-bacteria /
-  innate-immune cross-talk, no pancreatic compartment), 39420751 (gut origin only in the preceding sentence), 41373764
-  ("directly damage β-cells" is a parallel viral mechanism; the gut-pancreas-axis clause ends at "the autoimmune
-  process").
-- **Cautions.** No person has checked the marks. All three sound quotes are review / background sentences, none a study
-  of this link; two hedge ("may"). The field's gut-pancreas crosstalk evidence is largely mouse/NOD and hedged, so the
+- **Lead read (D5).** Opus passed two more papers, turned down (`steps/rejected.tsv`): **41884636**, an off-model
+  source (an engineered-bacteria review for metabolic / cardiovascular / cerebrovascular disease, not a T1D study)
+  stating *antibody*-mediated beta-cell destruction, which misrepresents T1D's T-cell-mediated mechanism; and
+  **30158926** (on CodeRabbit's finding), whose quote names only "intestinal inflammation" between the gut agent and
+  "pancreatic beta cell attack", so no named gut-pancreas route is in the quote and the effect is not called
+  autoimmune. Opus turned down the cached near-misses: 26269193 (effect stops at insulitis / T1D progression), 25849657
+  (agent is general gut-bacteria / innate-immune cross-talk, no pancreatic compartment), 39420751 (gut origin only in
+  the preceding sentence), 41373764 ("directly damage β-cells" is a parallel viral mechanism; the gut-pancreas-axis
+  clause ends at "the autoimmune process").
+- **Cautions.** No person has checked the marks. Both sound quotes are review / background sentences, neither a study
+  of this link; both hedge ("may"). The field's gut-pancreas crosstalk evidence is largely mouse/NOD and hedged, so the
   link is stated a little more firmly here than a careful review would.
 
 Rerun (`S` holds the search TSVs; `D=data/evidence/type_1_diabetes; L=${D}_links.json;

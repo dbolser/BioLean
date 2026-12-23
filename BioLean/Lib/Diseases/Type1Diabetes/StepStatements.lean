@@ -60,7 +60,6 @@ def st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells : Statemen
   text := "gut-pancreas lymph node crosstalk raises autoimmune destruction of beta cells"
   claim := .effect s_gutPancreasLymphNodeCrosstalk .pos (.phenotype s_autoimmuneDestructionOfBetaCells)
   evidence := [
-    { pmid := 30158926, year := 2018, kind := .review, polarity := .supports, note := "Macromolecules derived from diet and microbial antigens are able to pass through the epithelial barrier and consequently trigger intestinal inflammation that could lead to pancreatic beta cell attack (95)." },
     { pmid := 40607421, year := 2025, kind := .review, polarity := .supports, note := "These alterations in gut integrity led to a higher presence of bacterial 16S DNA in the pancreatic-draining lymph nodes, suggesting a ‘leaky’ gut that may exacerbate T1D onset and development by activating dendritic cells and promoting autoreactive, cytotoxic T-cell responses in the pancreatic islets." },
     { pmid := 42356291, year := 2026, kind := .review, polarity := .supports, note := "These microbial alterations may contribute to impaired intestinal barrier integrity, thereby facilitating the translocation of microbial components and luminal antigens that can activate islet-reactive T cells and promote autoimmune responses involved in β-cell destruction." }
   ]
