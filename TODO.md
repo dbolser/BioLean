@@ -53,15 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
 - **G1.9i-j The second "every" in A-level comparisons beyond size (3.4.1-1.c, 3.4.1-3.g, h and 20 more)**
-  (small; from G1.9i-h, PR 608). `aqa-3.4.1-1.c`, `aqa-3.4.1-3.g` and `.h` read "most prokaryotic (mitochondrial,
+  (small; from G1.9i-h, PR 608). Opus 5.5, t3/fix-a-level-comparison-hedges, 2026-12-23. `aqa-3.4.1-1.c`, `aqa-3.4.1-3.g` and `.h` read "most prokaryotic (mitochondrial,
   chloroplast) DNA is shorter than every eukaryotic nuclear DNA": false (yeast chromosome I about 230 kb, ciliate
   nanochromosomes a few kb; some plant mitochondrial genomes over 10 Mb). 23 claims in all have a single hedge on a
   comparison (`grep -P '^[^\t]+\t[^\t]+\t\.quant \.most \(\.less' data/alevel/written/*.tsv`), so they read "most
   A is lower than every B"; 3 of them are G1.9i-g. Per claim, check the second end; where it fails, nest a second
   `.quant .most` as G1.9i-h did for 3.2.1.2-1.a (`docs/g1-judge.md`, "G1.9i-h") and rejudge the rows (3 Haiku draws).
   Low value for G1 unless a row flips.
+## Ready
 - **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
   Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
   *Thiomargarita* and *Ostreococcus*. Chosen for no A-level row now; hedge only if one starts to rely on them.
