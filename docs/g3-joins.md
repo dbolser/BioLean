@@ -25808,6 +25808,27 @@ sentence searches are free.
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.43-d-a-a: link_evidence reads a paper without an abstract; Boone 2011 joins the RAI1 to melatonin link (no figure moves)
+
+**No figure moves: Smith-Magenis steps stay 4 of 5, symptoms 19 of 109.** `EuropePMC.paper` asked Europe PMC for
+the paper with `HAS_ABSTRACT:Y`, so a paper without an abstract was "not found in Europe PMC" and could be neither a
+seed nor a hand quote. It now asks a second time without the filter and keeps the record when the paper has a PMC id,
+since its full text is then all there is to read (`EuropePMC.search(..., abstract=False)`, and `PubMed.search` the
+same when Europe PMC is down). A seed without an abstract is read from its full text; one whose full text PMC does not
+serve is dropped. The extractor's prompt leaves out the empty abstract line, and the checker's reads "No abstract."
+Prompts for papers with an abstract are unchanged, so cached answers stand.
+
+- **Rerun of `rai1Haploinsufficiency__invertedCircadianMelatoninRhythm`** (same command as G3.43-d-a, this link only).
+  Boone 2011 (`21739587`, PMC3140606), the primary result, now gives 3 quotes, 2 sound by Opus: "In this report we
+  document an inverted circadian rhythm of melatonin in a child and an adult who each harbor a RAI1 mutation" and
+  "SMS patients with mutations in RAI1 ... have similarly altered melatonin rhythmicity" (Opus notes it says
+  "altered", not "inverted"). The third (the urinary aMT6s pattern was inverted) is not sound: it names the
+  metabolite, not melatonin. The link now stands on 4 papers, 5 sound quotes (3 papers before), and the primary paper
+  is the first evidence row in `Statements.lean`.
+- **Cautions.** Two patients; the paper's own design. No person has checked the marks.
+
+**Cost about $0.10** of new Opus calls (the run summary's $0.48 counts cached calls again).
+
 ## G3.21a-d-i-t-d-c-d-b-a: Friedreich ataxia, abnormal nerve conduction finds no sound quote on either route (symptoms stay 21 of 57)
 
 **No join; Friedreich ataxia symptoms stay 21 of 57 (36.8 percent).** Abnormality of peripheral nerve conduction
