@@ -152,6 +152,17 @@ def st_demyelination_cognitiveImpairment : Statement where
 
 -- st_th1Th17MediatedNeuroinflammation_inflammatoryLesions: no sound quote, no statement.
 
+def st_th1Th17MediatedNeuroinflammation_demyelination : Statement where
+  id := "st_th1Th17MediatedNeuroinflammation_demyelination"
+  text := "th1/th17-mediated neuroinflammation raises demyelination"
+  claim := .effect s_th1Th17MediatedNeuroinflammation .pos (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 19890056, year := 2009, kind := .mechanistic, polarity := .supports, note := "Experimental autoimmune encephalomyelitis (EAE) is a model of human multiple sclerosis induced by autoreactive Th cells that mediate tissue inflammation and demyelination in the CNS." },
+    { pmid := 42383100, year := 2026, kind := .review, polarity := .supports, note := "Pro-inflammatory Th1 and Th17 responses promote blood–brain barrier disruption, immune-cell recruitment, microglial and astrocyte activation, demyelination, axonal injury, and relapse-associated neuroinflammation, whereas Th2 and Treg pathways support immune regulation, tissue repair, remyelination, and limitation of CNS damage." },
+    { pmid := 42885156, year := 2026, kind := .mechanistic, polarity := .supports, note := "Cytokines such as interferon‐gamma (IFNγ), secreted by Th1 cells, and interleukin 17A (IL‐17A), secreted by Th17 cells, may promote pro‐inflammatory immune responses, leading to demyelinating lesions in the CNS [5, 6]." },
+    { pmid := 43036088, year := 2026, kind := .review, polarity := .supports, note := "Specifically, Th1 and Th17 cells release cytokines that promote inflammation, damage myelin, and break down the blood‐brain barrier (Kunkl et al. 2020)." }
+  ]
+
 -- st_th1Th17MediatedNeuroinflammation_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation: no sound quote, no statement.
 
 -- st_sema4aDrivenTh1Th17Skewing_th1Th17MediatedNeuroinflammation: no sound quote, no statement.

@@ -53,11 +53,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.17g-a-next-2-ms-genes-c MS steps are now its floor (1 of 13, 7.7 percent)** (Opus 5.5, thread
-  t3/ms-step4-inflammatory-lesions-link, 2026-12-23). Writing a hand step 4 -> Demyelination link (Inflammatory
-  Lesions has no outgoing link, so that route reaches no symptom; demyelination already reaches 3 checklist symptoms
-  at the bar), searching it to 2 sound quotes so step 4 lights and its four genes reach symptoms.
 ## Ready
+- **G3.17g-a-next-2-ms-genes-c-next MS symptoms are now the floor (3 of 22, 13.6 percent)** (small; from
+  G3.17g-a-next-2-ms-genes-c). Step 4 now lights through a hand step 4 -> Demyelination link, so steps rise to 2 of 13
+  and symptoms (3 of 22) set MS's lowest share. 19 HPO checklist symptoms are mapped but uncovered; demyelination
+  reaches all of them in the skeleton, but only optic neuritis, internuclear ophthalmoplegia and paresthesia have 2
+  sound demyelination -> symptom quotes. A demyelination -> symptom quote search (as the steps run did) is the nearest
+  lever. `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c".
+- **G3.17g-a-next-2-ms-genes-c-steps Light more MS steps via the dysregulation route** (small, optional; from
+  G3.17g-a-next-2-ms-genes-c). Seed and search step 4 -> Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic
+  Dysregulation (0 sound now) to 2 sound, and the dysregulation -> Demyelination link (1 sound) to 2; both at the bar
+  would light step #9 as well. Does not move MS's floor (symptoms set it), so do only when steps become the floor again.
 - **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
   G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
   (`29051763`); it needs a second that names the Th1/Th17 response or CNS inflammation in p35-deficient or p35-treated

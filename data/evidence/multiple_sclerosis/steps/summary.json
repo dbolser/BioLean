@@ -1,8 +1,7 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "opus",
- "extractor_model": "opus",
+ "searcher_model": "haiku",
  "checker_model": "haiku",
  "links": [
   {
@@ -452,6 +451,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "th1Th17MediatedNeuroinflammation__demyelination",
+   "statement": "Th1/Th17-Mediated Neuroinflammation raises Demyelination",
+   "papers_read": 24,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.027794,
+   "cost_checker_usd": 0.01443,
+   "cost_per_sound_quote_usd": 0.010556
+  },
+  {
    "link": "th1Th17MediatedNeuroinflammation__oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation",
    "statement": "Th1/Th17-Mediated Neuroinflammation raises Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
    "papers_read": 1,
@@ -656,12 +669,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.133479,
- "cost_checker_usd": 0.136317,
- "links_not_run": 35,
+ "cost_searcher_usd": 0.027794,
+ "cost_checker_usd": 0.01443,
+ "links_not_run": 37,
  "links_waiting": 0,
- "sound_quotes": 28,
- "cost_total_usd": 0.269796,
+ "sound_quotes": 32,
+ "cost_total_usd": 0.042224,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

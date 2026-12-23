@@ -26302,6 +26302,71 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.17g-a-next-2-ms-genes-c: a hand step 4 -> Demyelination link lights step 4 (MS steps 1 -> 2 of 13)
+
+**Multiple sclerosis steps 1 -> 2 of 13 (7.7 -> 15.4 percent); MS's lowest share rises 7.7 -> 13.6 percent, now set by
+symptoms (3 of 22), no longer steps.** After G3.17g-a-next-2-ms-genes moved CBLB, CD5, CD40 and TAGAP onto step 4
+(Th1/Th17-Mediated Neuroinflammation), step 4 had no sound link onward, so the genes reached a step and no symptom.
+A single hand link now lights step 4 and carries the four genes to symptoms.
+
+**Which link, and why not Inflammatory Lesions.** DisMech gives step 4 two links onward: to **Inflammatory Lesions**
+(GO:0006954) and to **Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic Dysregulation**. Inflammatory
+Lesions has **no outgoing link** in the skeleton — it is a leaf — so a sound step 4 -> Inflammatory Lesions link
+(the one with the empty seed) would still reach no symptom. The dysregulation route needs two links at the 2-paper
+bar (step 4 -> dysregulation is 0 sound; dysregulation -> demyelination 1 sound). **Demyelination** (step #1) already
+reaches 3 checklist symptoms at the bar (optic neuritis, internuclear ophthalmoplegia, paresthesia), so the shortest
+route that lights step 4 is one direct link **step 4 -> Demyelination** — the option the Ready item named.
+
+**Rule 4 (step out): no import gives it.** DisMech routes step 4 to demyelination only indirectly, through the two
+steps above, and its own PMIDs are mostly unsound (G3.11: 3 of 61); it offers no direct edge and no sound paper.
+Monarch gives gene-phenotype and disease-phenotype associations, not step-to-step mechanism links. So the edge is
+hand-written (`"hand": true` in `multiple_sclerosis_links.json`, the G3.15m convention `skeleton_links.py` preserves on
+a rerun) and its quotes come from a literature search. The link `meaning` asks the quote to name a Th1 and/or Th17 (or
+autoreactive / encephalitogenic T-cell) CNS inflammatory response **and** demyelination or myelin loss/damage, with a
+causal verb in that direction; a plain "inflammation" with no T cell does not count. EAE counts.
+
+**Result: 4 sound supports from 4 distinct papers (bar is 2).** Haiku searcher + checker over 24 papers (full text from
+NCBI PMC, `--full-text pmc`), then Opus rechecked every Haiku-sound quote; all 4 held `supports`.
+
+| pmid | quote (abridged) | kind |
+|---|---|---|
+| `42383100` | "Pro-inflammatory Th1 and Th17 responses promote ... demyelination, axonal injury, and relapse-associated neuroinflammation" | review |
+| `42885156` | IFN-gamma "secreted by Th1 cells" and IL-17A "secreted by Th17 cells ... leading to demyelinating lesions in the CNS" | mechanistic |
+| `43036088` | "Th1 and Th17 cells release cytokines that promote inflammation, damage myelin, and break down the blood-brain barrier" | review |
+| `19890056` | "autoreactive Th cells that mediate tissue inflammation and demyelination in the CNS" (EAE background) | mechanistic |
+
+**What it reaches.** `render_step_chains.py` went from step chains 0 to 30 and gene chains through a step link 0 to 75.
+Step #4 now lies on cause-to-symptom derivations (step 4 -> demyelination -> optic neuritis / internuclear
+ophthalmoplegia / paresthesia), and CBLB, CD5, CD40 and TAGAP reach those symptoms through it. Symptoms (3 of 22),
+genes (5 of 15) and treatments (13 of 27) are unchanged.
+
+**Cautions.** No person has checked the marks. Three of the four supports are reviews or background statements; one
+(`19890056`) names autoreactive Th cells in EAE, not Th1/Th17 by name (the meaning admits this). The edge is a hand
+link DisMech lacks. Cost about $0.15.
+
+**Next lever for MS steps** (now 2 of 13, with symptoms the floor at 13.6). Either (a) seed step 4 ->
+Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic Dysregulation (0 sound) and get that dysregulation ->
+demyelination link to 2 sound (1 now), which would light step #9 as well; or (b) the symptom floor is now lower, so
+the next MS search is better spent on demyelination -> symptom links (19 checklist symptoms still uncovered). See the
+Ready items under G3.17g-a-next-2-ms-genes-c.
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`:
+
+    # the hand link th1Th17MediatedNeuroinflammation__demyelination ("hand": true) is in ${L}_links.json
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json \
+        --ids th1Th17MediatedNeuroinflammation__demyelination --out $L/steps \
+        --searcher-model haiku --checker-model haiku --max-papers 24 --link-workers 1 --keep-earlier \
+        --full-text pmc --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    awk -F'\t' 'NR==1 || $14=="yes"' $L/steps/marks.tsv > $L/steps-opus/haiku-sound.tsv   # all links' sound rows
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/steps-opus/haiku-sound.tsv \
+        --ids th1Th17MediatedNeuroinflammation__demyelination --out $L/steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps \
+        --recheck $L/steps-opus --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes: multiple sclerosis, the 14 unjoined genes audited; CBLB, CD5, CD40 and TAGAP join on the Th1/Th17 step (genes 1 -> 5 of 15)
 
 **Multiple sclerosis genes 1 -> 5 of 15 (6.7 -> 33.3 percent). Genes no longer set MS's lowest share: it rises 6.7 ->
