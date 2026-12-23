@@ -53,6 +53,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G1.9i-h Prokaryotes are not all smaller than eukaryotes (3.2.1.2-1.a)** (small; from G1.9i-f, Carbon F2). Opus 5.5, t3/hedge-prokaryote-size-claim, 2026-12-23.
+  `aqa-3.2.1.2-1.a` reads "every prokaryotic cell is lower than every eukaryotic cell in size"; *Thiomargarita* (up to
+  about 0.75 mm, some longer) and *Epulopiscium* are larger than many eukaryotic cells (*Ostreococcus* is about 1
+  micrometre). Hedge with `.quant .most` and rejudge 3.2.1.2-1. The textbook R2/R3 claims with fixed size ranges
+  (`cell-structure-and-function-m45429-44` to `-46`, `-61`) have the same problem but are not A-level claims.
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a-b-a-a Preserve matching partial link bindings in rechecks** (small; from PR 607).
   An agreeing recheck with a matching hash and no statement can still clear the saved statement on a reason update.
@@ -1033,11 +1038,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   tree's with its leaves; heat loss and metabolic rate per mass of a mostly-vacuole cell are low). The `text` of `.l`,
   `.m` says "animal", the claims say organism. Decide per claim: compare with small cells or `BLN:small_organism`
   narrowed, or say "animal"; rejudge 3.3.1-1, -2, -3 (3 Haiku draws each).
-- **G1.9i-h Prokaryotes are not all smaller than eukaryotes (3.2.1.2-1.a)** (small; from G1.9i-f, Carbon F2).
-  `aqa-3.2.1.2-1.a` reads "every prokaryotic cell is lower than every eukaryotic cell in size"; *Thiomargarita* (up to
-  about 0.75 mm, some longer) and *Epulopiscium* are larger than many eukaryotic cells (*Ostreococcus* is about 1
-  micrometre). Hedge with `.quant .most` and rejudge 3.2.1.2-1. The textbook R2/R3 claims with fixed size ranges
-  (`cell-structure-and-function-m45429-44` to `-46`, `-61`) have the same problem but are not A-level claims.
 - **G1.9i-i 3.3.1-1 and 3.3.2-1 whole only on the Opus tie-break** (low value; from G1.9i-f). Haiku 1 of 3 each since
   the true hedges went in; the in-part draws read "in most cases" as weaker than the row. Only worth a try if the
   judge prompt is changed for hedges in general (3.2.1.1-1 and 3.8.2.3-1 have the same objection, G1.13v, G1.13q-a).
