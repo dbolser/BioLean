@@ -56,6 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (Opus 5.5, branch t3/upheno-new-seed-joins, 2026-12-23).
 - **G3.21a-d-i-t-d-b-b-a T1D: a second paper for insulin deficiency -> impaired glucose utilization** (Opus 5.5, branch t3/t1d-step9-second-paper, 2026-12-23).
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (Opus 5.5, branch t3/g1-9i-c-sa-v-f4, 2026-12-22).
+- **G3.21a-d-i-t-d-a-a-c-a-a-a Steps measure: a step with a parent in DisMech but no sound link in** (Opus 5.5, branch t3/report-unlinked-covered-steps, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
   595). Coronary artery disease elevated LDL cholesterol (APOB, APOE, LDLR, LIPA, SCARB1 models; 19 PMIDs, highest
@@ -78,13 +79,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
   drug starts. Check whether any figure rests on a drug branch alone, and whether that is intended (levodopa ->
   dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`.
-- **G3.21a-d-i-t-d-a-a-c-a-a-a Steps measure: a step with a parent in DisMech but no sound link in** (small, code,
-  then a decision; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). `g3.py` counts a step once it starts a compiled derivation
-  to a symptom. Huntington's #7 (pediatric hypometabolic state) now counts (steps 16 -> 17 of 21) on two sound links
-  out (seizures, developmental regression; GLUT1 deficiency papers), while its one DisMech link in (from
-  juvenile-range CAG expansion) has 0 of 9 sound quotes. Count, over the 30 diseases, the covered steps that DisMech
-  gives a parent step but that no sound link reaches; report the steps figures with and without them, then put the
-  choice to Dan (count them, or require a sound link in for any step that is not a DisMech root).
 - **G3.21a-d-i-t-d-a-a-c-a-a-b Huntington's #6 and #7: links in from correlations with repeat length** (tiny,
   decision first; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). The juvenile imaging papers never say the expansion causes
   the brain change; they report it within patients ("CAG repeat length was predictive only of white matter volume and
