@@ -26387,4 +26387,85 @@ Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/Mu
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+## G3.12w-e-a: phenylketonuria, hyperreflexia joined off white matter injury on a general sentence (symptoms 26 -> 27 of 36)
+
+**Phenylketonuria's lowest share 72.2 to 75.0 percent, still set by symptoms (27 of 36).** Genes, treatments and steps
+unchanged (1 of 1, 2 of 2, 16 of 17). Hyperreflexia joins off white matter and subcortical structural injury (step 14);
+the hyperphenylalaninaemia route stays dark.
+
+**Searches.** Four free Europe PMC sentence searches (two PKU, two general; a fifth, for cerebral calcification, below):
+
+| search | kept | what the sentences say |
+|---|---|---|
+| PKU papers (full text, 271) with a reflex, pyramidal or spastic word and a white matter word | 151 sentences, 67 papers | no PKU sentence names white matter disease as the cause of hyperreflexia; late-onset PKU leukoencephalopathy and brisk reflexes are listed side by side (29025426, the European guidelines; 29465562, a case's background), and a late-onset case notes one brisk patellar reflex (40129777) |
+| PKU abstracts (300): adult, late-onset or untreated, with the same words | 7 sentences, 3 papers | none on PKU (adult leukodystrophy panels, HHH syndrome) |
+| hyperreflexia with white matter, leukodystrophy or the corticospinal tract and a cause word, any disease (two searches: full text, 400; then 400 leukodystrophy papers) | 43 and 19 sentences | 3 white-matter-to-hyperreflexia sentences, below; the rest name spinal compression, upper motor neuron loss or a stroke |
+
+So these searches found no PKU sentence saying the white matter lesions cause the brisk reflexes; the link's meaning allows the
+cause named in general. Five papers seeded with `seed --from` (the three below, a cervical myelopathy review, 40035695,
+and the PKU guidelines' co-listing, 29025426). Read seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an
+Opus recheck of all 7 quotes.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| white matter and subcortical structural injury -> hyperreflexia | 7 | 2 | 3 | 3 (3 papers) |
+
+- **Joined on:** "Beyond cognitive decline, widespread damage to white matter, including the corticospinal tract, is
+  likely to clinically manifest with upper motor neuron signs (UMN), such as spasticity and hyperreflexia" (42538472, a
+  Pompe histopathology review; hedged). The sentence names no disease, but "Beyond cognitive decline" carries on from a
+  paragraph on cognitive decline and white matter dysfunction in classic infantile Pompe disease. Also sound: a
+  Hashimoto encephalopathy case whose "transient rigidity and hyperreflexia ... may be explained by disruption of
+  corticospinal and frontal-subcortical motor circuits due to diffuse white-matter hyperintensities and frontal
+  hypoperfusion" (41443861), and cocaine toxic leukoencephalopathy's symptoms, hyperreflexia among them, "due to its
+  particular involvement of white matter tracts" (38524039).
+- **Turned down:** the cervical myelopathy review (40035695: the disease "manifests as", and spinal cord compression,
+  not white matter injury, in its second quote), the PKU guidelines' list (29025426, side by side), and the Hashimoto
+  case's second sentence (improvement "in parallel", and the cause given is immune-mediated).
+- **Two independent Opus skeptics** (lenses: D5 strictness; agent fidelity and verbatim) both kept 42538472 and found it
+  verbatim and general. They split on the other two: one held 38524039 a blanket co-listing (13 signs, fever among them,
+  under one "due to"), the other held 41443861's cause to be perfusion and immune dysfunction. The lead kept Opus's marks;
+  the join does not depend on either.
+- **Other-disease line (G3.15s).** Read rows added (`other_disease_reads.tsv`): 42538472 general (judged by the sentence, as
+  the proposed line says), 41443861 and 38524039 other. Read as general, hyperreflexia still joins under the proposed line
+  (27 of 36 before and after); read as about Pompe disease from its paragraph, it would not (26 of 36).
+- **Cautions.** No PKU quote: the join rests on one general, hedged review sentence. No person has checked the marks.
+
+**The other unjoined PKU symptoms (9).** Only ADHD has a route left (G3.12w-c-a: one search outside PKU). Cerebral
+calcification, placed by the anatomy import off brain phenylalanine toxicity, had never been searched: a free search
+(300 PKU papers with "calcification") found only BH4 and DHPR deficiency (atypical hyperphenylalaninaemia, not this
+disease) and gene-panel tables, no cause sentence, so it is unreachable under D5 for now. Compulsive behaviour and
+self-mutilation found only associations or the disease as cause (G3.12w-e); hippuric acid and
+gamma-glutamylphenylalanine (G3.12w-d) and scleroderma (G3.12w-e) were written off; cataract and dry skin are not
+placed. So the searches leave one identified route: if ADHD joins, phenylketonuria reaches 28 of 36 (77.8); 90 percent needs 33.
+A newly found causal sentence for another symptom could still join under D5.
+
+**Cost.** Seeds-only run $0.52, Opus recheck $0.20. The searches cost nothing.
+
+Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b, `ID=whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`:
+
+    H='hyperreflex\w*|brisk\w*( deep)?( tendon)? reflex\w*|(increased|exaggerated|heightened|enhanced) (deep )?(tendon |stretch )?reflex\w*'
+    WM='white matter|leuko\w*|leuco\w*|myelin\w*|demyelin\w*|dysmyelin\w*|corticospinal|pyramidal tract\w*|upper motor neuron'
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|explain\w*|underl\w*|reflect\w*|account\w*|give\w* rise|manifest\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia) AND (hyperreflexia OR "brisk reflexes" OR "tendon reflexes" OR "spastic paraparesis" OR paraparesis OR "pyramidal signs" OR spasticity OR "spastic paraplegia" OR "upper motor neuron") AND ("white matter" OR leukoencephalopathy OR demyelination OR myelin) AND OPEN_ACCESS:y' \
+        --term 'hyperreflex\w*|brisk\w*( tendon| deep tendon)? reflex\w*|(increased|exaggerated|exaggeration of|brisk) (deep )?(tendon )?reflex\w*|pyramidal|corticospinal|spastic\w*|parapar\w*|parapleg\w*|upper motor neuron' --term 'white matter|leuko\w*|leuco\w*|myelin\w*|demyelin\w*|dysmyelin\w*|hyperintens\w*|lesion\w*' --out pku_wm.tsv
+    uv run python $SS search --n 300 --no-full-text --query '(phenylketonuria OR hyperphenylalaninemia) AND ("late-onset" OR adult OR adulthood OR "late onset" OR untreated) AND (hyperreflexia OR reflexes OR paraparesis OR spastic OR pyramidal OR "white matter" OR leukoencephalopathy OR leukodystrophy)' \
+        --term "$H|spastic\w*|parapar\w*|pyramidal" --term "$WM|lesion\w*|hyperintens\w*" --out pku_abs.tsv
+    uv run python $SS search --n 400 --query '(hyperreflexia OR "brisk reflexes" OR "increased reflexes") AND ("white matter" OR leukodystrophy OR leukoencephalopathy OR "corticospinal tract") AND (cause OR causes OR "due to" OR "results in" OR "leads to") AND OPEN_ACCESS:y' \
+        --term "$H" --term "$WM" --term "$C" --out gen_wm.tsv
+    uv run python $SS search --n 400 --query '(leukodystrophy OR leukodystrophies OR leukoencephalopathy OR "white matter disease" OR "white matter lesions" OR "metabolic leukoencephalopathy") AND hyperreflexia AND OPEN_ACCESS:y' \
+        --term "$H" --term 'white matter|leuko\w*|leuco\w*|myelin\w*|demyelin\w*|dysmyelin\w*' --term "$C" --out gen_ld.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia) AND calcification AND OPEN_ACCESS:y' \
+        --term 'calcif\w*' --term 'phenylalanine|\bPhe\b|hyperphenylalanin\w*|PKU|phenylketon\w*|BH4|tetrahydrobiopterin|biopterin|DHPR|folate' --out calc.tsv
+    # cut gen_wm.tsv and pku_wm.tsv to the link's seed_sentences, then
+    uv run python $SS seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $ID --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID --quotes $D/symptoms/marks.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/phenylketonuria.tsv \
+        data/evidence/phenylketonuria_links.json $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
