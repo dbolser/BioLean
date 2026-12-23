@@ -108,7 +108,7 @@ def term(chain: list[Stated]) -> str:
 
 def render(steps: list[Stated], symptoms: list[Stated], genes: list[Stated], imports: list[str], ns: str,
            source: str, treatments: list[Stated] = (), through: set[str] | None = None,
-           ) -> tuple[str, dict[str, int]]:  # fmt: skip
+           alone: set[str] = frozenset()) -> tuple[str, dict[str, int]]:  # fmt: skip
     out = [*(f"import {m}" for m in imports), "",
            f"/-! Rendered by `scripts/diseases/render_step_chains.py` from {source}. Do not edit by hand.",
            "Step-to-step statements (task G3.10c) chained onto the symptom and gene joins: one derivation per path",
@@ -122,8 +122,9 @@ def render(steps: list[Stated], symptoms: list[Stated], genes: list[Stated], imp
     for end in symptoms:
         for path in paths(steps, end):
             starts = [path[0].agent if path else end.agent]
-            # a symptom link alone is a derivation already rendered with the joins, except a new one (`through`)
-            heads = [[]] if path or (through is not None and end.name in through) else []
+            # a symptom link alone is a derivation already rendered with the joins, except a new one (`through`) and a
+            # link into a step that stands for a symptom (`alone`), which no joins file renders
+            heads = [[]] if path or end.name in alone or (through is not None and end.name in through) else []
             heads += [[g] for g in [*genes, *treatments] if g.target in starts]
             for head in heads:
                 chain = [*head, *path, end]
@@ -192,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     causes = {e.agent for e in ends}
     step_links += [e for e in ends if e.target in causes and e not in step_links]
     text, counts = render(step_links, ends, stated(jl, js, "genes"), imports, ns, source, treatments,
-                          through)  # fmt: skip
+                          through, {e.name for e in ends if e.target in symptom_steps})  # fmt: skip
     Path(a.out).write_text(text, encoding="utf-8")
     print(f"{a.out}: {json.dumps(counts)}")
     return 0

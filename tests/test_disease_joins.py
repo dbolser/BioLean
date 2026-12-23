@@ -438,6 +438,7 @@ def test_render_step_chains_mapped_step_ends_chains(tmp_path: Path) -> None:
     assert main([*args, "--mapping", str(mp)]) == 0
     text = out.read_text(encoding="utf-8")
     assert "def chain_a_l_l_k :=\n  viaPhenotype (lit a_l) (lit l_k)" in text
-    assert "def chain_a_h :=\n  lit a_h" not in text  # a link alone is no chain, as for a `p_` end
+    assert "def chain_l_k :=\n  lit l_k" in text  # a link into the step alone is a derivation: no joins file has it
+    assert "def chain_a_h :=\n  lit a_h" in text
     assert "def chain_a_h_h_u :=" in text  # s_h stays a step for the chain through it
-    assert "chain_a_l :=" not in text  # a genes row names no symptom step
+    assert "chain_a_l :=" not in text  # a genes row names no symptom step, so s_l ends nothing

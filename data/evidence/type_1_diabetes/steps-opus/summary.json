@@ -150,13 +150,13 @@
    "papers_read": null,
    "quotes_proposed": 26,
    "quotes_found_in_paper": 26,
-   "sound_supports": 17,
+   "sound_supports": 15,
    "sound_refutes": 0,
    "papers_with_sound_support": 11,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.781054,
-   "cost_per_sound_quote_usd": 0.045944
+   "cost_per_sound_quote_usd": 0.05207
   },
   {
    "link": "insulinDeficiency__increasedLipolysis",
@@ -359,7 +359,7 @@
  "cost_checker_usd": 0.781054,
  "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 53,
+ "sound_quotes": 51,
  "cost_total_usd": 0.781054,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

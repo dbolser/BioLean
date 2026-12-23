@@ -24779,7 +24779,7 @@ symptoms (chorea, cognitive decline, dysphagia, seizures, weight loss and the ot
 **Search.** Europe PMC, most-cited first, kept a sentence when it named juvenile HD, a repeat of 60 or more, or a "very
 long", "highly expanded" or "largest" expansion, together with the target. Free (no model).
 
-| search | hits read | sentences kept | seeds chosen |
+| search | papers read | sentences kept | seeds chosen |
 |---|---:|---:|---|
 | HD + juvenile + aggregation or inclusions (two queries and a `TITLE:` query) | 533 | 31 in 21 papers | 10699173, 9666478, 34636452 |
 | HD + juvenile + somatic expansion, instability or mosaicism | 300 | 103 in 39 papers | 9887339, 21666257, 29932473, 34636452, 38609352 |
@@ -25085,7 +25085,7 @@ the CAG expansion. Symptoms (23 of 47, 48.9 percent) still set the disease's low
 **Search.** Europe PMC, free (no model). A most-cited sort returned general repeat-disease reviews, so the kept
 searches use relevance order and titles.
 
-| search | hits read | sentences kept | seeds chosen |
+| search | papers read | sentences kept | seeds chosen |
 |---|---:|---:|---|
 | juvenile HD by title, or HD + juvenile + MRI, volume or cerebellum + CAG | 562 | 114 in 76 papers | 30971481, 21412977, 34636452, 40563832, 41306818 |
 | juvenile HD by title, or HD + juvenile + FDG, hypometabolism, glucose metabolism or GLUT1 | 591 | 161 in 104 papers | 39367695, 40908995 |
@@ -25237,7 +25237,7 @@ glucose output. The new meaning dates the earlier 10 rows, so all 26 quotes were
 
 | search | hits read | sentences kept | seeds chosen |
 |---|---:|---:|---|
-| insulin deficiency + glucose uptake, utilization or disposal + a causal verb (open access) | 400 hits | 134 in 78 papers | 11 (below) |
+| insulin deficiency + glucose uptake, utilization or disposal + a causal verb (open access) | 400 hits | 134 in 78 papers | 11; 10 passed (below), with 42368513 from before |
 
 | paper | kind | what it says |
 |---|---|---|
@@ -25257,7 +25257,9 @@ Haiku and Opus agreed on soundness for every row (Opus changed only the mark or 
 "substrate utilization", not glucose; and an implication only), 42714681 (impaired insulin signalling, the resistance
 side), 42627513 ("dysregulation of glucose homeostasis", excluded), 41301488 (Ins2 loss in retinal cells, never named as
 insulin lack), 42673492 and 42746382 (no uptake or use named), 22214853 (glucagon thesis). I read the 11 kept papers'
-quotes and agree.
+quotes and agree. After the Sol review I turned down two second quotes (`steps/rejected.tsv`): 42368513's "impairs
+glucose metabolism in peripheral tissues" (no uptake or use named) and 40700575's decline in GLUT4 "vesicular
+trafficking" (not translocation or uptake); each paper keeps its clean quote, so the count stays 11.
 
 **-b-b-b, ketoacidosis (HP:0001993): a mapping row and a renderer flag, no new evidence.** The checklist symptom is
 DisMech step #13 (DKA, a local id), and increased lipolysis -> DKA already held 3 sound papers (7476323, 12668546,
@@ -25265,7 +25267,8 @@ DisMech step #13 (DKA, a local id), and increased lipolysis -> DKA already held 
 the link was sound, but `render_step_chains.py` ended chains only at `p_` symptoms, and DKA leads on to no symptom, so
 no derivation held the link and `g3.step_symptom_reached` could not see it. The new `--mapping` flag lets a step the
 disease's mapping file names as a checklist symptom end chains too (it stays a step, so chains through hyperglycemia are
-kept); T1D's `Chains.lean` gains 19 derivations ending at hyperglycemia or DKA. A row in
+kept), and a link into such a step is a derivation on its own, since no joins file renders it; T1D's `Chains.lean`
+gains 21 derivations ending at hyperglycemia or DKA. A row in
 `data/diseases/mappings/type_1_diabetes.tsv` ties ketoacidosis to the step, as hyperglycemia's row.
 
 - **Steps measure.** #11 increased lipolysis and #13 DKA still do not count: `g3.py` keeps a branch that ends at a step
@@ -25276,7 +25279,7 @@ kept); T1D's `Chains.lean` gains 19 derivations ending at hyperglycemia or DKA. 
   textbook physiology; none measures glucose uptake against insulin level. 40700575 is about the hypoinsulinaemia of
   fasting, not diabetes (the meaning allows "in general"); 43041405 offers insulin deficiency or reduced sensitivity;
   41614828's second quote is about type 2 diabetes. Each paper with a weaker quote also holds a clean one, except
-  40700575 and 43041405, and the link holds 9 papers without them. 42704622 (lipolysis -> DKA) is about SGLT2 inhibitors
+  43041405, and the link holds 9 papers without 40700575 and 43041405. 42704622 (lipolysis -> DKA) is about SGLT2 inhibitors
   deepening ketoacidosis.
 - **Not taken from the item.** Decreased 1,5-anhydroglucitol needs a new link and papers; diabetes mellitus
   (HP:0000819) and autoimmunity (HP:0002960) name the disease and step #6, which needs a ruling. Both left in Ready.
