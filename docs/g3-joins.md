@@ -28434,26 +28434,29 @@ $1.48); the sentence searches are free. No person has checked the marks.
 | **FTO** | 3 Persistent Low-Grade Islet Enteroviral Infection | raises | 1 | 1 (`39744389`) | one paper short |
 
 - **GATA3 — one paper short.** GATA3 is the master type 2 / regulatory-T-cell transcription factor; GATA3+ pancreatic
-  regulatory T cells suppress beta-cell destruction in NOD mice. The one sound quote is the review `39704171`
-  ("pancreatic Tregs express GATA3 to suppress β cell destruction in NOD mice (33)"), a background sentence citing an
-  earlier primary. That primary (`29033948`, unique features of pancreatic-resident Tregs in T1D) and an IL-33/NOD
-  paper (`30780005`) gave no sound quote: `29033948` characterises the Tregs' GATA3/ST2 phenotype without a
-  GATA3 perturbation changing the islet attack, and `30780005` has GATA3 only as an IL-33-induced correlate. The
-  direction found was uniformly protective (lowers); no sound pathogenic-direction quote turned up, so it is not
-  contested, but it rests on one review.
+  regulatory T cells suppress beta-cell destruction in NOD mice. The one sound quote is a background citation sentence
+  in the primary NOD research article `39704171` ("pancreatic Tregs express GATA3 to suppress β cell destruction in
+  NOD mice (33)", `study_type` animal); its reference (33) is the IL-33/NOD paper `30780005`. The two other seeded
+  papers gave no sound quote: `30780005` (abstract-only, no PMCID) has GATA3 only as an IL-33-induced correlate, and
+  `29033948` (a review of pancreatic-resident Tregs, read in full) does not mention GATA3 at all. The direction found
+  was uniformly protective (lowers); no sound pathogenic-direction quote turned up, so it is not contested, but it
+  rests on one paper's background sentence.
 - **SIRPG — one paper short, human only.** SIRPG (SIRP-gamma) is a human T-cell receptor that ligates CD47 and
-  restrains effector CD8 T-cell cytotoxicity; the T1D risk variant lowers SIRPG. Two sound quotes, but both from the
-  one review `34603322`, and both are hypotheses ("these data support the hypothesis that decreased SIRPγ expression
-  may enhance CD8+ T cell-mediated β-cell destruction in T1D"; "we propose that ... upregulate the expression of SIRPγ
-  ... could ... inhibit autoimmune destruction"). The primary `42827453` (a 2026 SIRPG-risk-variant human study) gave
-  no sound quote: its experiment perturbs CD47, not SIRPG, and is hedged. SIRPG is human-specific (no functional mouse
-  ortholog), so no NOD evidence exists.
+  restrains effector CD8 T-cell cytotoxicity, so its normal product lowers the step. Two sound quotes, but both from
+  the one hedged review `34603322`: one ("these data support the hypothesis that decreased SIRPγ expression may
+  enhance CD8+ T cell-mediated β-cell destruction in T1D") names both ends in the right direction and is kept; the
+  other ("we propose ... immunotherapies that upregulate the expression of SIRPγ ... could ... inhibit autoimmune
+  destruction") is a therapeutic proposal, disjunctive with CD47, that names no islet in its own words — turned down
+  by the lead (`joins/rejected.tsv`). The seeded 2026 primary `42827453` gave no sound quote: its experiment perturbs
+  CD47, not SIRPG. SIRPG is human-specific (no functional mouse ortholog), so no NOD evidence exists; and the
+  risk-variant effect on SIRPG level is itself contested (`34603322` reports lower SIRPG expression, `42827453` higher
+  membrane SIRPγ), though both agree the normal product restrains CD8 cytotoxicity.
 - **FTO — one paper short.** FTO is the m6A RNA demethylase; its inhibition cuts coxsackievirus B1 amplification by
   95% in human insulin-producing beta cells and iPSC-islets (`39744389`, the one on-target primary), so its normal
   product raises persistent low-grade islet enteroviral infection. No second on-target paper exists in open PMC; the
-  one other candidate (`39339923`) is the opposite direction in HeLa cells (off the islet step). A second sound quote
-  from `39744389` ("inhibiting FTO ... interferes with CVB1 replication ... FTO favors ... CVB1 amplification") was
-  turned down for naming only the virus's amplification, not infection or persistence in islets/beta cells.
+  one other candidate (`39339923`) is the opposite direction in HeLa cells (off the islet step). A second proposed
+  quote from `39744389` ("inhibiting FTO ... interferes with CVB1 replication ... FTO favors ... CVB1 amplification")
+  was marked not sound for naming only the virus's amplification, not infection or persistence in islets/beta cells.
 
 **The other 11 genes have no seedable step quote.**
 
@@ -28464,7 +28467,8 @@ $1.48); the sentence searches are free. No person has checked the marks.
 - **KCNQ1 (step 8) — contested, not placed.** One mutant mouse is hyperglycemic (`40734497`, reduced beta-cell mass)
   while a homozygous knockout is more insulin-sensitive with lower fasting glucose (`34112814`) and human
   loss-of-function variants give hyperinsulinaemia and postprandial hypoglycaemia (`43027385` and others). Sound
-  evidence both ways, so no sign can be assigned (as PTPN22 in -a); recorded, not guessed.
+  evidence both ways, so no sign can be assigned (as PTPN22 in -a); recorded in `gene_link_decisions.tsv`
+  (`exclude` other), not guessed.
 - **ERBB3.** Genetic association plus a review assertion of a beta-cell / antigen-presentation role (`40082404` global
   ErbB3 deletion impairs beta-cell development, no glucose level; `40261241` review); no perturbation tied to a
   measured T1D-step outcome.
@@ -28482,11 +28486,13 @@ $1.48); the sentence searches are free. No person has checked the marks.
 - **ZFP36L1.** General lymphocyte / EAE / beta-cell-"disallowed-gene" biology and GWAS association (`42511720`,
   `40328742`, `34276705`, `35402865`); no islet-autoimmunity-specific functional data.
 
-**Next (added to Ready).** T1D genes stay the floor (13 of 31); a joined gene still moves T1D up to 16 of 31 (where
-steps become the floor). The three one-short links could close if a second sound paper turns up: GATA3's primary
-`29033948` read by a person for a GATA3-perturbation-to-islet-attack sentence, or a second NOD GATA3-Treg primary;
-an FTO second on-target islet-enterovirus paper (a `CITES:39744389_MED` search when citers appear); SIRPG is unlikely
-(human only, both sound quotes hedged in one review). KCNQ1 stays contested unless a clear-sign beta-cell study
+**Next (added to Ready).** T1D genes stay the floor (13 of 31, 41.9); a joined gene lifts them, and steps (7 of 13,
+53.8) become the floor once genes reach 17 of 31 (54.8). The three one-short links could close if a second sound
+paper turns up: for GATA3, the real underlying primary is ref 33 of `39704171`, the IL-33/NOD paper `30780005` (closed,
+abstract-only) read in full by a person, or a second NOD GATA3-Treg primary (not `29033948`, which does not mention
+GATA3); an FTO second on-target islet-enterovirus paper (a `CITES:39744389_MED` search when citers appear); SIRPG is
+unlikely (human only, its one kept quote a hedged hypothesis in a single review, and the risk-variant direction
+contested). KCNQ1 stays contested unless a clear-sign beta-cell study
 settles it. The rest are spent for the gene route; the live T1D levers are then its untouched step and symptom links.
 
 Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`. The three links
