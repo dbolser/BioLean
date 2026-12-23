@@ -16063,12 +16063,13 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
-## G3.30a-gaucher-next-e: microcephaly and esotropia join on sentence-search seeds; fetal growth restriction finds no causal sentence
+## G3.30a-gaucher-next-e: microcephaly joins on sentence-search seeds; esotropia and fetal growth restriction find no sound sentence
 
-**Gaucher disease symptoms 70 to 72 of 147 (47.6 to 49.0 percent), still its lowest share: microcephaly and esotropia
-join off neuronal dysfunction and loss.** Gene 1 of 1, treatments 4 of 5 and steps 19 of 21 as before. 158 chains
-(152). Under the line proposed in G3.15s (Blocked on Dan) both stay (microcephaly on a general sentence, esotropia on
-a Gaucher paper): `other_disease_quotes.py` gives 61 of 147 (41.5 percent; 59 before). Fetal growth restriction off
+**Gaucher disease symptoms 70 to 71 of 147 (47.6 to 48.3 percent), still its lowest share: microcephaly joins off
+neuronal dysfunction and loss.** Gene 1 of 1, treatments 4 of 5 and steps 19 of 21 as before. 155 chains (152).
+Under the line proposed in G3.15s (Blocked on Dan) it stays (one general sentence): `other_disease_quotes.py` gives
+60 of 147 (40.8 percent; 59 before). Esotropia's one sound quote, from a Gaucher type 3 paper, names abducens
+motoneuron "affection", not dysfunction or loss, so the lead turned it down after a Gemini Carbon review. Fetal growth restriction off
 hydrops fetalis does not join, and not because of a broader or narrower sign: no sentence says hydrops causes growth
 restriction. No code change.
 
@@ -16097,8 +16098,8 @@ recheck: $0.73.
 
 | link | new seeds | Haiku sound | Opus sound | kept papers |
 |---|---|---|---|---|
-| neuronal dysfunction and loss -> microcephaly | 7 | 3 of 9 quotes | 9 of 9 | 31788001, 34335614, 38887492, 39757643, 40046684, 41463427, 41983441 |
-| neuronal dysfunction and loss -> esotropia | 2 | 1 of 2 | 1 of 2 | 31727115 |
+| neuronal dysfunction and loss -> microcephaly | 7 | 3 of 9 quotes | 9 of 9 | 31788001, 34335614, 38887492, 39757643, 41463427, 41983441 |
+| neuronal dysfunction and loss -> esotropia | 2 | 1 of 2 | 1 of 2 | none (lead turn-down) |
 
 - **Microcephaly.** "microcephaly can form due to increased developmental neuron death" (41463427, a review of
   cortical development; general), "Increased neuronal apoptosis ... represents a major cellular mechanism contributing
@@ -16106,27 +16107,32 @@ recheck: $0.73.
   (31788001, Seckel syndrome), ZIKV "inducing ... neuronal death, and neurodegeneration, therefore, leading to
   microcephaly" (34335614), knockout "increased neuronal cell death ... ultimately resulting in microcephaly"
   (39757643, UFL1 and UFBP1 mice), "neuron loss, resulting in microcephaly" (40046684, Mfsd2a mice) and "Such neuronal
-  damage may result in ... microcephaly" after "severe neuronal death" (38887492, ZIKV). Haiku turned down 6 (a gene
-  or virus named upstream, "neuronal damage"); Opus kept all 9, and the lead agrees: the link's meaning allows a
-  general sentence, and each names neuron death or loss as the step before microcephaly. Microcephaly is named
-  exactly (D5).
+  damage may result in ... microcephaly" after "severe neuronal death" (38887492, ZIKV, the two-sentence quote).
+  Haiku turned down 6 (a gene or virus named upstream, "neuronal damage"); Opus kept all 9. The link's meaning allows
+  a general sentence, and each kept quote names neuron death or loss as the step before microcephaly; microcephaly is
+  named exactly (D5). After a Gemini Carbon review the lead turned down two (`symptoms-rejected.tsv`): 38887492's
+  one-sentence quote, whose "such neuronal damage" leans on the sentence before (the two-sentence quote from the same
+  paper stays), and 40046684, where neuron loss is only "associated with" the reduced DHA of Mfsd2a knockout mice,
+  and the DHA deficit is what results in microcephaly.
 - **Esotropia.** "Motility restriction, namely bilateral abduction deficits, indicate abducens motoneuron/nucleus
   affection, esotropia being the likely result of this N. abducens involvement" (31727115, a Gaucher type 3 ophthalmic
-  study). Haiku no, Opus yes. The lead keeps it: diseased abducens motoneurons in Gaucher type 3 is neuronal
-  dysfunction, and esotropia is named exactly. It is hedged ("likely") and "affection" is loose; a reviewer could read
-  it the other way, as next-d did "GD3 pathology" reaching neurons. Turned down by Opus: "Bilateral abducens nerve
+  study). Haiku no, Opus yes. The lead first kept it, then turned it down after the Gemini Carbon review:
+  "affection" and "involvement" name pathology in the neurons, not their dysfunction, loss or death, the line already
+  drawn on this agent for 28690585 ("GD3 pathology" in neuronal integrator cells, G3.15p-gaucher-next-k) and 34316601
+  ("involves burst neurons", next-d). Turned down by Opus: "Bilateral abducens nerve
   dysfunction may therefore produce bilateral esotropia" (42278081, a tiger with glaucoma): a nerve palsy from raised
   pressure, not neuronal dysfunction.
-- **Other-disease reads** (`other_disease_reads.tsv`): 7 rows for the microcephaly papers (1 general, 6 other). The
-  esotropia paper names Gaucher disease.
+- **Other-disease reads** (`other_disease_reads.tsv`): 6 rows for the kept microcephaly papers (1 general, 5 other).
 - **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
   `check_marks_current.py`: every folder current. `uv run pytest`: 824 passed. `lake.sh build` of the Gaucher
   statements and chains: clean.
-- **Next.** Fetal growth restriction needs a different cause: the hand placement (G3.12m, "the hydropic placenta and
+- **Next.** Esotropia off neuronal loss would need a sentence that says abducens neurons are lost or fail; or a
+  design call (as G3.15p-gaucher-next-k left open) on whether pathology in a neuron names neuronal dysfunction, which
+  would bring back 31727115 and 28690585. Fetal growth restriction needs a different cause: the hand placement (G3.12m, "the hydropic placenta and
   failing fetal circulation restrict growth") has no sentence behind it. A Gaucher perinatal-lethal paper that names a
   cause of the growth restriction, or a placement off a shared step, would be needed; otherwise leave it.
 - **Cautions.** No person has checked the marks. Microcephaly rests on other-disease and model papers plus one general
-  review sentence; esotropia on one hedged Gaucher sentence.
+  review sentence.
 
     D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
     W=<scratch>; C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from|reflect|indicat|consequen|underl|produc|generat|give rise|trigger|respons'
