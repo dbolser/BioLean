@@ -75,7 +75,13 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nausea : Stateme
 
 -- st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_arthralgia: no sound quote, no statement.
 
--- st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_myalgia: no sound quote, no statement.
+def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_myalgia : Statement where
+  id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_myalgia"
+  text := "peripheral small-fiber and autonomic glycosphingolipid storage raises myalgia"
+  claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_myalgia)
+  evidence := [
+    { pmid := 40851429, year := 2025, kind := .observational, polarity := .supports, note := "Several studies have demonstrated that impaired skeletal muscle perfusion—resulting from small fiber dysfunction—can lead to muscle pain and fatigue [42, 43]." }
+  ]
 
 def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_paresthesia : Statement where
   id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_paresthesia"
