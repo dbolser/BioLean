@@ -56,11 +56,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/gaucher-next-e-sentence-search`, 2026-12-23).
 - **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
 ## Ready
+- **G3.30a-gaucher-next-f Gaucher: does pathology in a neuron name neuronal dysfunction?** (tiny, design; from
+  G3.30a-gaucher-next-e). Two Gaucher type 3 quotes are turned down only because they say neurons are "affected"
+  or carry pathology, not that they fail: 31727115 (esotropia from abducens motoneuron "affection") and 28690585
+  (saccadic hypometria from "GD3 pathology" in integrator neurons). If the meaning of `neuronalDysfunctionAndLoss`
+  admits pathology in the neurons, esotropia joins (symptoms 71 -> 72 of 147) and saccades get a quote to recheck.
+  Either way, record the line. `docs/g3-joins.md`, "G3.30a-gaucher-next-e".
+- **G3.30a-gaucher-next-g Gaucher: re-place fetal growth restriction** (small, optional; from G3.30a-gaucher-next-e).
+  The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
+  one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
+  or a shared step to place it under; otherwise leave it.
 - **G3.30a-hemophilia-next-e `other_disease_quotes.py` misses some factor VIII phrasings** (tiny, optional; from
   G3.30a-hemophilia-next-d, Gemini Carbon C3, C4). `_FVIII_DEFICIENCY` misses "factor VIII (FVIII) deficiency" and
   "deficiency of coagulation factor VIII", and blanking "hemophilia B" drops the shared noun in "hemophilia B and A".
