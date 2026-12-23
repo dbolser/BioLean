@@ -58,9 +58,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
-- **G3.30a-friedreich-next-a Friedreich ataxia: pes cavus and hammertoe off neuropathy with muscle imbalance** (Claude
-  Opus 5.5, thread 3b80c77d sub-agent, branch `t3/friedreich-foot-deformities`, 2026-12-23).
 ## Ready
+- **G3.30a-friedreich-next-b Friedreich ataxia: muscle weakness off corticospinal tract degeneration** (tiny; from
+  G3.30a-friedreich-next-a). Muscle weakness (HP:0001324) is on the checklist but not covered: the only quote on the
+  mitochondrial-failure link refutes it, "most weakness is related to upper motor neuron issues in FRDA and occurs late
+  in the disease" (41447358). That sentence names the corticospinal step as the cause. Muscle weakness is a skeleton
+  symptom, so add a hand link (`"hand": true`) off Corticospinal Tract Degeneration in `friedreich_ataxia_links.json`,
+  seeded with 41447358, then do an Opus check. Symptoms 23 -> 24 of 57 if it joins.
+  `docs/g3-joins.md`, "G3.30a-friedreich-next-a".
 - **G3.30a-gaucher-next-f Gaucher: does pathology in a neuron name neuronal dysfunction?** (tiny, design; from
   G3.30a-gaucher-next-e). Two Gaucher type 3 quotes are turned down only because they say neurons are "affected"
   or carry pathology, not that they fail: 31727115 (esotropia from abducens motoneuron "affection") and 28690585
