@@ -44,6 +44,97 @@ UPSTREAM = [
     "deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction",
 ]
 
+# G3.21a-d-i-t-d-a-a-c-a-a-a-c: DisMech's link into each covered step that has a parent step but no sound link
+# in (`g3.py --unlinked-steps`). Pontine pathology to loss of descending drive is in UPSTREAM. Alpha-synuclein
+# aggregation to pharyngeal nerve alpha-synuclein pathology (#34) is left out: the step is the agent in a place, so
+# papers report where the aggregates are, not one causing the other.
+LINKS_IN = [
+    "neuroinflammation__complementC3C3aRActivationInDepression",
+    "striatalDopamineDeficiency__gutMicrobiomeDysbiosis",
+    "striatalDopamineDeficiency__intestinalTightJunctionProteinLoss",
+    "entericAlphaSynucleinSeeding__vagalBrainstemAlphaSynucleinPropagation",
+    "vagalBrainstemAlphaSynucleinPropagation__pontineTegmentalAlphaSynucleinPathology",
+    "alphaSynucleinAggregation__nigralCellularSenescence",
+    "reactiveAstrogliosis__bloodBrainBarrierDysfunction",
+    "alphaSynucleinAggregation__cardiacAndVascularSympatheticNoradrenergicDenervation",
+]
+# Their meanings, written by hand before the search (used when the links file holds none).
+MEANINGS = {
+    "neuroinflammation__complementC3C3aRActivationInDepression":
+        "In Parkinson's disease and its animal models, neuroinflammation (activated or reactive microglia or "
+        "astrocytes, pro-inflammatory cytokines, inflammasome or NF-kB signalling in the brain) raises complement C3 "
+        "or signalling of its fragment C3a through the C3a receptor (C3aR). The quote must name an inflammatory "
+        "agent of that kind and C3, C3a or C3aR, and say that the first induces, raises, activates, releases or "
+        "drives the second: reactive astrocytes or activated microglia producing or up-regulating C3 counts, in "
+        "Parkinson's disease, an animal or cell model of it, or in general. Complement named only beside "
+        "inflammation with no direction is not the link; nor is C3 or C3aR causing inflammation, synapse loss or "
+        "neuron loss (the reverse or the next step), nor C1q or the membrane attack complex alone.",
+    "striatalDopamineDeficiency__gutMicrobiomeDysbiosis":
+        "In Parkinson's disease and its animal models, loss of nigrostriatal dopamine (a 6-hydroxydopamine or other "
+        "lesion of the nigrostriatal dopaminergic pathway made in the brain, dopaminergic neuron loss, striatal "
+        "dopamine depletion) changes the gut microbiome (dysbiosis: altered composition, diversity or abundance of "
+        "gut bacteria). The quote must name the central dopaminergic lesion or dopamine loss and the altered gut "
+        "microbiota, and say that the first causes, induces, leads to or is followed by the second. A toxin given "
+        "by mouth or systemically (rotenone, MPTP, paraquat) is not the agent unless the quote says the dopaminergic "
+        "lesion itself changes the microbiota; nor is dysbiosis causing dopamine loss (the reverse), nor a "
+        "difference between patients and controls with no cause named.",
+    "striatalDopamineDeficiency__intestinalTightJunctionProteinLoss":
+        "In Parkinson's disease and its animal models, loss of nigrostriatal dopamine (a 6-hydroxydopamine or other "
+        "lesion of the nigrostriatal dopaminergic pathway made in the brain, dopaminergic neuron loss, striatal "
+        "dopamine depletion) lowers the tight junction proteins of the intestinal epithelium (ZO-1, occludin, "
+        "claudins) or opens the intestinal barrier (raised gut permeability). The quote must name the central "
+        "dopaminergic lesion or dopamine loss and the tight junction proteins, the intestinal barrier or gut "
+        "permeability, and say that the first causes, induces, leads to or is followed by the loss. A toxin given by "
+        "mouth or systemically is not the agent unless the quote says the dopaminergic lesion itself does it; nor "
+        "is a leaky gut causing dopamine loss (the reverse).",
+    "entericAlphaSynucleinSeeding__vagalBrainstemAlphaSynucleinPropagation":
+        "In Parkinson's disease and its animal models, alpha-synuclein pathology in the gut (aggregates or Lewy "
+        "pathology in the enteric nervous system, or alpha-synuclein fibrils injected into the gut wall) spreads "
+        "along the vagus nerve to the brainstem (the dorsal motor nucleus of the vagus). The quote must name the "
+        "gut or enteric alpha-synuclein pathology and its spread through the vagus nerve or to the dorsal motor "
+        "nucleus or brainstem, and say that the first spreads, propagates, is transported or leads to the second "
+        "(vagotomy preventing the spread counts). Brain pathology with no gut origin named is not the link; nor is "
+        "spread from the brain to the gut, nor a statement that vagotomy lowers the risk of Parkinson's disease "
+        "with no alpha-synuclein named.",
+    "vagalBrainstemAlphaSynucleinPropagation__pontineTegmentalAlphaSynucleinPathology":
+        "In Parkinson's disease and its animal models, alpha-synuclein pathology that has reached the lower "
+        "brainstem through the vagus nerve (the dorsal motor nucleus of the vagus in the medulla) spreads upward to "
+        "the pontine tegmentum (the locus coeruleus, subcoeruleus or coeruleus/subcoeruleus complex, the "
+        "sublaterodorsal or pedunculopontine tegmental nuclei). The quote must name the vagal or medullary "
+        "alpha-synuclein (or Lewy) pathology and a pontine tegmental site, and say that pathology spreads, "
+        "ascends, propagates or progresses from the first to the second (an order in time, first the dorsal motor "
+        "nucleus then the locus coeruleus, counts). Pathology found in both sites with no order or direction is not "
+        "the link; nor is spread to the substantia nigra or midbrain alone.",
+    "alphaSynucleinAggregation__nigralCellularSenescence":
+        "In Parkinson's disease and its animal and cell models, aggregated alpha-synuclein (preformed fibrils, "
+        "oligomers, aggregates, Lewy pathology, or alpha-synuclein overexpression that produces them) induces "
+        "cellular senescence in brain cells (dopaminergic neurons, astrocytes or microglia): senescence markers "
+        "such as p21, p16, loss of lamin B1, senescence-associated beta-galactosidase or the senescence-associated "
+        "secretory phenotype. The quote must name alpha-synuclein (its aggregates, fibrils, overexpression or "
+        "pathology) and cellular senescence or a named senescence marker, and say that the first induces, causes, "
+        "triggers or raises the second. Senescence caused by a toxin (paraquat, MPP+, rotenone) with no "
+        "alpha-synuclein named is not the link; nor is senescent cells raising alpha-synuclein aggregation (the "
+        "reverse), nor ageing as a risk factor.",
+    "reactiveAstrogliosis__bloodBrainBarrierDysfunction":
+        "In Parkinson's disease and its animal models, reactive astrocytes (reactive astrogliosis, activated or "
+        "A1 astrocytes, and what they release, such as VEGF-A or cytokines) damage the blood-brain barrier: loss of "
+        "endothelial tight junction proteins, raised permeability or leakage. The quote must name reactive or "
+        "activated astrocytes (or astrogliosis) and the blood-brain barrier, and say that the first causes, "
+        "induces, drives, mediates or contributes to its disruption, in Parkinson's disease, an animal or cell "
+        "model of it, or in general. Astrocytes keeping the barrier intact in health is not the link; nor is "
+        "barrier leakage causing astrogliosis (the reverse), nor microglia or pericytes alone.",
+    "alphaSynucleinAggregation__cardiacAndVascularSympatheticNoradrenergicDenervation":
+        "In Parkinson's disease and its animal models, alpha-synuclein aggregation in sympathetic noradrenergic "
+        "neurons (aggregates, Lewy pathology or alpha-synuclein deposition in cardiac sympathetic axons, the "
+        "sympathetic ganglia or vascular sympathetic nerves) causes loss of the sympathetic noradrenergic nerves of "
+        "the heart or blood vessels (cardiac sympathetic denervation, loss of tyrosine hydroxylase-positive nerve "
+        "fibres, myocardial norepinephrine deficiency, reduced MIBG or fluorodopamine uptake). The quote must name "
+        "alpha-synuclein aggregates, deposition or Lewy pathology and the sympathetic denervation or noradrenergic "
+        "deficiency, and say that the first causes, precedes, heralds, leads to or underlies the second. "
+        "Denervation with no alpha-synuclein named is not the link; nor is an association with no direction (both "
+        "found in the same patients), nor central neuron loss.",
+}
+
 # The labels of the model's normal-sense entities, for the claim's text.
 MODEL_LABELS = {"striatalDopamine": "striatal dopaminergic transmission", "oxPhos": "oxidative phosphorylation",
                 "autophagy": "autophagy", "synapticVesicleCycle": "synaptic vesicle cycle"}
@@ -209,7 +300,7 @@ def main() -> None:
     sk = load("parkinsons")
     by_id = {link.ident: link for link in sk.links}
     nodes = {n.ident: n for link in sk.links for n in (link.source, link.target)}
-    wanted = [r["link"] for r in read_tsv(STEPOUT) if r["fills_steps"]] + UPSTREAM
+    wanted = [r["link"] for r in read_tsv(STEPOUT) if r["fills_steps"]] + UPSTREAM + LINKS_IN
     old = lf.read(OUT)
     links, new_steps = [], {}
     for ident in wanted:
@@ -223,8 +314,8 @@ def main() -> None:
             "id": ident,
             **({"checklist": "symptoms"} if link.target.ident in SYMPTOMS else {}),
             "agent": link.source.name, "effect": "raises", "target": link.target.name,
-            "meaning": old.get(ident, {}).get("meaning") or meaning("Parkinson's disease", link.source.name,
-                                                                    link.target.name),
+            "meaning": old.get(ident, {}).get("meaning") or MEANINGS.get(ident) or meaning(
+                "Parkinson's disease", link.source.name, link.target.name),
             "seed_pmids": list(dict.fromkeys([str(p) for p, pol, _ in link.candidates if pol == "supports"]
                                              + SEEDS.get(ident, []))),
             "lean": {"name": "st_" + ident.replace("__", "_"), "text": f"{at} {'lowers' if neg else 'raises'} {tt}",
