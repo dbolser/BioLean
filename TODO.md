@@ -66,6 +66,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   rows allow the gene to join step 1 and tasimelteon step 4 (an MT1/MT2 agonist given at night stands in for the
   missing night melatonin: 41300589 and 35178313 have sentences on the melatonin plus beta-blocker regimen). Moves no
   figure; it makes the gene and drug reach the sleep signs. `docs/g3-joins.md`, "G3.43-d-a".
+- **G3.21a-d-i-t-d-c-d-b-a-a Friedreich ataxia nerve conduction: the two closed Pvalb-cKO papers** (tiny, low value;
+  from G3.21a-d-i-t-d-c-d-b-a). Free searches of both routes (frataxin loss; sensory neuropathy) found no sound
+  sentence for HP:0003134. The only leads are closed to the pipeline: Piguet 2018 (29853274, Pvalb-cKO mice) and
+  42572232 (miniFXN7 gene therapy, "normalization of H-reflex responses", abstract only). If either opens (check
+  `open_access`), search its full text for a nerve-electrophysiology sentence that names frataxin; an H-reflex alone is a
+  neighbouring sign. A join moves symptoms 21 -> 22 of 57. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b-a".
 - **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
   Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
   *Thiomargarita* and *Ostreococcus*. Chosen for no A-level row now; hedge only if one starts to rely on them.
@@ -124,14 +130,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (11152661, 11494364, 25609071). Same route, but per PR 590 the seed papers are mostly abstract-only and gave
   no kept quotes: search the gene's later open literature that restates the mouse result.
   Conditional Htt deletions add seed papers for both since G3.21a-d-i-t-d-c-d (PR 593): 11062468, 27623015.
-- **G3.21a-d-i-t-d-c-d-b-a Friedreich ataxia: abnormal nerve conduction, the sign left from the conditional Fxn mice**
-  (tiny; from G3.21a-d-i-t-d-c-d-b, PR 606). HP:0003134 is placed under step 2 (frataxin deficiency) but has no sound
-  quote: no open paper reports nerve conduction in the neuron-deletion (NSE) mice, and the YG8R sentences (28009062)
-  give a correlation. Two routes left: the Pvalb-cKO mice (proprioceptive deletion; Piguet 2018 and its citers) for
-  a sentence that frataxin loss makes nerve conduction abnormal, or a sign-to-sign link from the joined sensory
-  neuropathy (HP:0000763) if a sentence says the neuropathy gives abnormal nerve conduction (not only small SNAPs,
-  which already count). One sentence search each, seeds-only run, Opus recheck; a join moves symptoms 21 -> 22 of 57.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b".
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
