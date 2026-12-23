@@ -56,6 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.9i-f Unhedged universals the Valonia case breaks** (Opus 5.5, branch t3/g1-9i-f-valonia, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (Opus 5.5, branch t3/upheno-new-seed-joins, 2026-12-23).
 - **G3.21a-d-i-t-d-a-a-c-a-a-a Steps measure: a step with a parent in DisMech but no sound link in** (Opus 5.5, branch t3/report-unlinked-covered-steps, 2026-12-23).
+- **G3.21a-d-i-t-d-b-b-b-c Chain renderers: lone links and mapped end steps elsewhere** (Opus 5.5, branch t3/renderer-lone-links, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
   595). Coronary artery disease elevated LDL cholesterol (APOB, APOE, LDLR, LIPA, SCARB1 models; 19 PMIDs, highest
