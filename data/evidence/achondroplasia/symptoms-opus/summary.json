@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-e52de4a6-07f151637a3e9d5a/d5a89d62-b9b0-4ff5-ad61-921ccfc435e5/scratchpad/ach_quotes.tsv",
+ "quotes_from": "data/evidence/achondroplasia/symptoms/marks.tsv",
  "links": [
   {
    "link": "upperAirwayObstruction__respiratoryDistress",

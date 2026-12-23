@@ -25331,13 +25331,13 @@ reads), so every search went to the seed papers' open citers (`CITES:`) or to th
 - **Elevated LDL-C.** Coronary artery disease has no step for a raised LDL-C, and its hypercholesterolemia node
   (HP:0003124) is not an HPO parent of HP:0003141, so the sign hangs off a gene, as G3.21a-d-i-t-d-a-a's gene -> sign
   links do. Unlike them, the link has no onward statement (the sign feeds no step), so it joins the symptom and not the
-  gene. LDLR joins already, through `G-LDLR`. `p_elevatedCirculatingLDLCConcentration` is new in `JoinEntities.lean`.
+  gene. LDLR joins already, through `G-LDLR-hypercholesterolemia`. `p_elevatedCirculatingLDLCConcentration` is new in `JoinEntities.lean`.
   The meaning asks for LDL cholesterol or LDL by name (HPO's exact synonyms include "increased plasma LDL levels").
   Raised total cholesterol or hypercholesterolaemia alone is broader, and drugs acting through the receptor are not the
   gene changing. LDLR was chosen over the other four seed genes because its direction is plain: loss raises LDL-C, in
   knockout mice, pigs and hamsters and in familial hypercholesterolaemia. APOB variants act in both directions, and
   APOE knockouts mostly raise VLDL and remnants. The citers of six LDLR seed papers (the Ldlr knockout, 8349823, and
-  five MGI rows; 300 open full texts, 88 sentences) gave 15 chosen sentences from 14 papers. Haiku passed 24 of 27
+  five MGI seed PMIDs; 300 open full texts, 88 sentences) gave 15 chosen sentences from 14 papers. Haiku passed 24 of 27
   quotes and Opus upheld all 24. I read them and agree. Primary data come from 25413784 (Ldlr-/- mice, eight-fold LDL-c),
   24691380 (LDLR-/- pigs), 31323736 (LDLR+/- hamsters) and 24603306 (hepatic Ldlr overexpression lowers LDL-C). The
   rest restate the knockout or the FH genetics in reviews and introductions.
@@ -25407,7 +25407,7 @@ Rerun (cached), `S=<scratch dir>`:
     uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
         --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
         --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 1 --workers 3
-    uv run python scripts/evidence/link_evidence.py check --links $L --quotes <the link's rows of $D/symptoms/marks.tsv> --ids $IDS \
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
         --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean

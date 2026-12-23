@@ -1798,7 +1798,7 @@
     },
     {
       "agent": "LDLR (Low-density lipoprotein receptor)",
-      "basis": "G3.21a-d-i-t-d-c-d-a-a: MGI Ldlr null knockouts show increased circulating LDL cholesterol (MP:0000182, paired with HP:0003141 through a shared uPheno class, data/diseases/joins/mouse_sign_seeds.tsv, mapping_source shared_upheno); sign the knockout's, reversed. Elevated LDL-C is a checklist sign the model had not placed; the gene reaches it directly (no onward link), so this link joins the sign, not the gene (LDLR already joins through G-LDLR).",
+      "basis": "G3.21a-d-i-t-d-c-d-a-a: MGI Ldlr null knockouts show increased circulating LDL cholesterol (MP:0000182, paired with HP:0003141 through a shared uPheno class, data/diseases/joins/mouse_sign_seeds.tsv, mapping_source shared_upheno); sign the knockout's, reversed. Elevated LDL-C is a checklist sign the model had not placed; the gene reaches it directly (no onward link), so this link joins the sign, not the gene (LDLR already joins through G-LDLR-hypercholesterolemia).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
