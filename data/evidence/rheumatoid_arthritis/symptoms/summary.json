@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -397,19 +398,19 @@
   {
    "link": "S-nodule",
    "statement": "B Cell and Plasma Cell Responses raises Subcutaneous nodule",
-   "papers_read": 69,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 1,
+   "papers_read": 7,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 1.613493,
-   "cost_checker_usd": 0.001656,
-   "cost_per_sound_quote_usd": 1.615149,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.199459,
+   "cost_checker_usd": 0.004294,
+   "cost_per_sound_quote_usd": 0.101876,
    "seed_pmids": 7,
-   "seed_papers_read": 5,
-   "seed_papers_with_sound_support": 0,
+   "seed_papers_read": 7,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -559,20 +560,20 @@
   {
    "link": "S-noduleAutoimmune",
    "statement": "Autoimmune Response raises Subcutaneous nodule",
-   "papers_read": 104,
-   "quotes_proposed": 13,
-   "quotes_found_in_paper": 13,
-   "sound_supports": 2,
+   "papers_read": 5,
+   "quotes_proposed": 16,
+   "quotes_found_in_paper": 16,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
+   "papers_with_sound_support": 5,
    "meets_g3_large_bar": true,
-   "cost_searcher_usd": 2.298308,
-   "cost_checker_usd": 0.017639,
-   "cost_per_sound_quote_usd": 1.157973,
+   "cost_searcher_usd": 0.147634,
+   "cost_checker_usd": 0.022425,
+   "cost_per_sound_quote_usd": 0.034012,
    "seed_pmids": 5,
-   "seed_papers_read": 3,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": false
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 4,
+   "settled_by_seeds": true
   },
   {
    "link": "S-jointSwellingCytokines",
@@ -711,12 +712,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 1.126771,
- "cost_checker_usd": 0.02247,
- "links_not_run": 42,
+ "cost_searcher_usd": 0.347092,
+ "cost_checker_usd": 0.026719,
+ "links_not_run": 43,
  "links_waiting": 0,
- "sound_quotes": 95,
- "cost_total_usd": 1.149241,
+ "sound_quotes": 99,
+ "cost_total_usd": 0.373811,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

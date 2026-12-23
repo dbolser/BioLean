@@ -1,7 +1,8 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -1195,19 +1196,19 @@
   {
    "link": "ITPKB-ITPKB_deficiency.AR",
    "statement": "ITPKB deficiency (ITPKB defect) raises Severe combined immunodeficiency",
-   "papers_read": 25,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 1,
+   "papers_read": 2,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.725766,
-   "cost_checker_usd": 0.002782,
-   "cost_per_sound_quote_usd": 0.728548,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.095927,
+   "cost_checker_usd": 0.005012,
+   "cost_per_sound_quote_usd": 0.033646,
    "seed_pmids": 2,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -1805,14 +1806,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_searcher_usd": 0.095927,
+ "cost_checker_usd": 0.005012,
  "links_not_run": 99,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-71cd1f4d-ba6b75644c3d85f6/0b9ca1ed-f264-4bb1-9416-b8b71ceb1c0d/scratchpad/p8.json",
- "sound_quotes": 273,
- "cost_total_usd": 0.0,
+ "sound_quotes": 275,
+ "cost_total_usd": 0.100939,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

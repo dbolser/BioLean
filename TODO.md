@@ -54,6 +54,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.43-d-a-a-a-a `link_evidence.py check --ids` drops recheck rows missing from `--quotes`** (tiny, code; from
+  G3.43-d-a-a-a). `check --ids X --out D` rewrites D's marks for X from the quotes file alone, so X's rows that were
+  checked in later rounds but never copied into `all-quotes.tsv` vanish (21 Huntington `opus/marks.tsv` rows in
+  G3.43-d-a-a-a, restored from git). Keep D's rows for X that `--quotes` does not hold, or refuse with a message.
+  Moves no figure. `docs/g3-joins.md`, "G3.43-d-a-a-a".
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
@@ -66,14 +71,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 26 of 36 (7 short;
   G3.12w-a-c, G3.12w-e-a), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
-- **G3.43-d-a-a-a Rerun the links whose seed papers had no abstract** (small, study; from G3.43-d-a-a). Since
-  G3.43-d-a-a `paper()` reads a PMC paper with no abstract; before, such a seed was dropped without a mark. Seeds in PMC
-  with a body, on links still short of 2 sound papers (seeds-only Opus run, `--ids` the link, `--max-papers 0`):
-  CGD `30312704` (splenomegaly, lymphadenopathy, recurrent pneumonia); Huntington `36334065` (juvenile CAG ->
-  brain morphometric divergence, divergence -> medium spiny neuron loss) and `37979315` (juvenile CAG -> hypometabolic
-  state); rheumatoid arthritis `39070924`, `40290798` (S-nodule); type 1 diabetes `39314969` (enteroviral infection);
-  IEI `31987846` (ITPKB); immune cells `38903088` (CL_0000779-function); Gaucher `42175618` (depression; a congress
-  abstract book, likely nothing). Cost about $0.5 a link. `docs/g3-joins.md`, "G3.43-d-a-a".
 - **G3.43-d-a-b Smith-Magenis: the RAI1 gene and tasimelteon join a step that reaches no sign** (tiny, study; from
   G3.43-d-a). Both join step 3 (clock dysregulation), and no sound sentence takes step 3 to the melatonin rhythm. Since
   G3.43-d-a the rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1). Check whether the checklist and ChEMBL

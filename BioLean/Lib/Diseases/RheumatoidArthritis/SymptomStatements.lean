@@ -191,6 +191,7 @@ def bCells_nodule : Statement where
   text := "B cell and plasma cell responses raises subcutaneous nodules"
   claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype subcutaneousNodule)
   evidence := [
+    { pmid := 37123690, year := 2023, kind := .observational, polarity := .supports, note := "The most accepted hypothesis regarding the pathogenesis of rheumatoid nodule formation is repetitive trauma to the small vessels that may result in the accumulation of rheumatoid factors and other immune complexes, resulting in the activation of inflammation and fibrin deposition [12]. As the enzymatic and cyclic degradation of tissue is a gradual slow process, necrosis develops with palisading histiocytes surrounding the necrotic area forming a rheumatoid nodule [12]." },
     { pmid := 42005197, year := 2026, kind := .review, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
   ]
 
@@ -277,6 +278,9 @@ def autoimmune_nodule : Statement where
   claim := .effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)
   evidence := [
     { pmid := 34248985, year := 2021, kind := .observational, polarity := .supports, note := "Immune complexes containing anti-α501-515cit antibodies and rheumatoid factors might be involved in the development of rheumatoid nodules on the HLA-DRB1*04:01 background." },
+    { pmid := 37123690, year := 2023, kind := .observational, polarity := .supports, note := "The most accepted hypothesis regarding the pathogenesis of rheumatoid nodule formation is repetitive trauma to the small vessels that may result in the accumulation of rheumatoid factors and other immune complexes, resulting in the activation of inflammation and fibrin deposition [12]." },
+    { pmid := 39070924, year := 2024, kind := .observational, polarity := .supports, note := "Interferon gamma plays a prominent role in inflammatory polarization of macrophages and granuloma formation, whereas IL-6 serves as a reinforcing cytokine, perpetuating granulomatous inflammation in the presence of pathogenic antigens.9 Tofacitinib, which inhibits JAK1, JAK3, and to a slightly lesser extent JAK2, therefore may function to reduce or inhibit inflammatory pathways that lead to rheumatoid nodule formation." },
+    { pmid := 40290798, year := 2025, kind := .observational, polarity := .supports, note := "Interferon-γ and IL-6, JAK1 signaling cytokines, have been implicated in the pathogenesis of RA and contribute to the formation of rheumatoid nodules,12 potentially through macrophage and T cell activation." },
     { pmid := 42005197, year := 2026, kind := .observational, polarity := .supports, note := "The pathogenesis of rheumatoid nodules involves immune complex deposition, complement activation, and subsequent granulomatous inflammation leading to central necrosis and peripheral fibrosis [9]." }
   ]
 
