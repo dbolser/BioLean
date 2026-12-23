@@ -1532,34 +1532,41 @@ Rerun (cached, so free):
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
 
-## G3.10j-b: rheumatoid arthritis, the last three unjoined symptoms by sentence search (one enters the model, none joins)
+## G3.10j-b: rheumatoid arthritis, the last three unjoined symptoms re-searched (none joins)
 
 **The three.** Polyarticular arthritis, interphalangeal (IP) joint erosions and digital flexor tenosynovitis: the three
 checklist signs G3.10j found no causal sentence for (150 to 200 papers each). The task was to try a sign-to-sign route
 from synovitis or joint destruction before searching again; the searches below are new (not the ones logged in
 "G3.10j"). Route as before: `sentence_search.py search` over open-access PMC full texts, `seed --from`, a seeds-only
 Opus run (`--max-papers 0`, read the seed papers only, no new search), Haiku checks, an Opus recheck of each
-Haiku-sound quote.
+Haiku-sound quote, then the Carbon D5 read on the one quote that survived. **Outcome: none joins, and no sentence
+survives the D5 read, so no statement is rendered and nothing in the model changes.**
 
 | symptom | link | searched (new queries) | sentences | outcome |
 |---|---|---|---|---|
-| polyarticular arthritis | `S-polyarthritis` (autoimmune response, step 1) | polyarthritis/polyarticular with autoimmunity or autoreactive cells (4 searches, ~900 papers) | 13 + 8 + 10 + 11 | **1 sound paper** (one short): 42806674 (Opus-confirmed), "Autoimmunity is most likely to account for symmetric, progressive polyarthritis". Every other causal hit is a definition ("RA is an autoimmune disease characterized by symmetric polyarthritis"), which the meaning bars. Statement rendered on one paper; not at the 2-paper bar. |
+| polyarticular arthritis | `S-polyarthritis` (autoimmune response, step 1) | polyarthritis/polyarticular with autoimmunity or autoreactive cells (4 searches, ~900 papers) | 13 + 8 + 10 + 11 | one quote passed Haiku and Opus (42806674, "Autoimmunity is most likely to account for symmetric, progressive polyarthritis") but **fails the D5 read** (see below) and is in `rejected.tsv`. Every other causal hit is a definition ("RA is an autoimmune disease characterized by symmetric polyarthritis"), which the meaning bars. No sound paper. |
 | IP joint erosions | `S-ipErosions` (synovial hyperplasia, step 6) | pannus/joint destruction + erosion + finger/interphalangeal/MCP (2 searches, ~400 papers) | 22 + 24 | none sound: the pannus-invades-bone sentences name the wrists, metacarpophalangeal and metatarsophalangeal joints (41477154), not the interphalangeal joints HP:0006252 is of; the one IP-specific hit (42624616) says synovitis was "associated with" erosive development, no causal word. |
 | digital flexor tenosynovitis | `S-tenosynovitis` (synovial hyperplasia, step 6) | synovitis/pannus/synovial hyperplasia + tenosynovitis (3 searches, ~550 papers) | 32 + 24 + 24 | none sound: the best hits (42860987, 41409891) name synovial hyperplasia as a *component* of RA tenosynovitis ("shares similar pathophysiologic mechanisms ... including synovial lining hyperplasia"; "histopathological manifestations ... encompass synovial hyperplasia"), not as its cause. Rheumatoid flexor tenosynovitis is itself tendon-sheath synovitis, so the literature phrases hyperplasia as composition, never causation. |
 
-**What this changed.** Polyarthritis now has a statement in the model on one paper (`autoimmune_polyarthritis`,
-SymptomStatements.lean), so RA statements go 142 to 143 and gene chains gain 20 (the autoimmune-response genes now
-chain to polyarthritis by `viaPhenotype`). It does not join: the 2-paper bar is unmet, symptoms stay **28 of 36**
-(77.8 percent), and genes (55 of 72, 76.4) still set RA's lowest share. No G3 figure moves. Seeds and the one sound
-quote are recorded in the links JSON and marks.tsv, so a future rerun starts from one paper for polyarthritis.
+**The D5 read on 42806674 (the one Opus-sound quote, rejected).** The paper, PMC13728528 ("Old disease, new twist."),
+is a clinical problem-solving case of an 81-year-old on atezolizumab/tiragolumab whose diagnosis turns out to be
+ICI-associated sarcoidosis, not RA. The sentence is a pre-biopsy differential-diagnosis heuristic — its own next line
+is "Initial considerations would be rheumatoid arthritis, systemic lupus erythematosus, psoriatic arthritis,
+sarcoidosis, and irAE". That is a hedged guess about one non-RA patient, not an RA finding, and under `S-polyarthritis`'s
+RA-specific meaning (no "of any origin" clause) it does not count. Caught by the Carbon review of PR 672; it had slipped
+Haiku and the Opus recheck, which also (inconsistently) rejected the sibling quote `S-polyarthritis-08` from the same
+paragraph for being "about polyarthritis in general". It is in `rejected.tsv` so a rerun stays consistent.
 
-- **Cautions.** The polyarthritis quote is a one-line etiology statement in a case report's discussion, about
-  polyarthritis in general ("most likely to account for"), not a primary RA finding. No person has checked the mark.
-- **Cost:** about $0.22 of CLI calls ($0.17 the Opus run and Haiku checks, $0.05 the Opus recheck).
+**What this changed.** Nothing in the model: no statement, no chain, no figure. Symptoms stay **28 of 36** (77.8
+percent); genes (55 of 72, 76.4) set RA's lowest share. The search records (marks.tsv, rejected.tsv) and the seeds on
+the three links are kept so a future rerun is cached.
+
+- **Cost:** about $0.27 of CLI calls (the Opus run, Haiku checks, Opus recheck, plus the Carbon review).
 - **Ceiling now.** Of the 8 symptoms still unjoined: 2 blocked on Dan (the disease term, autoimmunity; "G3.10e"), 3
-  Felty ENT infections (chronic otitis media, rhinitis, recurrent pharyngitis; thin causal literature), polyarthritis
-  (one paper short), and IP erosions and tenosynovitis (no sound causal sentence; likely need a textbook-style source
-  outside open-access PMC, or a ruling that composition counts as causation for a sign that *is* its mechanism).
+  Felty ENT infections (chronic otitis media, rhinitis, recurrent pharyngitis; thin causal literature), and 3 with no
+  sound causal sentence (polyarthritis — needs a non-differential, RA-specific or explicitly-general etiology sentence;
+  IP erosions and tenosynovitis — likely need a textbook-style source outside open-access PMC, or a ruling that
+  composition counts as causation for a sign that *is* its mechanism).
 
 Rerun (cached, so free):
 
@@ -1576,7 +1583,8 @@ Rerun (cached, so free):
         --checker-model opus --ids S-polyarthritis,S-tenosynovitis,S-ipErosions
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.10j-b --rejected $D/rejected.tsv \
         --lean $R/SymptomStatements.lean
-    # then render_step_chains.py as under "G3.10c", and g3.py --write-figures
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
+    # (42806674 is in rejected.tsv, so the review step keeps it out and no statement is rendered)
 
 
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
@@ -29728,3 +29736,69 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts:
         --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
     # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
     # other_disease_quotes.py --write (3 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
+||||||| 4837d72b
+
+## G3.17g-a-next-2-ms-treatments-b: multiple sclerosis, the 3 interferons join on their EAE / lesion primaries (treatments 19 -> 22 of 27)
+
+**Multiple sclerosis treatments 19 -> 22 of 27 (70.4 -> 81.5 percent); MS's lowest share is unchanged at 53.3 percent,
+still set by genes (8 of 15).** The seeds-only route the previous follow-up (G3.17g-a-next-2-ms-treatments-a) left open
+for the three type I interferons. PR 642 had re-read them and found none sound: interferon beta-1a's candidate named a
+gut commensal (Prevotella histicola), interferon beta-1b's was a table cell that never named the drug, and
+peginterferon beta-1a's target was systemic "inflammatory responses". A fresh sentence search for each drug's own
+EAE / CNS-lesion primaries changes that: all three now join. Moving treatments cannot move MS's headline figure
+(genes set the floor).
+
+**Method.** One `sentence_search.py search` per interferon against Europe PMC (`<drug + brand names> AND (demyelinat*
+OR myelin OR "experimental autoimmune encephalomyelitis" OR EAE OR cuprizone OR "CNS lesion" OR "white matter" OR
+infiltrat*) AND OPEN_ACCESS:y AND HAS_FT:y`, 150 hits, full text), keeping sentences that name the drug, a myelin /
+demyelination / lesion / infiltration / EAE term, and an effect verb. The strongest distinct papers per drug were
+seeded (`sentence_search.py seed --from`); then one seeds-only Opus run (`link_evidence.py run --ids` the three drugs,
+`--max-papers 0 --keep-earlier --full-text pmc`, Opus searcher, extractor and checker) read the seeded papers' full
+text, the review brought the Opus verdicts into `joins-opus`, and Gemini Carbon gave the second-model read (Sol is out
+of credits). Cost of the run: $1.51 (searcher $0.37, checker $1.14); the searches are free.
+
+| drug | sound supporting papers (all on step 1, Demyelination, effect lowers) | result |
+|---|---|---|
+| interferon beta-1a | `39254048` (progressive-MS network meta-analysis: "moderate reduction in new gadolinium-enhancing T1" and "T2-weighted MRI lesions", 4 quotes), `38174776` (RRMS network meta-analysis: "large reduction of new or enlarging T2-weighted MRI lesions", RR 0.51; moderate Gd+ T1 reduction), `41813749` (CIS network meta-analysis: "strong evidence of preventing new T2W lesions vs placebo") | **joins** (7 sound quotes, 3 papers; 1 sound against on `41813749`, the CIS GDE-lesion arm) |
+| interferon beta-1b | `35807462` (EAE rat study: IFN-beta-1b's effects "include ... inhibition of T-lymphocyte penetration into the CNS"), `38174776` (RRMS network meta-analysis: Betaferon RR 0.16, "large reduction in new gadolinium-enhancing T1-weighted MRI lesions") | **joins** at the bar (2 sound quotes, 2 papers; **contested** — 2 sound against, both CI-crossing-1 lesion-count arms on `41813749` and `38174776`) |
+| peginterferon beta-1a | `41583439` (review: Plegridy "limits leukocyte infiltration into the CNS"; "meaningful reductions in ... MRI lesion activity" in ADVANCE), `42058731` (ADVANCE review: peginterferon beta-1a "significantly reduced ... MRI lesion burden") | **joins** (3 sound quotes, 2 papers, none against) |
+
+**Second-model review (Gemini Carbon; Sol is out of credits / Codex review hit its usage limit).** Carbon judged every
+sound quote and agreed all three join. It was stricter than Opus on the quotes against: it dropped all three of them
+as not-sound — the two `41813749` CIS lines read as an inconclusive comparison among active drugs, not a null-vs-placebo
+result, and the `38174776` interferon beta-1b T2 arm has a 95 percent CI of 0.45 to 9.97 that crosses 1 (statistical
+noise). On Carbon's read interferon beta-1b would be established, not contested; we keep Opus's stricter against-marks
+in the record, so the stored verdict stays contested. Carbon kept every supporting quote, flagging only that
+interferon beta-1b's `35807462` support is a mechanism-of-action sentence rather than primary EAE data, and that
+peginterferon beta-1a's two `41583439` quotes share one paper (the join still holds on `42058731`).
+
+The reading that opened them is the one alemtuzumab and ofatumumab joined under: a reduction in new / gadolinium-enhancing
+/ T2 MS lesions is the link's inflammatory demyelinating lesion. The interferons' phase-III and network-meta-analysis
+evidence is overwhelmingly reported as MS lesion-count reductions, which earlier passes had read past in favour of
+relapse-rate and EDSS endpoints (which the meaning rejects). Interferon beta-1b is the weakest: it meets the 2-quote
+bar but is contested, its two sound supports being one EAE mechanism-of-action sentence (CNS T-lymphocyte infiltration)
+and one Gd+ T1 lesion reduction, against two lesion-count arms whose confidence intervals cross 1.
+
+**Cautions.** No person has checked the marks. Every new support is an EAE mouse/rat model, a mechanism-of-action
+sentence, or a placebo-controlled / network-meta-analysis MS lesion-count outcome (the link meaning admits all three);
+it rejects relapse-rate / EDSS-only endpoints and class-only mentions. With the three interferons joined, the only
+remaining unjoined treatments are the two symptomatic drugs that act on no demyelination step (baclofen, dalfampridine),
+ocrelizumab (its one sound quote refutes), and the two glucocorticoids with no sound CNS/EAE demyelination quote
+(dexamethasone, prednisolone) — all below genes (8 of 15) and steps (9 of 13) in value.
+
+Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis`.
+The 3 links carry their `seed_pmids`/`seed_sentences`, so the pipeline is the run, review and render:
+
+    uv run python $S/link_evidence.py run --links ${L}_join_links.json \
+        --ids T-interferonBeta1a,T-interferonBeta1b,T-peginterferonBeta1a --out $L/joins-opus \
+        --full-text pmc --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus \
+        --checker-model opus --workers 3 --link-workers 3 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder (no --lean)
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures

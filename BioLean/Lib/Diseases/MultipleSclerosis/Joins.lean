@@ -27,8 +27,8 @@ def join_gene_TNFRSF1A_inflammatoryLesions : Derivation (.effect g_tnfrsf1a .pos
 -- drug_diroximelFumarate_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_fingolimod_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_glatiramerAcetate_demyelination: a treatment stated directly on its target; the statement is the join.
--- drug_interferonBeta1a_demyelination: no statement, no join.
--- drug_interferonBeta1b_demyelination: no statement, no join.
+-- drug_interferonBeta1a_demyelination: a treatment stated directly on its target; the statement is the join.
+-- drug_interferonBeta1b_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_methylprednisolone_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_methylprednisoloneHemisuccinate_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_mitoxantrone_demyelination: a treatment stated directly on its target; the statement is the join.
@@ -37,7 +37,7 @@ def join_gene_TNFRSF1A_inflammatoryLesions : Derivation (.effect g_tnfrsf1a .pos
 -- drug_ocrelizumab_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_ofatumumab_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_ozanimod_demyelination: a treatment stated directly on its target; the statement is the join.
--- drug_peginterferonBeta1a_demyelination: no statement, no join.
+-- drug_peginterferonBeta1a_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_ponesimod_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_prednisolone_demyelination: no statement, no join.
 -- drug_prednisone_demyelination: a treatment stated directly on its target; the statement is the join.

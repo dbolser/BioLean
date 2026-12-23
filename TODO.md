@@ -153,15 +153,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dysfunction, as the cause. A sentence search of ALD or AMN papers naming testicular or Leydig failure (or "primary
   testicular" dysfunction) giving hypogonadism may give one. Bare "hypogonadism" only: primary or hypergonadotropic
   hypogonadism is a narrower term (D5). Male hypogonadism (HP:0000026) is occasional, outside the 92, so not worth it.
-- **G3.17g-a-next-2-ms-treatments-b MS: the 3 interferons, a seeds-only run on their EAE/CNS-lesion primaries** (small,
-  low value; from G3.17g-a-next-2-ms-treatments-a). After that follow-up, 6 treatments remain unjoined: baclofen and
-  dalfampridine act on no step (leave); ocrelizumab's one sound quote refutes (leave); dexamethasone and prednisolone
-  have no sound CNS/EAE demyelination quote after targeted searches (leave). Only interferon beta-1a, interferon
-  beta-1b and peginterferon beta-1a are untried on the seeds-only route: each would need a sentence search for a
-  primary naming the interferon reducing demyelination / CNS lesions / CNS infiltration in EAE or MS (not the gut
-  commensal, the bare class MoA, or systemic "inflammatory responses" the first pass found). Each adds only 3.7 points
-  and none sets MS's floor (genes, 8 of 15), so this is below genes and steps in value. `docs/g3-joins.md`,
-  "G3.17g-a-next-2-ms-treatments-a".
 - **G3.17g-a-next-2-ms-genes-c-next-a-b MS: decide whether intention tremor's meaning may widen** (tiny, design; from
   G3.17g-a-next-2-ms-genes-c-next-a-a). `demyelination__intentionTremor` stays at 1 sound paper (35095448) after a sixth
   search (400 papers, no OA limit); Alusi 2001's abstract gives no cause. Candidates exist only if the meaning widens:
@@ -472,14 +463,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.10j-b-a RA polyarticular arthritis: a second paper** (tiny, optional; from G3.10j-b). It is one sound paper
-  short: 42806674 ("Autoimmunity is most likely to account for symmetric, progressive polyarthritis", Opus-confirmed)
-  joins off the autoimmune response (step 1), but every other causal hit across ~900 papers is a definition of RA
-  ("RA is an autoimmune disease characterized by symmetric polyarthritis"), which the meaning bars. Need one more
-  non-definitional sentence where autoimmunity (or autoreactive T/B cells, loss of tolerance) causes/accounts for
-  polyarthritis or symmetric many-joint inflammation — an arthritis model (CIA, SKG, antigen-induced) etiology
-  sentence is the likeliest. Seeds already set; a rerun is cached. Joins (symptoms 29 of 36) only on a 2nd paper.
-  `docs/g3-joins.md`, "G3.10j-b".
+- **G3.10j-b-a RA polyarticular arthritis: two sound papers** (small, optional; from G3.10j-b). It has **zero** sound
+  papers now: the one that passed the models (42806674) was rejected on the D5 read — it is a differential-diagnosis
+  heuristic in a clinical problem-solving case of a non-RA (ICI-sarcoidosis) patient (`rejected.tsv`). Every other
+  causal hit across ~900 papers is a definition of RA ("RA is an autoimmune disease characterized by symmetric
+  polyarthritis"), which the meaning bars. To join (symptoms 29 of 36) needs two non-definitional sentences where
+  autoimmunity (or autoreactive T/B cells, loss of tolerance) causes/accounts for polyarthritis or symmetric
+  many-joint inflammation — an arthritis-model (CIA, SKG, antigen-induced) etiology sentence is the likeliest source,
+  or widen the meaning to "autoimmunity of any origin" (a design call, like `S-lymphadenopathyBCells`). Seeds set; a
+  rerun is cached. `docs/g3-joins.md`, "G3.10j-b".
 - **G3.10j-b-b RA IP erosions and flexor tenosynovitis: likely stop, or need a non-PMC source or a ruling** (note;
   from G3.10j-b). IP erosions: the pannus-invades-bone literature names wrist/MCP/MTP, not the interphalangeal joints
   HP:0006252 is of; the one IP-specific hit is "associated with" (no causal word). Flexor tenosynovitis: papers name
