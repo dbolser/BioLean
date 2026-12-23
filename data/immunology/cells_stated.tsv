@@ -16,7 +16,7 @@ CL:0000442	follicular dendritic cell	1	0	0	0	0	0	0	0	1	22	1	0	0
 CL:0000451	dendritic cell	2	5	4	49	19	47	0	0	3	10	1	0	2	
 CL:0000453	Langerhans cell	3	1	1	0	0	0	0	0	0	0	0	0	2	18082389|17850486
 CL:0000484	connective tissue type mast cell	2	0	0	0	0	0	0	0	0	0	0	1	2	19923473|9354811
-CL:0000485	mucosal type mast cell	1	0	1	0	0	0	0	0	0	0	0	0	0	19923473|9354811
+CL:0000485	mucosal type mast cell	1	0	1	0	0	0	0	0	0	0	0	1	0	19923473|9354811
 CL:0000492	CD4-positive helper T cell	2	0	1	11	7	3	0	0	0	3	0	0	0	
 CL:0000542	lymphocyte	2	0	0	5	0	11	0	0	4	0	1	1	5	
 CL:0000545	T-helper 1 cell	1	2	1	1	0	3	0	0	1	10	0	0	8	19375293|20303875|22343568
@@ -455,7 +455,7 @@ CL:0002534	mature CD16-positive myeloid dendritic cell	3	4	0	0	0	0	0	0	0	0	0	0	0
 CL:0002628	immature microglial cell	1	0	0	0	0	0	0	0	0	0	0	0	0	18396103|19461673
 CL:0002629	mature microglial cell	1	0	5	17	0	9	0	0	0	0	0	2	0	11517395|14612429|15246020|16177057|18396103|20021364
 CL:0002677	naive regulatory T cell	2	0	0	0	0	0	0	0	0	12	0	0	0	
-CL:0002678	memory regulatory T cell	2	0	0	0	0	0	0	0	0	0	0	0	1	21739668
+CL:0002678	memory regulatory T cell	2	0	0	0	0	0	0	0	0	0	0	1	1	21739668
 CL:0002679	natural helper lymphocyte	1	10	0	0	0	0	1	0	0	0	0	0	0	20023630
 CL:0009007	gastrointestinal tract (lamina propria) macrophage of small intestine	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0009008	gastrointestinal tract (lamina propria) macrophage of large intestine	1	0	0	0	0	0	0	0	0	0	0	0	0	
@@ -500,7 +500,7 @@ CL:0017005	lymphoblast	1	0	0	1	0	0	0	0	0	0	0	0	0
 CL:0017006	B-lymphoblast	2	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0017009	Axl+ dendritic cell, human	1	2	0	0	0	0	0	0	0	0	0	0	1	28428369|29221729|31156637
 CL:0019015	lung parenchyma resident eosinophil	1	0	0	0	0	0	0	0	0	0	0	2	1	27548519
-CL:0020001	V1delta gamma-delta T cell	1	0	0	0	0	0	0	0	0	0	0	0	1	25991474|29680462|35637401|37989744
+CL:0020001	V1delta gamma-delta T cell	1	0	0	0	0	0	0	0	0	0	0	1	1	25991474|29680462|35637401|37989744
 CL:0020002	mucosal-associated invariant T cell, human	2	2	0	0	0	0	0	6	0	0	0	0	0	26382249|33352411|35641678|40781543
 CL:0020017	M0 macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	35854246|30861466
 CL:0020030	CD4-positive exhausted alpha-beta T cell	2	1	0	0	0	0	0	0	0	0	0	0	0	31207603|31390978|36907685|38166256
@@ -514,7 +514,7 @@ CL:1000695	kidney interstitial alternatively activated macrophage	2	0	0	0	0	0	0	
 CL:1000696	kidney interstitial inflammatory macrophage	2	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:1000697	kidney interstitial suppressor macrophage	2	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:1000698	kidney resident macrophage	2	0	0	0	0	0	0	0	0	0	0	0	0	
-CL:1000699	kidney resident dendritic cell	2	0	0	0	0	0	0	0	0	0	0	0	1	25266210
+CL:1000699	kidney resident dendritic cell	2	0	0	0	0	0	0	0	0	0	0	1	1	25266210
 CL:1001603	lung macrophage	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:2000001	peripheral blood mononuclear cell	2	0	0	55	0	0	0	0	0	0	0	0	0	
 CL:2000006	tonsil germinal center B cell	1	0	0	0	0	0	0	0	0	0	0	0	0	
@@ -545,10 +545,10 @@ CL:4033073	cycling monocyte	3	0	1	0	0	0	0	0	0	0	0	2	0	31348891
 CL:4033074	cycling CD8-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	2	0	34062119
 CL:4033075	cycling CD4-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	1	0	34062119
 CL:4033076	cycling macrophage	3	0	1	0	0	0	0	0	0	0	0	2	0	33208946
-CL:4033077	cycling alveolar macrophage	2	0	1	0	0	0	0	0	0	0	0	0	0	37291214
+CL:4033077	cycling alveolar macrophage	2	0	1	0	0	0	0	0	0	0	0	1	0	37291214
 CL:4033078	cycling mononuclear phagocyte	1	0	1	0	0	0	0	0	0	0	0	0	0	37468583
 CL:4033086	lipid-associated macrophage	1	0	0	0	0	0	0	0	0	0	0	2	1	31257031|34876704|35712121
-CL:4033087	placental resident macrophage	1	0	0	0	0	0	0	0	0	0	0	0	2	39007150
+CL:4033087	placental resident macrophage	1	0	0	0	0	0	0	0	0	0	0	2	2	39007150
 CL:4033088	decidual resident macrophage	2	0	0	0	0	0	0	0	0	0	0	1	1	39007150
 CL:4033094	age-associated B cell	1	0	0	0	0	0	0	0	0	0	0	2	2	30873171|31986068|35298565|35798993
 CL:4042003	border associated macrophage	1	0	0	0	0	0	0	0	0	0	0	2	1	37232741|37626977

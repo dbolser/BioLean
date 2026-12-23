@@ -1172,11 +1172,13 @@
    "agent": "cycling alveolar macrophage",
    "effect": "marker",
    "targets": [
-    "MKI67"
+    "MKI67",
+    "BIRC5"
    ],
    "need": 1,
    "meaning": "A(n) alveolar macrophage that is cycling. Also called: proliferating alveolar macrophage.",
    "seed_pmids": [
+    "34797692",
     "37291214"
    ],
    "cell": "CL:4033077",
@@ -1184,6 +1186,10 @@
     "MKI67": {
      "rel": "RO:0002292",
      "curie": "HGNC:7107"
+    },
+    "BIRC5": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:593"
     }
    }
   },
@@ -1396,12 +1402,18 @@
    "agent": "V1delta gamma-delta T cell",
    "effect": "marker",
    "targets": [
-    "CX3C chemokine receptor 1"
+    "CX3C chemokine receptor 1",
+    "NCR3",
+    "CXCR1"
    ],
    "need": 1,
    "meaning": "A mature gamma-delta T Cell with T cell receptors consisting of the Vδ1 segment paired with various V gamma chains. This cell is enriched in the gut, skin (Davey et al., 2018) and the female reproductive tract (Wu et al., 2022). It exhibits potent cytotoxic capabilities through perforin/granzyme and death receptor pathways.",
    "seed_pmids": [
     "29680462",
+    "21633088",
+    "22403253",
+    "41800030",
+    "41711559",
     "25991474",
     "35637401",
     "37989744"
@@ -1411,6 +1423,14 @@
     "CX3C chemokine receptor 1": {
      "rel": "RO:0002292",
      "curie": "PR:000001206"
+    },
+    "NCR3": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:19077"
+    },
+    "CXCR1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6026"
     }
    }
   },
@@ -1636,18 +1656,25 @@
    "agent": "placental resident macrophage",
    "effect": "marker",
    "targets": [
-    "CD14 molecule"
+    "CD14 molecule",
+    "CD68"
    ],
    "need": 1,
    "meaning": "A tissue-resident macrophage that is part of the placenta. This cell helps preventing immunological rejection of the fetus by modulating the immune environment. A placental resident macrophage has high plasticity to adapt to the changing needs of each phase of pregnancy.",
    "seed_pmids": [
-    "39007150"
+    "39007150",
+    "31749776",
+    "33120051"
    ],
    "cell": "CL:4033087",
    "objects": {
     "CD14 molecule": {
      "rel": "RO:0002292",
      "curie": "PR:000001889"
+    },
+    "CD68": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1693"
     }
    }
   },
@@ -1913,13 +1940,16 @@
    "effect": "marker",
    "targets": [
     "CD44 molecule",
-    "inducible T-cell costimulator (CD278)"
+    "inducible T-cell costimulator (CD278)",
+    "PRDM1",
+    "ENTPD1"
    ],
    "need": 1,
    "meaning": "A CD4-positive, CD25-positive alpha-beta regulatory T cell that has encountered antigen.",
    "seed_pmids": [
     "22121024",
     "31924477",
+    "42448314",
     "21739668"
    ],
    "cell": "CL:0002678",
@@ -1931,6 +1961,14 @@
     "inducible T-cell costimulator (CD278)": {
      "rel": "RO:0002292",
      "curie": "PR:000001860"
+    },
+    "PRDM1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:9346"
+    },
+    "ENTPD1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:3363"
     }
    }
   },
@@ -2033,18 +2071,24 @@
    "agent": "kidney resident dendritic cell",
    "effect": "marker",
    "targets": [
-    "CX3C chemokine receptor 1"
+    "CX3C chemokine receptor 1",
+    "CCR5"
    ],
    "need": 1,
    "meaning": "A resident-dendritic cell that is part of a kidney.",
    "seed_pmids": [
-    "25266210"
+    "25266210",
+    "39340004"
    ],
    "cell": "CL:1000699",
    "objects": {
     "CX3C chemokine receptor 1": {
      "rel": "RO:0002292",
      "curie": "PR:000001206"
+    },
+    "CCR5": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:1606"
     }
    }
   },
@@ -2055,12 +2099,15 @@
    "effect": "marker",
    "targets": [
     "granzyme B",
-    "T-cell surface glycoprotein CD8 alpha chain (CD8a)"
+    "T-cell surface glycoprotein CD8 alpha chain (CD8a)",
+    "PRF1"
    ],
    "need": 1,
    "meaning": "A large, granular, liver specific natural killer cell that adheres to the endothelial cells of the hepatic sinusoid.",
    "seed_pmids": [
-    "9408963"
+    "9408963",
+    "26639736",
+    "14960210"
    ],
    "cell": "CL:2000054",
    "objects": {
@@ -2071,6 +2118,10 @@
     "T-cell surface glycoprotein CD8 alpha chain (CD8a)": {
      "rel": "RO:0002292",
      "curie": "PR:000001084"
+    },
+    "PRF1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:9360"
     }
    }
   },
@@ -2403,6 +2454,30 @@
     "C-C chemokine receptor type 2 (CD192)": {
      "rel": "RO:0002292",
      "curie": "PR:000001199"
+    }
+   }
+  },
+  {
+   "id": "CL_0000485-marker",
+   "kind": "cell",
+   "agent": "mucosal type mast cell",
+   "effect": "marker",
+   "targets": [
+    "ITGAE"
+   ],
+   "need": 1,
+   "meaning": "Mast cell subtype that contains only the serine protease trypase in its granules. These cells are primarily found in mucosal tissue, such as intestinal mucosa and alveoli. They depend upon T-cells for development of phenotype. Also called: MC(T); MCT; T mast cells.",
+   "seed_pmids": [
+    "40905627",
+    "40773543",
+    "19923473",
+    "9354811"
+   ],
+   "cell": "CL:0000485",
+   "objects": {
+    "ITGAE": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6147"
     }
    }
   }

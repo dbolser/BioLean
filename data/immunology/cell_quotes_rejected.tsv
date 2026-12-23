@@ -36,3 +36,4 @@ CL_0000912-function2	41342690	about the transcellular route (through the endothe
 CL_0000235-function3	36899929	"tolerogenic phenotype of Macs": macrophages that induce tolerance in other cells, not macrophages made tolerant (GO:0010931 is tolerance induction in macrophages)	Opus 5.5 (G2.19f-a, lead read)
 CL_0000236-function3	40916640	only uses the term ("B cell tolerance mechanisms are not limited to developmental stages"); states no B cell becoming tolerant	Opus 5.5 (G2.19f-a, lead read)
 CL_0000819-function	21070233	siglec-G is the mouse protein (human Siglec-10) and the B1-cell expansion comes from Siglecg-deficient mice, so the quote is a mouse finding though it states no species	Opus 5.5 (G2.19g-a, lead read)
+CL_0002678-marker	31924477	CD44 appears only in a sorting gate used as the cells' label ("we isolated CD4+CD44+CD25+Foxp3(GFP)+ memory Treg cells"); a gate prefix is a label, not a statement (PR 201 landing, G2.18g)	Opus 5.5 (G2.18b round 4, lead read)

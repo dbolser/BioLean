@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 210 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 212 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 459 with a
-marker, 320 with a function, 292 with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 465 with a
+marker, 320 with a function, 298 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 399 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-266 of 576 (`with_all_paper`); without mouse evidence, 213. -/
+272 of 576 (`with_all_paper`); without mouse evidence, 217. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -299,7 +299,7 @@ def cell_CL_0000484 : Cell := Cell.quote quoted_CL_0000484 <| Cell.cite [(199234
   []⟩
 
 /-- mucosal type mast cell -/
-def cell_CL_0000485 : Cell := Cell.cite [(19923473, 2009), (9354811, 1997)] ⟨CL_0000485,
+def cell_CL_0000485 : Cell := Cell.quote quoted_CL_0000485 <| Cell.cite [(19923473, 2009), (9354811, 1997)] ⟨CL_0000485,
   [isA .inferred CL_0000485 CL_0000097],
   [],
   [capableOfP .subclass CL_0000485 GO_0002540]⟩
@@ -4389,7 +4389,7 @@ def cell_CL_4033076 : Cell := Cell.quote quoted_CL_4033076 <| Cell.cite [(332089
   [participatesInP .equivalence CL_4033076 GO_0022402]⟩
 
 /-- cycling alveolar macrophage -/
-def cell_CL_4033077 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033077,
+def cell_CL_4033077 : Cell := Cell.quote quoted_CL_4033077 <| Cell.cite [(37291214, 2023)] ⟨CL_4033077,
   [isA .subclass CL_4033077 CL_0000583,
    isA .subclass CL_4033077 CL_4033076],
   [],
@@ -5165,13 +5165,13 @@ def cells : List Cell := [
 /-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
-theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 459 := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 465 := by decide +kernel
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 320 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    292 := by decide +kernel
+    298 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 399 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 266 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 213 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 272 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 217 :=
   by decide +kernel
 
 end BioLean.Immune.CL
