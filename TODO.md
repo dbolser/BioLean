@@ -58,15 +58,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
+- **G3.30a-friedreich-next-a Friedreich ataxia: pes cavus and hammertoe off neuropathy with muscle imbalance** (Claude
+  Opus 5.5, thread 3b80c77d sub-agent, branch `t3/friedreich-foot-deformities`, 2026-12-23).
 ## Ready
-- **G3.30a-friedreich-next-a Friedreich ataxia: pes cavus and hammertoe off neuropathy with muscle imbalance** (small,
-  design; from G3.30a-friedreich-next). Step 9 (Progressive Skeletal Deformity) cannot take a cause sentence for its own
-  members: pes cavus is itself a skeletal deformity, and sentence searches (279 sentences, 122 papers) name neuropathy
-  or muscle imbalance as the cause of both ("Prolonged untreated neuropathy in CMT can also lead to foot deformities,
-  such as pes cavus and hammer toes", 42326309; "due to an imbalance in muscle innervation", 41621017). G3.30a dropped
-  them off sensory neuropathy because the imbalance is motor. Decide: link them off peripheral neuropathy (a skeleton
-  symptom), a muscle-imbalance `HAND_NODE`, or leave them. Symptoms 23 -> 25 of 57 if both join. `docs/g3-joins.md`,
-  "G3.30a-friedreich-next".
 - **G3.30a-gaucher-next-f Gaucher: does pathology in a neuron name neuronal dysfunction?** (tiny, design; from
   G3.30a-gaucher-next-e). Two Gaucher type 3 quotes are turned down only because they say neurons are "affected"
   or carry pathology, not that they fail: 31727115 (esotropia from abducens motoneuron "affection") and 28690585
