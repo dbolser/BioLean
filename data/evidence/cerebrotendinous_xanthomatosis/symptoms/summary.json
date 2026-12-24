@@ -310,13 +310,32 @@
    "seed_papers_read": 7,
    "seed_papers_with_sound_support": 5,
    "settled_by_seeds": true
+  },
+  {
+   "link": "cholestanolAndBileAlcoholAccumulation__xanthomatosis",
+   "statement": "Cholestanol and bile alcohol accumulation raises Xanthomatosis",
+   "papers_read": 9,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.374894,
+   "cost_checker_usd": 0.00924,
+   "cost_per_sound_quote_usd": 0.128045,
+   "seed_pmids": 9,
+   "seed_papers_read": 9,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 3.594036,
- "cost_checker_usd": 0.104258,
+ "cost_searcher_usd": 0.374894,
+ "cost_checker_usd": 0.00924,
+ "links_not_run": 17,
  "links_waiting": 0,
- "sound_quotes": 37,
- "cost_total_usd": 3.698294,
- "cost_per_sound_quote_usd": 0.099954,
- "checker_cost_per_sound_quote_usd": 0.002818
+ "sound_quotes": 40,
+ "cost_total_usd": 0.384134,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

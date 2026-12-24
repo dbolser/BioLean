@@ -1,5 +1,5 @@
 {
-  "_about": "17 links from a step of cerebrotendinous xanthomatosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "18 links from a step of cerebrotendinous xanthomatosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "cerebrotendinous xanthomatosis",
   "lean": {
     "imports": [
@@ -656,6 +656,51 @@
         "name": "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_elevatedUrinaryBileAlcoholLevel",
         "text": "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises elevated urinary bile alcohol level",
         "claim": ".effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype p_elevatedUrinaryBileAlcoholLevel)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cholestanolAndBileAlcoholAccumulation__xanthomatosis",
+      "agent": "Cholestanol and bile alcohol accumulation",
+      "effect": "raises",
+      "target": "Xanthomatosis",
+      "checklist": "symptoms",
+      "item_id": "HP:0000991",
+      "placed_by": "hand (G3.12m): cholestanol and cholesterol deposited in tissues form xanthomas",
+      "meaning": "In cerebrotendinous xanthomatosis, sterol accumulation or deposition (cholestanol or cholesterol accumulating or deposited in tissues, or raised plasma and tissue cholestanol) leads to xanthomatosis (or: xanthomas, xanthomata). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name xanthomas or xanthomatosis themselves (unqualified, or as tissue xanthomas in general), not only tendon, skin, brain or another single kind of xanthoma.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42725135",
+          "43039785",
+          "41324091",
+          "41999399",
+          "41793373",
+          "31018107"
+        ]
+      },
+      "seed_pmids": [
+        "33655933",
+        "42725135",
+        "43039785",
+        "41324091",
+        "41999399",
+        "41793373",
+        "31018107",
+        "34485606",
+        "29434128"
+      ],
+      "seed_sentences": {
+        "34485606": [
+          "Disruption of the bile acid biosynthesis pathway and accumulation of toxic precursors such as cholestanol cause chronic diarrhea, bilateral juvenile cataracts, tissue deposition of cholestanol and cholesterol (xanthomas), and progressive motor/neuropsychiatric alterations."
+        ],
+        "29434128": [
+          "The leading hypothesis is that accumulation of cholestanol and cholesterol in the plasma membrane induces apoptosis of the neurons, and accumulation in other tissues causes xanthomas, juvenile-onset atherosclerosis and cataracts (12, 13)."
+        ]
+      },
+      "lean": {
+        "name": "st_cholestanolAndBileAlcoholAccumulation_xanthomatosis",
+        "text": "cholestanol and bile alcohol accumulation raises xanthomatosis",
+        "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_xanthomatosis)"
       },
       "need": 1
     }

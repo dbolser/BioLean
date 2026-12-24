@@ -1225,8 +1225,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
     # take on are 25-hydroxylated in the microsomes and excreted as bile alcohol glucuronides), not off their own
     # accumulation, which would name one thing twice; CSF cholestanol off the plasma and tissue excess, which crosses
     # a leaky blood-brain barrier. The skin xanthomas off the same excess, as no skin deposition step exists; and
-    # diarrhoea also off the bile acid deficiency (it goes on chenodiol), beside its is_a placement.
+    # diarrhoea also off the bile acid deficiency (it goes on chenodiol), beside its is_a placement. G3.31-a-b-a-ctx-a-a:
+    # xanthomatosis off the same excess too, since the papers put xanthomas (unqualified) on cholestanol deposited in
+    # tissues in general, while every sentence on tendons names tendon xanthomas, the child (D5).
     "cerebrotendinous_xanthomatosis": {
+        "HP:0000991": [("Cholestanol and bile alcohol accumulation", "cholestanol and cholesterol deposited in "
+                                                                     "tissues form xanthomas")],
         "HP:6000821": [("Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
                         "upregulated CYP7A1 floods the pathway; the stalled precursors are 25-hydroxylated into bile "
                         "alcohols that rise in plasma")],
