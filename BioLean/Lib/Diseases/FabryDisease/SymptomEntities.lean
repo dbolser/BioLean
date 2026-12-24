@@ -5,9 +5,11 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.FabryDisease
 
+def p_ischaemicOpticNeuropathy : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.ischaemic_optic_neuropathy", "Ischaemic optic neuropathy"⟩
 def p_renalInsufficiency : Entity .phenotype := ⟨"HP:0000083", "Renal insufficiency"⟩
 def p_abnormalRenalTubuleMorphology : Entity .phenotype := ⟨"HP:0000091", "Abnormal renal tubule morphology"⟩
 def p_nephropathy : Entity .phenotype := ⟨"HP:0000112", "Nephropathy"⟩
+def p_opticAtrophy : Entity .phenotype := ⟨"HP:0000648", "Optic atrophy"⟩
 def p_hematuria : Entity .phenotype := ⟨"HP:0000790", "Hematuria"⟩
 def p_delayedPuberty : Entity .phenotype := ⟨"HP:0000823", "Delayed puberty"⟩
 def p_hyperkeratosis : Entity .phenotype := ⟨"HP:0000962", "Hyperkeratosis"⟩

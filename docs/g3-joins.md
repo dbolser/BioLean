@@ -30604,6 +30604,29 @@ progressive neurologic deterioration (G3.30a-cystinosis-next-g read only "mental
     uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/cystinosis.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
+## G3.30a-fabry-next-d: Fabry optic atrophy joins through ischaemic optic neuropathy
+
+**Fabry disease symptoms 48 to 49 of 67 (71.6 to 73.1 percent), still its lowest share.** Optic atrophy joins through a
+new hand node, ischaemic optic neuropathy, off vascular endothelial storage. HPO has only the two subtypes (arteritic,
+nonarteritic anterior), so the node is a local `BIOLEAN:` id (`HAND_NODE`); it counts as neither symptom nor step. 139
+derivations (133 before). 90 percent (61 of 67) stays out of reach (G3.30a-fabry-next-c).
+
+**Method.** As G3.30a-fabry-next-b: 3 PMC full-text sentence searches ("ischemic optic neuropathy" with optic atrophy,
+with Fabry, with endothelial dysfunction or vasculopathy), 4 and 5 sentences seeded with `seed --from`, a seeds-only Opus
+run on the two links (`--max-papers 0 --keep-earlier --full-text pmc`), the lead's D5 read, `review`,
+`skeleton_chains.py`, then 5 rows in `other_disease_reads.tsv` (all general). Cost $0.87.
+
+- **Vascular storage -> ischaemic optic neuropathy.** "endothelial dysfunction ... results in ischemic optic neuropathy
+  which can consequently manifest as optic nerve atrophy" (37369321, a review of COVID-19 eye findings) and, in Fabry,
+  "vascular insufficiency may lead to the development of optic nerve ischemia" with optic neuropathy "probably second to
+  this phenomenon" (31246960). The Opus check marked a COVID-19 case report sound too (35990799), but it names only
+  NAION, a narrower term, so the lead turned it down (`symptoms-rejected.tsv`).
+- **Ischaemic optic neuropathy -> optic atrophy.** 6 papers, among them a Fabry review ("optic atrophy caused by ischemic
+  optic neuropathy", 37373893). Several others name a subtype of the cause (NAION, AAION), which is allowed: the meaning
+  asks for the exact name of the sign reached, not of the cause.
+- **Cautions.** No person has checked the marks. No sentence says Gb3 storage itself causes ischaemic optic neuropathy:
+  the link rests on endothelial or vascular dysfunction in general and one hedged Fabry sentence.
+
 ## G3.31-a: SemMedDB's proposed sign-to-sign pairs, checked (asthma symptoms 4 -> 6 of 8)
 
 **Asthma symptoms 4 to 6 of 8 (50.0 to 75.0 percent): sleep disturbance joins off wheezing and fatigue off cough, two

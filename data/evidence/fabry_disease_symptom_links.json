@@ -1,5 +1,5 @@
 {
- "_about": "57 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "59 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Fabry disease",
  "lean": {
   "imports": [
@@ -1989,6 +1989,100 @@
     "name": "st_mitochondrialDysfunctionAndOxidativeStress_renalInsufficiency",
     "text": "mitochondrial dysfunction and oxidative stress raises renal insufficiency",
     "claim": ".effect s_mitochondrialDysfunctionAndOxidativeStress .pos (.phenotype p_renalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vascularEndothelialGlycosphingolipidStorageAndDysfunction__ischaemicOpticNeuropathy",
+   "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "effect": "raises",
+   "target": "Ischaemic optic neuropathy",
+   "checklist": "symptoms",
+   "item_id": "BIOLEAN:fabry_disease.ischaemic_optic_neuropathy",
+   "placed_by": "hand (G3.12m): Gb3 storage in the vessels feeding the optic nerve starves it of blood",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to ischaemic optic neuropathy (or: ischemic optic neuropathy, anterior ischemic optic neuropathy). \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ischaemic optic neuropathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37373893"
+    ]
+   },
+   "seed_pmids": [
+    "37373893",
+    "37369321",
+    "31246960",
+    "35990799",
+    "42375616"
+   ],
+   "seed_sentences": {
+    "37369321": [
+     "With respect to the vasculopathy theory, a set of prothrombotic effects originating from endothelial dysfunction due to direct involvement of vascular tissue, associated with a state of hypercoagulability, platelet activation and stasis, results in ischemic optic neuropathy which can consequently manifest as optic nerve atrophy."
+    ],
+    "31246960": [
+     "In order to understand visual field findings, it is important to remember that FDT technology targets magnocellular cells, which are the first ones to be affected by a change in the optic nerve perfusion, which may be altered[85] in the case of Fabry patients, second to GL-3 deposits causing dilatation and instability of the vascular lumen in Fabry patients [21]."
+    ],
+    "35990799": [
+     "We believe that the inflammation associated with the recent COVID-19 infection and the resulting endothelial damage in the ocular microvasculature led to compromised circulation in the short posterior ciliary arteries, resulting in NAION in our case."
+    ],
+    "42375616": [
+     "The observation of retinal endothelial dysfunction is novel and highly relevant, since ocular complications involving vascular occlusion, such as retinal vein and artery occlusion, or ischemic optic neuropathy, can result in profound visual impairment."
+    ]
+   },
+   "lean": {
+    "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_ischaemicOpticNeuropathy",
+    "text": "vascular endothelial glycosphingolipid storage and dysfunction raises ischaemic optic neuropathy",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_ischaemicOpticNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ischaemicOpticNeuropathy__opticAtrophy",
+   "agent": "Ischaemic optic neuropathy",
+   "effect": "raises",
+   "target": "Optic atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000648",
+   "placed_by": "hand (G3.12m): the infarcted nerve fibres die, leaving a pale, atrophic disc",
+   "meaning": "In Fabry disease, ischaemic optic neuropathy leads to optic atrophy (or: Optic nerve atrophy, Optic-nerve degeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name optic atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42211051",
+     "22647656",
+     "37373893",
+     "34459017"
+    ]
+   },
+   "seed_pmids": [
+    "42211051",
+    "22647656",
+    "37373893",
+    "34459017",
+    "37369321",
+    "38778943",
+    "37238209",
+    "38983551",
+    "23626457"
+   ],
+   "seed_sentences": {
+    "37369321": [
+     "With respect to the vasculopathy theory, a set of prothrombotic effects originating from endothelial dysfunction due to direct involvement of vascular tissue, associated with a state of hypercoagulability, platelet activation and stasis, results in ischemic optic neuropathy which can consequently manifest as optic nerve atrophy."
+    ],
+    "38778943": [
+     "Nonarteritic anterior ischemic optic neuropathy (NAAION), the most common form of ischemic optic neuropathy, is characterized by sudden painless loss of vision and visual field (VF) defects accompanied by optic disk edema, which leads to optic atrophy in several months [[1], [2], [3]]."
+    ],
+    "37238209": [
+     "Both LHON and NA-AION lead to optic disc atrophy in the chronic stage."
+    ],
+    "38983551": [
+     "In the acute phase, AAION classically presents with severe vision loss (no light perception in up to 19% (48), and a swollen and chalky-white optic disc ( Figure 1 ], progressing to optic atrophy within 6 to 8 weeks ( Figure 2 ] (50)."
+    ],
+    "23626457": [
+     "In this study, we performed repeated optical coherence tomography scans in eyes with optic atrophy secondary to NAION and were able to demonstrate long-term stability in RNFL loss following the acute event."
+    ]
+   },
+   "lean": {
+    "name": "st_ischaemicOpticNeuropathy_opticAtrophy",
+    "text": "ischaemic optic neuropathy raises optic atrophy",
+    "claim": ".effect p_ischaemicOpticNeuropathy .pos (.phenotype p_opticAtrophy)"
    },
    "need": 1
   }

@@ -199,13 +199,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sustaining the demyelinated state (then 39384784, 23595275, 24242317 seed it). Step 11 (microglial NLRP3) is declared
   dark — a 250-paper search found no sound MS causal sentence from microglial NLRP3 to axonal damage. `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-genes-c-steps-a".
-- **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
-  G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
-  neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
-  and instability of the vascular lumen" (31246960). Add ischaemic optic neuropathy as a hand sign off step 10
-  (vascular endothelial storage), as arrhythmia was in G3.30a-fabry-next-b, then a sign-to-sign link to optic atrophy;
-  one sentence search each (general sentences on ischaemic optic neuropathy giving optic atrophy are common), seeds-only
-  Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
 - **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
   study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
   HdhQ200 and R6/2 mice, no human paper), 5 against (cerebellum spared or enlarged in YAC128, HdhQ150, zQ175 and
@@ -2019,7 +2012,7 @@ Any time:
   Catch: 8 of the 24 are broad "abnormality of" groupings (skeletal system, blood, cardiovascular system, movement,
   and so on) that any one narrow sign joins. A (b2) that skips such grouping terms would keep the other 16. G3.15p-gaucher-next-i, -g: (b) newly adds Gaucher abnormality of the eye (from slowed horizontal saccades; hypertonia and abnormality of movement were already reachable through spasticity and myoclonus), and a narrower-term quote such as akinesia's "forelimb akinesia" (30155513) would count; (b2) adds none of the groupings.
   G3.30a-fabry-next-c: (b) would also join Fabry abnormal renal tubule morphology (six papers say Gb3 storage causes
-  tubular atrophy, the child term; 48 to 49 of 67).
+  tubular atrophy, the child term; 49 to 50 of 67).
 
 - **The `claude` CLI login on this machine has expired** (found 2026-12-14 by G2.18a). Scripts that call models
   through the CLI fail ("this login reached its time limit"); agents fall back to answering the calls with subagents
