@@ -56,6 +56,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.15z-d Achondroplasia: the in-general and sign-to-sign routes that took cystinosis over 90** (small; Opus 5.5, thread 3b80c77d child, branch t3/achondroplasia-symptoms-toward-90, 2026-12-24; from
+  G3.15z-c). Achondroplasia is now the nearest small disease under the line (77.8 percent, symptoms 49 of 63; 57 is
+  90). G3.15z-c's four cystinosis joins came from placements, not new papers: a joined sign as the cause (rickets for
+  growth abnormality, proteinuria for tubulointerstitial abnormality) and general sentences, which every symptom
+  meaning allows, plus HPO's exact synonyms in the search terms. Run the same pass over achondroplasia's 14 unjoined
+  signs (`g3.py --disease achondroplasia --verbose`). `docs/g3-joins.md`, "G3.15z-c".
 ## Ready
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
@@ -872,12 +878,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Left in, to weigh: anal canal tumours and pseudomyxoma under colorectal cancer, idiopathic bronchiectasis and diffuse
   panbronchiolitis under COPD, Felty syndrome under RA. MONDO alone cannot pick them: a second MONDO parent outside the
   disease finds 4 of Parkinson's 8 and flags Felty and rheumatoid vasculitis.
-- **G3.15z-d Achondroplasia: the in-general and sign-to-sign routes that took cystinosis over 90** (small; from
-  G3.15z-c). Achondroplasia is now the nearest small disease under the line (77.8 percent, symptoms 49 of 63; 57 is
-  90). G3.15z-c's four cystinosis joins came from placements, not new papers: a joined sign as the cause (rickets for
-  growth abnormality, proteinuria for tubulointerstitial abnormality) and general sentences, which every symptom
-  meaning allows, plus HPO's exact synonyms in the search terms. Run the same pass over achondroplasia's 14 unjoined
-  signs (`g3.py --disease achondroplasia --verbose`). `docs/g3-joins.md`, "G3.15z-c".
 - **G3.15z-e Cystinosis: a second paper for the four one-paper joins** (tiny, later; from G3.15z-c). Neurologic
   deterioration (11121245) and tubulointerstitial morphology (21525165) rest on one paper each, and the second is a
   general sentence about glomerular proteinuria, while cystinosis proteinuria is first tubular. Not needed for the
