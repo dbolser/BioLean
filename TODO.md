@@ -62,19 +62,28 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cornea, valve, cartilage, keloid and tumour, never the arterial wall; it does not join. LIPA was already covered by
   its hypercholesterolemia link, so its (correct) foam-cell join moved no figure. The mouse-ortholog candidate table in
   G3.21a-d-i-t-a listing LIPA/FOXC1 for CAD is now worked out. `docs/g3-joins.md`, "G3.21a-d-i-t-a-e".
+- **G3.12w-g-a Cerebrotendinous xanthomatosis: does dystonia belong off step 8?** (tiny, read; from G3.12w-g). Dystonia
+  joins off step 9 (extrapyramidal involvement) on 38476584's deposition sentence, but the same paper's own cases had
+  dystonia with cerebellar, not basal ganglia, lesions (Opus: sound against), and it suggests cerebellar outflow. Decide
+  whether to keep it, or add a hand link from step 8 (cerebellar pathway dysfunction) to dystonia. `docs/g3-joins.md`, "G3.12w-g".
+- **G3.12w-g-b Cerebrotendinous xanthomatosis: a CTX sentence for axonopathy -> spasticity** (tiny; from G3.12w-g). The
+  hand link out of step 10 rests on two hereditary spastic paraplegia sentences (other-disease line) and the link in on one
+  hedged sentence (20602799). Look for a CTX sentence tying cortical or corticospinal axon degeneration to spasticity
+  (spinal cord pathology, DTI or iPSC papers) and seed it. No figure moves. `docs/g3-joins.md`, "G3.12w-g".
 - **G3.43-c-a-d-a-a NF1: lower limb muscle weakness and paresthesia, a second paper** (tiny, later; from
   G3.43-c-a-d-a). Both join on one paper (35140902, 28867317). Four searches found no other sentence naming a spinal
   neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory
   deficit" wordings, and the selumetinib spinal neurofibroma trial reports (37328781 cites one). `docs/g3-joins.md`,
   "G3.43-c-a-d-a".
-- **C-step-out Import HPOA to pre-seed "unplaced checklist signs"?** (study, step-out; coordinator 2026-12-23). The
-  "N unplaced checklist signs" grind recurs per disease (NF1 G3.43-c-a-d, CGD G3.43-b-a-b-c, Smith-Magenis G3.43-d-c-a,
-  colorectal). HPO's `phenotype.hpoa` gives disease->HPO-term annotations with provenance (PMID/OMIM). It cannot meet
-  the 2-sound-quote bar on its own, but it could rank which signs a disease *has* and attach a starter PMID per sign,
-  so the hand step is quote-reading not sign-hunting. Check whether `scripts/` already ingests HPOA; if not, scope a
-  one-disease pilot (NF1) before generalising. G3.43-c-a-d: it does, in part. `symptom_placement.kept_terms` reads the
-  checklist's HPOA rows (`hpoa_pmids` column of `data/diseases/joins/symptom_placement.tsv`) and seeds each placed
-  link with them; most NF1 signs have none (31 of the 49 unplaced had no PMID), and the ones cited are lists or cases.
+- **C-step-out-hpoa-a NF1: Orphanet's per-disorder papers as seeds for the 20 linked, unjoined signs** (tiny, later,
+  low yield; from C-step-out-hpoa). Rule 4 answer, measured: importing more of `phenotype.hpoa` helps nothing (the
+  build already keeps every reference; 0 of NF1's 31 signs with no link and no paper gain one; HPO's cited papers gave
+  3 sound quotes on 289 seeded pairs across 31 diseases). The one source untried on NF1 is Orphanet product 4, which
+  `symptom_seed_papers.py` reads for 5 diseases: add `neurofibromatosis_type_1` to its `SLUGS`, run `measure`, seed the
+  NF1 GeneReviews chapter (20301288, open access, never quoted) on the linked signs and do a seeds-only run. Expect 1 or
+  2 joins (5 of 48 such pairs were sound elsewhere); stop if the first 10 links give no sound quote. It cannot reach the
+  35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c).
+  `changelog.d/2026-12-24-C-step-out-hpoa.md`.
 - **G3.43-c-a-d-b-a NF1: the 10 microdeletion signs with no causal sentence** (small, decision; from G3.43-c-a-d-b).
   Coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral fissures, long foot,
   proportionate tall stature, hearing impairment, large hands and joint hypermobility are 17q11.2 microdeletion signs
@@ -381,13 +390,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
   including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
   transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
-- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 8 of 11 (step 7, ocular cholestanol deposition, came back in G3.12w-f).
-  Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
-  sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
-  none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
-  nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
-  Candidate seed for the link into step 9: 38476584 (brain deposition "leading to" dystonia and atypical parkinsonism;
-  G3.12w-f-a-a, PR 584).
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
@@ -1629,6 +1631,8 @@ first; the larger task then scales it up.
   Step-out note (coordinator, 2026-12-12): run I2 on the 10 large diseases first (RA, Parkinson's,
   then G3.8c's list). G3.10d and G3.13e search papers symptom by symptom; HPO's phenotype.hpoa
   rows with a PMID would seed those searches and leave only the gaps for the model.
+  Measured since (C-step-out-hpoa, 2026-12-24): the checklists already carry those rows and their PMIDs are seeds;
+  over 31 diseases 3 of 289 seeded link-and-paper pairs gave a sound quote, so they do not shorten the searches.
 - **I3. Human GO annotations and CL.** Compile 25 experimental immune-process annotations with
   references and cell context where supplied. [Source survey](docs/research/sources-2026-12.md)
 - **I4. Reactome.** Compile cited inputs and outputs of one human respiration pathway and map them

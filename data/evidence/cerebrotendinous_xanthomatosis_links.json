@@ -1,5 +1,5 @@
 {
- "_about": "The 65 DisMech links of cerebrotendinous xanthomatosis (BioLean/Lib/Diseases/CerebrotendinousXanthomatosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 1 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 65 DisMech links of cerebrotendinous xanthomatosis (BioLean/Lib/Diseases/CerebrotendinousXanthomatosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 2 hand links (`hand`), which DisMech lacks.",
  "context": "cerebrotendinous xanthomatosis",
  "lean": {
   "imports": [
@@ -190,8 +190,14 @@
    "target": "Skeletal, bone-density, and appendicular involvement",
    "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to skeletal, bone-density, and appendicular involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" and \"Skeletal, bone-density, and appendicular involvement\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
-    "20301583"
+    "20301583",
+    "23682184"
    ],
+   "seed_sentences": {
+    "23682184": [
+     "Cholestanol also gets deposited in the bones, leading to early osteoporosis, and the risk of pathological fractures increases manifold.6"
+    ]
+   },
    "lean": {
     "name": "st_cholestanolAndBileAlcoholAccumulation_skeletalBoneDensityAndAppendicularInvolvement",
     "text": "cholestanol and bile alcohol accumulation raises skeletal, bone-density, and appendicular involvement",
@@ -251,7 +257,18 @@
    "effect": "raises",
    "target": "Osteoporosis",
    "meaning": "Bile acid deficiency and sterol accumulation lower bone mass. The quote must name osteoporosis (or osteopenia, low bone mineral density, fractures) itself and say that low bile acids, reduced vitamin D absorption or metabolism, or cholestanol accumulation causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "23682184",
+    "38336741"
+   ],
+   "seed_sentences": {
+    "23682184": [
+     "Cholestanol also gets deposited in the bones, leading to early osteoporosis, and the risk of pathological fractures increases manifold.6"
+    ],
+    "38336741": [
+     "The abnormal bile acid synthesis in CTX patients leads to marked alterations in calcium malabsorption, therefore resulting in an increase in bone resorption and causing osteoporosis."
+    ]
+   },
    "lean": {
     "name": "st_skeletalBoneDensityAndAppendicularInvolvement_osteoporosis",
     "text": "skeletal, bone-density, and appendicular involvement raises osteoporosis",
@@ -324,8 +341,18 @@
    "target": "Extrapyramidal and neuropsychiatric involvement",
    "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to extrapyramidal and neuropsychiatric involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"CNS sterol deposition and white-matter injury\" and \"Extrapyramidal and neuropsychiatric involvement\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
-    "20301583"
+    "20301583",
+    "37937646",
+    "38476584"
    ],
+   "seed_sentences": {
+    "37937646": [
+     "We found that cholestanol promotes the aggregation and spreading of α-syn, causing dopaminergic neuronal injury both in vitro and in vivo."
+    ],
+    "38476584": [
+     "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy."
+    ]
+   },
    "lean": {
     "name": "st_cnsSterolDepositionAndWhiteMatterInjury_extrapyramidalAndNeuropsychiatricInvolvement",
     "text": "cns sterol deposition and white-matter injury raises extrapyramidal and neuropsychiatric involvement",
@@ -339,7 +366,18 @@
    "effect": "raises",
    "target": "CTX neuronal axonopathy",
    "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to ctx neuronal axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"CNS sterol deposition and white-matter injury\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20602799",
+    "37024986"
+   ],
+   "seed_sentences": {
+    "20602799": [
+     "The toxic accumulation of cholestanol, crystalline clefts, and the presence of gliosis and macrophages may cause axonal damage and further neuronal degeneration."
+    ],
+    "37024986": [
+     "The axonal degeneration in SPG5 and CTX iPSCs-derived cortical PNs was concurrent with the accumulation of 27-OHC and cholesterol, respectively, indicating that imbalanced cholesterol and bile acid metabolism results in the aberrant neuronal morphology, while the pathomechanisms remain largely unknown."
+    ]
+   },
    "lean": {
     "name": "st_cnsSterolDepositionAndWhiteMatterInjury_ctxNeuronalAxonopathy",
     "text": "cns sterol deposition and white-matter injury raises ctx neuronal axonopathy",
@@ -785,7 +823,14 @@
    "effect": "raises",
    "target": "Dystonia",
    "meaning": "Basal ganglia involvement gives dystonia. The quote must name dystonia itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "38476584"
+   ],
+   "seed_sentences": {
+    "38476584": [
+     "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy."
+    ]
+   },
    "lean": {
     "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_dystonia",
     "text": "extrapyramidal and neuropsychiatric involvement raises dystonia",
@@ -1054,6 +1099,40 @@
     "name": "st_cholestanolAndBileAlcoholAccumulation_peripheralNeuropathy",
     "text": "cholestanol and bile alcohol accumulation raises peripheral neuropathy",
     "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_peripheralNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ctxNeuronalAxonopathy__spasticity",
+   "hand": true,
+   "agent": "CTX neuronal axonopathy",
+   "effect": "raises",
+   "target": "Spasticity",
+   "meaning": "G3.12w-g hand link: axonal degeneration of cortical projection neurons (cortical or upper motor neuron axons, corticospinal motor neuron axons, a length-dependent corticospinal axonopathy) causes spasticity. The quote must name spasticity itself and say that this axonal degeneration causes, results in or leads to it, in cerebrotendinous xanthomatosis or in general (hereditary spastic paraplegia, including SPG5, counts); it may name other signs beside it. A quote naming only a gene, a disease or tract dysfunction without axon degeneration as the cause, or listing spasticity and axon loss side by side without a causal word, is not this link.",
+   "seed_pmids": [
+    "37709208",
+    "39503232",
+    "42388704",
+    "34041268"
+   ],
+   "seed_sentences": {
+    "37709208": [
+     "Spastic paraplegia type 11 (SPG11) is a common autosomal recessive form of hereditary spastic paraplegia (HSP) characterized by the degeneration of cortical motor neuron axons, leading to muscle spasticity and weakness."
+    ],
+    "39503232": [
+     "Axon degeneration of the corticospinal motor neurons in a length-dependent manner is the prime cause of spasticity and locomotion defects in HSP patients [2,3,6,9,10]."
+    ],
+    "42388704": [
+     "In spastic paraplegia type 5 (SPG5), biallelic mutations in CYP7B1 lead to progressive degeneration of corticospinal motor neuron axons leading to lower-limb spasticity (148)."
+    ],
+    "34041268": [
+     "Progressive degeneration of the distal corticospinal axons causes weakness and spasticity (rigidity) of the lower limb."
+    ]
+   },
+   "lean": {
+    "name": "st_ctxNeuronalAxonopathy_spasticity",
+    "text": "ctx neuronal axonopathy raises spasticity",
+    "claim": ".effect s_ctxNeuronalAxonopathy .pos (.phenotype p_spasticity)"
    },
    "need": 1
   }
