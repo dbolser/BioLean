@@ -104,17 +104,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   phagocyte (only "proliferating myeloid cells" sentences; needs "cycling MNPs (MKI67+ ...)" in a human atlas), hepatic
   pit cell (rat only), mesangial phagocyte, GALT macrophage, DN4 thymocyte, CD103-positive DC. Searches and queries in
   `changelog.d/2026-12-23-G2.18b-next.md`; do not repeat them. Dan's place-or-state call (G2.18e) is the route.
-- **G3.43-b-a-b-b CGD: is deficiency of cytochrome b(-245) step 1?** (tiny, decision; from G3.43-b-a-b). It is the
-  membrane half of the NOX2 complex (step 1), but only CYBB and CYBA patients lack it, so a mapping row saying it *is*
-  step 1 would count it for NCF1 patients too (as "Decreased activity of NADPH oxidase" already counts for all). Map
-  it, or place it under step 1 by hand and search for a sentence. One sign (27 -> 28 of 60) either way.
-- **G3.43-b-a-b-c CGD: the 15 placed signs with no sound quote** (small, later; from G3.43-b-a-b). Sinusitis,
-  recurrent sinusitis, recurrent tonsillitis, otitis media, rectal abscess, anoperineal fistula, recurrent aphthous
-  stomatitis, pulmonary nodule, pleural effusion, short stature and cervical, axillary and mediastinal
-  lymphadenopathy. Free searches found only lists, broader or narrower signs ("tonsillitis", "chronic sinusitis",
-  "lymphadenitis", "height deficit"), or nodules as how fungal infection looks on CT. A second paper for fever
-  would firm that join; the rest likely stay. `docs/g3-joins.md`, "G3.43-b-a-b". G3.43-b-a-b-a adds hepatomegaly and
-  Crohn's disease (meanings fixed, cached seeds give no quote; only "Crohn-like" and list sentences found so far).
+- **G3.43-b-a-b-b-a CGD: the 15 unjoined placed signs and 3 unjoined abscess links, parked** (note; from
+  G3.43-b-a-b-b). Pleural effusion, the node, ear, sinus, tonsil, aphthous, growth and rectal signs, and brain abscess,
+  perianal abscess and septic arthritis were searched again: lists, frequencies, organisms (Aspergillus) or other
+  diseases, never the killing defect as the cause. Do not repeat the searches listed in `docs/g3-joins.md`,
+  "G3.43-b-a-b-b"; reopen only with a new route (a CGD review on why the sites get infected).
+- **G3.43-b-a-b-b-b g3: a mapping row that holds for some gene forms only** (tiny, code, optional; from
+  G3.43-b-a-b-b). Absent cytochrome b(-245) maps to CGD step 1 but is true only of the CYBB and CYBA forms, while
+  `step_symptom_reached` counts the step reached by any joined gene. An optional `genes` column on mapping rows would
+  make the row ask for one of those genes' joins. Moves no figure today (all 6 genes join).
 - **G3.30a-friedreich-next-c Friedreich ataxia: pes cavus off muscle weakness** (tiny, low value; from
   G3.30a-friedreich-next-b). Muscle weakness now joins off corticospinal tract degeneration, so a link muscle weakness
   -> pes cavus would chain. It needs a sentence naming weakness as the cause of pes cavus itself, not "foot
@@ -171,12 +169,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "tremor" in an MS cerebellar-demyelination sentence as intention tremor (37492129, 40196423), or an MS lesion as
   demyelination (37445583, 34395055, 33053877). Fable or Carbon decides; then reread from the cache and seed. Moves MS
   symptoms 21 -> 22 of 22, not the floor. `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a-a".
-- **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
-  later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
-  mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or
-  list the sign, and neutrophil depletion or "neutrophil activity" is not a killing defect. None is on the filtered
-  checklist, so this moves no figure. If a review says why CGD patients get brain, joint or perianal abscesses
-  (catalase-positive organisms, Aspergillus spread), seed it; otherwise leave. (CGD alias added, PR 636.) `docs/g3-joins.md`, "G3.43-b-b".
 - **G3.17g-a-next-2-ms-genes-a-a BACH2's join is the weakest of the three (two review/genetics sentences)** (tiny,
   optional; from G3.17g-a-next-2-ms-genes-a). BACH2 passes step 4 at the 2-paper bar on `40887501` (encephalitogenic
   Th17) and `41540890` (reduced BACH2 skews Th17 to pathogenic Th1-like, tied to MS); the Opus checker turned down the
