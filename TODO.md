@@ -56,9 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **C21-e-fa-i Stamp matches the verdict's own reason** (Opus 5.5, branch t3/stamp-verdict-reason, 2026-12-24): Sol's
-  late review of PR 387 (S1): `stamp_link_hash.py` matched a cached reason anywhere in the row's reason, including the
-  first checker's reason that a recheck embeds. Match the reason that gave the verdict.
 ## Ready
 - **G2.19f batch 8: Checked quotes for ~20 of the last ~35 clean human group-9 processes + g2.19f7-reviews**
   (bulk, ~1 hour; from G2.19f batch 7). Unpinned human group-9 processes: antigen processing and presentation variants
