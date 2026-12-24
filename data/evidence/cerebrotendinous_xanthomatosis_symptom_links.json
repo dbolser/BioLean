@@ -1,0 +1,663 @@
+{
+  "_about": "17 links from a step of cerebrotendinous xanthomatosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "context": "cerebrotendinous xanthomatosis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.SymptomEntities"
+    ],
+    "namespace": "BioLean.Diseases.CerebrotendinousXanthomatosis"
+  },
+  "links": [
+    {
+      "id": "ocularCholestanolDepositionAndCataractogenesis__cataract",
+      "agent": "Ocular cholestanol deposition and cataractogenesis",
+      "effect": "raises",
+      "target": "Cataract",
+      "checklist": "symptoms",
+      "item_id": "HP:0000518",
+      "placed_by": "is_a: HP:0001118 Juvenile cataract (child); anatomy: UBERON:0000965 lens of camera-type eye",
+      "meaning": "In cerebrotendinous xanthomatosis, ocular cholestanol deposition and cataractogenesis leads to cataract (or: Cataracts, Lens opacities, Lens opacity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cataract itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "40583979",
+          "41852735",
+          "36514115",
+          "36628393",
+          "37321343",
+          "41315317"
+        ]
+      },
+      "seed_pmids": [
+        "10775536",
+        "40583979",
+        "41852735",
+        "36514115",
+        "36628393",
+        "37321343",
+        "41315317",
+        "33977023",
+        "38538623",
+        "31741606",
+        "38476584",
+        "29434128"
+      ],
+      "seed_sentences": {
+        "41852735": [
+          "The ocular consequences are striking: bilateral cataracts develop in 76%–88% of affected individuals due to cholestanol deposition in the lens, which destabilizes lens proteins and promotes opacification.23,24 Hepatic manifestations include neonatal cholestatic jaundice and chronic liver dysfunction, reflecting the diminished levels of primary BAs such as CA and CDCA.25,26 In parallel, the deposition of toxic intermediates, particularly 7α-hydroxy-4-cholesten-3-one (7αC4), contributes to optic disc pallor and progressive retinal degeneration, thereby linking specific biochemical lesions to cumulative visual impairment.25 This mid-pathway enzymatic blockade corresponds to Figure 1, image 2."
+        ],
+        "33977023": [
+          "CTX is a multisystem disorder with clinical symptoms that manifest as a result of deposition of cholesterol and cholestanol in many different tissue types, including in the lens of the eye causing cataracts, vasculature causing atherosclerosis, tendons causing xanthomas, and the nervous system causing neurological dysfunction."
+        ],
+        "38538623": [
+          "CTX typically manifests with diarrhea in childhood due to lack of bile acids and juvenile cataracts due to deposits of abnormal lipids in the eye followed by neurological manifestation in adulthood with ataxia, spasticity, and dementia due to accumulation of abnormal lipids and lack of 27-OHC in the brain8."
+        ],
+        "31741606": [
+          "Defect in this enzyme pathway results in accumulation of precursors of bile acids namely cholestanol and bile alcohols.[123] Abnormally elevated cholesterol and cholestanol compounds get deposited in soft tissues leading to early cataract formation, soft tissue and tendon xanthomas, early atherosclerosis."
+        ],
+        "38476584": [
+          "Background Cerebrotendinous xanthomatosis (CTX) is a rare autosomal recessive disorder caused by bi-allelic pathogenic variants in CYP27A1 gene that results in the deposition of cholestanol in the eyes, tendons, soft tissues and nervous system leading to cataracts, xanthomas, and various neuropsychiatric manifestations."
+        ],
+        "29434128": [
+          "The leading hypothesis is that accumulation of cholestanol and cholesterol in the plasma membrane induces apoptosis of the neurons, and accumulation in other tissues causes xanthomas, juvenile-onset atherosclerosis and cataracts (12, 13)."
+        ]
+      },
+      "lean": {
+        "name": "st_ocularCholestanolDepositionAndCataractogenesis_cataract",
+        "text": "ocular cholestanol deposition and cataractogenesis raises cataract",
+        "claim": ".effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_cataract)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cnsSterolDepositionAndWhiteMatterInjury__dementia",
+      "agent": "CNS sterol deposition and white-matter injury",
+      "effect": "raises",
+      "target": "Dementia",
+      "checklist": "symptoms",
+      "item_id": "HP:0000726",
+      "placed_by": "is_a: HP:0100543 Cognitive impairment (parent)",
+      "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41999399",
+          "27809439",
+          "2019602",
+          "42924165",
+          "40863986",
+          "20602799"
+        ]
+      },
+      "seed_pmids": [
+        "10775536",
+        "41999399",
+        "27809439",
+        "2019602",
+        "42924165",
+        "40863986",
+        "20602799"
+      ],
+      "lean": {
+        "name": "st_cnsSterolDepositionAndWhiteMatterInjury_dementia",
+        "text": "cns sterol deposition and white-matter injury raises dementia",
+        "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_dementia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "extrapyramidalAndNeuropsychiatricInvolvement__dementia",
+      "agent": "Extrapyramidal and neuropsychiatric involvement",
+      "effect": "raises",
+      "target": "Dementia",
+      "checklist": "symptoms",
+      "item_id": "HP:0000726",
+      "placed_by": "is_a: HP:0100543 Cognitive impairment (parent)",
+      "meaning": "In cerebrotendinous xanthomatosis, extrapyramidal and neuropsychiatric involvement leads to dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "25424010",
+          "2019602",
+          "40863986",
+          "42725135",
+          "41999399",
+          "42310195"
+        ]
+      },
+      "seed_pmids": [
+        "10775536",
+        "25424010",
+        "2019602",
+        "40863986",
+        "42725135",
+        "41999399",
+        "42310195"
+      ],
+      "lean": {
+        "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_dementia",
+        "text": "extrapyramidal and neuropsychiatric involvement raises dementia",
+        "claim": ".effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_dementia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "sterolDepositionInTendons__xanthomatosis",
+      "agent": "Sterol deposition in tendons",
+      "effect": "raises",
+      "target": "Xanthomatosis",
+      "checklist": "symptoms",
+      "item_id": "HP:0000991",
+      "placed_by": "is_a: HP:0010874 Tendon xanthomatosis (child)",
+      "meaning": "In cerebrotendinous xanthomatosis, sterol deposition in tendons leads to xanthomatosis (or: Xanthomata). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name xanthomatosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "27809439",
+          "2019602",
+          "4360855",
+          "41589299",
+          "4031069",
+          "42725135"
+        ]
+      },
+      "seed_pmids": [
+        "33655933",
+        "27809439",
+        "2019602",
+        "4360855",
+        "41589299",
+        "4031069",
+        "42725135"
+      ],
+      "lean": {
+        "name": "st_sterolDepositionInTendons_xanthomatosis",
+        "text": "sterol deposition in tendons raises xanthomatosis",
+        "claim": ".effect s_sterolDepositionInTendons .pos (.phenotype p_xanthomatosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cholestanolAndBileAlcoholAccumulation__xanthelasma",
+      "agent": "Cholestanol and bile alcohol accumulation",
+      "effect": "raises",
+      "target": "Xanthelasma",
+      "checklist": "symptoms",
+      "item_id": "HP:0001114",
+      "placed_by": "hand (G3.12m): cholestanol and cholesterol deposit in the eyelid skin as xanthelasma",
+      "meaning": "In cerebrotendinous xanthomatosis, sterol accumulation or deposition (cholestanol or cholesterol accumulating or deposited in tissue, or raised plasma sterols) leads to xanthelasma (or: xanthelasma palpebrarum, an eyelid xanthoma). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name xanthelasma or eyelid xanthoma itself, not xanthomas in general, tendon xanthomas or other skin xanthomas.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "39717439",
+          "25424010",
+          "39760285",
+          "40731019",
+          "40583979",
+          "23682184"
+        ]
+      },
+      "seed_pmids": [
+        "39717439",
+        "25424010",
+        "39760285",
+        "40731019",
+        "40583979",
+        "23682184",
+        "41049435",
+        "32201602",
+        "34738580"
+      ],
+      "seed_sentences": {
+        "41049435": [
+          "Xanthelasma is a lipid deposition disorder primarily caused by cholesterol accumulation in the eyelid region 63, representing a classic manifestation of lipid and lipoprotein metabolism disorders."
+        ],
+        "32201602": [
+          "Xanthoma formation has also been described in the lung, bones, and central nervous system.1 Furthermore, lipid desposition is also responsible for the appearance, of palpebral xanthelasma.8"
+        ],
+        "34738580": [
+          "Clinically, even if rare in childhood and adolescence, symptoms of cholesterol deposits in tissues can be detected (planar and tuberous xanthomas on the extensor tendons of the hands and feet and xanthelasma palpebrarum) together with premature cardiovascular diseases (pCVD)1."
+        ]
+      },
+      "lean": {
+        "name": "st_cholestanolAndBileAlcoholAccumulation_xanthelasma",
+        "text": "cholestanol and bile alcohol accumulation raises xanthelasma",
+        "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_xanthelasma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cnsSterolDepositionAndWhiteMatterInjury__cerebellarAtrophy",
+      "agent": "CNS sterol deposition and white-matter injury",
+      "effect": "raises",
+      "target": "Cerebellar atrophy",
+      "checklist": "symptoms",
+      "item_id": "HP:0001272",
+      "placed_by": "anatomy: UBERON:0002037 cerebellum",
+      "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to cerebellar atrophy (or: Atrophic cerebellum). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebellar atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41999399",
+          "42924165",
+          "40863986",
+          "38476584",
+          "25424010",
+          "23682184"
+        ]
+      },
+      "seed_pmids": [
+        "33655933",
+        "41999399",
+        "42924165",
+        "40863986",
+        "38476584",
+        "25424010",
+        "23682184"
+      ],
+      "lean": {
+        "name": "st_cnsSterolDepositionAndWhiteMatterInjury_cerebellarAtrophy",
+        "text": "cns sterol deposition and white-matter injury raises cerebellar atrophy",
+        "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_cerebellarAtrophy)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cholestanolAndBileAlcoholAccumulation__diarrhea",
+      "agent": "Cholestanol and bile alcohol accumulation",
+      "effect": "raises",
+      "target": "Diarrhea",
+      "checklist": "symptoms",
+      "item_id": "HP:0002014",
+      "placed_by": "is_a: HP:0002028 Chronic diarrhea (child)",
+      "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation (bile alcohols in the gut lumen, or accumulating cholestanol and bile acid precursors) leads to diarrhea (or: diarrhoea). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). Chronic, infantile or intractable diarrhoea names it; diarrhoea as a side effect of chenodeoxycholic acid treatment does not. The quote must name diarrhoea itself.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42725135",
+          "43039785",
+          "41324091",
+          "41999399",
+          "41793373",
+          "31018107"
+        ]
+      },
+      "seed_pmids": [
+        "10775536",
+        "42725135",
+        "43039785",
+        "41324091",
+        "41999399",
+        "41793373",
+        "31018107",
+        "36628393",
+        "34485606",
+        "36619921",
+        "33204601"
+      ],
+      "seed_sentences": {
+        "36628393": [
+          "This metabolic derangement leads to elevated cholesterol and cholestanol accumulation in many sites, resulting in diverse clinical manifestations including diarrhoea in infancy, early juvenile cataract, tendon xanthomas in adolescence, and gradual neurological decline in maturity."
+        ],
+        "34485606": [
+          "Disruption of the bile acid biosynthesis pathway and accumulation of toxic precursors such as cholestanol cause chronic diarrhea, bilateral juvenile cataracts, tissue deposition of cholestanol and cholesterol (xanthomas), and progressive motor/neuropsychiatric alterations."
+        ],
+        "36619921": [
+          "Chronic unexplained infancy-onset diarrhea is the most common gastrointestinal scenario (76% of patients) and occurs due to the presence of bile alcohol in the intraluminal region and relative absence of CDCA."
+        ],
+        "33204601": [
+          "It has been hypothesized that the pathological presence of bile alcohols in the lumen of the gut or the intra‐luminal deficiency of CDCA are the most likely causes of diarrhea, perhaps by influencing intestinal motility resulting in an increased transit."
+        ]
+      },
+      "lean": {
+        "name": "st_cholestanolAndBileAlcoholAccumulation_diarrhea",
+        "text": "cholestanol and bile alcohol accumulation raises diarrhea",
+        "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_diarrhea)"
+      },
+      "need": 1
+    },
+    {
+      "id": "chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis__diarrhea",
+      "agent": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+      "effect": "raises",
+      "target": "Diarrhea",
+      "checklist": "symptoms",
+      "item_id": "HP:0002014",
+      "placed_by": "hand (G3.12m): too little chenodeoxycholic acid (or the bile alcohols in the gut) gives chronic diarrhoea, which chenodiol corrects",
+      "meaning": "In cerebrotendinous xanthomatosis, chenodeoxycholic acid deficiency (a lack or deficit of bile acids, or their impaired synthesis) leads to diarrhea (or: diarrhoea). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). Chronic, infantile or intractable diarrhoea names it; diarrhoea as a side effect of chenodeoxycholic acid treatment does not. The quote must name diarrhoea itself.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42725135",
+          "43039785",
+          "41324091",
+          "41999399",
+          "41793373",
+          "31018107"
+        ]
+      },
+      "seed_pmids": [
+        "10775536",
+        "42725135",
+        "43039785",
+        "41324091",
+        "41999399",
+        "41793373",
+        "31018107",
+        "39897470",
+        "36619921",
+        "33204601",
+        "38538623",
+        "27299000"
+      ],
+      "seed_sentences": {
+        "39897470": [
+          "It is believed that persistent diarrhea, which is commonly observed in younger children, is caused by a bile acid deficit."
+        ],
+        "36619921": [
+          "Chronic unexplained infancy-onset diarrhea is the most common gastrointestinal scenario (76% of patients) and occurs due to the presence of bile alcohol in the intraluminal region and relative absence of CDCA."
+        ],
+        "33204601": [
+          "It has been hypothesized that the pathological presence of bile alcohols in the lumen of the gut or the intra‐luminal deficiency of CDCA are the most likely causes of diarrhea, perhaps by influencing intestinal motility resulting in an increased transit."
+        ],
+        "38538623": [
+          "CTX typically manifests with diarrhea in childhood due to lack of bile acids and juvenile cataracts due to deposits of abnormal lipids in the eye followed by neurological manifestation in adulthood with ataxia, spasticity, and dementia due to accumulation of abnormal lipids and lack of 27-OHC in the brain8."
+        ],
+        "27299000": [
+          "Morbidity begins with intractable diarrhea, with onset typically in infancy due to defect in the synthesis of bile acids."
+        ]
+      },
+      "lean": {
+        "name": "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_diarrhea",
+        "text": "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises diarrhea",
+        "claim": ".effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype p_diarrhea)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cnsSterolDepositionAndWhiteMatterInjury__cerebralAtrophy",
+      "agent": "CNS sterol deposition and white-matter injury",
+      "effect": "raises",
+      "target": "Cerebral atrophy",
+      "checklist": "symptoms",
+      "item_id": "HP:0002059",
+      "placed_by": "anatomy: UBERON:0001893 telencephalon",
+      "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to cerebral atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41999399",
+          "40863986",
+          "36619921",
+          "31736580",
+          "33269283"
+        ]
+      },
+      "seed_pmids": [
+        "33655933",
+        "41999399",
+        "40863986",
+        "36619921",
+        "31736580",
+        "33269283"
+      ],
+      "lean": {
+        "name": "st_cnsSterolDepositionAndWhiteMatterInjury_cerebralAtrophy",
+        "text": "cns sterol deposition and white-matter injury raises cerebral atrophy",
+        "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_cerebralAtrophy)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cnsSterolDepositionAndWhiteMatterInjury__abnormalPeriventricularWhiteMatterMorphology",
+      "agent": "CNS sterol deposition and white-matter injury",
+      "effect": "raises",
+      "target": "Abnormal periventricular white matter morphology",
+      "checklist": "symptoms",
+      "item_id": "HP:0002518",
+      "placed_by": "anatomy: UBERON:0002437 cerebral hemisphere white matter",
+      "meaning": "In cerebrotendinous xanthomatosis, sterol deposition in the brain (cholestanol or cholesterol deposited in brain or glial membranes, or the white-matter injury it gives) leads to abnormal periventricular white matter morphology (or: periventricular white-matter lesions, changes or hyperintensities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the periventricular white matter (white matter around the ventricles), not white matter in general or the cerebellar or dentate white matter.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "10775536",
+        "38669366"
+      ],
+      "seed_sentences": {
+        "38669366": [
+          "However, there were mild white matter lesions around the ventricle, and white matter pathology in patients with CTX may be caused by excessive cholesterol incorporation in the glial cell membrane and changes in myelin lipid composition.[29,30] In addition, intracerebral lipid deposition related to xanthoma and local inflammatory reactions can damage myelinated axons, neuronal cell bodies, and neuronal integrity, and disrupt gray matter formation,[31,32] resulting in neuronal loss and deterioration of cognitive function, which are related to white matter lesions."
+        ]
+      },
+      "lean": {
+        "name": "st_cnsSterolDepositionAndWhiteMatterInjury_abnormalPeriventricularWhiteMatterMorphology",
+        "text": "cns sterol deposition and white-matter injury raises abnormal periventricular white matter morphology",
+        "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_abnormalPeriventricularWhiteMatterMorphology)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__pseudobulbarParalysis",
+      "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+      "effect": "raises",
+      "target": "Pseudobulbar paralysis",
+      "checklist": "symptoms",
+      "item_id": "HP:0007024",
+      "placed_by": "is_a: HP:0001260 Dysarthria (parent)",
+      "meaning": "In cerebrotendinous xanthomatosis, cerebellar, corticospinal, and bulbar pathway dysfunction leads to pseudobulbar paralysis (or: Pseudobulbar palsy, Pseudobulbar syndrome). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pseudobulbar paralysis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41122781"
+        ]
+      },
+      "seed_pmids": [
+        "41122781"
+      ],
+      "lean": {
+        "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_pseudobulbarParalysis",
+        "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises pseudobulbar paralysis",
+        "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_pseudobulbarParalysis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cerebellarCorticospinalAndBulbarPathwayDysfunction__ankleClonus",
+      "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
+      "effect": "raises",
+      "target": "Ankle clonus",
+      "checklist": "symptoms",
+      "item_id": "HP:0011448",
+      "placed_by": "is_a: HP:0001347 Hyperreflexia (parent)",
+      "meaning": "In cerebrotendinous xanthomatosis, cerebellar, corticospinal, and bulbar pathway dysfunction leads to ankle clonus. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ankle clonus itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "38476584",
+          "41122781"
+        ]
+      },
+      "seed_pmids": [
+        "33655933",
+        "38476584",
+        "41122781"
+      ],
+      "lean": {
+        "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_ankleClonus",
+        "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises ankle clonus",
+        "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_ankleClonus)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cholestanolAndBileAlcoholAccumulation__tuberousXanthoma",
+      "agent": "Cholestanol and bile alcohol accumulation",
+      "effect": "raises",
+      "target": "Tuberous xanthoma",
+      "checklist": "symptoms",
+      "item_id": "HP:0031290",
+      "placed_by": "hand (G3.12m): cholestanol and cholesterol deposit in the skin as tuberous xanthomas",
+      "meaning": "In cerebrotendinous xanthomatosis, sterol accumulation or deposition (cholestanol or cholesterol accumulating or deposited in tissue, or raised plasma sterols or lipoproteins) leads to tuberous xanthoma (xanthoma tuberosum). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote that only lists tuberous xanthoma among a disorder's features, or calls it a diagnostic criterion, does not say what causes it. The quote must name tuberous xanthoma itself, not xanthomas in general or tendon xanthomas.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "41426758",
+        "34738580",
+        "37378256"
+      ],
+      "seed_sentences": {
+        "41426758": [
+          "The pathogenesis of tuberous xanthomas is associated with the deposition of LDL cholesterol in macrophages within the dermis and subcutaneous tissue, leading to the accumulation of foam cells [5]."
+        ],
+        "34738580": [
+          "Clinically, even if rare in childhood and adolescence, symptoms of cholesterol deposits in tissues can be detected (planar and tuberous xanthomas on the extensor tendons of the hands and feet and xanthelasma palpebrarum) together with premature cardiovascular diseases (pCVD)1."
+        ],
+        "37378256": [
+          "Fundamentally, tuberous xanthomas are palpable masses that are characterized by the accumulation of lipid-laden macrophages within the subcutaneous tissue which are most commonly seen in patients with lipid metabolism disorders."
+        ]
+      },
+      "lean": {
+        "name": "st_cholestanolAndBileAlcoholAccumulation_tuberousXanthoma",
+        "text": "cholestanol and bile alcohol accumulation raises tuberous xanthoma",
+        "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_tuberousXanthoma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cnsSterolDepositionAndWhiteMatterInjury__delayedSomatosensoryCentralConductionTime",
+      "agent": "CNS sterol deposition and white-matter injury",
+      "effect": "raises",
+      "target": "Delayed somatosensory central conduction time",
+      "checklist": "symptoms",
+      "item_id": "HP:0100291",
+      "placed_by": "is_a: HP:0007377 Abnormality of somatosensory evoked potentials (parent)",
+      "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to delayed somatosensory central conduction time. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name delayed somatosensory central conduction time itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "10775536"
+      ],
+      "lean": {
+        "name": "st_cnsSterolDepositionAndWhiteMatterInjury_delayedSomatosensoryCentralConductionTime",
+        "text": "cns sterol deposition and white-matter injury raises delayed somatosensory central conduction time",
+        "claim": ".effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_delayedSomatosensoryCentralConductionTime)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cholestanolAndBileAlcoholAccumulation__elevatedCSFCholestanolConcentration",
+      "agent": "Cholestanol and bile alcohol accumulation",
+      "effect": "raises",
+      "target": "Elevated CSF cholestanol concentration",
+      "checklist": "symptoms",
+      "item_id": "HP:6000203",
+      "placed_by": "hand (G3.12m): excess plasma cholestanol crosses the blood-brain barrier into the CSF",
+      "meaning": "In cerebrotendinous xanthomatosis, cholestanol accumulation (high plasma and tissue cholestanol, or its transport across the blood-brain barrier) leads to elevated CSF cholestanol concentration: raised cholestanol in the cerebrospinal fluid (CSF). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote that only reports raised CSF cholestanol in patients, or that treatment lowers it, does not say what raises it. The quote must name cholestanol in the CSF or cerebrospinal fluid.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "33509302",
+        "32201602",
+        "37508912"
+      ],
+      "seed_sentences": {
+        "33509302": [
+          "Some postulate that raised level of apolipoprotein B concentration in CSF permits increased transportation of cholesterol and cholestanol across the blood-brain barrier."
+        ],
+        "32201602": [
+          "Neurological presentation of CTX is thought to be due to the accumulation of cholestanol in the brain and cerebrospinal fluid.1 Though it is not known how accumulation of cholestan produces functional abnormalities, the presence of apolipoprotein B in cerebrospinal fluid indicates penetration of low-density lipoprotein particles from plasma through the blood–brain barrier.8 Clinical expression is extremely variable in its characterics and age of onset.1 Some patients have a delayed cognitive and motor development, and may remain intellectually disabled."
+        ],
+        "37508912": [
+          "In addition, high levels of cholestanol and apolipoprotein B were found in the cerebrospinal fluid (CSF) of patients with CTX, indicating a possible blood–brain barrier dysfunction in these patients [36]."
+        ]
+      },
+      "lean": {
+        "name": "st_cholestanolAndBileAlcoholAccumulation_elevatedCSFCholestanolConcentration",
+        "text": "cholestanol and bile alcohol accumulation raises elevated csf cholestanol concentration",
+        "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_elevatedCSFCholestanolConcentration)"
+      },
+      "need": 1
+    },
+    {
+      "id": "chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis__elevatedCirculatingBileAlcoholConcentration",
+      "agent": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+      "effect": "raises",
+      "target": "Elevated circulating bile alcohol concentration",
+      "checklist": "symptoms",
+      "item_id": "HP:6000821",
+      "placed_by": "hand (G3.12m): upregulated CYP7A1 floods the pathway; the stalled precursors are 25-hydroxylated into bile alcohols that rise in plasma",
+      "meaning": "In cerebrotendinous xanthomatosis, the loss of chenodeoxycholic acid's feedback, the disinhibited bile acid precursor synthesis (upregulated CYP7A1, or the 27-hydroxylase's substrates diverted to other hydroxylations) or the 27-hydroxylase deficiency itself, leads to elevated circulating bile alcohol concentration: raised bile alcohols in blood (plasma or serum bile alcohols or their glucuronides, such as cholestanetetrols). A quote naming the enzyme defect or the impaired bile acid synthesis as the agent counts; one that names the disease alone, or gives bile alcohols only as a diagnostic marker, does not. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bile alcohols in the blood, plasma or serum, not in urine or bile alone, nor other precursors such as 7-alpha-hydroxy-4-cholesten-3-one.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "20301583",
+        "33977023",
+        "32766184",
+        "32825239",
+        "31990370"
+      ],
+      "seed_sentences": {
+        "33977023": [
+          "When activity of sterol 27‐hydroxylase is deficient, it's major substrate, 5β‐cholestane‐3α,7α,12α‐triol, accumulates in the liver and is metabolized by alternative pathways that result in elevated levels of C27 bile alcohols, detectable predominantly as bile tetrol glucuronides in plasma and bile pentol glucuronides in urine."
+        ],
+        "32766184": [
+          "The synthesis of primary bile acids cholic acid (CA) and chenodeoxycholic acid (CDCA) is impaired: as a result, the normal feedback inhibition of 7α-hydroxylase is disrupted with consequent production of toxic metabolites (mainly cholestanol) and bile alcohol glucuronides, detectable, respectively, in plasma and urines (Figure 1)."
+        ],
+        "32825239": [
+          "The mutated gene leads to a reduction in the formation of CDCA and an upregulation of cholesterol 7α-hydroxylase, elevating levels of 7α-hydroxy-4-cholesten-3-one and subsequently serum and urine levels of cholestanol and bile alcohol."
+        ],
+        "31990370": [
+          "This reduced negative feedback leads to increased cholestanol and bile alcohol production and accumulation, which can be measured in blood (red tube in figure) and urine (yellow tube in figure), respectively."
+        ]
+      },
+      "lean": {
+        "name": "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_elevatedCirculatingBileAlcoholConcentration",
+        "text": "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises elevated circulating bile alcohol concentration",
+        "claim": ".effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype p_elevatedCirculatingBileAlcoholConcentration)"
+      },
+      "need": 1
+    },
+    {
+      "id": "chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis__elevatedUrinaryBileAlcoholLevel",
+      "agent": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+      "effect": "raises",
+      "target": "Elevated urinary bile alcohol level",
+      "checklist": "symptoms",
+      "item_id": "HP:6001007",
+      "placed_by": "hand (G3.12m): the stalled precursors are made into bile alcohol glucuronides excreted in the urine",
+      "meaning": "In cerebrotendinous xanthomatosis, the loss of chenodeoxycholic acid's feedback, the disinhibited bile acid precursor synthesis (upregulated CYP7A1, or the 27-hydroxylase's substrates diverted to other hydroxylations) or the 27-hydroxylase deficiency itself, leads to elevated urinary bile alcohol level: raised urinary bile alcohols (bile alcohol glucuronides, such as cholestanepentols, excreted in the urine). A quote naming the enzyme defect or the impaired bile acid synthesis as the agent counts; one that names the disease alone, or gives urinary bile alcohols only as a diagnostic marker, does not. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bile alcohols in the urine (or their urinary excretion), not in blood, bile or faeces alone.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "20301583",
+        "33977023",
+        "32766184",
+        "32825239",
+        "31990370",
+        "28839426",
+        "37508912"
+      ],
+      "seed_sentences": {
+        "33977023": [
+          "When activity of sterol 27‐hydroxylase is deficient, it's major substrate, 5β‐cholestane‐3α,7α,12α‐triol, accumulates in the liver and is metabolized by alternative pathways that result in elevated levels of C27 bile alcohols, detectable predominantly as bile tetrol glucuronides in plasma and bile pentol glucuronides in urine."
+        ],
+        "32766184": [
+          "The synthesis of primary bile acids cholic acid (CA) and chenodeoxycholic acid (CDCA) is impaired: as a result, the normal feedback inhibition of 7α-hydroxylase is disrupted with consequent production of toxic metabolites (mainly cholestanol) and bile alcohol glucuronides, detectable, respectively, in plasma and urines (Figure 1)."
+        ],
+        "32825239": [
+          "The mutated gene leads to a reduction in the formation of CDCA and an upregulation of cholesterol 7α-hydroxylase, elevating levels of 7α-hydroxy-4-cholesten-3-one and subsequently serum and urine levels of cholestanol and bile alcohol."
+        ],
+        "31990370": [
+          "This reduced negative feedback leads to increased cholestanol and bile alcohol production and accumulation, which can be measured in blood (red tube in figure) and urine (yellow tube in figure), respectively."
+        ],
+        "28839426": [
+          "In these patients the 25-hydroxylated C27-bile alcohols are abundantly excreted in the urine and other biological materials, the accumulation of these metabolites is due to the incomplete oxidation of the cholesterol side-chain[82]."
+        ],
+        "37508912": [
+          "Therefore, with CDCA deficiency, there is a stimulation of the classical pathway, leading to the accumulation of intermediates in the plasma and in various tissues (especially cholestanol), in addition to an increase in the excretion of bile alcohols [2,5,8]."
+        ]
+      },
+      "lean": {
+        "name": "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_elevatedUrinaryBileAlcoholLevel",
+        "text": "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises elevated urinary bile alcohol level",
+        "claim": ".effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype p_elevatedUrinaryBileAlcoholLevel)"
+      },
+      "need": 1
+    }
+  ]
+}

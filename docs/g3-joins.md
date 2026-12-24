@@ -31921,3 +31921,112 @@ Rerun (cached; `S` a scratch folder):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
         --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
+## G3.31-a-b-a-ctx-a: CTX's unplaced signs off its own steps (symptoms 17 -> 26 of 67)
+
+**Nine cerebrotendinous xanthomatosis signs join.** CTX's lowest share goes from 25.4 to 38.8 percent, still set by
+symptoms (genes, treatments and steps stay at 100 percent). Cataract, dementia, xanthelasma, tuberous xanthoma,
+diarrhoea, abnormal periventricular white matter, pseudobulbar paralysis, and raised circulating and urinary bile
+alcohols join. 31 derivations. Under the G3.15s line (Blocked on Dan) CTX stays 26 of 67: every join keeps a quote
+about CTX or a general one. Cost $5.65 (Opus extraction and Haiku check $3.70, Opus recheck $1.95, both including a
+rerun of four links whose meanings were reworded).
+
+**Why cataract was unplaced.** CTX is not in `symptom_placement.SLUGS` and nobody had run `symptom_placement.py links`
+on it, so no import placement was ever written. Its eye step links to Juvenile cataract (HP:0001118), the child of the
+checklist's Cataract (HP:0000518), so the is_a import places Cataract under that step as soon as the script runs.
+The same run places 10 more signs by is_a or anatomy.
+
+**Placement.** `links cerebrotendinous_xanthomatosis`: 17 links for 15 signs
+(`data/evidence/cerebrotendinous_xanthomatosis_symptom_links.json`). Six `HAND` entries: circulating and urinary bile
+alcohols off the disinhibited precursor synthesis (not off their own accumulation, which would name one thing twice),
+CSF cholestanol, xanthelasma and tuberous xanthoma off cholestanol accumulation (no skin deposition step exists), and
+diarrhoea also off the bile acid deficiency. Five anatomy placements dropped (`DROPPED`) for the wrong mechanism:
+xanthelasma under the eye step (eyelid skin is not the lens), and cerebellar atrophy, cerebral atrophy and
+periventricular white matter under the two dysfunction steps (dysfunction does not shrink the brain).
+
+**Seeds.** CTX's earlier quoted papers that name the sign (the script's own seeding), then eight free Europe PMC
+sentence searches cut by hand and spliced in with `seed --from` (cataract 6 sentences, bile alcohols 4 and 6, CSF
+cholestanol 3, xanthelasma 3, tuberous xanthoma 3, diarrhoea 5 and 4, periventricular white matter 1). Read
+seeds-only (Opus extracting, Haiku checking), then an Opus recheck of every quote, then the lead's read.
+
+| link | Opus sound papers (after the lead's read) |
+|---|---|
+| ocular cholestanol deposition -> cataract | 41852735, 33977023, 38476584, 31741606 |
+| CNS sterol deposition -> dementia | 27809439, 2019602 |
+| cholestanol accumulation -> xanthelasma | 41049435, 34738580 |
+| cholestanol accumulation -> tuberous xanthoma | 41426758, 34738580 |
+| cholestanol and bile alcohol accumulation -> diarrhoea | 36628393, 34485606, 36619921, 33204601, 41793373 |
+| bile acid deficiency -> diarrhoea | 39897470, 36619921, 33204601, 38538623, 27299000, 41793373 |
+| CNS sterol deposition -> periventricular white matter | 38669366 |
+| bulbar pathway dysfunction -> pseudobulbar paralysis | 41122781 |
+| disinhibited precursor synthesis -> circulating bile alcohol | 33977023, 32825239 |
+| disinhibited precursor synthesis -> urinary bile alcohol | 33977023, 32766184, 32825239, 31990370, 28839426 |
+
+- **Cataract.** "bilateral cataracts develop in 76%–88% of affected individuals due to cholestanol deposition in the
+  lens" (41852735) and "deposition of cholesterol and cholestanol ... in the lens of the eye causing cataracts"
+  (33977023). The lead turned down three Opus-sound quotes that put the deposit in "soft tissues" or "other tissues",
+  not the eye (31741606 keeps its sentence naming the eyes; 29434128 drops).
+- **Bile alcohols.** "it's major substrate ... accumulates in the liver and is metabolized by alternative pathways that
+  result in elevated levels of C27 bile alcohols, detectable predominantly as bile tetrol glucuronides in plasma and
+  bile pentol glucuronides in urine" (33977023) and "an upregulation of cholesterol 7α-hydroxylase, elevating ... serum
+  and urine levels of cholestanol and bile alcohol" (32825239). Both checkers read "cholestanol and bile alcohol ...
+  detectable, respectively, in plasma and urines" (32766184, 31990370) as urine only.
+- **Diarrhoea.** "occurs due to the presence of bile alcohol in the intraluminal region and relative absence of CDCA"
+  (36619921) and "caused by a bile acid deficit" (39897470).
+- **Skin xanthomas.** The quotes are general or about familial hypercholesterolaemia: "Xanthelasma is a lipid
+  deposition disorder primarily caused by cholesterol accumulation in the eyelid region" (41049435), "symptoms of
+  cholesterol deposits in tissues ... (planar and tuberous xanthomas ... and xanthelasma palpebrarum)" (34738580, FH).
+  The meanings let cholesterol or cholestanol deposition name the agent. The lead turned down "cholesterol reduction
+  reduces xanthelasma severity" (a treatment effect).
+- **Dementia and pseudobulbar paralysis**, on import placements: "accumulation of cholestanol in tissues, including
+  brain, leading to progressive neurological dysfunction marked by dementia" (27809439) and "Damage to the
+  corticobulbar tract can present as pseudobulbar palsy" (41122781).
+- **Periventricular white matter**, one case-report sentence: "mild white matter lesions around the ventricle, and
+  white matter pathology in patients with CTX may be caused by excessive cholesterol incorporation in the glial cell
+  membrane" (38669366). The causal clause is hedged and names white matter pathology in general; the lead kept it
+  because the sentence ties it to the periventricular lesions.
+- **No sound quote (7 links).** Xanthomatosis: every CTX sentence names tendon xanthomas, the child the skeleton
+  already links (the lead turned down 27809439 and 2019602 on D5). CSF cholestanol: the papers report it raised or
+  lowered by treatment, or put it on apolipoprotein B crossing the barrier, never on the plasma excess. Cerebellar and
+  cerebral atrophy, ankle clonus and delayed somatosensory conduction: no quote from the CTX seeds.
+- **Other-disease reads (G3.15s).** 11 rows: 6 about CTX, 3 general, 2 other (familial hypercholesterolaemia, 34738580
+  on both skin links). Each join keeps a CTX or general paper.
+- **Cautions.** No person has checked the marks. The skin xanthoma links rest on cholesterol sentences from FH and
+  general reviews, not CTX's cholestanol. 8 checklist signs stay unplaced (delusion, myocardial infarction, angina,
+  respiratory insufficiency, abnormal circulating cholesterol, EMG axonal abnormality, lower limb weakness, EEG slowing).
+- **Checks.** `stamp_link_hash.py --only data/evidence/cerebrotendinous_xanthomatosis`: 0 stale. `paper_versions.py
+  --check` and `check_marks_current.py` clean. `lake.sh build BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.Chains`
+  clean. `uv run pytest` 857 passed, 5 skipped.
+
+    D=data/evidence/cerebrotendinous_xanthomatosis; M=BioLean/Lib/Diseases/CerebrotendinousXanthomatosis; SS=scripts/evidence/sentence_search.py
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*|form\w*|deposit\w*|accumul\w*|convert\w*|shunt\w*|excret\w*'
+    CTX='(cerebrotendinous OR "sterol 27-hydroxylase" OR CYP27A1)'
+    uv run python scripts/diseases/symptom_placement.py links cerebrotendinous_xanthomatosis   # 17 links for 15 signs
+    uv run python $SS search --n 300 --query "$CTX AND cataract* AND OPEN_ACCESS:y" --term 'cataract\w*|lens opacit\w*' \
+        --term 'cholestanol|sterol|cholesterol|bile acid|chenodeoxychol\w*' --term "$C" --out cat.tsv
+    uv run python $SS search --n 300 --query "$CTX AND (\"bile alcohol\" OR \"bile alcohols\" OR cholestanetetrol OR cholestanepentol) AND OPEN_ACCESS:y" \
+        --term 'bile alcohol\w*|cholestane-?(tetr|pent)ol\w*|polyol\w*' --term 'plasma|serum|blood|urin\w*|circulat\w*|excret\w*' \
+        --term "$C|increas\w*|elevat\w*|rais\w*" --out ba.tsv
+    uv run python $SS search --n 300 --query "$CTX AND cholestanol AND (CSF OR \"cerebrospinal fluid\") AND OPEN_ACCESS:y" --term 'CSF|cerebrospinal fluid' \
+        --term 'cholestanol' --term "$C|increas\w*|elevat\w*|rais\w*|cross\w*|blood.brain barrier" --out csf.tsv
+    uv run python $SS search --n 300 --query "$CTX AND (xanthelasma OR \"tuberous xanthoma\" OR \"tuberous xanthomas\" OR \"skin xanthoma\" OR \"cutaneous xanthoma\") AND OPEN_ACCESS:y" \
+        --term 'xanthelasm\w*|tuberous xanthom\w*|cutaneous xanthom\w*|skin xanthom\w*|xanthomas? (of|on|in) the skin' --term 'cholestanol|sterol|cholesterol|lipid' --term "$C" --out skin.tsv
+    uv run python $SS search --n 300 --query "$CTX AND diarrh* AND OPEN_ACCESS:y" --term 'diarrh\w*' \
+        --term 'bile acid\w*|chenodeoxychol\w*|CDCA|bile alcohol\w*|cholestanol' --term "$C" --out dia.tsv
+    uv run python $SS search --n 300 --query "$CTX AND (\"cerebellar atrophy\" OR \"cerebral atrophy\" OR \"brain atrophy\" OR periventricular) AND OPEN_ACCESS:y" \
+        --term 'cerebellar atrophy|cerebral atrophy|brain atrophy|cortical atrophy|periventricular' --term 'cholestanol|sterol|cholesterol|xanthoma\w*|lipid' --term "$C" --out cns.tsv
+    uv run python $SS search --n 300 --sort 'CITED desc' --query '("tuberous xanthoma" OR "tuberous xanthomas" OR "xanthoma tuberosum") AND OPEN_ACCESS:y' \
+        --term 'tuberous xanthom\w*|xanthoma tuberos\w*' --term 'cholesterol|sterol|lipid|lipoprotein|remnant' --term "$C|deposit\w*|accumul\w*" --out tub.tsv
+    uv run python $SS search --n 300 --query '(cerebrotendinous OR CYP27A1) AND (atrophy OR "white matter") AND OPEN_ACCESS:y' --term 'atroph\w*|white matter|leukoencephal\w*' \
+        --term 'cholestanol|sterol|cholesterol|lipid|bile alcohol\w*' --term 'deposit\w*|accumul\w*|toxic\w*' --term "$C" --out cns2.tsv
+    # cut each TSV to the seed_sentences in the links file, `seed --links ${D}_symptom_links.json --id <link> --from <cut>.tsv`, then
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 \
+        --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus \
+        --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cerebrotendinous_xanthomatosis_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 11 reads
