@@ -1,5 +1,5 @@
 {
- "_about": "26 links from a step of chronic obstructive pulmonary disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "27 links from a step of chronic obstructive pulmonary disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "chronic obstructive pulmonary disease",
  "lean": {
   "imports": [
@@ -418,7 +418,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0011947",
    "placed_by": "hand (G3.12m): mucus plugging and impaired mucociliary clearance let bacteria colonise the airways",
-   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to respiratory tract infection. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name respiratory tract infection itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to respiratory tract infection. The first end may be named as mucus hypersecretion or overproduction, as the excess, accumulated or retained airway mucus or secretions it leaves in the airways, or as the impaired mucociliary clearance of that mucus plugging (DisMech's mucus step is “impaired mucociliary clearance ... mucus plugging”). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name respiratory tract infection itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
@@ -427,7 +427,9 @@
     "41984160",
     "38778971",
     "42384225",
-    "41607630"
+    "41607630",
+    "42440875",
+    "41767071"
    ],
    "seed_sentences": {
     "41562960": [
@@ -444,6 +446,12 @@
     ],
     "41607630": [
      "These dysfunctions increase mucus retention and peripheral airway obstruction, leading to frequent pulmonary exacerbations, recurrent respiratory tract infections, and ultimately structural airway damage [20]."
+    ],
+    "42440875": [
+     "Background In primary ciliary dyskinesia (PCD), impaired mucociliary clearance leads to respiratory infections."
+    ],
+    "41767071": [
+     "This impairs mucociliary clearance, causing chronic respiratory infections, sinusitis, and bronchiectasis, while embryonic nodal cilia dysfunction disrupts left–right asymmetry, leading to situs inversus in ~50% of cases or rarer partial defects like isolated dextrocardia [1, 2, 3, 4, 5, 6, 9, 10]."
     ]
    },
    "lean": {
@@ -707,6 +715,45 @@
     "name": "st_mucusHypersecretion_crackles",
     "text": "mucus hypersecretion raises crackles",
     "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_crackles)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__recurrentLowerRespiratoryTractInfections",
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Recurrent lower respiratory tract infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002783",
+   "placed_by": "hand (G3.12m): retained airway secretions and impaired mucociliary clearance let bacteria colonise the airways and recur as lower respiratory tract infections",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to recurrent lower respiratory tract infections. The first end may be named as mucus hypersecretion or overproduction, as the excess, accumulated or retained airway mucus or secretions it leaves in the airways, or as the impaired mucociliary clearance of that mucus plugging (DisMech's mucus step is “impaired mucociliary clearance ... mucus plugging”). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent lower respiratory tract infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41018353",
+    "42232444",
+    "40507467",
+    "39109305"
+   ],
+   "seed_sentences": {
+    "41018353": [
+     "This results in impaired mucociliary clearance and leads to recurrent upper and lower respiratory tract infections, chronic sinusitis, otitis media, and bronchiectasis."
+    ],
+    "42232444": [
+     "Chronic retention of secretions promotes recurrent upper and lower respiratory tract infection, persistent inflammation, and bacterial colonization."
+    ],
+    "40507467": [
+     "PCD is characterized by impaired mucociliary clearance, leading to recurrent upper and lower respiratory tract infections [3]."
+    ],
+    "39109305": [
+     "Clinically, MKS often manifests as recurrent lower respiratory tract infections due to ineffective mucociliary clearance with resultant secretion accumulation, though patients can also be asymptomatic."
+    ]
+   },
+   "lean": {
+    "name": "st_mucusHypersecretion_recurrentLowerRespiratoryTractInfections",
+    "text": "mucus hypersecretion raises recurrent lower respiratory tract infections",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_recurrentLowerRespiratoryTractInfections)"
    },
    "need": 1
   }

@@ -24677,6 +24677,61 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-b-a-a-c-c: four of the five T2D genes drop; LPL has strong insulin-resistance evidence but is blocked by the curated-GO invariant (doc-only, no figure)
+
+**Doc-only; genes stay 33 of 243.** The parent (G3.21a-d-i-t-b-a-a-c) left five genes with no join on the step
+DisMech placed them: IL12B, LPL, PNPLA3, PTPN22 on step 1 (white adipose tissue inflammation) and PDE3A on step 11
+(incretin axis). This task tried a second step for each. **Four drop (no sound sentence on any step we model); the
+fifth, LPL, has strong evidence for a second step (insulin resistance) but cannot be placed there without breaking
+T2D's GO-reproduction invariant -- a design decision (sibling of G3.21a-d-i-t-b-a-a-c-a). Put to Dan.** Paid cost about
+$0.28 (the LPL seeds-only run and Opus recheck, both reverted); Europe PMC searches free.
+
+**Method.** One citation-sorted `TITLE:` Europe PMC search a gene against a candidate second step
+(`sentence_search.py search`), 60-100 hits, knockout/overexpression regex and a step regex.
+
+- **LPL -> insulin resistance (step 4): strong evidence, blocked on a design decision.** Tissue-specific LPL
+  overexpression delivers lipoprotein fatty acids to muscle or liver, and the ectopic lipid impairs insulin signalling
+  there. I seeded step 4 (`g_lpl .neg (.process s_insulinResistance)`) and ran the pipeline: three sound supporting
+  papers (Opus recheck), two of them independent overexpression transgenics -- **`11390966`** (Kim, PNAS 2001, title
+  "Tissue-specific overexpression of lipoprotein lipase causes tissue-specific insulin resistance"; muscle-LPL mice
+  insulin resistant via reduced insulin-stimulated glucose uptake and IRS-1-PI3K, liver-LPL mice via impaired
+  suppression of endogenous glucose production and IRS-2-PI3K), **`11334409`** (MCKhLPL muscle transgene insulin
+  resistant), and **`18952837`** (muscle LPL knockout *increases* muscle insulin signalling) -- plus one sound
+  **against** from that same knockout paper (muscle LPL loss causes *systemic* insulin resistance by shunting lipid to
+  other tissues; a systemic-level confound that does not touch the molecular claim). The Lean built and the figure
+  moved to 34 of 243. **Why it is reverted:** LPL's only curated-GO T2D annotation is step 1 (adipose inflammation, via
+  triglyceride catabolism GO:0019433 and TNF regulation GO:0032640; `gene_steps.tsv`); it has no GO -- or mouse-ortholog
+  MGI -- route to step 4. A `gene_link_decisions.tsv` step override only moves a gene among its *own* curated GO steps
+  (so IRS1/IRS2 could go 5 -> 4, because GO annotates both), and the writer refuses a decision step that is not one of
+  the gene's GO steps ("decision step N is not one of its curated GO steps", `gene_links.py`). So placing LPL on step 4
+  is a pure hand link, like Alzheimer's re-anchored genes (`alzheimers_join_links.json`, basis "placed by hand ...
+  re-anchored from step N"). But T2D -- alone among the diseases -- has a reproduction guardrail,
+  `tests/test_gene_links.py::test_reproduces_the_g3_17a_type_2_diabetes_gene_links`, asserting every committed gene
+  link is reproduced by the curated-GO writer (its only exceptions are *other import sources*: G3.17n's IEA/Reactome/
+  GO-CAM genes and G3.21a-d-i-t-a-b's MGI genes). A hand re-anchor off GO is a new category; carving it (a test skip
+  plus a hand `basis`) asserts that T2D may place genes off curated GO, which the guardrail was built to prevent. That
+  is Dan's call, the same one G3.21a-d-i-t-b-a-a-c-a parked for PGM1/ACSL1 ("add a node or widen targets ... decide").
+  **Lead's view:** the evidence is sound and the AD precedent exists, so I lean toward hand-placing it; but I did not
+  want to rewrite a deliberate guardrail on my own judgement. If Dan says place it, a follow-up adds the hand link, the
+  `basis`, and the test skip, and reruns the documented pipeline (genes 33 -> 34, floor 13.6 -> 14.0).
+- **PDE3A (drop).** Confirms the parent. The islet phosphodiesterase-3 literature is PDE3B: PDE3B overexpression
+  (`14736883`), leptin (`9727054`) and apelin (`19878074`) act through PDE3B; PDE3A is only *detected* in islets
+  (`17991719`), and the functional work names "PDE3" by non-selective inhibitor (`10428803`, `18706893`). No
+  PDE3A-specific sentence, and PDE3A's own disease is hypertension with brachydactyly, not a T2D step.
+- **PTPN22 (drop).** Every metabolic/diabetes hit is type 1 / autoimmune diabetes (`15004560`, `16614815`, `23193190`),
+  never T2D insulin resistance or adipose inflammation.
+- **PNPLA3 (drop).** The I148M-and-insulin-resistance papers are genetic **associations** (`22724004`, `21745282`;
+  barred by the meaning convention) or say I148M gives high liver fat but **normal** insulin sensitivity (`23334462`,
+  `30227635`, which explicitly dissociates fatty liver from insulin resistance). No perturbation showing PNPLA3 changes
+  an insulin-resistance step.
+- **IL12B (drop).** Mixed, not two sound for: `36065460` (db/db x p40-IL-12 knockout improves glucose tolerance, for)
+  against `28837799` (p40 knockout mice *still* get glucose intolerance and insulin resistance on high-fat diet). The
+  parent found only one restating adipose-inflammation sentence (`37996702`).
+
+**Lesson.** Four of the five truly have no evidence on any step we model; only LPL had a real second home, and the
+block there is not evidence but provenance (T2D's GO-reproduction invariant). The parent's "try a second step or drop"
+resolved to: 4 drop, 1 blocked on Dan.
+
 ## G3.43-c-a: neurofibromatosis type 1, pigment, bone, learning and tumour signs placed under existing steps
 
 **Neurofibromatosis type 1 symptoms 5 to 13 of 76 (6.6 to 17.1 percent), still its lowest share; steps 8 to 9 of 12.**
@@ -30334,6 +30389,27 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
     # skeleton_chains.py, other_disease_quotes.py --write (10 rows read into other_disease_reads.tsv) and
     # g3.py --write-figures, as G3.43-c-a-d
 
+## G3.43-c-b: neurofibromatosis type 1, macrocephaly and pheochromocytoma join (symptoms 21 -> 23 of 76)
+
+**Neurofibromatosis type 1 symptoms 21 -> 23 of 76 (27.6 -> 30.3 percent), still its lowest share: macrocephaly and
+pheochromocytoma join;** axillary freckling and ADHD do not. Two of the four signs DisMech named but linked to
+nothing (G3.43-c). Full findings, seeds and rerun in `changelog.d/2026-12-24-G3.43-c-b.md`.
+
+- **Macrocephaly (HP:0000256) off Contiguous-Gene Deletion at 17q11.2**, joined on **34566848** (the NF1-REP deletion
+  co-deleting RNF135 "contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features
+  ... in NF1 patients"): the same sentence and the same "contribute to an overgrowth syndrome including [sign]" shape
+  that passed for tall stature in G3.43-c-a-d-b. Opus passed it; Haiku and 31652930 ("implicated in") did not, as for
+  tall stature.
+- **Pheochromocytoma (HP:0002666) off RAS-MAPK Pathway Hyperactivation (step 2)**, joined on **40741550** (three
+  two-hit sentences: biallelic NF1 loss in adrenal chromaffin cells -> unchecked Ras/MAPK -> proliferation -> tumour).
+  Placed off the signalling step the two-hit reaches, not a chromaffin-cell proliferation step the skeleton lacks; a
+  dedicated chromaffin step would be more faithful (next step, not done).
+- **Axillary freckling (HP:0000997): spent.** G3.43-c-a-a exhausted it; no NF1 freckling sentence gives the cause the
+  meaning needs. Not re-searched.
+- **ADHD (HP:0007018): unjoined, wrong node.** A fresh 459-sentence search found sound-looking causal sentences, but
+  all name a **dopaminergic** mechanism (40801272, 39407332), which the placed GABAergic node's meaning rejects (a
+  target/meaning mismatch). ADHD wants a dopaminergic deficit node off step 1 (G3.43-c-b-a).
+
 ## G3.17g-a-next-2-ms-treatments-b: multiple sclerosis, the 3 interferons join on their EAE / lesion primaries (treatments 19 -> 22 of 27)
 
 **Multiple sclerosis treatments 19 -> 22 of 27 (70.4 -> 81.5 percent); MS's lowest share is unchanged at 53.3 percent,
@@ -30864,3 +30940,64 @@ and the Kagami-Ogata papers they read named hypotonia, not the chest, as its cau
     uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/achondroplasia.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 7 reads
+
+## G3.41-b-b and G3.41-a-a-b-a: Huntington disease, involuntary eye movements and an HD hyperreflexia sentence (none found; symptoms stay 35 of 47)
+
+**No figure moves.** Free Europe PMC sentence searches only; nothing was seeded and no checker ran ($0).
+
+**Abnormal involuntary eye movements (HP:0012547).** The checklist row comes from Orphanet's juvenile HD (ORPHA:248111).
+HPO gives the term no synonyms; its children are nystagmus, opsoclonus, ocular flutter, chaotic rapid conjugate
+movements, paroxysmal and uncontrolled eye movements, and absent Bell phenomenon. The eye signs HD papers name are
+saccadic: anti-saccade errors, slowed or delayed saccades, square-wave jerks, saccadic intrusions, gaze impersistence.
+None is the sign or a child of it (square-wave jerks and intrusions sit under abnormal saccades), so under D5 none can
+join the link, as G3.41-b found for 28649493.
+
+| search | papers read | best sentence | why not seeded |
+|---|---:|---|---|
+| HD and "involuntary eye movement(s)", open access | 6 | 41277874 lists "involuntary eye movements" among symptoms | a list, no cause; the other 5 are about nystagmus, SCA or eye trackers |
+| "involuntary eye movements" with a striatal, cortical or loss word and a causal word, by citations | 70 | 24829603 ocular dipping "attributed to damage to the cerebral cortex and basal ganglia" | cerebral hypoxia, not HD, and ocular dipping, not the sign |
+| HD abstracts with "involuntary eye", "abnormal eye movement" or "abnormal involuntary" | 313 | 23427325 "abnormal eye movements were uncommon (4 patients)" | prevalence, the parent sign |
+| HD with involuntary, unwanted or intrusive saccades, square-wave jerks or gaze impersistence | 44 | 42876454 "square-wave jerk (SWJ) elevation ... linked to defined basal ganglia and brainstem circuit pathology" | a neighbouring sign, "linked", not HD-specific |
+| juvenile HD (or Westphal) with an eye word | 300 | none naming juvenile HD's eye movements with a cause | |
+
+No next step: the literature describes HD's eye signs as saccadic, and the phrase the checklist uses appears only in
+symptom lists. Only a change to D5 (letting a neighbouring saccadic sign stand for the Orphanet term) would join it,
+and that would not be a sound reading of the HPO term.
+
+**Hyperreflexia, an HD sentence (G3.41-a-a-b-a).** The join off the cortical neuron degeneration node still rests on
+general and ALS upper motor neuron sentences.
+
+| search | papers read | result |
+|---|---:|---|
+| HD with hyperreflexia, brisk reflexes, pyramidal signs or upper motor neuron, and a corticospinal or motor cortex word, open access | 164 | 81 sentences, none about HD: ALS, PLS, HSP, SCA, leukodystrophies |
+| "Huntington" in title or abstract with the same signs, open access, the sentence naming HD | 24 | none naming a reflex sign in HD |
+| HD abstracts with the same signs | 500 | 41916314 (2026, closed access): pyramidal signs in 44.8 percent of pre-HD and 63.3 percent of manifest HD, emerging about 13 years before motor onset "in a manner dependent on CAG repeat length"; 30090698: tract diffusion changes "may be reflecting pyramidal cell degeneration in HD" |
+
+Neither lead is seedable: 41916314 gives prevalence and timing, names pyramidal signs (broader than hyperreflexia,
+D5) and is closed to the pipeline; 30090698 ties imaging to pyramidal cell loss, not to a reflex sign. The join stays
+on its two general sentences. If 41916314's full text opens, look in its discussion for a sentence tying the signs to
+corticospinal or motor cortex loss in HD.
+
+    S=<scratch>; SS=scripts/evidence/sentence_search.py; HD='("Huntington'"'"'s disease" OR "Huntington disease" OR huntingtin)'
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc|give rise|account|reflect|secondary|consequen'
+    uv run python $SS search --n 300 --query "$HD AND \"involuntary eye movements\" AND OPEN_ACCESS:y" \
+        --query "$HD AND \"involuntary eye movement\" AND OPEN_ACCESS:y" \
+        --term 'involuntary eye movement|abnormal eye movement|involuntary ocular' --out $S/inv.tsv
+    uv run python $SS search --n 400 --sort 'CITED desc' --query '"involuntary eye movements" AND (striatum OR striatal OR caudate
+        OR "basal ganglia" OR "frontal eye field" OR "medium spiny") AND OPEN_ACCESS:y' --term 'involuntary eye movement|involuntary ocular|involuntary saccad' \
+        --term 'striat|caudate|putamen|basal ganglia|frontal eye field|medium spiny|cortic|neurodegenerat|degenerat|loss' --term "$C" --out $S/inv-g.tsv
+    uv run python $SS search --n 500 --no-full-text --query '("Huntington" OR huntingtin) AND ("involuntary eye" OR "eye movement abnormalit"
+        OR "abnormal eye movement" OR "abnormal involuntary")' --term 'eye|ocul|saccad|gaze' --out $S/inv-abs.tsv
+    uv run python $SS search --n 300 --query "$HD AND (\"involuntary saccades\" OR \"unwanted saccades\" OR \"intrusive saccades\" OR
+        \"saccadic intrusions\" OR \"square wave jerks\" OR \"gaze impersistence\") AND OPEN_ACCESS:y" --term 'involuntary|unwanted|intrusi|square[- ]wave|impersist' \
+        --term 'striat|caudate|putamen|basal ganglia|frontal eye field|medium spiny|cortic|neuron|degenerat|loss|atroph' --out $S/sacc.tsv
+    uv run python $SS search --n 300 --query "(\"juvenile Huntington\" OR \"Westphal\") AND (eye OR ocular OR saccad* OR nystagmus OR oculomotor)
+        AND OPEN_ACCESS:y" --term 'eye|ocul|saccad|nystagm|gaze' --term 'involuntary|abnormal' --out $S/juv.tsv
+    uv run python $SS search --n 300 --query "$HD AND (hyperreflexia OR \"brisk reflexes\" OR \"pyramidal signs\" OR \"upper motor neuron\") AND
+        (corticospinal OR \"motor cortex\" OR \"pyramidal tract\" OR \"Betz\") AND OPEN_ACCESS:y" --term 'hyperreflex|reflexes|pyramidal sign|upper motor neuron sign|spastic' \
+        --term 'corticospinal|motor cortex|pyramidal (tract|neuron|cell)|Betz|upper motor neuron|cortic' --out $S/hyper.tsv
+    uv run python $SS search --n 400 --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND (hyperreflexia OR "brisk reflexes" OR
+        "pyramidal signs" OR "corticospinal tract") AND OPEN_ACCESS:y' --term 'hyperreflex|brisk|reflexes|pyramidal sign|corticospinal|pyramidal tract|Babinski|spastic' \
+        --term 'Huntington|\bHD\b|huntingtin|CAG' --out $S/hyper2.tsv
+    uv run python $SS search --n 500 --no-full-text --query '("Huntington" OR huntingtin) AND (hyperreflexia OR "brisk reflexes" OR "pyramidal signs"
+        OR "pyramidal tract" OR corticospinal OR "upper motor neuron")' --term 'hyperreflex|brisk|reflex|pyramidal|corticospinal|upper motor|Babinski|spastic' --out $S/hyper3.tsv

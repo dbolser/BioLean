@@ -189,6 +189,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                       "RNF135) gives the facial dysmorphism")],
         "HP:0001176": [("Contiguous-Gene Deletion at 17q11.2", "SUZ12 haploinsufficiency gives large hands")],
         "HP:0001382": [("Contiguous-Gene Deletion at 17q11.2", "SUZ12 haploinsufficiency gives joint laxity")],
+        # G3.43-c-b: macrocephaly, like tall stature and overgrowth, is named as a feature of the overgrowth
+        # syndrome the co-deleted RNF135 (NF1-REPa to REPb deletion) gives, so it hangs off the same deletion root.
+        "HP:0000256": [("Contiguous-Gene Deletion at 17q11.2", "the NF1-REP deletion co-deleting RNF135 "
+                                                      "contributes to an overgrowth syndrome including macrocephaly")],
+        # G3.43-c-b: pheochromocytoma arises from biallelic NF1 loss in adrenal chromaffin cells, which hyperactivates
+        # RAS-MAPK and drives the tumour (step 2 is the hyperactivation node the two-hit reaches).
+        "HP:0002666": [("RAS-MAPK Pathway Hyperactivation", "biallelic NF1 loss in adrenal chromaffin cells "
+                                                            "hyperactivates RAS-MAPK, driving the pheochromocytoma")],
     },
     # G3.42-a: Duchenne muscular dystrophy's checklist signs the skeleton lacks hang off the step clinical papers blame:
     # the motor and orthopaedic signs off progressive muscle degeneration, the breathing ones off respiratory muscle
@@ -274,6 +282,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0030831": [("Mucus Hypersecretion", "secretions in the larger airways are heard as rhonchi")],
         "HP:0011947": [("Mucus Hypersecretion", "mucus plugging and impaired mucociliary clearance let bacteria "
                                                 "colonise the airways")],
+        # G3.43-a-b-a: recurrent lower respiratory tract infections placed off mucus too (DisMech's mucus step is
+        # "impaired mucociliary clearance ... mucus plugging"); it was placed only off the copper and senescence steps.
+        "HP:0002783": [("Mucus Hypersecretion", "retained airway secretions and impaired mucociliary clearance let "
+                                                "bacteria colonise the airways and recur as lower respiratory tract "
+                                                "infections")],
         # G3.43-a-b: two checklist signs no import places.
         "HP:0030830": [("Mucus Hypersecretion", "air passing through retained airway secretions is heard as coarse "
                                                 "crackles")],

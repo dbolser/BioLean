@@ -211,4 +211,20 @@ def st_contiguousGeneDeletionAt17q112_abnormalFacialShape : Statement where
     { pmid := 34681033, year := 2021, kind := .observational, polarity := .supports, note := "Hemizygosity of SUZ12 is likely to contribute to the facial dysmorphic features of patients with type 1 NF1 deletions." }
   ]
 
+def st_contiguousGeneDeletionAt17q112_macrocephaly : Statement where
+  id := "st_contiguousGeneDeletionAt17q112_macrocephaly"
+  text := "contiguous-gene deletion at 17q11.2 raises macrocephaly"
+  claim := .effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_macrocephaly)
+  evidence := [
+    { pmid := 34566848, year := 2021, kind := .review, polarity := .supports, note := "In addition, both loss-of-function mutations of ring finger protein 135 (RNF135) and microdeletion of NF1-REPa to REPb including RNF135 contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features, and variable additional features in NF1 patients (38)." }
+  ]
+
+def st_rasMAPKPathwayHyperactivation_pheochromocytoma : Statement where
+  id := "st_rasMAPKPathwayHyperactivation_pheochromocytoma"
+  text := "ras-mapk pathway hyperactivation raises pheochromocytoma"
+  claim := .effect s_rasMAPKPathwayHyperactivation .pos (.phenotype p_pheochromocytoma)
+  evidence := [
+    { pmid := 40741550, year := 2025, kind := .observational, polarity := .supports, note := "In the context of pheochromocytoma, tumor development is believed to result from biallelic inactivation of the NF1 gene in chromaffin cells, leading to unchecked Ras/MAPK pathway activation and cellular proliferation." }
+  ]
+
 end BioLean.Diseases.NeurofibromatosisType1
