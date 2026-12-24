@@ -1120,14 +1120,32 @@
    "seed_papers_read": 3,
    "seed_papers_with_sound_support": 3,
    "settled_by_seeds": true
+  },
+  {
+   "link": "cholestanolAndBileAlcoholAccumulation__intellectualDisability",
+   "statement": "Cholestanol and bile alcohol accumulation raises Intellectual disability",
+   "papers_read": 2,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.05097,
+   "cost_checker_usd": 0.002948,
+   "cost_per_sound_quote_usd": 0.026959,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.963284,
- "cost_checker_usd": 0.056104,
- "links_not_run": 59,
+ "cost_searcher_usd": 0.05097,
+ "cost_checker_usd": 0.002948,
+ "links_not_run": 68,
  "links_waiting": 0,
- "sound_quotes": 85,
- "cost_total_usd": 1.019388,
+ "sound_quotes": 87,
+ "cost_total_usd": 0.053918,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

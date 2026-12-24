@@ -32290,6 +32290,72 @@ nystagmus sentence, a midbrain-only dysarthria sentence).
     uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 20 reads
+## G3.31-a-b-a-ctx-a-a-a-b: CTX intellectual disability off cholestanol accumulation (symptoms 33 -> 34 of 67)
+
+**One join.** Cerebrotendinous xanthomatosis's lowest share goes from 49.3 to 50.7 percent, still set by symptoms.
+Intellectual disability (HP:0001249) joins through a new hand link (`"hand": true` in
+`cerebrotendinous_xanthomatosis_links.json`) from step 3, "Cholestanol and bile alcohol accumulation"
+(`cholestanolAndBileAlcoholAccumulation__intellectualDisability`). 40 derivations (39 before). Under the G3.15s line
+(Blocked on Dan) CTX goes from 31 to 32 of 67: both papers are about CTX. Cost $0.11 (Opus extraction and Haiku check $0.05,
+Opus recheck $0.05).
+
+**Why step 3, not CNS sterol deposition.** DisMech hangs intellectual disability, learning disability and
+developmental delay off "Extrapyramidal and neuropsychiatric involvement", and no CTX sentence puts them there. The task
+asked for a placement under CNS sterol deposition, but the two causal sentences found name cholestanol accumulation with
+no tissue ("cholesterol and cholestanol accumulation", "elevated cholestanol levels in the body"), the shape of
+G3.12w-f-a's peripheral neuropathy hand link off the same step. A CNS-deposition link would have to read the brain into
+them. These three signs are skeleton symptoms DisMech already links to, so `symptom_placement.py` skips them (`HAND`
+entries there place only signs no link reaches); a hand link in the skeleton links file is the route, as G3.15m's. The
+DisMech links keep their meanings. A rerun of `skeleton_links.py` keeps the hand link.
+
+| quote | paper | Haiku | Opus |
+|---|---|---|---|
+| "Due to the disruption of bile acid synthesis leading to cholesterol and cholestanol accumulation, CTX manifests as premature cataracts, chronic diarrhea, and intellectual disability in childhood and adolescence." | 36959818 (case report, background) | partly, not sound (the disease as a whole) | sound |
+| "Pathogenic variants in CYP27A1 cause elevated cholestanol levels in the body, which leads to a variable clinical presentation that often includes cataracts, intellectual disability, neurological features, tendon xanthomas, and chronic diarrhea." | 27225395 (two case reports, abstract only) | partly, not sound (a hedged presentation) | sound |
+
+The lead keeps both: each says the accumulation causes a list that holds the sign, the shape both checkers passed for
+peripheral neuropathy (33269283, 35050183). 36959818 was turned down in G3.31-a-b-a-ctx-a-a-a only because the
+extrapyramidal link's meaning asked for basal ganglia or brain damage.
+
+**Left as they were.**
+- **Developmental delay stays blocked (D5).** The only causal CTX sentence is 37239101's "accumulation of cholesterol
+  metabolites in neuronal and muscular tissue, resulting in cognitive and motor developmental disorders", already turned
+  down on D5 (`rejected.tsv`): "developmental disorders" is a class, not delay. No hand link was written for it.
+- **Learning disability.** No CTX sentence gives it a cause; 36514115 and 34362411 only count it in tables. No hand link.
+- **Search.** Two Europe PMC searches (CTX with intellectual disability, mental retardation, learning disability or
+  difficulties, developmental or psychomotor delay, school performance, low IQ): 366 open-access papers (74 sentences in
+  56 papers) and 550 abstracts (5 sentences). Apart from the two quotes, the CTX sentences list the sign without a cause
+  (33867421, 21958693, 12270007, 29118481) or are about chenodiol improving intellectual impairment (33967188); the rest
+  are other sterol disorders (Smith-Lemli-Opitz, desmosterolosis, lathosterolosis).
+
+- **Cautions.** No person has checked the marks. Both quotes are background sentences in case reports, and both put the
+  sign on raised cholestanol in general, not in the brain. 36959818's "CTX manifests as" makes the disease the subject;
+  "Due to ... accumulation" carries the cause.
+- **Checks.** `stamp_link_hash.py --only data/evidence/cerebrotendinous_xanthomatosis`: 0 stale. `paper_versions.py
+  --check` and `check_marks_current.py` clean. `lake.sh build BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.Chains`
+  clean. `uv run pytest` 857 passed, 6 skipped.
+
+    D=data/evidence/cerebrotendinous_xanthomatosis; M=BioLean/Lib/Diseases/CerebrotendinousXanthomatosis; L=${D}_links.json
+    SS=scripts/evidence/sentence_search.py; ID=cholestanolAndBileAlcoholAccumulation__intellectualDisability
+    CTX='(cerebrotendinous OR "sterol 27-hydroxylase" OR CYP27A1)'
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*|underl\w*|manifest\w*'
+    Q="$CTX AND (\"intellectual disability\" OR \"mental retardation\" OR \"learning disabilit*\" OR \"learning difficult*\" OR \"developmental delay\" OR \"psychomotor delay\" OR \"school performance\" OR \"low IQ\")"
+    T='intellectual (disabilit|impair)\w*|mental(ly)? retard\w*|learning (disabilit|difficult|problem)\w*|developmental delay|psychomotor (delay|retard)\w*|delayed (development|milestones)|school (performance|difficult)\w*|low IQ'
+    uv run python $SS search --n 500 --query "$Q AND OPEN_ACCESS:y" --term "$T" \
+        --term 'cholestanol|sterol|cholesterol|deposit\w*|accumul\w*|brain|white matter|neuron\w*|cerebral|lesion\w*' --term "$C" --out id.tsv
+    uv run python $SS search --n 600 --no-full-text --query "$Q" --term "$T" --term 'cholestanol|sterol|cholesterol|deposit\w*|accumul\w*' \
+        --term "$C" --out id2.tsv   # cut.tsv: its header and the rows of 36959818, 27225395
+    # the hand link written into $L by hand; skeleton_links.py cerebrotendinous_xanthomatosis keeps it
+    uv run python $SS seed --links $L --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $ID --keep-earlier --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 \
+        --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/links/marks.tsv --out $D/opus \
+        --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
 ## G3.31-a-b-a-b-a-a: chronic granulomatous disease, ascites off abscess (symptoms 29 -> 30 of 60)
 
 **One join.** CGD's lowest share goes from 48.3 to 50.0 percent, still set by symptoms: ascites (HP:0001541) joins off

@@ -59,13 +59,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## Ready
 - **G3.31-a-b-a-ctx-a-a-a-a CTX: pes cavus and distal amyotrophy need a CTX or general neuropathy sentence** (tiny,
   later; from G3.31-a-b-a-ctx-a-a-a). Both joined only on sentences about other diseases (CMT, diabetic neuropathy,
-  Smith-Magenis, CoPAN), so they drop under the G3.15s line (Blocked on Dan): 33 of 67 now, 31 under that line. A general
+  Smith-Magenis, CoPAN), so they drop under the G3.15s line (Blocked on Dan): 34 of 67 now, 32 under that line. A general
   review sentence ("neuropathy causes pes cavus") would keep them. `docs/g3-joins.md`, "G3.31-a-b-a-ctx-a-a-a".
-- **G3.31-a-b-a-ctx-a-a-a-b CTX: intellectual disability, learning disability and developmental delay sit under the
-  wrong step** (small; from G3.31-a-b-a-ctx-a-a-a). DisMech hangs them off "Extrapyramidal and neuropsychiatric
-  involvement", but CTX sentences put them on cholestanol accumulation or CNS sterol deposition (36959818, 37239101).
-  A `HAND` placement under CNS sterol deposition, then seeds-only, may join intellectual disability; developmental delay
-  needs a sentence naming delay itself (D5).
+- **G3.31-a-b-a-ctx-a-a-a-b-a CTX: learning disability and developmental delay need a sentence that gives them a
+  cause** (tiny, later; from G3.31-a-b-a-ctx-a-a-a-b). Two Europe PMC searches (366 open-access papers, 550 abstracts)
+  found no CTX sentence giving learning disability a cause, and for developmental delay only 37239101's "cognitive and
+  motor developmental disorders", turned down on D5. If one turns up, a hand link off "Cholestanol and bile alcohol
+  accumulation" (as intellectual disability's) is the route. `docs/g3-joins.md`, "G3.31-a-b-a-ctx-a-a-a-b".
 - **C-step-out-hpoa-a-a NF1: GeneReviews chapters are read as abstracts only** (note, tiny, optional; from
   C-step-out-hpoa-a). Orphanet's NF1 GeneReviews seed (20301288) gave 0 quotes on 10 links because the chapter is on
   NCBI Bookshelf (NBK1109), not PMC, so `link_evidence.py` reads its abstract (a feature list). A Bookshelf full-text
