@@ -7567,8 +7567,19 @@ links for the 7 hand terms, 3 is_a ones), then an Opus recheck of all 19 quotes 
 airway obstruction also needs the link into the step (mucus plugging -> small-airway obstruction) to be sound; the spirometry and clubbing links need a causal sentence,
 which the CF literature mostly states as correlation. Salty skin is named in textbooks more than abstracts.
 
-Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis`, IDS = the 11 link ids above:
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis`:
 
+    IDS=fatMalabsorption__diarrhea,
+    IDS=${IDS}neutrophilicAirwayInflammation__chronicLungDisease,
+    IDS=${IDS}chronicBacterialInfection__recurrentPneumonia,
+    IDS=${IDS}chronicBacterialInfection__recurrentBronchopulmonaryInfections,
+    IDS=${IDS}sweatGlandDysfunction__elevatedSweatChloride,
+    IDS=${IDS}smallAirwayObstruction__reducedForcedExpiratoryVolumeInOneSecond,
+    IDS=${IDS}neutrophilicAirwayInflammation__reducedForcedExpiratoryVolumeInOneSecond,
+    IDS=${IDS}smallAirwayObstruction__decreasedForcedExpiratoryFlow2575,
+    IDS=${IDS}respiratoryFailure__clubbingOfFingers,
+    IDS=${IDS}enacHyperactivityAndSodiumHyperabsorption__hyperpolarizedTransepithelialNasalPotentialDifference,
+    IDS=${IDS}sweatGlandDysfunction__saltyTastingSkin
     uv run python scripts/diseases/symptom_placement.py links $S
     D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
     uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
@@ -11999,7 +12010,7 @@ agent's D5 read, `review`, `skeleton_chains.py`. Cost $0.29 extraction and Haiku
 | pmid | kind | disease | Haiku | Opus | kept |
 |---|---|---|---|---|---|
 | 38929247 | review (lung disease in lysosomal disorders) | Gaucher | sound | sound | yes |
-| 40590912 | case (sickle cell beta-thalassemia) | general | sound | sound | yes |
+| 40590912 | case (sickle cell beta-thalassemia) | sickle cell | sound | sound | yes |
 | 40951170 | review (imaging bone infarct and osteomyelitis) | sickle cell | sound | sound | yes |
 | 34805213 | review (sickle cell disease in India) | sickle cell | no | sound | yes |
 | 37223189 | case (neurofibromatosis with hemoglobin SC disease) | sickle cell | no | sound | yes |

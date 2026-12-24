@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
+  local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
+  matrix breakdown and remodeling side by side as results of elastase, not injury causing remodeling. Add it to
+  `data/evidence/cystic_fibrosis/rejected.tsv` for `neutrophilElastaseMediatedTissueInjury__airwayRemodeling`, rerun
+  `link_evidence.py review` (no model call) and `skeleton_chains.py`; 42397467 alone keeps the link at the bar, so CF
+  steps should not move (check with `g3.py`). Recipe in `docs/g3-joins.md`, "G3.12r-g".
 - **G2.19f batch 8: Checked quotes for ~20 of the last ~35 clean human group-9 processes + g2.19f7-reviews**
   (bulk, ~1 hour; from G2.19f batch 7). Unpinned human group-9 processes: antigen processing and presentation variants
   (MHC class Ib, proteolysis within ER / endosome / lysosome, proteasomal, pinocytosis, receptor-mediated uptake,
@@ -689,6 +695,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `symptom_placement.py links` and `parkinsons_step_links.py` still regenerate `_about` whole and rewrite any file at
   their path. Check whether any committed file of theirs carries hand prose in `_about`; if so, move it to `_notes` and
   give both writers the same rule (best in `scripts/evidence/links_file.py`). `changelog.d/2026-12-19-G3.28-d.md`.
+- **C21-f A short chosen sentence can never be a quote** (tiny, code; from PR 369, Sol's late review). `find_quote`
+  in `scripts/evidence/link_evidence.py` rejects any quote under 20 normalised characters, so a sentence a person stored
+  with `sentence_search.py seed --from` ("IL-6 causes fever.", 18) reaches the extractor (PR 369 keeps its paragraph)
+  but cannot pass the checker's text match. Let a quote that equals a link's `seed_sentences` entry skip the length
+  floor, with a test.
 - **G3.28-c Retire the `HAND_SEEDS` tables** (tiny, code; from G3.28-b). Since G3.28-b every links-file writer keeps a
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
@@ -855,26 +866,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   grouping, not at MAN2B1. The seed review's oligomannoside and IL-2 receptor sentence (PMID 18651971) was turned
   down for naming the oligomannosides, not their storage, and for "speculated". **Next step:** decide whether the
   stored oligomannosides name the storage step (widen the meaning), then rerun storage to each grouping at 48 papers.
-- **G3.15p Place and seed-read the missing symptoms of the other 7 small diseases** (bulk; from G3.15c). One disease
-  per PR, in this order: ~~Gaucher disease~~ (done, G3.15p Gaucher, symptoms unchanged at 12 of 147: spasticity's
-  placed link reached the bar but it already counted; `docs/g3-joins.md`, "G3.15p: Gaucher disease");
-  ~~Friedreich ataxia (14)~~ (done, G3.15p-friedreich, symptoms 5 to 9 of 57, all 4 from hand placements; then 9 to 13 by G3.15p-friedreich-next;
-  `docs/g3-joins.md`, "G3.15p: Friedreich ataxia"); ~~adrenoleukodystrophy (11)~~ (done, G3.15p-ald: symptoms 5 to 10 of 92, `docs/g3-joins.md`, "G3.15p-ald");
-  ~~achondroplasia (9)~~ (done, G3.15p-achondroplasia: symptoms 23 to 26 of 63, `docs/g3-joins.md`,
-  "G3.15p-achondroplasia"); ~~cystinosis (24)~~ (done, G3.15p-cystinosis: symptoms 30 to 40 of 92, `docs/g3-joins.md`, "G3.15p-cystinosis") and ~~Rett syndrome (9)~~ (done, G3.15ah) once their G3.15b search
-  has merged (the seeds are the papers that search quoted; without it only HPO's cited papers seed). Steps, all in
-  `docs/g3-joins.md`, "G3.15c" (commands at its end, with the slug and module changed):
-  (1) `uv run python scripts/diseases/symptom_placement.py links <slug>` (fetches the earlier quoted papers once; Fabry's
-  142 took 25 minutes of Europe PMC); (2) read every `meaning` in `data/evidence/<slug>_symptom_links.json` and fix
-  any that names one thing twice or reads badly (a rerun keeps edits); (3) `link_evidence.py run ... --max-papers 0
-  --pending FILE` and answer the calls with Opus subagents (extraction, batches of 3); (4) skip the Haiku checker's
-  verdicts: run `check --checker-model opus` on every quote (rule 5 sample, Fabry: Haiku alone found 1 of the 5 kept
-  quotes, so Haiku is not good enough here; it still has to answer its calls so the run finishes); (5) the lead reads
-  every Opus-sound quote against D5 and writes `symptoms-rejected.tsv` (a quote naming the parent or a narrower term
-  is out; count it "beside the share"); (6) `review`, then `skeleton_chains.py` with both links files, add the note
-  to `lean_models.json`, `scripts/dev/lake.sh build BioLean.Lib.Diseases.<Module>.Chains`, `g3.py --disease <slug>`.
-  A cheap model (Sonnet) can orchestrate; the reading stays with Opus. Expect 2 to 4 symptoms a disease (Fabry: 4 of
-  20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR 162; no search).
 - **G3.17-go-refresh Refresh the pinned GO/GAF release so GO-placed genes get experimental seeds** (decide + bulk;
   from G3.17-gaf, PR 277). The pinned human GAF (UniProt 2026-07-28) places 6 of G3.17j's 14 genes by homology/IEA
   only, so no experimental paper is cited; live GO (2026-12) has `IMP`/`IDA` PMIDs on the same terms (FGFR4 17664243,

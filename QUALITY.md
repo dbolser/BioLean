@@ -78,6 +78,10 @@ One line each: what is wrong, the fix, and where it was found.
   per-link records, or name the totals as run-only. Found in PR 341 (CodeRabbit).
 - `load_seed_texts` falls back to `seed_paragraphs` (20 body paragraphs) when no recorded sentence is in the kept
   paragraphs, even when the sentence is in the abstract. Fix: count the abstract as holding it. Found in C21-d (Carbon).
+- With `--keep-earlier`, an earlier extractor quote that equals a newly recorded seed sentence keeps its old
+  `proposed_stance` and `searcher_model`, so the row does not say a person chose it (the verdict is unaffected: the
+  checker sees neither). Fix: in `read_papers`, relabel a `seen` candidate that `seed_quotes` also proposes. Found in
+  PR 378 (Sol).
 - `apply_rejections` rewrites only rows with `sound == "yes"`, so editing a reason in a `*-rejected.tsv` and rerunning
   `review` leaves the old "rejected in review" text in `marks.tsv` (hand-synced in G3.23-b-a). Fix: replace an
   existing rejection prefix too. Found in G3.23-b-a (Carbon F1).
@@ -114,6 +118,12 @@ One line each: what is wrong, the fix, and where it was found.
   Fix: make them strings. Found in G3.28-b (Carbon F3).
 
 ## scripts/diseases/symptom_placement.py
+
+- The abbreviation rule in `Obo.names` has no test that fails without it: the `PNA` fixture sits on unqualified
+  `Pneumonia`. Fix: put an `EXACT abbreviation` synonym on `Recurrent pneumonia` in the fixture and assert it stays.
+  Found by Sol after PR 373 merged (G3.12r-l, S1).
+- `cmd_links` checks `--new-meaning needs --ids` only after loading the ontologies and paper texts, so on a cold
+  cache a fetch error hides the argument error. Fix: check it first. Sol after PR 373 (S2, nit).
 
 - The links file's `_about` (`placed_links`) says every link runs from a DisMech step to a checklist symptom, but a
   `HAND_NODE` adds links into and out of an off-checklist intermediate. Fix: say so in `_about` when the disease has a
