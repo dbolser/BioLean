@@ -56,6 +56,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.31-a-a Three more SemMedDB sign-to-sign pairs, unread before** (tiny; from G3.31-a). Claimed: Opus 5.5, thread t3/g3-31-a-a-semmed-causal-pairs, 2026-12-24. Of the 216 proposed pairs
+  75 rows still reach an unjoined sign; past G3.31's ten, three have a causal sentence: angiokeratoma -> hyperkeratosis
+  (Fabry, small, 1-paper bar; 25396132, angiokeratomas "may produce papillomatosis, acanthosis and hyperkeratosis of the
+  epidermis"), peripheral neuropathy -> neurogenic bladder (ALD; 1981126, 30255194, "neurogenic bladder due to
+  peripheral nerve disorders") and peripheral neuropathy -> paraparesis (ALD; 8174334, 8042930). The ALD pairs are a
+  second route beside the cord-axonopathy links (AMN's bladder and paraparesis are spinal), so check D5 and whether a
+  neuropathy route belongs before seeding. Hand link per pair, `sentence_search.py semmed`, `seed --from`, seeds-only
+  Opus run, as `docs/g3-joins.md`, "G3.31-a". The proposer extension to unplaced signs (G3.31-a's "if 5 or more join")
+  was not triggered (2 joined) and is not worth doing on this yield.
 ## Ready
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
@@ -789,15 +798,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
-- **G3.31-a-a Three more SemMedDB sign-to-sign pairs, unread before** (tiny; from G3.31-a). Of the 216 proposed pairs
-  75 rows still reach an unjoined sign; past G3.31's ten, three have a causal sentence: angiokeratoma -> hyperkeratosis
-  (Fabry, small, 1-paper bar; 25396132, angiokeratomas "may produce papillomatosis, acanthosis and hyperkeratosis of the
-  epidermis"), peripheral neuropathy -> neurogenic bladder (ALD; 1981126, 30255194, "neurogenic bladder due to
-  peripheral nerve disorders") and peripheral neuropathy -> paraparesis (ALD; 8174334, 8042930). The ALD pairs are a
-  second route beside the cord-axonopathy links (AMN's bladder and paraparesis are spinal), so check D5 and whether a
-  neuropathy route belongs before seeding. Hand link per pair, `sentence_search.py semmed`, `seed --from`, seeds-only
-  Opus run, as `docs/g3-joins.md`, "G3.31-a". The proposer extension to unplaced signs (G3.31-a's "if 5 or more join")
-  was not triggered (2 joined) and is not worth doing on this yield.
 - **G3.21a-o Colorectal: the floor is now symptoms (14.8, 8 of 54); the next lever is the "presents with" decision**
   (decision; from G3.21a-n-a). G3.21a-n-a joined APC (genes 9 of 55, 16.4), lifting genes above symptoms, so symptoms
   (8 of 54) set the floor. CRC's remaining frequent-or-more checklist symptoms are straight presenting-symptom lists D5
