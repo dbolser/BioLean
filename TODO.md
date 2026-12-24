@@ -516,10 +516,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is, but no sentence names the checklist term; it joins only if G3.15x lets a narrower sign count for a broader
   checklist term. If it does, give it a hand link and one sentence search. (Neoplasm of the liver joined in G3.26-i
   on sentences that name the liver tumour.) `docs/g3-joins.md`, "G3.26-h".
-- **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
-  link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
-  One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
-  cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
 - **G3.21a-d-i-s Alzheimer's: does the "correlation does not count" rule also turn down refuting quotes?** (tiny;
   from CodeRabbit on PR 464). PMID 42256560 (null link between medial temporal atrophy and personality scores) is
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a

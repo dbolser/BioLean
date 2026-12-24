@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-5ae1666f-dd5ed66b6dfa5d6a/235463a7-e98a-46e5-9ec7-b400917c4e26/scratchpad/recheck.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-2c1c9d1e-431e45ebcbfdd6e5/8bd81de5-1580-4e83-9950-0f082a9ae3a2/scratchpad/recheck.tsv",
  "links": [
   {
    "link": "anoikisEscape__liverTropismAndHepaticColonization",
@@ -22,15 +22,15 @@
    "link": "adenomaCarcinomaSequence__anorexia",
    "statement": "Adenoma-Carcinoma Sequence raises Anorexia",
    "papers_read": null,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 4,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 3,
+   "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.533464,
-   "cost_per_sound_quote_usd": 0.133366
+   "cost_checker_usd": 0.029737,
+   "cost_per_sound_quote_usd": 0.005947
   },
   {
    "link": "intestinalObstruction__nauseaVomiting",
@@ -248,13 +248,13 @@
    "papers_read": null,
    "quotes_proposed": 8,
    "quotes_found_in_paper": 8,
-   "sound_supports": 6,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 5,
+   "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.252687,
-   "cost_per_sound_quote_usd": 0.042114
+   "cost_per_sound_quote_usd": 0.050537
   },
   {
    "link": "liverTropismAndHepaticColonization__neoplasmOfTheLiver",
@@ -314,11 +314,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.843145,
- "links_not_run": 37,
+ "cost_checker_usd": 0.029737,
+ "links_not_run": 40,
  "links_waiting": 0,
  "sound_quotes": 118,
- "cost_total_usd": 0.843145,
+ "cost_total_usd": 0.029737,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
