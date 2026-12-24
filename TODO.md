@@ -56,6 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-c-a-d-b-a** NF1 microdeletion signs, cohort-paper search (Opus 5.5, t3/nf1-microdeletion-sign-causes, 2026-12-24).
 ## Ready
 - **G3.31-a-b SemMedDB proposer on the unplaced unjoined signs, now that 5 of 13 checked pairs joined** (small; from
   G3.31-a-a). G3.31-a joined 2 of 10 and judged the extension not worth it; G3.31-a-a joined 3 of 3, so the
