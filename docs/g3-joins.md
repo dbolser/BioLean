@@ -30166,7 +30166,7 @@ disability join through skeleton links) and 5 are the broad terms G3.43-c-a drop
   (ORPHA:97685, OMIM:613675, ORPHA:137634, DECIPHER:15); these come from deleting NF1's neighbours too (SUZ12,
   RNF135, CRLF3), which no NF1-loss step can carry. Wants a deletion step or a checklist decision (G3.43-c-a-d-b).
 - **Wants a step the skeleton lacks:** hypertension (NF1 vasculopathy, renal artery stenosis; pheochromocytoma is
-  G3.43-c-b); brain imaging abnormality (T2 hyperintensities, myelin vacuolation); meningioma, parathyroid adenoma.
+  G3.43-c-b; joined in G3.43-c-a-d-c off a vasculopathy node); brain imaging abnormality (T2 hyperintensities, myelin vacuolation); meningioma, parathyroid adenoma.
 - **No lead, left:** cryptorchidism, delayed puberty, ataxia, headache, hypsarrhythmia, aqueductal stenosis, spina
   bifida, abnormal speech pattern, speech articulation difficulties, heterochromia iridis, melanocytic nevus,
   hypopigmented macule, multiple lipomas, subcutaneous nodule (describes a neurofibroma, does not follow from one),
@@ -30388,6 +30388,51 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
     # rerun, its rows replacing the first); 6 rows into symptoms-rejected.tsv; then review,
     # skeleton_chains.py, other_disease_quotes.py --write (10 rows read into other_disease_reads.tsv) and
     # g3.py --write-figures, as G3.43-c-a-d
+
+## G3.43-c-a-d-c: neurofibromatosis type 1, hypertension off an NF1 vasculopathy node (symptoms 24 -> 25 of 76)
+
+**Neurofibromatosis type 1 symptoms 24 to 25 of 76 (31.6 to 32.9 percent), still its lowest share (after G3.43-c-a-d-b-a's hearing impairment): hypertension
+joins** through a hand node, "NF1 vasculopathy" (`HAND_NODE`, `BIOLEAN:neurofibromatosis_type_1.vasculopathy`), placed
+off step 1 (NF1 Tumor Suppressor Loss): neurofibromin loss in vessel-wall and myeloid cells thickens the intima and
+narrows arteries, the renal artery most often, and the stenosis raises renin and blood pressure. The node is local
+because HPO's Arterial stenosis and Renal artery stenosis are each one form of it (both are on the checklist only as
+occasional, so not among the 76). Steps stay 11 of 12. Paid cost about $3.22 (seeds-only run $2.04, Opus recheck of
+the 42 new quotes $1.18). Findings, quotes and cautions: `changelog.d/2026-12-24-G3.43-c-a-d-c.md`.
+
+| link | sound (Haiku) | sound (Opus) | papers |
+|---|---:|---:|---:|
+| NF1 Tumor Suppressor Loss -> NF1 vasculopathy | 21 of 22 | 22 of 22 | 15 |
+| NF1 vasculopathy -> hypertension | 20 of 20 | 19 of 20 | 11 |
+
+Not done: brain imaging abnormality (T2 hyperintensities) and the headache / aqueductal stenosis / ataxia search off
+the gliomas; neither searched (TODO.md, G3.43-c-a-d-c-a, -b).
+
+Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_vasc.tsv`, `seed_htn.tsv`):
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; O=$D/symptoms-opus-g3.43-c-a-d-c
+    NF='(TITLE:"neurofibromatosis" OR ABSTRACT:"neurofibromatosis type 1" OR TITLE:NF1 OR TITLE:neurofibromin)'
+    CAUS='caus|lead|result|driv|induc|produc|due to|because|underl|contribut|resulting|secondary to|attribut|respons|consequen'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query "$NF AND (hypertension) AND (\"renal artery\" OR vasculopathy OR stenosis) AND OPEN_ACCESS:y" --n 300 \
+        --term 'hypertens' --term 'renal arter|renovascular|vasculopath|stenos|coarctation|mid-aortic|middle aortic' \
+        --term "$CAUS" --out $S/htn.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query "$NF AND (vasculopathy OR \"renal artery stenosis\" OR \"arterial stenosis\" OR neointima) AND OPEN_ACCESS:y" \
+        --n 300 --term 'vasculopath|stenos|neointim|arterial|vascular lesion|vascular abnormal' \
+        --term 'neurofibromin|NF1 loss|loss of NF1|Nf1|haploinsuffic|heterozyg|deficien|Ras|MAPK|ERK' --term "$CAUS" --out $S/vasc.tsv
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1   # the HAND_NODE and 2 HAND entries
+    # the 2 new meanings rewritten by hand; then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id nf1TumorSuppressorLoss__nf1Vasculopathy --from $S/seed_vasc.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id nf1Vasculopathy__hypertension --from $S/seed_htn.tsv
+    IDS=nf1TumorSuppressorLoss__nf1Vasculopathy,nf1Vasculopathy__hypertension
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+    # the 42 new rows of $D/symptoms/marks.tsv into $O/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
+    # other_disease_quotes.py --write (2 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
 
 ## G3.43-c-b: neurofibromatosis type 1, macrocephaly and pheochromocytoma join (symptoms 21 -> 23 of 76)
 
