@@ -1097,6 +1097,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000718": [("Hyperphenylalaninemia", "raised blood phenylalanine gives aggression")],
         "HP:0100324": [("Hyperphenylalaninemia", "raised phenylalanine gives sclerodermatous skin, which improves on "
                                                  "phenylalanine restriction")],
+        # G3.12w-h: compulsive behaviour and self-mutilation off low brain serotonin synthesis (step 11), a route
+        # never searched: general sentences put compulsivity on lost central serotonin synthesis (Tph2 knockouts,
+        # 42151641; a tryptophan-free diet, 28280881) and self-mutilation on dietary tryptophan deficiency's
+        # serotonin depletion (37365666), the PKU mechanism (Phe blocks brain tryptophan uptake). The is_a links stay.
+        "HP:0000722": [("Reduced Serotonin Biosynthesis", "too little brain serotonin synthesis gives compulsive, "
+                                                          "repetitive behaviour")],
+        "HP:0000742": [("Reduced Serotonin Biosynthesis", "too little brain serotonin, as from tryptophan deficiency, "
+                                                          "gives self-mutilation")],
     },
     # G3.41-b: Huntington disease's signs no import places, under the step free Europe PMC sentence searches name
     # (rigidity: late loss of direct-pathway D1 MSNs, 39500579, 35095429; personality change and dementia: mutant

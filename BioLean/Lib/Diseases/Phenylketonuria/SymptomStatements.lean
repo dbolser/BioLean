@@ -154,4 +154,16 @@ def st_hyperphenylalaninemia_irritability : Statement where
 
 -- st_hyperphenylalaninemia_scleroderma: no sound quote, no statement.
 
+def st_reducedSerotoninBiosynthesis_compulsiveBehaviors : Statement where
+  id := "st_reducedSerotoninBiosynthesis_compulsiveBehaviors"
+  text := "serotonin biosynthetic process lowers compulsive behaviors"
+  claim := .effect s_reducedSerotoninBiosynthesis .neg (.phenotype p_compulsiveBehaviors)
+  evidence := [
+    { pmid := 28280881, year := 2017, kind := .mechanistic, polarity := .supports, note := "Mice lacking the gene encoding brain tryptophan hydroxylase 2 (Tph2−/−), the initial and rate-limiting enzyme in 5-HT synthesis, showed intense impulsive and compulsive behaviours to include extreme aggression (Angoa-Pérez et al. 2012)." },
+    { pmid := 40888014, year := 2025, kind := .review, polarity := .supports, note := "An initial deficiency in serotonin synthesis may affect extensive brain regions, contributing to mood alterations, impaired social interaction, sleep disturbances, aggression, and obsessive-compulsive behaviors reported in ASD [64–66]." },
+    { pmid := 42151641, year := 2026, kind := .review, polarity := .supports, note := "In contrast to transporter-related alterations, experimental models demonstrate that direct depletion of brain serotonin is sufficient to induce ASD-like phenotypes, as Tph2 knockout mice, which lack central serotonin synthesis, exhibit deficits in social interaction and communication, increased repetitive and compulsive behaviors, delayed developmental milestones, and reduced neonatal preference for maternal scent (Kane et al., 2012)." }
+  ]
+
+-- st_reducedSerotoninBiosynthesis_selfMutilation: no sound quote, no statement.
+
 end BioLean.Diseases.Phenylketonuria

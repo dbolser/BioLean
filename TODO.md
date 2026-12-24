@@ -471,17 +471,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (novelty seeking falling in de novo or drug-naive Parkinson's) would firm it. One sentence search, seeds-only run
   (`docs/g3-joins.md`, "G3.13o-b"). The remaining Parkinson's symptoms not joined all wait on Dan (G3.13h, G3.15s) or
   found no causal sentence (G3.13o, o-a, o-b).
-- **G3.12w-d-a-a Phenylketonuria: a person's read of the phenylpyruvic acidaemia join** (tiny, study; from G3.12w-d-a).
-  It joins off hepatic PAH deficiency on one review quote (36397260, "PAH enzymes secreted by the liver ... It also
-  leads to increased phenylpyruvic acid ... levels ... in the blood"); the lead turned down the paper's hedged
-  sentence that omits the liver. A person confirms the quote, or a second paper is found (a primary measuring plasma
-  phenylpyruvate in PAH-deficient patients or Pah-enu2 mice). `docs/g3-joins.md`, "G3.12w-d-a".
-- **G3.12w-a-b-a Phenylketonuria: a person's read of the bone joins** (tiny, study; from G3.12w-a-b). Osteopenia joins
-  off step 7 on 3 hedged or mouse quotes in 2 papers (32698408, 31650703), the weakest symptom join in this disease.
-  The protein insufficiency -> reduced BMD hand link joins on 7 papers, mostly reviews saying "may". Opus held the two
-  against-quotes unsound (37588420, 36101821: osteopenia in never-treated patients; they say "diet therapy", not
-  protein shortage). Read those 5 papers and say whether the against-quotes should count. Moves no figure unless the
-  osteopenia quotes fall. `docs/g3-joins.md`, "G3.12w-a-b".
+- **G3.12w-h-a Phenylketonuria: self-mutilation off low serotonin synthesis** (tiny, low yield; from G3.12w-h). The one
+  sentence found (37365666, "Dietary tryptophan deficiency may ... cause self-mutilation and aggression") names
+  tryptophan deficiency, a step upstream of serotonin synthesis, so Opus held it unsound. A sentence naming low brain
+  serotonin (or a Tph2 knockout, or 5,7-DHT lesion) as the cause of self-injurious behaviour would join it (step 11 ->
+  self-mutilation is placed and ready, 28 -> 29 of 36). Lesch-Nyhan papers are off-mechanism (purine, not serotonin).
+  `docs/g3-joins.md`, "G3.12w-h".
 - **G3.30a-ald-next-b Adrenoleukodystrophy: the five white-matter terms** (small, study; from G3.30a-ald-next). CNS
   demyelination, abnormal cerebral white matter morphology and their children (periventricular white matter,
   diffuse cerebral demyelination, cerebral dysmyelination) sit off inflammatory cerebral demyelination with 0 seeds:
@@ -1651,12 +1646,13 @@ Any time:
   step was turned down). The one lead left is the paywalled full text of 8480858 (sequestration in cerebellar
   vessels); if Dan can supply it, a sentence naming ataxia would join gait imbalance through the existing ataxia ->
   gait imbalance link and take malaria to 100. `docs/g3-joins.md`, "G3.32-n-a".
-- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
-  (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
-  leave no route: ADHD, the last identified one, found no sound sentence in four searches, so it is unreachable under D5 for now (G3.12w-c-a; it would join
-  only if "ADHD symptoms" may stand for ADHD, quote 39339712, 28 of 36, 77.8); cerebral
-  calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), compulsive behaviour and self-mutilation only
-  associations, hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are
+- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 28 of 36
+  (77.8, since G3.12w-h joined compulsive behaviour off low serotonin synthesis) set the floor; 90 percent needs 33.
+  Self-mutilation is the one live route left (G3.12w-h-a, 29 of 36 if it joins). The rest leave no route:
+  ADHD found no sound sentence in four searches, so it is unreachable under D5 for now (G3.12w-c-a; it would join
+  only if "ADHD symptoms" may stand for ADHD, quote 39339712, 29 of 36, 80.6); cerebral
+  calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), self-mutilation only tryptophan-deficiency
+  sentences (G3.12w-h; compulsive behaviour now joins), hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are
   unplaced. **For Dan:** whether phenylketonuria is worth more (a D5 change, or new placements for
   cataract and dry skin) against diseases nearer 90; if not, spend no more searches here. `docs/g3-joins.md`,
   "G3.12w-e-a" and "G3.12w-a-c and G3.12w-c-a".

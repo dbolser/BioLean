@@ -28748,6 +28748,70 @@ Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b, `ID=whiteMatterAndSubcort
         data/evidence/phenylketonuria_links.json $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.12w-h: phenylketonuria, compulsive behaviour joined off reduced serotonin biosynthesis (symptoms 27 -> 28 of 36)
+
+**Phenylketonuria's lowest share 75.0 to 77.8 percent, still set by symptoms (28 of 36).** Genes, treatments and steps
+unchanged (1 of 1, 2 of 2, 16 of 17). Compulsive behaviour (HP:0000722) joins off reduced serotonin biosynthesis (step
+11); self-mutilation (HP:0000742) stays dark.
+
+**The route.** G3.12w-e left compulsive behaviour and self-mutilation with only an is_a placement under atypical
+behaviour (no quote; the PKU papers gave associations or named the disease as cause). Both lie downstream of reduced
+serotonin biosynthesis in the chain that already reaches neurocognitive dysfunction; PKU's high Phe blocks brain
+tryptophan uptake, so serotonin synthesis falls. That step had never been searched for these two signs.
+
+**Searches.** Two free Europe PMC full-text sentence searches: compulsivity against lost serotonin synthesis or
+depletion (400 papers, 91 sentences in 59); self-injury against the same (359 papers, 9 sentences in 8). Two hand links
+(`HAND["phenylketonuria"]`, `HP:0000722` and `HP:0000742` off Reduced Serotonin Biosynthesis), seeded with
+`seed --from`, read seeds-only (Opus extract, Haiku check) then an Opus recheck.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| reduced serotonin biosynthesis -> compulsive behaviours | 12 | 6 | 2 | 3 (3 papers) |
+| reduced serotonin biosynthesis -> self-mutilation | 1 | 0 | 0 | 0 |
+
+- **Joined (compulsive behaviour):** "Tph2 knockout mice, which lack central serotonin synthesis, exhibit ... increased
+  repetitive and compulsive behaviors" (42151641); "An initial deficiency in serotonin synthesis may ... contribut[e]
+  to ... obsessive-compulsive behaviors" (40888014); "serotonin depletion by chronic exposure to a TRP-free diet
+  increased compulsive licking" (28280881, whose Tph2 sentence calls it "the initial and rate-limiting enzyme in 5-HT
+  synthesis"). All general or animal; the mechanism matches PKU's.
+- **Turned down by Opus (and right by D5):** quotes naming only "lower levels of 5-HT", "serotonin concentration" or a
+  bare knockout, not serotonin synthesis in the quote's own words (40903701, 39748904, 34158618, the second 42151641
+  sentence); 31551819 an association; 28280881's human TRP-depletion null result (against, unsound: names TRP
+  depletion, not synthesis).
+- **Self-mutilation stays dark:** the one sentence (37365666, "Dietary tryptophan deficiency may ... cause self-
+  mutilation and aggression") names tryptophan deficiency, one step upstream, so the agent is not serotonin synthesis.
+- **Other-disease line (G3.15s).** 42151641 and 28280881 general (Tph2 knockouts, no patient disease), 40888014 other
+  (ASD). Compulsive behaviour joins under the proposed line either way.
+- **Cautions.** All three joining quotes are general or animal; none is a PKU paper. No person has checked the marks.
+
+**The two folded-in rereads (G3.12w-d-a-a, G3.12w-a-b-a).** The lead (Opus 4.8) reread both as asked; no figure moves.
+- *Phenylpyruvic acidaemia off hepatic PAH deficiency (G3.12w-d-a-a):* the join rests on one review, 36397260 ("the
+  absence or insufficiency of PAH enzymes secreted by the liver ... leads to increased phenylpyruvic acid ... levels
+  ... in the blood"). Confirmed sound as the two-sentence quote (agent and liver both named); the one-sentence version
+  stays rejected (agent is only "It"). No second paper turned up in G3.12w-d's searches; left as a one-paper join.
+- *The bone joins (G3.12w-a-b-a):* osteopenia holds on 32698408 (decreased bone turnover) and 31650703 (Pahenu2 mouse,
+  impaired mineralization), both hedged or mouse but sound; the protein-insufficiency -> reduced BMD link holds on 8
+  sound quotes in 7 papers. The two against-quotes (37588420, 36101821: osteopenia in never-treated patients) name
+  "diet therapy" broadly, not protein insufficiency, and point only at the calcium/mineral story the link's meaning
+  excludes, so they do not count against it (agreeing with the earlier Opus mark). The osteopenia join is still the
+  weakest symptom join in this disease.
+
+**Cost.** Seeds-only run $0.85, Opus recheck $0.40. The searches cost nothing.
+
+Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b,
+`IDS=reducedSerotoninBiosynthesis__compulsiveBehaviors,reducedSerotoninBiosynthesis__selfMutilation`:
+
+    SER='(serotonin|5-HT|serotonergic|tryptophan)\W+(\w+\W+){0,3}(synthes\w*|biosynthes\w*|production|deplet\w*|deficien\w*|reduc\w*|lower\w*|decreas\w*|low\b)|(synthes\w*|biosynthes\w*|production|deplet\w*|deficien\w*|reduc\w*|lower\w*|decreas\w*|low)\W+(\w+\W+){0,4}(serotonin|5-HT|serotonergic|tryptophan)|tryptophan hydroxylase|TPH2|5,7-DHT|PCPA|p-chlorophenylalanine'
+    C='caus\w*|lead\w*|led\b|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|account\w*|explain\w*|mediat\w*|induc\w*|gives? rise|produc\w*|trigger\w*|elicit\w*|evok\w*|increas\w*'
+    uv run python $SS search --n 400 --query '(compulsive OR compulsivity OR "obsessive-compulsive" OR OCD) AND ("serotonin synthesis" OR "serotonin depletion" OR "tryptophan depletion" OR "serotonin deficiency" OR "tryptophan hydroxylase" OR "5-HT depletion" OR "low serotonin") AND OPEN_ACCESS:y' \
+        --term 'compulsi\w*|obsessive|\bOCD\b' --term "$SER" --term "$C" --out ocd_ser.tsv
+    uv run python $SS search --n 400 --query '("self-injurious" OR "self-injury" OR "self-mutilation" OR "self-harm" OR "self-biting") AND ("serotonin synthesis" OR "serotonin depletion" OR "tryptophan depletion" OR "serotonin deficiency" OR "tryptophan hydroxylase" OR "5-HT depletion" OR "low serotonin" OR "serotonergic dysfunction") AND OPEN_ACCESS:y' \
+        --term 'self[- ]?(injur\w*|mutilat\w*|harm\w*|bit\w*)' --term "$SER" --term "$C" --out sib_ser.tsv
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria --ids $IDS
+    # cut each to the chosen sentences, `seed --from`, then the G3.12w-e-a run / check / review / skeleton_chains.py /
+    # other_disease_quotes.py --write / g3.py --write-figures block above, with --ids $IDS
+
 ## G3.17h-a-next-2-genes: type 1 diabetes, six genes join by the MS-genes route (genes 6 -> 12 of 31)
 
 **Type 1 diabetes genes 6 -> 12 of 31 (19.4 -> 38.7 percent).** T1D's lowest share rises from 19.4 percent (set by
