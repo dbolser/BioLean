@@ -117,4 +117,30 @@ def st_rai1Haploinsufficiency_midfaceRetrusion : Statement where
     { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "More recently, Tahir et al showed, in vertebrate models X. laevis and X. tropicalis, that rai1, the frog homologous of RAI1, is expressed in the developing craniofacial tissues and that its haploinsufficiency results in defects in the developing brain and face which exhibits midface hypoplasia and malformed mouth shape." }
   ]
 
+def st_contiguousGeneDeletionAt17p112_ventriculomegaly : Statement where
+  id := "st_contiguousGeneDeletionAt17p112_ventriculomegaly"
+  text := "contiguous-gene deletion at 17p11.2 raises ventriculomegaly"
+  claim := .effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_ventriculomegaly)
+  evidence := [
+    { pmid := 40882620, year := 2025, kind := .inVitro, polarity := .supports, note := "In line with these studies, we found that SMS organoids showed reduced size and ventriculomegaly as well as early cell-cycle exits and misregulation of cell-cycle pathways in oRG and the ventricle-forming tRG.88 This was further supported by our 2D SMS NPC model, which showed impaired cell-cycle progression (G1 stalling) and increased genomic instability. Together, these data suggest that del(17)p11.2 induces misexpression of cell-cycle genes, reduced progenitor proliferative capacity, defective ventricle formation, and impaired cortical organoid growth." }
+  ]
+
+def st_rai1Haploinsufficiency_eegAbnormality : Statement where
+  id := "st_rai1Haploinsufficiency_eegAbnormality"
+  text := "rai1 haploinsufficiency raises eeg abnormality"
+  claim := .effect s_rai1Haploinsufficiency .pos (.phenotype p_eegAbnormality)
+  evidence := [
+    { pmid := 19949547, year := 2009, kind := .review, polarity := .supports, note := "Rai1+/- mutants also had an abnormal electroencephalogram with overt seizures observed in approximately 2% of the generated mice." },
+    { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "Transgenic Rai1+/− mice show abnormal electroencephalogram (EEG) with overt seizure and neurobehavioral abnormities, learning impairment, and motor dysfunction." },
+    { pmid := 36256819, year := 2022, kind := .mechanistic, polarity := .supports, note := "Consistent with clinical findings, Rai1+/− and Rai1−/− mice display abnormal EEG patterns, with the latter developing symptoms that show greater severity and earlier onset (18, 19)." }
+  ]
+
+def st_contiguousGeneDeletionAt17p112_abnormalRenalMorphology : Statement where
+  id := "st_contiguousGeneDeletionAt17p112_abnormalRenalMorphology"
+  text := "contiguous-gene deletion at 17p11.2 raises abnormal renal morphology"
+  claim := .effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_abnormalRenalMorphology)
+  evidence := [
+    { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15 On the other hand, they are more likely to exhibit overgrowth phenotypes, and the behavioral characteristics of the syndrome – including polyembolokoilamania, skin picking, and self-hugging – and overeating issues with obesity tendency.4" }
+  ]
+
 end BioLean.Diseases.SmithMagenisSyndrome

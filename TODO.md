@@ -56,18 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-d-c-a Smith-Magenis: the 61 signs still unplaced** (small, later; from G3.43-d-c). Claimed by Opus 5.5, branch g3-43-d-c-a, 2026-12-24. No craniofacial step:
-  Tahir 2014's Xenopus face defects are only "accompanied with" the neural crest defect, and no sentence takes a neural
-  crest node to a named sign. Rule 4 places none (is_a only via the dropped broad terms; other diseases' links sit on
-  storage, rickets, spasticity or MeCP2 steps). Leads: a Rai1 mouse or fish paper naming a facial sign (the mouse
-  papers say only "craniofacial abnormalities"; "shorter skulls, broader shorter snouts" in 12724422 would need reading
-  as brachycephaly or short nose); Df(11)17/+ hypertelorism (21124890, a figure legend; the deletion link asks for more
-  than RAI1 loss). Hand signs, voice, airway and pain signs: no lead. `docs/g3-joins.md`, "G3.43-d-c".
-  G3.21a-d-i-t-d-c-d (PR 593): no term mapping seeds these, but read by hand about 6 unplaced signs pair with a term
-  on the Rai1 or deletion mice: short snout and short nasal bone with short nose; broad snout and broad nasal bone with
-  wide nasal bridge or broad face; flattened snout with depressed nasal bridge; decreased cranium height with
-  brachycephaly; abnormal brain wave pattern with EEG abnormality; postnatal growth retardation with failure to thrive
-  in infancy (15746153, 12724422, 15459175, 17517686). The deletion mice add no sign beyond the Rai1 alleles.
 ## Ready
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
@@ -301,6 +289,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
   while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
+- **G3.43-d-c-a-a Smith-Magenis: spontaneous pneumothorax off FLCN, pain off Rai1, and the mouse face terms** (tiny,
+  later; from G3.43-d-c-a). Pneumothorax: 36513625 reports Birt-Hogg-Dubé features in SMS adults through the
+  deletion's FLCN, but its pneumothorax sentences are case counts and the first SMS case had an RAI1 point mutation;
+  look for a sentence that FLCN loss in the deletion causes it (Finucane 2021's survey, BHD reviews naming SMS) and
+  hang it off step 2 by hand. Pain: 41750646 says Rai1 dosage modulates pain sensitivity in mice, citing Girirajan
+  2008 (overexpression) and Elsea 2008 (review); read both for a Rai1+/- pain result. Face: G3.21a-d-i-t-d-c-d's
+  hand pairs of mouse terms with signs (short snout with short nose, broad snout with wide nasal bridge, flattened
+  snout with depressed nasal bridge, decreased cranium height with brachycephaly) still rest on reading a mouse shape
+  as a human sign, which no seeded sentence does; its EEG pair joined in G3.43-d-c-a. 58 signs unplaced.
+  `docs/g3-joins.md`, "G3.43-d-c-a".
 - **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
   Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so

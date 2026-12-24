@@ -25302,6 +25302,86 @@ Europe PMC lookups are free.
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.43-d-c-a: Smith-Magenis syndrome, EEG abnormality, renal anomaly and ventriculomegaly join; no face sign (symptoms 19 -> 22 of 109)
+
+**Smith-Magenis syndrome's lowest share 17.4 to 20.2 percent; symptoms (22 of 109) still set it.** Joined, as 3 `HAND`
+placements: EEG abnormality off step 1 (RAI1 haploinsufficiency), abnormal renal morphology and ventriculomegaly off
+step 2 (the 17p11.2 deletion). Genes, treatments and steps (4 of 5) do not move. No facial or hand sign joins.
+
+**Search (2026-12-24, free).** The craniofacial question was searched in G3.43-d-c, so this round went to the signs no
+search had named: one `sentence_search.py search` (RAI1, Rai1, Smith-Magenis or retinoic acid induced 1 with an EEG,
+seizure, pain, ventricle, corpus callosum, gait, hyperacusis, reflex, tantrum, feeding, voice, larynx or pneumothorax
+word; `OPEN_ACCESS:y`; 400 papers, 632 sentences in 210), and one for the deletion's FLCN with pneumothorax, kidney or
+ventriculomegaly (300 papers). The two mouse reviews G3.43-d-c named (19949547, 21124890) were read in full.
+
+| link | seeds | quotes | Opus sound | kept |
+|---|---|---|---|---|
+| RAI1 haploinsufficiency -> EEG abnormality (`HAND`) | 29138588, 36256819, 19949547 | 6 | 6, three papers | all |
+| deletion -> abnormal renal morphology (`HAND`) | 29138588 | 2 | 2, one paper | 29138588 |
+| deletion -> ventriculomegaly (`HAND`) | 40882620 | 7 | 2, one paper | 40882620 |
+
+- **EEG abnormality.** "Rai1+/- mutants also had an abnormal electroencephalogram" (19949547, review of the mouse
+  models); "Transgenic Rai1+/− mice show abnormal electroencephalogram (EEG)" and RAI1 mutations have "a causal,
+  leading, role" in features "including ... EEG abnormalities" (29138588); and one primary paper, "Panneural Rai1
+  deletions increase seizure sensitivity and abnormal EEG activity" (36256819, Rai1 conditional knockout). Caution: in
+  36256819 the cortical EEG "remained relatively normal" at baseline; the abnormal (epileptiform) EEG came on
+  kainate challenge, and the conditional mice lack both copies. Seizure was already linked but is not on the checklist.
+- **Abnormal renal morphology.** 29138588's genotype sentence, the one that holds heart, hypotonia, hearing and short
+  stature: RAI1-mutation carriers have a "lower incidence of ... cardiac and renal defects than those with 17p11.2
+  deletions ..., most likely, reflecting the haploinsufficiency of other genes". Hedged ("most likely"), and "renal
+  defects" is read as structural kidney anomalies; 29138588 now holds 5 of the 22 joined signs.
+- **Ventriculomegaly.** 40882620 (deletion-carrier hiPSC cortical organoids against controls): "Together, these data
+  suggest that del(17)p11.2 induces ... defective ventricle formation", after "SMS organoids showed reduced size and
+  ventriculomegaly"; and its abstract, "SMS cortical organoids displayed reduced growth, enlarged ventricles" with
+  "del(17)p11.2 disrupts multiple steps of human cortical development". The first run's meaning let a sentence that
+  fetuses carrying the deletion have the sign pass; the meaning was tightened (a carrier having the sign is not the
+  link; the quote must name the deletion) and the link run again: the fetus sentence and the four quotes saying only
+  "SMS organoids" fail. Cautions: in vitro, an organoid's "ventricles" are neural rosette lumens, not brain
+  ventricles, and the same paper says the SMS mouse model shows no ventriculomegaly. Placed on the deletion, not RAI1,
+  since the cells carry the whole deletion and the Rai1 mouse lacks the sign; the meaning does not ask the quote to set
+  the deletion apart from RAI1.
+- **Not joined, no causal sentence:** pain insensitivity and impaired pain sensation (41750646 says "RAI1 dosage
+  modulates pain sensitivity in mouse models", citing a Rai1 overexpression paper, Girirajan 2008, and a review, not
+  read; Rai1-restored mice keep normal pain sensitivity, 30275311),
+  hyperacusis (a prevalence, 35205380), hoarse voice and larynx (laryngeal tension in SMS voices, 38585279, has no step
+  to hang on), feeding difficulties in infancy (39162735 has them as the cause of slow weight gain), gait disturbance,
+  tip-toe gait, areflexia, temper tantrums, corpus callosum hypoplasia and polyembolokoilamania (29138588 says only that
+  RAI1-mutation carriers show it more often, a comparison). Spontaneous pneumothorax: 36513625 reports Birt-Hogg-Dubé
+  features in SMS adults through the deletion's FLCN, but its pneumothorax sentences are case counts, and the first SMS
+  case (Truong 2010) had an RAI1 point mutation, not the deletion.
+- **Face and hands.** The mouse skull sentences in 19949547 ("shorter overall skulls and broader and shorter snouts and
+  nasal bones") and 21124890's legend (Df(11)17/+ hypertelorism; hypertelorism is not on the checklist) were read in
+  full: no new named sign. Walz 2003 (12724422) and Bi 2005 (15746153) have no full text in Europe PMC; their abstracts
+  say "craniofacial abnormalities" only (D5). 58 signs stay unplaced.
+- **Cautions.** All three joins rest on reviews or one primary paper each; no person has checked the marks.
+
+**Cost $0.93** (Opus searcher, extractor and checker, seeds only: $0.63 for the three links, $0.30 to rerun
+ventriculomegaly after the meaning was tightened). The sentence searches are free.
+
+    D=data/evidence/smith_magenis_syndrome; K=${D}_links.json; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query '(RAI1 OR Rai1 OR "Smith-Magenis" OR
+        "retinoic acid induced 1") AND (EEG OR electroencephalog* OR seizure* OR epilep* OR pain OR nocicep* OR
+        ventriculomegaly OR "corpus callosum" OR gait OR hyperacusis OR areflexia OR reflex* OR tantrum* OR
+        "feeding difficult*" OR hoarse OR larynx OR laryng* OR pneumothorax) AND OPEN_ACCESS:y' --n 400 \
+        --term 'RAI1|Rai1|Smith.Magenis|SMS|17p11|deletion|haploinsuffic|Df\(11\)' \
+        --term 'EEG|electroenceph|epilep|pain|nocicep|ventric|callos|gait|walk|hyperacus|sound sensitiv|reflex|tantrum|feeding|hoarse|voice|laryn|vocal|pneumothorax|polyembol|insert' \
+        --out $S/neuro.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("Smith-Magenis" OR "17p11.2") AND (FLCN OR
+        pneumothorax OR "renal" OR kidney OR ventriculomegaly)' --n 300 --term 'Smith.Magenis|SMS|17p11|deletion|FLCN' \
+        --term 'pneumothorax|FLCN|renal|kidney|ventriculomeg|ventricular enlarg' --out $S/flcn.tsv
+    # add the 3 HAND entries (HP:0002353, HP:0012210, HP:0002119), then
+    uv run python scripts/diseases/symptom_placement.py links smith_magenis_syndrome --ids \
+        rai1Haploinsufficiency__eegAbnormality,contiguousGeneDeletionAt17p112__abnormalRenalMorphology,contiguousGeneDeletionAt17p112__ventriculomegaly
+    # (clear their seeds, write their meanings by hand, add to `_notes`; cut 6, 1 and 3 sentences from $S/neuro.tsv)
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id <link> --from $S/<link>.tsv
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --links $L --ids <the 3 ids> \
+        --out $D/symptoms --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
+    # tighten the ventriculomegaly meaning and run that link again, then
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.21a-d-i-t-e-b: Alzheimer's, 7 of the 12 dark steps reach a joined sign (steps 19 -> 26 of 31)
 
 **Alzheimer's steps 19 to 26 of 31 (61.3 to 83.9 percent). Symptoms (27 of 43, 62.8 percent) are now the lowest
