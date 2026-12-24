@@ -72,6 +72,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   whether status spongiosus is the sign before seeding. Hypertonia, dystonia and abnormal speech pattern off tangles: no
   lead in one search each, drop unless a tau-lesion case sentence turns up. Moves no figure while genes are the floor.
   `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-b".
+- **G3.43-c-a-d-c-a NF1: brain imaging abnormality off a T2-hyperintensity node** (small; from G3.43-c-a-d-c). The
+  checklist's brain imaging abnormality (HP:0410263) wants a node for NF1's T2 hyperintensities ("unidentified bright
+  objects", focal areas of myelin vacuolation), as G3.43-c-a-d-c built the vasculopathy node (`HAND_NODE` off step 1 or
+  step 2, then the sign off it). No search run; expect causal sentences to be thin (the lesions' cause is debated), so
+  check the first search before paying for a run. `docs/g3-joins.md`, "G3.43-c-a-d-c".
+- **G3.43-c-a-d-c-b NF1: headache, aqueductal stenosis and ataxia off the gliomas** (small; from G3.43-c-a-d-c).
+  Search NF1 sentences hanging each off Glioma, Optic Pathway Glioma or a tectal / brainstem glioma (`HAND` rows with
+  the tumour as agent, as G3.43-c-a-d hung the vision signs). No search run. `docs/g3-joins.md`, "G3.43-c-a-d".
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
   cornea, valve, cartilage, keloid and tumour, never the arterial wall; it does not join. LIPA was already covered by
@@ -97,12 +105,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `symptom_seed_papers.py` reads for 5 diseases: add `neurofibromatosis_type_1` to its `SLUGS`, run `measure`, seed the
   NF1 GeneReviews chapter (20301288, open access, never quoted) on the linked signs and do a seeds-only run. Expect 1 or
   2 joins (5 of 48 such pairs were sound elsewhere); stop if the first 10 links give no sound quote. It cannot reach the
-  35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c).
+  35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c-a, G3.43-c-a-d-c-b).
   `changelog.d/2026-12-24-C-step-out-hpoa.md`.
-- **G3.43-c-a-d-c NF1: hypertension and brain imaging abnormality want steps the skeleton lacks** (small, later; from
-  G3.43-c-a-d). Hypertension: an NF1 vasculopathy step (renal artery stenosis); brain imaging abnormality: the T2
-  hyperintensities (myelin vacuolation). Headache, aqueductal stenosis and ataxia might hang off Glioma or Optic
-  Pathway Glioma, as G3.43-c-a-d hung the vision signs; no search run. `docs/g3-joins.md`, "G3.43-c-a-d".
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its
   S1PR1 quote says "low levels", a comparison; needs a plain positive sentence, e.g. CD45 or S1PR1 without a contrast), short lived plasma cell (CD19 barred by D9, plasma cell's HuBMAP marker; HLA-DR rejected, plasma cell is MHC

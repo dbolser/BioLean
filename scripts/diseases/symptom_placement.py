@@ -202,6 +202,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # RAS-MAPK and drives the tumour (step 2 is the hyperactivation node the two-hit reaches).
         "HP:0002666": [("RAS-MAPK Pathway Hyperactivation", "biallelic NF1 loss in adrenal chromaffin cells "
                                                             "hyperactivates RAS-MAPK, driving the pheochromocytoma")],
+        # G3.43-c-a-d-c: hypertension through the NF1 vasculopathy (`HAND_NODE`). Neurofibromin loss in vessel-wall
+        # (endothelial, smooth muscle) and myeloid cells lets the intima overgrow and narrow arteries, the renal
+        # artery most often; the stenosis raises renin and so blood pressure (renovascular hypertension).
+        "BIOLEAN:neurofibromatosis_type_1.vasculopathy": [
+            ("NF1 Tumor Suppressor Loss", "neurofibromin loss in vessel-wall and myeloid cells drives intimal "
+                                          "proliferation that narrows arteries")],
+        "HP:0000822": [("NF1 vasculopathy", "renal artery stenosis or aortic narrowing from the vasculopathy gives "
+                                            "renovascular hypertension")],
     },
     # G3.42-a: Duchenne muscular dystrophy's checklist signs the skeleton lacks hang off the step clinical papers blame:
     # the motor and orthopaedic signs off progressive muscle degeneration, the breathing ones off respiratory muscle
@@ -1231,6 +1239,12 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     "gaucher_disease": {"BIOLEAN:gaucher_disease.bone_crisis": (
         "Bone crisis", "bone crises", "acute bone crisis", "painful bone crisis", "Gaucher crisis")},
     "huntington_disease": {"HP:0001272": ()},  # Cerebellar atrophy (G3.41-b-a; on the checklist only as occasional)
+    # G3.43-c-a-d-c: HPO's Arterial stenosis (HP:0100545) and Renal artery stenosis (HP:0001920) are each one form of
+    # it, and the papers name the lesion as "NF1 vasculopathy" as often as by the narrowed artery.
+    "neurofibromatosis_type_1": {"BIOLEAN:neurofibromatosis_type_1.vasculopathy": (
+        "NF1 vasculopathy", "vasculopathy", "NF1-related vasculopathy", "NF1-associated vasculopathy",
+        "renal vasculopathy", "arterial stenosis", "renal artery stenosis", "neointima formation",
+        "vascular stenosis")},
     "rett_syndrome": {"BIOLEAN:rett_syndrome.dopaminergic_deficit": (
         "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
         "dopamine dysfunction")},
