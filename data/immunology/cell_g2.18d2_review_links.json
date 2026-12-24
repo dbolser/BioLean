@@ -173,6 +173,25 @@
      "curie": "GO:0002385"
     }
    }
+  },
+  {
+   "id": "CL_0009044-function2",
+   "kind": "cell",
+   "agent": "lymphocyte of small intestine lamina propria",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that resides in the lamina propria of the small intestine. Lamina propria leukocytes and intraepithelial lymphocytes are the effector compartments of the gut mucosal immune system. Lymphocytes circulate through gut associated lymphoid tissues until recruitment by intestinal antigens. They are involved in the gut immune response. Also called: gastrointestinal tract (lamina propria) lymphocyte of small intestine; lamina propria lymphocyte of small intestine; small intestine lamina propria lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0009044",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    }
+   }
   }
  ]
 }

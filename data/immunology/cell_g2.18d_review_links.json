@@ -89,25 +89,6 @@
    }
   },
   {
-   "id": "CL_0000779-function",
-   "kind": "cell",
-   "agent": "multinuclear osteoclast",
-   "effect": "function",
-   "targets": [
-    "collagen catabolic process"
-   ],
-   "need": 1,
-   "meaning": "A specialized multinuclear osteoclast, forming a syncytium through the fusion of mononuclear precursor cells, associated with the absorption and removal of bone. Also called: multinucleated osteoclast.",
-   "seed_pmids": [],
-   "cell": "CL:0000779",
-   "objects": {
-    "collagen catabolic process": {
-     "rel": "RO:0002215",
-     "curie": "GO:0030574"
-    }
-   }
-  },
-  {
    "id": "CL_0020001-function",
    "kind": "cell",
    "agent": "V1delta gamma-delta T cell",
