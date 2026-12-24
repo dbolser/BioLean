@@ -22942,6 +22942,71 @@ Rerun (cached), `D`, `M`, `L` as in G3.12w-f; `IDS` the six link ids above:
     # study type to review on the 11 supporting background rows in both marks.tsv files, then review,
     # skeleton_chains.py, other_disease_quotes.py --write and g3.py --write-figures, as in G3.12w-f
 
+## G3.12w-g-a and G3.12w-g-b: cerebrotendinous xanthomatosis, dystonia also off cerebellar dysfunction; no CTX sentence for axonopathy -> spasticity
+
+**No figure moves.** Cerebrotendinous xanthomatosis stays at 17 of 67 symptoms (25.4 percent), its lowest share;
+dystonia was already joined, so a second route to it adds no symptom.
+
+**G3.12w-g-a: dystonia keeps its step-9 link and gains a step-8 hand link.** The step-9 link (extrapyramidal and
+neuropsychiatric involvement -> dystonia) is kept: its meaning accepts brain damage from sterol deposition as the cause,
+and 38476584's deposition sentence says that, so the quote is sound under it; the two sound-against findings of the same
+paper (no basal ganglia lesion in its three dystonic patients) argue against the basal ganglia reading only, and stay on
+the statement. Re-hanging dystonia off step 8 alone would drop DisMech's own link for a three-patient MRI finding. But
+the same paper gives the cerebellar reading in CTX, so one hand link (`"hand": true`) now runs from step 8 (cerebellar,
+corticospinal, and bulbar pathway dysfunction) to dystonia, `s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos
+(.phenotype p_dystonia)`. Its meaning: cerebellar dysfunction (cerebellar or dentate damage, abnormal cerebellar outflow
+or signalling, Purkinje cell abnormality) causes or plays a part in dystonia, in CTX or in general (animal models count),
+hedged wording allowed; a list, a gene as the cause or a bare "role of the cerebellum" is not this link.
+
+| quote | Haiku | Opus | after the lead's read |
+|---|---|---|---|
+| 38476584: "abnormal cerebellar outflow due to dentate abnormality ... could play a role in the pathogenesis of dystonia in CTX" | sound | sound | sound (hedged, a discussion's reading of its own cases) |
+| 28515949: Raike et al. "observed that the abnormalities restricted to Purkinje cells cause dystonia" (mice, in a review) | sound | sound | sound |
+| 28515949: "a more limited cerebellar dysfunction causes dystonia in an isolated body part" | sound | sound | sound |
+| 25374766: "Lehéricy et al. proposed that dystonia may be caused by dysfunction of the cerebellum" | sound | sound | sound |
+| 28515949: torsinA knockdown in the cerebellum induces irregular cerebellar output "and ... dystonia" | no | sound | rejected (D5): a gene as cause, output and dystonia joint effects |
+| 25374766: "the cerebellum has been shown to contribute to the pathophysiology of dystonia" | sound | sound | rejected (D5): names the organ, not its dysfunction |
+
+Three sound papers (one CTX, two on dystonia in general, read `general` in `other_disease_reads.tsv`). All four
+supporting quotes are background or discussion sentences; study type set to review in both `marks.tsv` files.
+
+**G3.12w-g-b: no sound CTX sentence; nothing seeded.** Two free sentence searches (PMC full text): (cerebrotendinous OR
+cholestanol OR CYP27A1) with spasticity, spastic paraparesis, spinal xanthomatosis or pyramidal, and axon, spinal cord,
+corticospinal or diffusion tensor, a causal word required (300 papers, 89 sentences); and (cerebrotendinous OR "spinal
+xanthomatosis") with spasticity, pyramidal or myelopathy, a CTX word and a degeneration or tract word required (400
+papers, 50 sentences). Every sentence tying axon or corticospinal degeneration to spasticity is about hereditary
+spastic paraplegia, adrenomyeloneuropathy or other leukodystrophies; the CTX sentences list pyramidal signs beside
+cholestanol deposition (38476584, 38065900) and name no axon degeneration. 40847535's iPSC sentence (CYP7B1
+deficiency gives axonal degeneration) is SPG5 and names spastic paraparesis only as untreated by CDCA. Step 10's link
+out still rests on the two hereditary spastic paraplegia sentences. Untried: non-open-access spinal cord autopsy
+reports of CTX.
+
+**Cost $0.32:** seeds-only run $0.16 (Opus extraction $0.15, Haiku $0.01), Opus recheck $0.16. Searches free. No
+person has checked the marks.
+
+Rerun (cached), `D`, `M`, `L` as in G3.12w-f, `ID=cerebellarCorticospinalAndBulbarPathwayDysfunction__dystonia`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND dystonia AND (cerebell* OR dentate)' --n 300 \
+        --term 'dyston' --term 'cerebell|dentate' --out dyst.tsv
+    # the link and its 4 seed sentences (3 papers) added to $L by hand, then
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $ID --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 \
+        --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    # append the 6 new rows of $D/links/marks.tsv to $D/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/links/marks.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    # two rows into rejected.tsv, study type to review on -01 to -04 in both marks.tsv files, then review,
+    # skeleton_chains.py, other_disease_quotes.py --write and g3.py --write-figures, as in G3.12w-f
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol OR CYP27A1) AND (spasticity OR "spastic paraparesis" OR "spinal xanthomatosis" OR pyramidal) AND (axon* OR "spinal cord" OR corticospinal OR "diffusion tensor")' \
+        --n 300 --term 'spastic|pyramidal' --term 'axon|corticospinal|pyramidal tract|spinal cord|white matter|tract' \
+        --term 'caus|lead|result|due to|underl|respons|produc|give|manifest|attribut|explain|account' --out sp.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR "spinal xanthomatosis") AND (spastic* OR pyramidal OR myelopathy)' --n 400 \
+        --term 'spastic|pyramidal' --term 'axon|degenerat|myelopath|tract|spinal cord' \
+        --term 'CTX|cerebrotendinous|cholestanol|xanthomatosis|sterol' --out sp2.tsv
+
 ## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
 
 **Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
