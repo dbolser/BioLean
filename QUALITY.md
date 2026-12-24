@@ -119,6 +119,12 @@ One line each: what is wrong, the fix, and where it was found.
 
 ## scripts/diseases/symptom_placement.py
 
+- The abbreviation rule in `Obo.names` has no test that fails without it: the `PNA` fixture sits on unqualified
+  `Pneumonia`. Fix: put an `EXACT abbreviation` synonym on `Recurrent pneumonia` in the fixture and assert it stays.
+  Found by Sol after PR 373 merged (G3.12r-l, S1).
+- `cmd_links` checks `--new-meaning needs --ids` only after loading the ontologies and paper texts, so on a cold
+  cache a fetch error hides the argument error. Fix: check it first. Sol after PR 373 (S2, nit).
+
 - The links file's `_about` (`placed_links`) says every link runs from a DisMech step to a checklist symptom, but a
   `HAND_NODE` adds links into and out of an off-checklist intermediate. Fix: say so in `_about` when the disease has a
   node. The same holds for `SymptomEntities.lean`'s header (every entity a checklist symptom) and `cmd_links`'s printed
