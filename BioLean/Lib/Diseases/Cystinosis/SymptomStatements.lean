@@ -444,4 +444,39 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingE
 
 -- st_ctnsLysosomalCystineTransporterDeficiency_globalDevelopmentalDelay: no sound quote, no statement.
 
+def st_rickets_growthAbnormality : Statement where
+  id := "st_rickets_growthAbnormality"
+  text := "rickets raises growth abnormality"
+  claim := .effect p_rickets .pos (.phenotype p_growthAbnormality)
+  evidence := [
+    { pmid := 18365315, year := 2008, kind := .review, polarity := .supports, note := "Hypophosphatemia in children leads to rickets resulting in abnormal growth and often skeletal deformities." },
+    { pmid := 37387221, year := 2023, kind := .mechanistic, polarity := .supports, note := "Rickets is a metabolic bone disorder resulting from inadequate serum concentrations of active vitamin D (calcitriol) or inadequate vitamin D receptor functionality, leading to failure of osteoid in the growth plate to mineralize, with subsequent growth abnormalities in mammals with an actively growing skeleton." },
+    { pmid := 38117452, year := 2024, kind := .review, polarity := .supports, note := "Clinical manifestations include hypophosphatemic rickets leading to growth abnormalities and osteomalacia, myopathy, bone pain and dental abscesses." }
+  ]
+
+def st_extrarenalTissueCystineAccumulation_progressiveNeurologicDeterioration : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_progressiveNeurologicDeterioration"
+  text := "extrarenal tissue cystine accumulation raises progressive neurologic deterioration"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_progressiveNeurologicDeterioration)
+  evidence := [
+    { pmid := 11121245, year := 2000, kind := .mechanistic, polarity := .supports, note := "Other clinical signs, such as severe growth retardation, ocular anomalies, diabetes, portal hypertension, hypothyroidism as well as muscular and neurological deterioration, appear due to the accumulation of cystine in different organs [2, 4]." }
+  ]
+
+def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_globalDevelopmentalDelay : Statement where
+  id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_globalDevelopmentalDelay"
+  text := "proximal tubule cell dysfunction and renal fanconi syndrome raises global developmental delay"
+  claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_globalDevelopmentalDelay)
+  evidence := [
+    { pmid := 28950840, year := 2017, kind := .observational, polarity := .supports, note := "At the age of 6–12 months, Fanconi syndrome causes polyuria, thirst, failure to thrive, growth retardation, vomiting, dehydration, constipation, developmental delays, and rickets." },
+    { pmid := 33822926, year := 2021, kind := .observational, polarity := .supports, note := "Urinary losses of water, Na+, K+, HCO3-, Ca2+, Mg2+, phosphate, amino acids, glucose and proteins occur (De Toni Debré Fanconi syndrome), leading to polyuria, polydipsia, vomiting and dehydration (Cherqui and Courtoy, 2017). These losses also result in failure to thrive, developmental delay and rickets (Broyer et al., 1981; Veys et al., 2017)." }
+  ]
+
+def st_proteinuria_abnormalTubulointerstitialMorphology : Statement where
+  id := "st_proteinuria_abnormalTubulointerstitialMorphology"
+  text := "proteinuria raises abnormal tubulointerstitial morphology"
+  claim := .effect p_proteinuria .pos (.phenotype p_abnormalTubulointerstitialMorphology)
+  evidence := [
+    { pmid := 21525165, year := 2011, kind := .mechanistic, polarity := .supports, note := "Recent studies have shown that urinary protein is renotoxic and contribute to the progression of renal injury by causing tubulointerstitial abnormalities [1–5]." }
+  ]
+
 end BioLean.Diseases.Cystinosis

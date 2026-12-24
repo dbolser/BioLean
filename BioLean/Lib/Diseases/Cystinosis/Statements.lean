@@ -433,7 +433,6 @@ def st_extrarenalTissueCystineAccumulation_dysphagia : Statement where
   text := "extrarenal tissue cystine accumulation raises dysphagia"
   claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_dysphagia)
   evidence := [
-    { pmid := 38393360, year := 2024, kind := .review, polarity := .supports, note := "Gastrointestinal (GI) sequelae, such as vomiting, hyperacidity, dysphagia, dysmotility, and diarrhea, are nearly universal among patients with nephropathic cystinosis. These complications result from disease processes (e.g., kidney disease, cystine crystal accumulation in the GI tract) and side effects of treatments (e.g., cysteamine, immunosuppressive therapy)." },
     { pmid := 43016260, year := 2026, kind := .observational, polarity := .supports, note := "Oromotor dysfunction and esophageal dysmotility affect approximately 40%–75% of patients with infantile nephropathic cystinosis [15], with common symptoms including dysphagia, recurrent vomiting, and gastroesophageal reflux. Potential underlying mechanisms include esophageal smooth muscle inflammation, cystine crystal deposition in mucosal cells, uremic gastritis due to fluctuating renal function, and mucosal irritation from high-dose oral solute supplementation [16]." }
   ]
 

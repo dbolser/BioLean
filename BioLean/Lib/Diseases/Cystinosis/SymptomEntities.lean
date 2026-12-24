@@ -26,6 +26,7 @@ def p_acidosis : Entity .phenotype := ⟨"HP:0001941", "Acidosis"⟩
 def p_abnormalTubulointerstitialMorphology : Entity .phenotype := ⟨"HP:0001969", "Abnormal tubulointerstitial morphology"⟩
 def p_frontalBossing : Entity .phenotype := ⟨"HP:0002007", "Frontal bossing"⟩
 def p_cerebralAtrophy : Entity .phenotype := ⟨"HP:0002059", "Cerebral atrophy"⟩
+def p_progressiveNeurologicDeterioration : Entity .phenotype := ⟨"HP:0002344", "Progressive neurologic deterioration"⟩
 def p_genuValgum : Entity .phenotype := ⟨"HP:0002857", "Genu valgum"⟩
 def p_generalizedAminoaciduria : Entity .phenotype := ⟨"HP:0002909", "Generalized aminoaciduria"⟩
 def p_hypomagnesemia : Entity .phenotype := ⟨"HP:0002917", "Hypomagnesemia"⟩

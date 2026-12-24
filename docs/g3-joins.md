@@ -30504,3 +30504,93 @@ Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/Mu
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.15z-c: cystinosis crosses 90 percent (symptoms 79 -> 83 of 92); one sentence, one verdict (G3.15z-a)
+
+**Cystinosis's lowest share goes from 85.9 to 90.2 percent, still set by symptoms: 83 of 92.** Genes, treatments and
+steps stay 1 of 1, 1 of 1, 7 of 7. It is the fifth small disease at 90 or more. 92 chains (88). Under the G3.15s line
+(quotes about another named disease taken off) it stays 78 of 92 (84.8): growth abnormality keeps two general quotes.
+
+**Step out (TODO rule 4).** No import gives these causes. What earlier rounds missed was not a paper but a route: each
+new join hangs off a step or a joined sign that the papers name, and three of the four rest on quotes "in general",
+which every symptom meaning allows. HPO's exact synonyms also helped: "neurologic deterioration" is one for
+progressive neurologic deterioration (G3.30a-cystinosis-next-g read only "mental deterioration", the parent).
+
+| link | placed | seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|---|
+| extrarenal storage -> progressive neurologic deterioration | `HAND` (new term in the model) | 1 (plus 6 earlier) | 1 | 1 | 11121245 |
+| rickets -> growth abnormality | `HAND`, sign to sign | 3 | 3 | 3 | 38117452, 37387221, 18365315 |
+| proximal tubule / Fanconi syndrome -> global developmental delay | `HAND`, second route | 2 (plus 7 earlier) | 2 of 3 | 2 of 3 | 28950840, 33822926 |
+| proteinuria -> abnormal tubulointerstitial morphology | `HAND`, sign to sign | 1 | 2 | 2 (1 turned down) | 21525165 |
+
+- **Neurologic deterioration.** "Other clinical signs, such as severe growth retardation, ocular anomalies, diabetes,
+  portal hypertension, hypothyroidism as well as muscular and neurological deterioration, appear due to the
+  accumulation of cystine in different organs" (11121245, the Ctns cloning paper's background). A list after a causal
+  verb, as thyroid and type I diabetes were (G3.30a-cystinosis-next-f).
+- **Growth abnormality.** The import's route off step 4 must name the wasting, not rickets, and no wasting sentence
+  names the term. Rickets is a joined skeleton symptom, so the term hangs off it, as the rickets signs do
+  (G3.15p-cystinosis-next): "hypophosphatemic rickets leading to growth abnormalities" (38117452, X-linked
+  hypophosphataemia; `other_disease_reads.tsv` row "other"), rickets "leading to failure of osteoid in the growth
+  plate to mineralize, with subsequent growth abnormalities" (37387221, general) and "Hypophosphatemia in children
+  leads to rickets resulting in abnormal growth" (18365315, general; "abnormal growth" is HPO's exact, layperson
+  synonym). The meaning now says growth failure, growth retardation and short stature name narrower children (D5).
+- **Global developmental delay.** Two cystinosis papers give the infant Fanconi syndrome as its cause: "At the age of
+  6-12 months, Fanconi syndrome causes polyuria, thirst, failure to thrive, growth retardation, vomiting, dehydration,
+  constipation, developmental delays, and rickets" (28950840) and the urinary losses "(De Toni Debré Fanconi
+  syndrome) ... These losses also result in failure to thrive, developmental delay and rickets" (33822926; both
+  checkers turned down the second sentence alone, "these losses" not naming the first end, and passed the two
+  together). 33822926 was already quoted on the failure-to-thrive step link; the zebrafish route off CTNS stays
+  unjoined.
+- **Abnormal tubulointerstitial morphology.** Sign to sign off the joined proteinuria: "urinary protein is renotoxic
+  and contribute to the progression of renal injury by causing tubulointerstitial abnormalities" (21525165, general,
+  in an anti-GBM nephritis paper's introduction). The lead turned down the same paper's "subsequently leading to
+  tubulointerstitial damage" (`symptoms-rejected.tsv`, that quote only), as G3.30a-cystinosis-next-g read "damage".
+  Caution: cystinosis proteinuria is first tubular (low molecular weight), not the glomerular protein the sentence
+  means; glomerular lesions and podocyte damage come later (20734088), so the link fits late disease best.
+- **Searched again, nothing kept.** Retinal pigment epithelial mottling with HPO's "salt and pepper" synonyms (300 open
+  papers and 300 abstracts): the sentences give the disease as manifesting as mottling (40943162) or RPE degeneration
+  as the cause of depigmentation (20734088), never stored cystine. Hypohidrosis (83 papers): only the lists already
+  seeded, and 30450477 (twins, sweat tests) points to autonomic dysfunction, not storage. Hypopigmentation of hair
+  (83 papers, 300 abstracts): "blond hair", never hair hypopigmentation, and no cause. Progressive neurologic
+  deterioration's other sentences are about other storage diseases. Abnormal cornea morphology: "corneal
+  abnormalities" only in other eye diseases.
+- **G3.15z-a, decided: turned down on dysphagia as well.** 38393360's "These complications result from disease
+  processes (e.g., kidney disease, cystine crystal accumulation in the GI tract) and side effects of treatments" is a
+  list of causes for a list of symptoms. Opus turned it down on vomiting for that reason, and G3.15ac read it the same
+  way when it kept Rett's one-cause sentence. A `rejected.tsv` row now turns it down on dysphagia too. Dysphagia stays
+  joined on 43016260's hedged sentence ("potential underlying mechanisms include ... cystine crystal deposition"), so
+  it joins the hedge-only list (6 joins). No figure moves.
+- **G3.15z-b, left as weighed.** The direct CTNS-to-proximal-tubule link would only matter if Dan rules that a
+  contested link does not count. Cystinosis's 90.2 percent counts the contested storage-to-tubule link (as GPNMB and
+  TAGAP), so that ruling would now take it back under 90; the direct link (41596280, 41876818) is the fix then.
+- **What the open rulings would give now.** Dropping cystine nephrolithiasis (Blocked on Dan): 83 of 91 (91.2).
+  G3.15x option (b): abnormal cornea morphology (joined children), 84 of 92 (91.3).
+- **Checks.** `check_marks_current.py`: every folder current. `stamp_link_hash.py --only cystinosis`: nothing stale.
+  `paper_versions.py --check`: clean. `other_disease_quotes.py --unread --disease cystinosis`: none unread (4 new read
+  rows). Cost about $1.30 (Opus extraction on seeds, Haiku and Opus checks).
+- **Cautions.** No person has checked the marks. Each new join rests on one or two papers; two are general sentences
+  from other fields (rickets, proteinuria), and the neurologic one is a list after a causal verb.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|trigger\w*|contribut\w*|produc\w*'
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (neurodegeneration OR "neurologic deterioration" OR "neurological deterioration" OR "mental deterioration" OR encephalopathy) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'progressive (neurodegenerat\w*|neurolog\w* (deterioration|decline)|mental deterioration)|neurolog\w* deterioration' --term "$C|cystine|crystal\w*|deposit\w*|accumul\w*" --out neuro.tsv   # 38; 11121245 kept
+    uv run python $S/sentence_search.py search --query '(rickets OR "Fanconi syndrome" OR hypophosphatemia OR "phosphate wasting" OR "renal tubular acidosis") AND ("growth abnormality" OR "growth abnormalities" OR "abnormal growth") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'growth abnormalit\w*|abnormal growth|abnormalit\w* (of|in) growth' --term 'rickets|rachitic|fanconi|phosphat\w*|acidosis|tubul\w*|wasting|osteomalacia' --term "$C" --out grow_ft.tsv   # 9; 2 kept
+    uv run python $S/sentence_search.py search --no-full-text --query '(rickets OR "Fanconi syndrome" OR hypophosphatemia OR hypophosphataemia OR "phosphate wasting" OR "metabolic acidosis" OR "renal tubular acidosis") AND ("growth abnormality" OR "growth abnormalities" OR "abnormal growth")' --n 500 \
+        --term 'growth abnormalit\w*|abnormal growth|abnormalit\w* (of|in) growth' --term 'rickets|rachitic|fanconi|phosphat\w*|acidosis|tubul\w*|wasting|osteomalacia' --term "$C" --out grow_abs.tsv   # 6; 18365315 kept
+    uv run python $S/sentence_search.py search --query '("tubulointerstitial abnormalities" OR "tubulointerstitial abnormality" OR "tubulo-interstitial abnormalities") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'tubulo-?interstitial abnormalit\w*' --term "$C" --out ti_gen_ft.tsv   # 14; 21525165 kept
+    # global developmental delay: the two sentences were already in the repo's cystinosis marks (28950840, 33822926)
+    # RPE mottling, hypohidrosis, hair: the searches above with 'salt[- ]and[- ]pepper|mottl\w*|...', sweat and hair terms
+    # HAND entries for HP:0002344, HP:0001507, HP:0001263 (second route) and HP:0001969, then
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids <the 4 link ids>   # D5 lines added by hand to 3 meanings
+    uv run python $S/sentence_search.py seed --links $L --id <id> --from pick-<term>.tsv           # each link's chosen rows
+    uv run python $S/link_evidence.py run --links $L --ids <ids> --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids <ids> --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    # G3.15z-a: a rejected.tsv row for 38393360 on the dysphagia link, then
+    uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/cystinosis.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean

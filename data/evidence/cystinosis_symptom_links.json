@@ -1,5 +1,5 @@
 {
- "_about": "66 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "70 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -2332,6 +2332,153 @@
     "name": "st_ctnsLysosomalCystineTransporterDeficiency_globalDevelopmentalDelay",
     "text": "ctns lysosomal cystine transporter deficiency raises global developmental delay",
     "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_globalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rickets__growthAbnormality",
+   "agent": "Rickets",
+   "effect": "raises",
+   "target": "Growth abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0001507",
+   "placed_by": "hand (G3.12m): unmineralised growth plates grow poorly and bend, so the bones grow abnormally",
+   "meaning": "In cystinosis, rickets leads to growth abnormality. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name growth abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign. Growth failure, growth retardation, impaired or poor growth and short stature name narrower children (growth delay, short stature), not the term itself (D5). First end: rickets of any kind (hypophosphatemic or nutritional) counts.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "38117452",
+    "37387221",
+    "18365315"
+   ],
+   "seed_sentences": {
+    "38117452": [
+     "Clinical manifestations include hypophosphatemic rickets leading to growth abnormalities and osteomalacia, myopathy, bone pain and dental abscesses."
+    ],
+    "37387221": [
+     "Rickets is a metabolic bone disorder resulting from inadequate serum concentrations of active vitamin D (calcitriol) or inadequate vitamin D receptor functionality, leading to failure of osteoid in the growth plate to mineralize, with subsequent growth abnormalities in mammals with an actively growing skeleton."
+    ],
+    "18365315": [
+     "Hypophosphatemia in children leads to rickets resulting in abnormal growth and often skeletal deformities."
+    ]
+   },
+   "lean": {
+    "name": "st_rickets_growthAbnormality",
+    "text": "rickets raises growth abnormality",
+    "claim": ".effect p_rickets .pos (.phenotype p_growthAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__progressiveNeurologicDeterioration",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Progressive neurologic deterioration",
+   "checklist": "symptoms",
+   "item_id": "HP:0002344",
+   "placed_by": "hand (G3.12m): cystine stored in the brain wears down nerve function over the years",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to progressive neurologic deterioration (or: Neurologic deterioration, Neurologic deterioration, progressive, Progressive mental deterioration, Progressive neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name progressive neurologic deterioration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "42506432",
+     "29152458",
+     "42685339",
+     "40814945",
+     "41614773"
+    ]
+   },
+   "seed_pmids": [
+    "27102039",
+    "42506432",
+    "29152458",
+    "42685339",
+    "40814945",
+    "41614773",
+    "11121245"
+   ],
+   "seed_sentences": {
+    "11121245": [
+     "Other clinical signs, such as severe growth retardation, ocular anomalies, diabetes, portal hypertension, hypothyroidism as well as muscular and neurological deterioration, appear due to the accumulation of cystine in different organs [2, 4]."
+    ]
+   },
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_progressiveNeurologicDeterioration",
+    "text": "extrarenal tissue cystine accumulation raises progressive neurologic deterioration",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_progressiveNeurologicDeterioration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__globalDevelopmentalDelay",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Global developmental delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001263",
+   "placed_by": "hand (G3.12m): the infant Fanconi tubule wastes water, salts and nutrients, which slows development",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to global developmental delay (or: Delayed cognitive development, Delayed development, Delayed developmental milestones, Delayed intellectual development, Delayed milestones, Delayed psychomotor development, Developmental delay, Developmental delay in early childhood, Developmental delay, global, Developmental retardation, GDD, Lack of psychomotor development, Motor and developmental delay, Motormental retardation, Psychomotor delay, Psychomotor development deficiency, Psychomotor development failure, Psychomotor developmental delay, Retarded development, Retarded mental development, Retarded psychomotor development). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name global developmental delay itself (or an exact synonym), not a broader, narrower or neighbouring sign. HPO defines it as a delay in reaching motor or mental milestones in a child; a quote on an animal model names it only if it says the same of the animal's development. Growth failure or growth retardation is a neighbouring sign, not developmental delay (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41918597",
+     "42123522",
+     "41488815",
+     "41710423",
+     "42282999",
+     "41749111"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "41918597",
+    "42123522",
+    "41488815",
+    "41710423",
+    "42282999",
+    "41749111",
+    "28950840",
+    "33822926"
+   ],
+   "seed_sentences": {
+    "28950840": [
+     "At the age of 6–12 months, Fanconi syndrome causes polyuria, thirst, failure to thrive, growth retardation, vomiting, dehydration, constipation, developmental delays, and rickets."
+    ],
+    "33822926": [
+     "These losses also result in failure to thrive, developmental delay and rickets (Broyer et al., 1981; Veys et al., 2017)."
+    ]
+   },
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_globalDevelopmentalDelay",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises global developmental delay",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_globalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proteinuria__abnormalTubulointerstitialMorphology",
+   "agent": "Proteinuria",
+   "effect": "raises",
+   "target": "Abnormal tubulointerstitial morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0001969",
+   "placed_by": "hand (G3.12m): protein reabsorbed from the tubular fluid overloads and injures the tubule cells and the interstitium around them",
+   "meaning": "In cystinosis, proteinuria leads to abnormal tubulointerstitial morphology (or: Tubulointerstitial abnormality). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal tubulointerstitial morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign. Tubulointerstitial abnormalities (or lesions said as a whole) name it; fibrosis, inflammation, nephritis or tubular atrophy alone names a narrower child (D5). First end: proteinuria or urinary or filtered protein reaching the tubule counts.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "21525165"
+   ],
+   "seed_sentences": {
+    "21525165": [
+     "Recent studies have shown that urinary protein is renotoxic and contribute to the progression of renal injury by causing tubulointerstitial abnormalities [1–5]."
+    ]
+   },
+   "lean": {
+    "name": "st_proteinuria_abnormalTubulointerstitialMorphology",
+    "text": "proteinuria raises abnormal tubulointerstitial morphology",
+    "claim": ".effect p_proteinuria .pos (.phenotype p_abnormalTubulointerstitialMorphology)"
    },
    "need": 1
   }
