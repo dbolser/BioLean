@@ -28326,6 +28326,46 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next-b-b: five skeleton symptom links whose DisMech target names a different sign (no figure moves)
+
+**No figure moves.** Sickle cell symptoms stay 27 of 28, Huntington 35 of 47, Fabry 50 of 67. These are the 5 links of
+class `different` in `data/diseases/skeleton_target_vs_term.tsv` (G3.17g-a-next-2-ms-genes-c-next-b-a): the DisMech
+target the checker was told is not the Lean term's label. Per link, the question was whether they are one sign under two
+names (then `target` and `meaning` name the term, as in the 13 broader links) or the step names another sign (then the
+step needs a new grounding).
+
+| disease | link (DisMech target -> Lean term) | decision | sound papers before -> after |
+|---|---|---|---|
+| Huntington disease | `transcriptionalDysregulation__hostility` (Hostility -> anger, HP:0031473) | name the term: Hostility is an HPO exact synonym of Anger | 0 -> 0 (no quote to recheck) |
+| sickle cell disease | `chronicOrganDamage__splenicSequestration` (Splenic Sequestration -> splenomegaly, HP:0001744) | name the term: an enlarging spleen is how sequestration is known | 2 -> 1 |
+| Fabry disease | `renalGlycosphingolipidStorageAndPodocyteInjury__renalGlobotriaosylceramideInclusions` (Renal Gb3 Inclusions -> Gb3 measurement, NCIT:C209593) | name the term: the inclusions are what the measurement scores (inclusions per kidney interstitial capillary); kidney Gb3 only | 1 -> 1 |
+| Fabry disease | `renalMicrovascularEndothelialGlycosphingolipidStorage__renalGlobotriaosylceramideInclusions` (same) | as above | 0 -> 0 (no quote to recheck) |
+| sickle cell disease | `vasoOcclusion__acuteChestSyndrome` (Acute Chest Syndrome -> respiratory distress, HP:0002098) | different sign; left as is | 2 papers, unchanged |
+
+**Recheck.** The 3 sound quotes of the changed links were rechecked by Opus under the new link text
+(`<disease>/opus-g3.17g-a-next-2-ms-genes-c-next-b-b`, $0.09), then `review`ed into the marks. Fabry keeps 41759999
+(electron microscopy "shows deposits of GL-3 ... zebra bodies"; its study type moves from review to observational, a case
+report). Splenic sequestration keeps 42756401 ("entrapment of sickled RBCs within the splenic sinusoids ... leading to
+rapid spleen enlargement") and loses 42492007, whose quote gives pooling of blood and "splenic sequestration crisis" but
+names the enlarged spleen only in the sentence before it. Splenomegaly stays covered (small disease, one paper needed).
+
+**Acute chest syndrome.** It is a syndrome defined by a new lung infiltrate with chest pain, fever or breathing signs;
+respiratory distress is one possible sign, so naming the term would ask the quotes for a sign they do not need to give.
+HPO has no term for it; MONDO:0005632 (acute chest syndrome) and NCIT:C138179 do. No checklist holds respiratory
+distress or acute chest syndrome for sickle cell, so the link moves no figure either way. The skeleton takes symptom
+terms straight from DisMech (`dismech_skeleton.py`; `step_terms.tsv` covers steps only), so regrounding a symptom needs a
+new override and a person's call, the same as Gaucher's Spasticity and Rett's Loss of Spoken Language: next step in
+`TODO.md`. Fabry's inclusions also have their own HPO term, renal interstitial globotriaosylceramide inclusions
+(HP:0033064, "quantified as the number of GL-3 inclusions/kidney interstitial capillary"); no Fabry checklist holds it,
+so the NCIT grounding costs nothing now.
+
+**Cautions.** No person has checked the marks. The meanings say what names the term and what does not (anger: irritability
+or aggression alone do not; splenomegaly: pooling with no word of size, infarction or autosplenectomy do not; Fabry: Gb3 in
+plasma, urine or other tissues does not).
+
+Rerun (cached): as G3.17g-a-next-2-ms-genes-c-next-b-a, with `T=g3.17g-a-next-2-ms-genes-c-next-b-b`, for
+`fabry_disease` and `sickle_cell_disease`; Huntington needs only `review` and `skeleton_chains.py`.
+
 ## G3.17g-a-next-2-ms-genes-c-next-b-a: 13 more skeleton symptom links ask for their HPO term (Gaucher symptoms 75 -> 73 of 147, Rett 27 -> 25 of 46)
 
 **Two figures fall.** Gaucher disease symptoms 75 -> 73 of 147 (51.0 -> 49.7 percent; gait disturbance and flexion

@@ -323,8 +323,8 @@
    "id": "renalGlycosphingolipidStorageAndPodocyteInjury__renalGlobotriaosylceramideInclusions",
    "agent": "Renal glycosphingolipid storage and podocyte injury",
    "effect": "raises",
-   "target": "Renal Globotriaosylceramide Inclusions",
-   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to Gb3 (GL-3) inclusions in kidney cells (on biopsy: inclusion bodies, myelin figures or zebra bodies in podocytes, endothelial or tubular cells), measured as a marker of that storage. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second, or that the second comes from or reflects the first (in this disease or in general).",
+   "target": "Globotriaosylceramide measurement (NCIT:C209593)",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to raised globotriaosylceramide measured in the kidney (NCIT:C209593, a Gb3 measurement; here Gb3 in kidney tissue: GL-3 inclusions seen on biopsy, as inclusion bodies, myelin figures or zebra bodies in podocytes, endothelial or tubular cells, scored as inclusions per kidney interstitial capillary, or Gb3 content of kidney tissue). DisMech names the step Renal Globotriaosylceramide Inclusions; the Lean entity is the measurement by which they are scored. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second, or that the second comes from or reflects the first (in this disease or in general). Gb3 or lyso-Gb3 in plasma, urine or tissues other than the kidney does not name it.",
    "seed_pmids": [
     "27129690"
    ],
@@ -339,8 +339,8 @@
    "id": "renalMicrovascularEndothelialGlycosphingolipidStorage__renalGlobotriaosylceramideInclusions",
    "agent": "Renal microvascular endothelial glycosphingolipid storage",
    "effect": "raises",
-   "target": "Renal Globotriaosylceramide Inclusions",
-   "meaning": "In Fabry disease, Gb3 storage in renal microvascular (glomerular or peritubular capillary) endothelial cells leads to Gb3 (GL-3) inclusions in kidney cells (on biopsy: inclusion bodies, myelin figures or zebra bodies in podocytes, endothelial or tubular cells), measured as a marker of that storage. The quote must name both ends and say that the first causes or raises the second, or that the second comes from or reflects the first (in this disease or in general).",
+   "target": "Globotriaosylceramide measurement (NCIT:C209593)",
+   "meaning": "In Fabry disease, Gb3 storage in renal microvascular (glomerular or peritubular capillary) endothelial cells leads to raised globotriaosylceramide measured in the kidney (NCIT:C209593, a Gb3 measurement; here Gb3 in kidney tissue: GL-3 inclusions seen on biopsy, as inclusion bodies, myelin figures or zebra bodies in podocytes, endothelial or tubular cells, scored as inclusions per kidney interstitial capillary, or Gb3 content of kidney tissue). DisMech names the step Renal Globotriaosylceramide Inclusions; the Lean entity is the measurement by which they are scored. The quote must name both ends and say that the first causes or raises the second, or that the second comes from or reflects the first (in this disease or in general). Gb3 or lyso-Gb3 in plasma, urine or tissues other than the kidney does not name it.",
    "seed_pmids": [
     "11439963"
    ],

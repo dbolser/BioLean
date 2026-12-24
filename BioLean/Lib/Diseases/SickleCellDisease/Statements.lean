@@ -258,7 +258,6 @@ def st_chronicOrganDamage_splenicSequestration : Statement where
   text := "chronic organ damage raises splenomegaly"
   claim := .effect s_chronicOrganDamage .pos (.phenotype p_splenicSequestration)
   evidence := [
-    { pmid := 42492007, year := 2026, kind := .observational, polarity := .supports, note := "This can occur when the splenic drainage vasculature is occluded by sickled cells, leading to pooling of blood within the splenic parenchyma.[910] This complication is called splenic sequestration crisis and is a dreaded complication of SCA." },
     { pmid := 42756401, year := 2026, kind := .observational, polarity := .supports, note := "Splenic Sequestration is a rare, yet life-threatening complication which involves the sudden entrapment of sickled RBCs within the splenic sinusoids. 2 This mechanical obstruction propagates, leading to rapid spleen enlargement, significant drop in hemoglobin, and reticulocytosis." }
   ]
 

@@ -206,7 +206,7 @@ def st_renalGlycosphingolipidStorageAndPodocyteInjury_renalGlobotriaosylceramide
   text := "renal glycosphingolipid storage and podocyte injury raises globotriaosylceramide measurement"
   claim := .effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype o_renalGlobotriaosylceramideInclusions)
   evidence := [
-    { pmid := 41759999, year := 2026, kind := .review, polarity := .supports, note := "Renal involvement can be confirmed by electron microscopy, which classically shows deposits of GL-3 that appear primarily as lamellated membrane structures called myeloid or zebra bodies that occur within enlarged secondary lysosomes." }
+    { pmid := 41759999, year := 2026, kind := .observational, polarity := .supports, note := "Renal involvement can be confirmed by electron microscopy, which classically shows deposits of GL-3 that appear primarily as lamellated membrane structures called myeloid or zebra bodies that occur within enlarged secondary lysosomes." }
   ]
 
 -- st_renalMicrovascularEndothelialGlycosphingolipidStorage_renalGlobotriaosylceramideInclusions: no sound quote, no statement.

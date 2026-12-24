@@ -1233,8 +1233,8 @@
    "id": "transcriptionalDysregulation__hostility",
    "agent": "Transcriptional Dysregulation",
    "effect": "raises",
-   "target": "Hostility",
-   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes anger or hostility in Huntington disease. The quote must name anger or hostility itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "target": "Anger (HP:0031473)",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons causes anger (HP:0031473: excessive negative emotional reactivity with strong feelings of hostility or antagonism) in Huntington disease. DisMech names the step Hostility, which HPO gives as an exact synonym of the term. The quote must name anger, hostility, rage or angry or hostile outbursts and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). Irritability or aggression alone do not name it. A quote listing it only as a Huntington symptom, without that cause, is not this link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_transcriptionalDysregulation_hostility",

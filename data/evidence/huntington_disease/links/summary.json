@@ -1004,7 +1004,7 @@
   },
   {
    "link": "transcriptionalDysregulation__hostility",
-   "statement": "Transcriptional Dysregulation raises Hostility",
+   "statement": "Transcriptional Dysregulation raises Anger (HP:0031473)",
    "papers_read": 24,
    "quotes_proposed": 0,
    "quotes_found_in_paper": 0,
