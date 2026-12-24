@@ -56,17 +56,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.31-a-b-a-ctx-a-a-a CTX: the 32 signs the model names but no sound quote covers** (small; from
-  G3.31-a-b-a-ctx-a-a). CTX is 27 of 67, but 59 of 67 signs are in the model: 32 sit on skeleton or placed links with
-  no sound quote (dysarthria, nystagmus, gait disturbance, visual impairment, optic disc pallor, intellectual disability,
-  pes cavus, cerebellar and cerebral atrophy, CSF cholestanol and more; `uv run python scripts/coverage/g3.py --disease
-  cerebrotendinous_xanthomatosis -v`, "mapped but not covered"). These are the cheapest CTX gains left: seeds-only runs
-  on free sentence searches per sign. Already searched without a sound sentence: the atrophies, CSF cholestanol (brain
-  cholestanol comes mostly from the precursor 7-alpha-hydroxy-4-cholesten-3-one, so the step may be the precursor
-  synthesis, but no sentence names the CSF), ankle clonus and delayed somatosensory conduction ("indicating" sentences
-  only). The 8 unplaced signs have no causal sentence. `docs/g3-joins.md`, "G3.31-a-b-a-ctx-a-a".
-  Claimed by Opus 5.5 (T3 child of thread 3b80c77d, branch t3/ctx-uncovered-signs-seeds-search), 2026-12-24.
 ## Ready
+- **G3.31-a-b-a-ctx-a-a-a-a CTX: pes cavus and distal amyotrophy need a CTX or general neuropathy sentence** (tiny,
+  later; from G3.31-a-b-a-ctx-a-a-a). Both joined only on sentences about other diseases (CMT, diabetic neuropathy,
+  Smith-Magenis, CoPAN), so they drop under the G3.15s line (Blocked on Dan): 33 of 67 now, 31 under that line. A general
+  review sentence ("neuropathy causes pes cavus") would keep them. `docs/g3-joins.md`, "G3.31-a-b-a-ctx-a-a-a".
+- **G3.31-a-b-a-ctx-a-a-a-b CTX: intellectual disability, learning disability and developmental delay sit under the
+  wrong step** (small; from G3.31-a-b-a-ctx-a-a-a). DisMech hangs them off "Extrapyramidal and neuropsychiatric
+  involvement", but CTX sentences put them on cholestanol accumulation or CNS sterol deposition (36959818, 37239101).
+  A `HAND` placement under CNS sterol deposition, then seeds-only, may join intellectual disability; developmental delay
+  needs a sentence naming delay itself (D5).
 - **C-step-out-hpoa-a-a NF1: GeneReviews chapters are read as abstracts only** (note, tiny, optional; from
   C-step-out-hpoa-a). Orphanet's NF1 GeneReviews seed (20301288) gave 0 quotes on 10 links because the chapter is on
   NCBI Bookshelf (NBK1109), not PMC, so `link_evidence.py` reads its abstract (a feature list). A Bookshelf full-text
