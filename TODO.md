@@ -62,14 +62,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory
   deficit" wordings, and the selumetinib spinal neurofibroma trial reports (37328781 cites one). `docs/g3-joins.md`,
   "G3.43-c-a-d-a".
-- **C-step-out Import HPOA to pre-seed "unplaced checklist signs"?** (study, step-out; coordinator 2026-12-23). The
-  "N unplaced checklist signs" grind recurs per disease (NF1 G3.43-c-a-d, CGD G3.43-b-a-b-c, Smith-Magenis G3.43-d-c-a,
-  colorectal). HPO's `phenotype.hpoa` gives disease->HPO-term annotations with provenance (PMID/OMIM). It cannot meet
-  the 2-sound-quote bar on its own, but it could rank which signs a disease *has* and attach a starter PMID per sign,
-  so the hand step is quote-reading not sign-hunting. Check whether `scripts/` already ingests HPOA; if not, scope a
-  one-disease pilot (NF1) before generalising. G3.43-c-a-d: it does, in part. `symptom_placement.kept_terms` reads the
-  checklist's HPOA rows (`hpoa_pmids` column of `data/diseases/joins/symptom_placement.tsv`) and seeds each placed
-  link with them; most NF1 signs have none (31 of the 49 unplaced had no PMID), and the ones cited are lists or cases.
+- **C-step-out-hpoa-a NF1: Orphanet's per-disorder papers as seeds for the 20 linked, unjoined signs** (tiny, later,
+  low yield; from C-step-out-hpoa). Rule 4 answer, measured: importing more of `phenotype.hpoa` helps nothing (the
+  build already keeps every reference; 0 of NF1's 31 signs with no link and no paper gain one; HPO's cited papers gave
+  3 sound quotes on 289 seeded pairs across 31 diseases). The one source untried on NF1 is Orphanet product 4, which
+  `symptom_seed_papers.py` reads for 5 diseases: add `neurofibromatosis_type_1` to its `SLUGS`, run `measure`, seed the
+  NF1 GeneReviews chapter (20301288, open access, never quoted) on the linked signs and do a seeds-only run. Expect 1 or
+  2 joins (5 of 48 such pairs were sound elsewhere); stop if the first 10 links give no sound quote. It cannot reach the
+  35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c).
+  `changelog.d/2026-12-24-C-step-out-hpoa.md`.
 - **G3.43-c-a-d-b-a NF1: the 10 microdeletion signs with no causal sentence** (small, decision; from G3.43-c-a-d-b).
   Coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral fissures, long foot,
   proportionate tall stature, hearing impairment, large hands and joint hypermobility are 17q11.2 microdeletion signs
@@ -1630,6 +1631,8 @@ first; the larger task then scales it up.
   Step-out note (coordinator, 2026-12-12): run I2 on the 10 large diseases first (RA, Parkinson's,
   then G3.8c's list). G3.10d and G3.13e search papers symptom by symptom; HPO's phenotype.hpoa
   rows with a PMID would seed those searches and leave only the gaps for the model.
+  Measured since (C-step-out-hpoa, 2026-12-24): the checklists already carry those rows and their PMIDs are seeds;
+  over 31 diseases 3 of 289 seeded link-and-paper pairs gave a sound quote, so they do not shorten the searches.
 - **I3. Human GO annotations and CL.** Compile 25 experimental immune-process annotations with
   references and cell context where supplied. [Source survey](docs/research/sources-2026-12.md)
 - **I4. Reactome.** Compile cited inputs and outputs of one human respiration pathway and map them
