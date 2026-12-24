@@ -78,6 +78,10 @@ One line each: what is wrong, the fix, and where it was found.
   per-link records, or name the totals as run-only. Found in PR 341 (CodeRabbit).
 - `load_seed_texts` falls back to `seed_paragraphs` (20 body paragraphs) when no recorded sentence is in the kept
   paragraphs, even when the sentence is in the abstract. Fix: count the abstract as holding it. Found in C21-d (Carbon).
+- With `--keep-earlier`, an earlier extractor quote that equals a newly recorded seed sentence keeps its old
+  `proposed_stance` and `searcher_model`, so the row does not say a person chose it (the verdict is unaffected: the
+  checker sees neither). Fix: in `read_papers`, relabel a `seen` candidate that `seed_quotes` also proposes. Found in
+  PR 378 (Sol).
 - `apply_rejections` rewrites only rows with `sound == "yes"`, so editing a reason in a `*-rejected.tsv` and rerunning
   `review` leaves the old "rejected in review" text in `marks.tsv` (hand-synced in G3.23-b-a). Fix: replace an
   existing rejection prefix too. Found in G3.23-b-a (Carbon F1).
