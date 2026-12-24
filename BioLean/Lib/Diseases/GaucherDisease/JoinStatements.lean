@@ -25,7 +25,14 @@ def drug_velaglucerase_glucosylceramidaseActivity : Statement where
     { pmid := 41181181, year := 2025, kind := .observational, polarity := .supports, note := "In our study, treatment with velaglucerase alfa determined a rapid decrease in Lyso-Gb1 levels within 6 months of therapy, substantial decreases in chitotriosidase activity, and normalization of spleen and liver sizes with 6 months of treatment in the majority of patients." }
   ]
 
--- drug_taliglucerase_glucosylceramidaseActivity: no sound quote, no statement.
+def drug_taliglucerase_glucosylceramidaseActivity : Statement where
+  id := "drug_taliglucerase_glucosylceramidaseActivity"
+  text := "taliglucerase alfa raises glucosylceramidase activity"
+  claim := .effect taliglucerase .pos (.activity s_glucocerebrosidaseDeficiency)
+  evidence := [
+    { pmid := 28430167, year := 2017, kind := .review, polarity := .supports, note := "ERT involves periodic infusions of wild type (WT) GCase recombinant protein (imiglucerase, velaglucerase alfa, or taliglucerase alfa) into the bloodstream, where the recombinant enzyme is taken up by macrophages through mannose receptor mediated endocytosis, eventually reaching the lysosome." },
+    { pmid := 38464899, year := 2024, kind := .observational, polarity := .supports, note := "After the restart of TGa treatment, the reduction in lyso-Gb1 levels continued, albeit at a lower rate of 22.8%, resulting in a decrease from a mean of 131.27 ng/ml to 102.7 ng/ml (Figure 6)." }
+  ]
 
 def drug_eliglustat_increasedGlucosylceramideSynthesis : Statement where
   id := "drug_eliglustat_increasedGlucosylceramideSynthesis"
