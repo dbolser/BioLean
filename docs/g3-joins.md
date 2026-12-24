@@ -11999,7 +11999,7 @@ agent's D5 read, `review`, `skeleton_chains.py`. Cost $0.29 extraction and Haiku
 | pmid | kind | disease | Haiku | Opus | kept |
 |---|---|---|---|---|---|
 | 38929247 | review (lung disease in lysosomal disorders) | Gaucher | sound | sound | yes |
-| 40590912 | case (sickle cell beta-thalassemia) | general | sound | sound | yes |
+| 40590912 | case (sickle cell beta-thalassemia) | sickle cell | sound | sound | yes |
 | 40951170 | review (imaging bone infarct and osteomyelitis) | sickle cell | sound | sound | yes |
 | 34805213 | review (sickle cell disease in India) | sickle cell | no | sound | yes |
 | 37223189 | case (neurofibromatosis with hemoglobin SC disease) | sickle cell | no | sound | yes |
