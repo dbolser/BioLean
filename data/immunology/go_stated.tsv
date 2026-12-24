@@ -76,7 +76,7 @@ processes	GO:0002291	T cell activation via T cell receptor contact with antigen 
 processes	GO:0002292	T cell differentiation involved in immune response	0	0	
 processes	GO:0002295	T-helper cell lineage commitment	1	1	
 processes	GO:0002296	T-helper 1 cell lineage commitment	1	1	
-processes	GO:0002297	T-helper 2 cell lineage commitment	0	0	
+processes	GO:0002297	T-helper 2 cell lineage commitment	0	0	cells:quote
 processes	GO:0002299	alpha-beta intraepithelial T cell differentiation	0	0	
 processes	GO:0002300	CD8-positive, alpha-beta intraepithelial T cell differentiation	0	0	
 processes	GO:0002301	CD4-positive, alpha-beta intraepithelial T cell differentiation	0	0	
@@ -99,9 +99,9 @@ processes	GO:0002323	natural killer cell activation involved in immune response	
 processes	GO:0002326	B cell lineage commitment	1	2	
 processes	GO:0002327	immature B cell differentiation	1	1	
 processes	GO:0002329	pre-B cell differentiation	1	1	
-processes	GO:0002330	pre-B cell receptor expression	0	0	
+processes	GO:0002330	pre-B cell receptor expression	0	0	cells:quote
 processes	GO:0002331	pre-B cell allelic exclusion	0	0	
-processes	GO:0002332	transitional stage B cell differentiation	0	0	
+processes	GO:0002332	transitional stage B cell differentiation	0	0	cells:quote
 processes	GO:0002333	transitional one stage B cell differentiation	0	0	
 processes	GO:0002334	transitional two stage B cell differentiation	0	0	
 processes	GO:0002335	mature B cell differentiation	0	0	
@@ -109,13 +109,13 @@ processes	GO:0002336	B-1 B cell lineage commitment	1	1
 processes	GO:0002337	B-1a B cell differentiation	0	0	
 processes	GO:0002338	B-1b B cell differentiation	0	0	
 processes	GO:0002339	B cell selection	0	0	cells:quote
-processes	GO:0002340	central B cell selection	0	0	
+processes	GO:0002340	central B cell selection	0	0	cells:quote
 processes	GO:0002341	central B cell anergy	0	0	
 processes	GO:0002342	central B cell deletion	0	0	
 processes	GO:0002343	peripheral B cell selection	0	0	
 processes	GO:0002344	B cell affinity maturation	0	0	reactome:pathway
-processes	GO:0002345	peripheral B cell receptor editing	0	0	
-processes	GO:0002346	B cell positive selection	0	0	
+processes	GO:0002345	peripheral B cell receptor editing	0	0	cells:quote
+processes	GO:0002346	B cell positive selection	0	0	cells:quote
 processes	GO:0002348	central B cell positive selection	0	0	
 processes	GO:0002350	peripheral B cell positive selection	0	0	
 processes	GO:0002352	B cell negative selection	0	0	
@@ -171,8 +171,8 @@ processes	GO:0002421	B cell antigen processing and presentation following pinocy
 processes	GO:0002423	natural killer cell mediated immune response to tumor cell	0	0	cells:quote
 processes	GO:0002424	T cell mediated immune response to tumor cell	0	0	cells:quote
 processes	GO:0002425	tolerance induction in urogenital tract	0	0	
-processes	GO:0002426	immunoglobulin production in mucosal tissue	0	0	
-processes	GO:0002427	mucosal tolerance induction	0	0	
+processes	GO:0002426	immunoglobulin production in mucosal tissue	0	0	cells:quote
+processes	GO:0002427	mucosal tolerance induction	0	0	cells:quote
 processes	GO:0002428	antigen processing and presentation of peptide antigen via MHC class Ib	0	0	
 processes	GO:0002429	immune response-activating cell surface receptor signaling pathway	3	2	
 processes	GO:0002430	complement receptor mediated signaling pathway	7	8	cells:go gocam:gocam
@@ -195,8 +195,8 @@ processes	GO:0002449	lymphocyte mediated immunity	0	0	cells:quote
 processes	GO:0002450	B cell antigen processing and presentation	2	1	cells:logdef
 processes	GO:0002451	peripheral B cell tolerance induction	1	1	
 processes	GO:0002452	B cell receptor editing	0	0	cells:quote
-processes	GO:0002453	peripheral B cell anergy	0	0	
-processes	GO:0002454	peripheral B cell deletion	0	0	
+processes	GO:0002453	peripheral B cell anergy	0	0	cells:quote
+processes	GO:0002454	peripheral B cell deletion	0	0	cells:quote
 processes	GO:0002455	humoral immune response mediated by circulating immunoglobulin	1	1	
 processes	GO:0002456	T cell mediated immunity	7	5	cells:logdef
 processes	GO:0002457	T cell antigen processing and presentation	0	0	
@@ -208,7 +208,7 @@ processes	GO:0002462	tolerance induction to nonself antigen	0	0
 processes	GO:0002463	central tolerance induction to nonself antigen	0	0	
 processes	GO:0002464	peripheral tolerance induction to nonself antigen	0	0	
 processes	GO:0002465	peripheral tolerance induction	0	0	cells:quote
-processes	GO:0002466	peripheral tolerance induction to self antigen	0	0	
+processes	GO:0002466	peripheral tolerance induction to self antigen	0	0	cells:quote
 processes	GO:0002467	germinal center formation	2	2	cells:quote
 processes	GO:0002468	dendritic cell antigen processing and presentation	0	0	cells:cl
 processes	GO:0002469	myeloid dendritic cell antigen processing and presentation	3	3	cells:logdef
@@ -278,11 +278,11 @@ processes	GO:0002560	basophil mediated immunity	0	0	cells:quote
 processes	GO:0002561	basophil degranulation	0	0	cells:quote
 processes	GO:0002562	somatic diversification of immune receptors via germline recombination within a single locus	0	0	
 processes	GO:0002563	somatic diversification of immune receptors via alternate splicing	0	0	
-processes	GO:0002564	alternate splicing of immunoglobulin genes	0	0	
+processes	GO:0002564	alternate splicing of immunoglobulin genes	0	0	cells:quote
 processes	GO:0002565	somatic diversification of immune receptors via gene conversion	0	0	
 processes	GO:0002566	somatic diversification of immune receptors via somatic mutation	0	0	
 processes	GO:0002567	somatic diversification of FREP-based immune receptors	0	0	
-processes	GO:0002568	somatic diversification of T cell receptor genes	0	0	
+processes	GO:0002568	somatic diversification of T cell receptor genes	0	0	cells:quote
 processes	GO:0002569	somatic diversification of immune receptors by N region addition	0	0	
 processes	GO:0002570	somatic diversification of immunoglobulin genes by N region addition	0	0	
 processes	GO:0002571	somatic diversification of T cell receptor genes by N region addition	0	0	
@@ -290,7 +290,7 @@ processes	GO:0002572	pro-T cell differentiation	0	0
 processes	GO:0002575	basophil chemotaxis	1	1	cells:logdef
 processes	GO:0002679	respiratory burst involved in defense response	2	2	
 processes	GO:0002680	pro-T cell lineage commitment	0	0	
-processes	GO:0002681	somatic recombination of T cell receptor gene segments	0	0	
+processes	GO:0002681	somatic recombination of T cell receptor gene segments	0	0	cells:quote
 processes	GO:0002745	antigen processing and presentation initiated by receptor mediated uptake of antigen	0	0	
 processes	GO:0002746	antigen processing and presentation following pinocytosis	0	0	
 processes	GO:0002747	antigen processing and presentation following phagocytosis	1	1	
@@ -348,7 +348,7 @@ processes	GO:0019883	antigen processing and presentation of endogenous antigen	1
 processes	GO:0019884	antigen processing and presentation of exogenous antigen	1	1	reactome:pathway
 processes	GO:0019885	antigen processing and presentation of endogenous peptide antigen via MHC class I	7	9	gocam:gocam
 processes	GO:0019886	antigen processing and presentation of exogenous peptide antigen via MHC class II	12	9	cells:quote gocam:gocam reactome:pathway
-processes	GO:0023022	termination of T cell signal transduction	0	0	
+processes	GO:0023022	termination of T cell signal transduction	0	0	cells:quote
 processes	GO:0030098	lymphocyte differentiation	2	2	
 processes	GO:0030101	natural killer cell activation	27	22	cells:logdef gocam:gocam
 processes	GO:0030183	B cell differentiation	30	23	
@@ -415,7 +415,7 @@ processes	GO:0035685	helper T cell diapedesis	0	0
 processes	GO:0035687	T-helper 1 cell extravasation	0	0	cells:quote
 processes	GO:0035688	T-helper 1 cell diapedesis	0	0	cells:quote
 processes	GO:0035696	monocyte extravasation	3	3	cells:logdef
-processes	GO:0035697	CD8-positive, alpha-beta T cell extravasation	0	0	
+processes	GO:0035697	CD8-positive, alpha-beta T cell extravasation	0	0	cells:quote
 processes	GO:0035698	CD8-positive, alpha-beta cytotoxic T cell extravasation	0	0	cells:quote
 processes	GO:0035699	T-helper 17 cell extravasation	0	0	
 processes	GO:0035702	monocyte homeostasis	1	1	cells:logdef
@@ -424,7 +424,7 @@ processes	GO:0035704	helper T cell chemotaxis	0	0	cells:quote
 processes	GO:0035705	T-helper 17 cell chemotaxis	0	0	cells:quote
 processes	GO:0035706	T-helper 1 cell chemotaxis	0	0	cells:quote
 processes	GO:0035707	T-helper 2 cell chemotaxis	0	0	
-processes	GO:0035708	interleukin-4-dependent isotype switching to IgE isotypes	0	0	
+processes	GO:0035708	interleukin-4-dependent isotype switching to IgE isotypes	0	0	cells:quote
 processes	GO:0035709	memory T cell activation	0	0	cells:quote
 processes	GO:0035710	CD4-positive, alpha-beta T cell activation	1	1	cells:logdef
 processes	GO:0035711	T-helper 1 cell activation	1	1	cells:gocam cells:logdef
@@ -538,7 +538,7 @@ processes	GO:0048247	lymphocyte chemotaxis	7	7	cells:logdef gocam:gocam
 processes	GO:0048289	isotype switching to IgE isotypes	0	0	cells:quote
 processes	GO:0048290	isotype switching to IgA isotypes	0	0	
 processes	GO:0048291	isotype switching to IgG isotypes	1	1	
-processes	GO:0048292	isotype switching to IgD isotypes	0	0	
+processes	GO:0048292	isotype switching to IgD isotypes	0	0	cells:quote
 processes	GO:0048534	hematopoietic or lymphoid organ development	0	0	
 processes	GO:0048535	lymph node development	0	0	
 processes	GO:0048536	spleen development	2	3	
@@ -641,7 +641,7 @@ processes	GO:0140374	antiviral innate immune response	87	62	gocam:gocam
 processes	GO:0140426	pathogen-associated molecular pattern receptor signaling pathway	0	0	
 processes	GO:0140632	canonical inflammasome complex assembly	0	0	
 processes	GO:0140633	CARD8 inflammasome complex assembly	1	4	gocam:gocam
-processes	GO:0140635	neutrophil dispersal	0	0	
+processes	GO:0140635	neutrophil dispersal	0	0	cells:quote
 processes	GO:0140739	NLRP6 inflammasome complex assembly	1	3	gocam:gocam
 processes	GO:0140894	endolysosomal toll-like receptor signaling pathway	0	0	
 processes	GO:0140895	cell surface toll-like receptor signaling pathway	0	0	
