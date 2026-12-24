@@ -1,5 +1,5 @@
 {
- "_about": "26 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "28 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "phenylketonuria",
  "lean": {
   "imports": [
@@ -985,6 +985,100 @@
     "name": "st_hyperphenylalaninemia_scleroderma",
     "text": "hyperphenylalaninemia raises scleroderma",
     "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_scleroderma)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSerotoninBiosynthesis__compulsiveBehaviors",
+   "agent": "Reduced Serotonin Biosynthesis",
+   "effect": "raises",
+   "target": "Compulsive behaviors",
+   "checklist": "symptoms",
+   "item_id": "HP:0000722",
+   "placed_by": "hand (G3.12m): too little brain serotonin synthesis gives compulsive, repetitive behaviour",
+   "meaning": "In phenylketonuria, reduced serotonin biosynthesis leads to compulsive behaviors (or: Obsessive compulsive behaviour, Obsessive compulsive disorder, Obsessive-compulsive behaviour, Obsessive-compulsive disorder, OCD). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name compulsive behaviors itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42151641",
+     "31551819",
+     "26805875",
+     "42923261",
+     "36009138",
+     "43097031"
+    ]
+   },
+   "seed_pmids": [
+    "42151641",
+    "31551819",
+    "26805875",
+    "42923261",
+    "36009138",
+    "43097031",
+    "40903701",
+    "39748904",
+    "40888014",
+    "35581741",
+    "34158618",
+    "28280881"
+   ],
+   "seed_sentences": {
+    "40903701": [
+     "Consistent with these findings, TPH2 KO rodents and TPH knock-in mice expressing a mutation in the TPH2 gene had lower levels of 5-HT and displayed increased impulsivity, compulsivity, and aggression than healthy controls [183–188].",
+     "For instance, reduced 5-HT levels via chronic tryptophan depletion increased cognitive inflexibility (compulsive behaviors) in Wistar rats that exhibited higher basal compulsivity but not those with low basal compulsivity [225]."
+    ],
+    "42151641": [
+     "In contrast to transporter-related alterations, experimental models demonstrate that direct depletion of brain serotonin is sufficient to induce ASD-like phenotypes, as Tph2 knockout mice, which lack central serotonin synthesis, exhibit deficits in social interaction and communication, increased repetitive and compulsive behaviors, delayed developmental milestones, and reduced neonatal preference for maternal scent (Kane et al., 2012)."
+    ],
+    "39748904": [
+     "In the marble burying test, TPH2-KO rats exhibited increased compulsive-like tendencies (U = 7, n = 6-8 per group, p = 0.0065) ( Figure 2F ), which corroborates prior results in mice (47, 48)."
+    ],
+    "40888014": [
+     "An initial deficiency in serotonin synthesis may affect extensive brain regions, contributing to mood alterations, impaired social interaction, sleep disturbances, aggression, and obsessive-compulsive behaviors reported in ASD [64–66]."
+    ],
+    "35581741": [
+     "Previous studies have shown that the depletion of serotonin induces behavioral dysfunctions (Mosienko et al., 2020) and highly repetitive and compulsive behaviors (Kane et al., 2012)."
+    ],
+    "34158618": [
+     "Combined, these results support the hypotheses that deletion of Cbln2 impairs the serotonergic system in the brain, and that the resulting decrease in serotonin concentration induces compulsive behaviors in Cbln2 KO mice."
+    ],
+    "28280881": [
+     "In conclusion, the primary findings of the present study highlight the contribution of serotonergic mechanisms in the compulsive drinking behaviour of rats on SIP, in which the serotonin depletion by chronic exposure to a TRP-free diet increased compulsive licking in HD Wistar rats compared to LD Wistar and LH rats on SIP."
+    ]
+   },
+   "lean": {
+    "name": "st_reducedSerotoninBiosynthesis_compulsiveBehaviors",
+    "text": "serotonin biosynthetic process lowers compulsive behaviors",
+    "claim": ".effect s_reducedSerotoninBiosynthesis .neg (.phenotype p_compulsiveBehaviors)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSerotoninBiosynthesis__selfMutilation",
+   "agent": "Reduced Serotonin Biosynthesis",
+   "effect": "raises",
+   "target": "Self-mutilation",
+   "checklist": "symptoms",
+   "item_id": "HP:0000742",
+   "placed_by": "hand (G3.12m): too little brain serotonin, as from tryptophan deficiency, gives self-mutilation",
+   "meaning": "In phenylketonuria, reduced serotonin biosynthesis leads to self-mutilation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name self-mutilation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31551819"
+    ]
+   },
+   "seed_pmids": [
+    "31551819",
+    "37365666"
+   ],
+   "seed_sentences": {
+    "37365666": [
+     "Dietary tryptophan deficiency may contribute to serotonin depletion in the central nervous system (CNS) and cause self-mutilation and aggression [30, 31]."
+    ]
+   },
+   "lean": {
+    "name": "st_reducedSerotoninBiosynthesis_selfMutilation",
+    "text": "serotonin biosynthetic process lowers self-mutilation",
+    "claim": ".effect s_reducedSerotoninBiosynthesis .neg (.phenotype p_selfMutilation)"
    },
    "need": 1
   }
