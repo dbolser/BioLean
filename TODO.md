@@ -57,6 +57,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12w-g-b-a Cerebrotendinous xanthomatosis: a CTX spinal cord autopsy sentence for axonopathy -> spasticity** (tiny,
+  later; from G3.12w-g-b). Two open-access full-text searches found no CTX sentence tying axon or corticospinal
+  degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
+  non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
+  "G3.12w-g-a and G3.12w-g-b".
 - **G3.31-a-b SemMedDB proposer on the unplaced unjoined signs, now that 5 of 13 checked pairs joined** (small; from
   G3.31-a-a). G3.31-a joined 2 of 10 and judged the extension not worth it; G3.31-a-a joined 3 of 3, so the
   G3.31-a trigger ("if 5 or more join") is now met over both. Make `g3.py --json` list the unplaced unjoined symptoms
@@ -85,14 +90,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cornea, valve, cartilage, keloid and tumour, never the arterial wall; it does not join. LIPA was already covered by
   its hypercholesterolemia link, so its (correct) foam-cell join moved no figure. The mouse-ortholog candidate table in
   G3.21a-d-i-t-a listing LIPA/FOXC1 for CAD is now worked out. `docs/g3-joins.md`, "G3.21a-d-i-t-a-e".
-- **G3.12w-g-a Cerebrotendinous xanthomatosis: does dystonia belong off step 8?** (tiny, read; from G3.12w-g). Dystonia
-  joins off step 9 (extrapyramidal involvement) on 38476584's deposition sentence, but the same paper's own cases had
-  dystonia with cerebellar, not basal ganglia, lesions (Opus: sound against), and it suggests cerebellar outflow. Decide
-  whether to keep it, or add a hand link from step 8 (cerebellar pathway dysfunction) to dystonia. `docs/g3-joins.md`, "G3.12w-g".
-- **G3.12w-g-b Cerebrotendinous xanthomatosis: a CTX sentence for axonopathy -> spasticity** (tiny; from G3.12w-g). The
-  hand link out of step 10 rests on two hereditary spastic paraplegia sentences (other-disease line) and the link in on one
-  hedged sentence (20602799). Look for a CTX sentence tying cortical or corticospinal axon degeneration to spasticity
-  (spinal cord pathology, DTI or iPSC papers) and seed it. No figure moves. `docs/g3-joins.md`, "G3.12w-g".
 - **G3.43-c-a-d-a-a NF1: lower limb muscle weakness and paresthesia, a second paper** (tiny, later; from
   G3.43-c-a-d-a). Both join on one paper (35140902, 28867317). Four searches found no other sentence naming a spinal
   neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory

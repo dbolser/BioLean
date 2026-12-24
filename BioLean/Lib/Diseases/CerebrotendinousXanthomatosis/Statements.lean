@@ -327,4 +327,14 @@ def st_ctxNeuronalAxonopathy_spasticity : Statement where
     { pmid := 39503232, year := 2024, kind := .review, polarity := .supports, note := "Axon degeneration of the corticospinal motor neurons in a length-dependent manner is the prime cause of spasticity and locomotion defects in HSP patients [2,3,6,9,10]." }
   ]
 
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dystonia : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dystonia"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises dystonia"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_dystonia)
+  evidence := [
+    { pmid := 25374766, year := 2014, kind := .review, polarity := .supports, note := "Lehéricy et al.28 proposed that dystonia may be caused by dysfunction of the cerebellum, whereas ataxia is the result of destruction." },
+    { pmid := 28515949, year := 2017, kind := .review, polarity := .supports, note := "By using conditional genetic manipulations to regionally limit cerebellar dysfunction, Raike et al. [29] observed that the abnormalities restricted to Purkinje cells cause dystonia and that the extent of cerebellar dysfunction determines the severity of abnormal movements." },
+    { pmid := 38476584, year := 2024, kind := .review, polarity := .supports, note := "In this regard, abnormal cerebellar outflow due to dentate abnormality or dysfunction of networks involved in sensorimotor integration due to the involvement of various tracts could play a role in the pathogenesis of dystonia in CTX." }
+  ]
+
 end BioLean.Diseases.CerebrotendinousXanthomatosis
