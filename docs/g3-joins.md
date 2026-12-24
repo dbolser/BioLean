@@ -24677,6 +24677,61 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-b-a-a-c-c: four of the five T2D genes drop; LPL has strong insulin-resistance evidence but is blocked by the curated-GO invariant (doc-only, no figure)
+
+**Doc-only; genes stay 33 of 243.** The parent (G3.21a-d-i-t-b-a-a-c) left five genes with no join on the step
+DisMech placed them: IL12B, LPL, PNPLA3, PTPN22 on step 1 (white adipose tissue inflammation) and PDE3A on step 11
+(incretin axis). This task tried a second step for each. **Four drop (no sound sentence on any step we model); the
+fifth, LPL, has strong evidence for a second step (insulin resistance) but cannot be placed there without breaking
+T2D's GO-reproduction invariant -- a design decision (sibling of G3.21a-d-i-t-b-a-a-c-a). Put to Dan.** Paid cost about
+$0.28 (the LPL seeds-only run and Opus recheck, both reverted); Europe PMC searches free.
+
+**Method.** One citation-sorted `TITLE:` Europe PMC search a gene against a candidate second step
+(`sentence_search.py search`), 60-100 hits, knockout/overexpression regex and a step regex.
+
+- **LPL -> insulin resistance (step 4): strong evidence, blocked on a design decision.** Tissue-specific LPL
+  overexpression delivers lipoprotein fatty acids to muscle or liver, and the ectopic lipid impairs insulin signalling
+  there. I seeded step 4 (`g_lpl .neg (.process s_insulinResistance)`) and ran the pipeline: three sound supporting
+  papers (Opus recheck), two of them independent overexpression transgenics -- **`11390966`** (Kim, PNAS 2001, title
+  "Tissue-specific overexpression of lipoprotein lipase causes tissue-specific insulin resistance"; muscle-LPL mice
+  insulin resistant via reduced insulin-stimulated glucose uptake and IRS-1-PI3K, liver-LPL mice via impaired
+  suppression of endogenous glucose production and IRS-2-PI3K), **`11334409`** (MCKhLPL muscle transgene insulin
+  resistant), and **`18952837`** (muscle LPL knockout *increases* muscle insulin signalling) -- plus one sound
+  **against** from that same knockout paper (muscle LPL loss causes *systemic* insulin resistance by shunting lipid to
+  other tissues; a systemic-level confound that does not touch the molecular claim). The Lean built and the figure
+  moved to 34 of 243. **Why it is reverted:** LPL's only curated-GO T2D annotation is step 1 (adipose inflammation, via
+  triglyceride catabolism GO:0019433 and TNF regulation GO:0032640; `gene_steps.tsv`); it has no GO -- or mouse-ortholog
+  MGI -- route to step 4. A `gene_link_decisions.tsv` step override only moves a gene among its *own* curated GO steps
+  (so IRS1/IRS2 could go 5 -> 4, because GO annotates both), and the writer refuses a decision step that is not one of
+  the gene's GO steps ("decision step N is not one of its curated GO steps", `gene_links.py`). So placing LPL on step 4
+  is a pure hand link, like Alzheimer's re-anchored genes (`alzheimers_join_links.json`, basis "placed by hand ...
+  re-anchored from step N"). But T2D -- alone among the diseases -- has a reproduction guardrail,
+  `tests/test_gene_links.py::test_reproduces_the_g3_17a_type_2_diabetes_gene_links`, asserting every committed gene
+  link is reproduced by the curated-GO writer (its only exceptions are *other import sources*: G3.17n's IEA/Reactome/
+  GO-CAM genes and G3.21a-d-i-t-a-b's MGI genes). A hand re-anchor off GO is a new category; carving it (a test skip
+  plus a hand `basis`) asserts that T2D may place genes off curated GO, which the guardrail was built to prevent. That
+  is Dan's call, the same one G3.21a-d-i-t-b-a-a-c-a parked for PGM1/ACSL1 ("add a node or widen targets ... decide").
+  **Lead's view:** the evidence is sound and the AD precedent exists, so I lean toward hand-placing it; but I did not
+  want to rewrite a deliberate guardrail on my own judgement. If Dan says place it, a follow-up adds the hand link, the
+  `basis`, and the test skip, and reruns the documented pipeline (genes 33 -> 34, floor 13.6 -> 14.0).
+- **PDE3A (drop).** Confirms the parent. The islet phosphodiesterase-3 literature is PDE3B: PDE3B overexpression
+  (`14736883`), leptin (`9727054`) and apelin (`19878074`) act through PDE3B; PDE3A is only *detected* in islets
+  (`17991719`), and the functional work names "PDE3" by non-selective inhibitor (`10428803`, `18706893`). No
+  PDE3A-specific sentence, and PDE3A's own disease is hypertension with brachydactyly, not a T2D step.
+- **PTPN22 (drop).** Every metabolic/diabetes hit is type 1 / autoimmune diabetes (`15004560`, `16614815`, `23193190`),
+  never T2D insulin resistance or adipose inflammation.
+- **PNPLA3 (drop).** The I148M-and-insulin-resistance papers are genetic **associations** (`22724004`, `21745282`;
+  barred by the meaning convention) or say I148M gives high liver fat but **normal** insulin sensitivity (`23334462`,
+  `30227635`, which explicitly dissociates fatty liver from insulin resistance). No perturbation showing PNPLA3 changes
+  an insulin-resistance step.
+- **IL12B (drop).** Mixed, not two sound for: `36065460` (db/db x p40-IL-12 knockout improves glucose tolerance, for)
+  against `28837799` (p40 knockout mice *still* get glucose intolerance and insulin resistance on high-fat diet). The
+  parent found only one restating adipose-inflammation sentence (`37996702`).
+
+**Lesson.** Four of the five truly have no evidence on any step we model; only LPL had a real second home, and the
+block there is not evidence but provenance (T2D's GO-reproduction invariant). The parent's "try a second step or drop"
+resolved to: 4 drop, 1 blocked on Dan.
+
 ## G3.43-c-a: neurofibromatosis type 1, pigment, bone, learning and tumour signs placed under existing steps
 
 **Neurofibromatosis type 1 symptoms 5 to 13 of 76 (6.6 to 17.1 percent), still its lowest share; steps 8 to 9 of 12.**

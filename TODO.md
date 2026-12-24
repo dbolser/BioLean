@@ -346,12 +346,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   insulin receptor signalling, but IGF1R-deficient brown adipocytes and endothelial cells gain insulin sensitivity
   (`11872675`, `21677284`); only muscle dominant-negative MKR mice (`15231693`, `16507604`) lose it, and their kinase-dead
   receptor also blocks the insulin receptor through hybrids. Likely flip to lowers, then seed both and run seeds-only.
-- **G3.21a-d-i-t-b-a-a-c-c T2D: the five adipose-inflammation and PDE3A genes** (small; from G3.21a-d-i-t-b-a-a-c).
-  IL12B, LPL, PNPLA3, PTPN22 (step 1, adipose inflammation) and PDE3A (step 11) found no usable sentence in a
-  citation-sorted title search: IL12B one restating sentence (`37996702`); LPL papers are on atherosclerosis; PNPLA3-148MM
-  patients have *no* adipose inflammation (`23334462`, maybe the wrong sign or wrong step); PTPN22's TNF data are lupus
-  serum; islet papers name PDE3 by inhibitor, never PDE3A. Try a second step (insulin resistance for PNPLA3, LPL) or
-  drop. ACVR1C and MC4R joined in G3.21a-d-i-t-a-b (PR 570).
+- **G3.21a-d-i-t-b-a-a-c-c-note T2D: the second-step route is spent for IL12B, PNPLA3, PTPN22, PDE3A** (note; from
+  G3.21a-d-i-t-b-a-a-c-c, this PR). The other four of the five have no sound sentence on any step we model: PDE3A is
+  the wrong paralog (islet work is all PDE3B; PDE3A only detected), PTPN22 is type 1 / autoimmune diabetes only, PNPLA3
+  is genetic association or explicitly *normal* insulin sensitivity (`23334462`, `30227635`), IL12B is one-for-one-against
+  (`36065460` db/db for, `28837799` HFD against). Reopen only with a new route. LPL is the exception, now a Dan decision
+  (below). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-c-c". (ACVR1C and MC4R joined in G3.21a-d-i-t-a-b, PR 570.)
 - **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
   `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
@@ -1613,6 +1613,17 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.21a-d-i-t-b-a-a-c-c-lpl May T2D place LPL on insulin resistance by hand, off curated GO?** (small, design; from
+  G3.21a-d-i-t-b-a-a-c-c). LPL has strong evidence for step 4 (insulin resistance): tissue-specific overexpression
+  drives ectopic muscle/liver lipid that impairs insulin signalling (3 sound papers on Opus recheck, 2 independent
+  transgenics `11390966`, `11334409`; one sound against, `18952837`). But LPL's only curated-GO T2D step is step 1
+  (adipose inflammation), with no GO or MGI route to step 4, so a `gene_link_decisions.tsv` step override cannot reach
+  it. Placing it there is a hand link (as Alzheimer's does), which would be the **first** T2D gene link not reproducible
+  from curated GO and so needs a skip in `test_reproduces_the_g3_17a_type_2_diabetes_gene_links` plus a hand `basis`.
+  The guardrail was built to keep T2D gene placement GO-reproducible. **Decide:** allow the hand re-anchor (then a
+  follow-up adds the link, basis and test skip, reruns the documented pipeline; genes 33 -> 34, floor 13.6 -> 14.0), or
+  keep T2D pure and leave LPL unjoined. Same class as G3.21a-d-i-t-b-a-a-c-a (PGM1/ACSL1). Lead leans allow (evidence
+  sound, AD precedent). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-c-c".
 - **D5: does a sentence on intrauterine (fetal) hypotonia name achondroplasia's floppy infant?** (tiny; from G3.15z-d).
   The floppy infant (HP:0008947) is hypotonia in infancy; polyhydramnios comes before birth, so G3.15z-d's meaning
   counts the same hypotonia before birth ("Intrauterine hypotonia causes polyhydramnios", 29553044) as the agent, and
