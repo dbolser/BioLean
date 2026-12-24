@@ -10,8 +10,8 @@ own term: "Impaired Thrombin Generation" is GO's blood coagulation). Such an end
 claim's sign is "raises" with an even number of flipped ends and "lowers" with one.
 
 `meaning` (what the quote must say) is written from the step names; read it and rewrite any that
-read badly. A rerun keeps each link's `meaning` and `effect` (the pair the quotes were checked against) from the
-existing file, so hand edits survive and a regrounded step changes only the Lean claim. A link marked `"hand": true`
+read badly. A rerun keeps each link's `target`, `meaning` and `effect` (what the quotes were checked against) from the
+existing file (a target narrowed by hand to its HPO term, as MS's hypoesthesia, G3.17g-a-next-2-ms-genes-c-next-b), so hand edits survive and a regrounded step changes only the Lean claim. A link marked `"hand": true`
 (one DisMech lacks, such as G3.15m's impaired ossification straight to short stature) is kept unchanged.
 DisMech's cited PMIDs (supporting) are the link's `seed_pmids`, then its `HAND_SEEDS`; a rerun also keeps the seeds
 and `seed_sentences` the file already has (`scripts/evidence/links_file.py`), such as those `sentence_search.py seed`
@@ -206,7 +206,7 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None, top: dict | Non
             "id": link.ident,
             "agent": link.source.name,
             "effect": old.get(link.ident, {}).get("effect") or named,
-            "target": link.target.name,
+            "target": old.get(link.ident, {}).get("target") or link.target.name,
             "meaning": old.get(link.ident, {}).get("meaning")
             or meaning(disease, link.source.name, link.target.name, named,
                        (local_step(link.source), local_step(link.target))),

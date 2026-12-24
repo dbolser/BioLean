@@ -28326,6 +28326,46 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next-b: multiple sclerosis, two demyelination links now ask for their HPO term (no figure moves)
+
+**No figure moves: MS symptoms stay 21 of 22.** `demyelination__sensoryDisturbances` and
+`demyelination__bladderAndBowelDysfunction` told the checker DisMech's broad step names ("sensory disturbances",
+"bladder and bowel dysfunction"), while their Lean entities are the narrower HPO terms hypoesthesia (HP:0033748) and
+neurogenic bladder (HP:0000011) (Carbon F1 in G3.17g-a-next-2-ms-genes-c-next). Their `target` is now
+"Hypoesthesia (HP:0033748)" and "Neurogenic bladder (HP:0000011)", and each `meaning` names the term, says what names
+it (numbness, sensory loss or reduced sensation; a bladder dysfunction such as detrusor overactivity, urinary urgency,
+retention or incontinence) and what does not (sensory symptoms or deficits in general, paresthesia, dysesthesia, pain;
+bowel dysfunction alone, sexual or autonomic dysfunction in general).
+
+**Rerun.** `skeleton_links.py` kept `meaning` and `effect` from the existing file but rewrote `target` from DisMech's
+step name, so a rerun would have undone the narrowing; it now keeps `target` too (`tests/test_skeleton_links.py`). A
+rerun on MS rewrites the file byte for byte.
+
+**Recheck.** The 9 sound quotes of the two links (in 8 papers) were rechecked by Opus under the new link text
+(`steps-opus-g3.17g-a-next-2-ms-genes-c-next-b`, $0.27). Neurogenic bladder keeps all 6 quotes (5 papers). Hypoesthesia
+keeps 42928892 ("hypoesthesia below the C4 dermatome") and 43014403 ("sensory loss ... secondary to demyelinating
+effects"), so it sits at the 2-paper bar (3 -> 2). Opus turned down 41918765 (CIDP: "peripheral nerve demyelination,
+resulting in ... sensory loss") as not about MS or central demyelination. That is not the narrowing: the quote names
+sensory loss, and the meaning still admits "in general", under which other MS links keep CIDP supports. The verdict
+stands as the checker gave it.
+
+**Cautions.** No person has checked the marks. Hypoesthesia now rests on two papers, both hedged ("likely"), one a
+B12-deficiency case report. 79 of 1,067 skeleton symptom links have a DisMech target that differs from the Lean term's
+label; most are synonyms, but some may ask for a broader sign than the term (next step in `TODO.md`).
+
+Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis;
+F=$L/steps-opus-g3.17g-a-next-2-ms-genes-c-next-b`:
+
+    # $F/sound.tsv: the two links' sound rows of $L/steps/marks.tsv
+    uv run python $S/link_evidence.py check --links ${L}_links.json --quotes $F/sound.tsv --out $F --checker-model opus \
+        --full-text pmc --ids demyelination__sensoryDisturbances,demyelination__bladderAndBowelDysfunction
+    uv run python $S/link_evidence.py review --links ${L}_links.json --out $L/steps --recheck $F \
+        --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes-c-next-a-a: multiple sclerosis, intention tremor stays at 1 sound paper (no change)
 
 **No change: multiple sclerosis symptoms stay 21 of 22; `demyelination__intentionTremor` stays at 1 sound paper

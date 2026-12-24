@@ -279,8 +279,8 @@
    "id": "demyelination__sensoryDisturbances",
    "agent": "Demyelination",
    "effect": "raises",
-   "target": "Sensory Disturbances",
-   "meaning": "In multiple sclerosis, demyelination leads to sensory disturbances. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "target": "Hypoesthesia (HP:0033748)",
+   "meaning": "In multiple sclerosis, demyelination leads to hypoesthesia (HP:0033748: abnormally reduced sensation, usually tactile). DisMech names the step Sensory Disturbances; the Lean entity is the narrower HPO term. The quote must name demyelination (or demyelinating lesions or plaques) and hypoesthesia, numbness, sensory loss or reduced or impaired sensation, and say that the first causes or raises the second (in this disease or in general). Sensory symptoms, disturbances, deficits or dysfunction in general, paresthesia, dysesthesia, Lhermitte's sign and pain do not name hypoesthesia.",
    "seed_pmids": [
     "35977131",
     "34348598",
@@ -397,8 +397,8 @@
    "id": "demyelination__bladderAndBowelDysfunction",
    "agent": "Demyelination",
    "effect": "raises",
-   "target": "Bladder and Bowel Dysfunction",
-   "meaning": "In multiple sclerosis, demyelination leads to bladder and bowel dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "target": "Neurogenic bladder (HP:0000011)",
+   "meaning": "In multiple sclerosis, demyelination leads to neurogenic bladder (HP:0000011: bladder dysfunction caused by neurologic damage). DisMech names the step Bladder and Bowel Dysfunction; the Lean entity is the narrower HPO term. The quote must name demyelination (or demyelinating lesions or plaques) and a bladder dysfunction (neurogenic bladder, neurogenic lower urinary tract dysfunction, detrusor overactivity or sphincter dyssynergia, urinary urgency, retention or incontinence), and say that the first causes or raises the second (in this disease or in general). Bowel dysfunction alone, sexual dysfunction, and autonomic dysfunction in general do not name it.",
    "seed_pmids": [
     "37084150",
     "35977131",

@@ -105,7 +105,6 @@ def st_demyelination_sensoryDisturbances : Statement where
   text := "demyelination raises hypoesthesia"
   claim := .effect s_demyelination .pos (.phenotype p_sensoryDisturbances)
   evidence := [
-    { pmid := 41918765, year := 2026, kind := .observational, polarity := .supports, note := "Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP) is an immune-mediated, treatable neuropathy characterised by progressive peripheral nerve demyelination, resulting in motor weakness, sensory loss, and areflexia." },
     { pmid := 42928892, year := 2026, kind := .observational, polarity := .supports, note := "The main unusual feature of this case is the presence of multifocal CNS demyelination on magnetic resonance imaging, including periventricular and juxta cortical lesions with Dawson finger–like configuration and enhancing spinal cord plaques, which likely explain the patient’s hypoesthesia below the C4 dermatome." },
     { pmid := 43014403, year := 2026, kind := .observational, polarity := .supports, note := "Subacute combined degeneration (SCD) of the spinal cord often presents with progressively worsening neurologic deficits, including impaired vibratory sense and proprioception, ataxia, sensory loss, weakness, and spastic quadriparesis. These manifestations are likely secondary to demyelinating effects on the lateral corticospinal tracts and dorsal column of the spinal cord." }
   ]

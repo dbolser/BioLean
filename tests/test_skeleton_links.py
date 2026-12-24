@@ -115,10 +115,12 @@ def test_spliced_seeds_and_their_sentences_survive_a_rerun(tmp_path):
 
 def test_hand_written_meaning_survives_a_rerun():
     sk = ds.convert(DOC, "toy_bleeding", "Toy.yaml")
-    old = {"weakClot__bleeds": {"meaning": "by hand"}}
-    got = {link["id"]: link["meaning"] for link in sl.links_file(sk, old)["links"]}
-    assert got["weakClot__bleeds"] == "by hand"
-    assert got["busyPlatelets__bleeds"] != "by hand"
+    old = {"weakClot__bleeds": {"meaning": "by hand", "target": "Bleeding (HP:0001892)"}}
+    got = {link["id"]: link for link in sl.links_file(sk, old)["links"]}
+    assert got["weakClot__bleeds"]["meaning"] == "by hand"
+    assert got["weakClot__bleeds"]["target"] == "Bleeding (HP:0001892)"  # a target narrowed to its term (G3.17g-a-next-2-ms-genes-c-next-b)
+    assert got["busyPlatelets__bleeds"]["meaning"] != "by hand"
+    assert got["busyPlatelets__bleeds"]["target"] != "Bleeding (HP:0001892)"
 
 
 def test_committed_links_files_parse_for_the_chainer():
