@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.31-a-b SemMedDB proposer on the unplaced unjoined signs, now that 5 of 13 checked pairs joined** (small; from
+  G3.31-a-a). G3.31-a joined 2 of 10 and judged the extension not worth it; G3.31-a-a joined 3 of 3, so the
+  G3.31-a trigger ("if 5 or more join") is now met over both. Make `g3.py --json` list the unplaced unjoined symptoms
+  too, rerun `semmed.py propose` on them (it saw only the 322 placed ones), read each pair's first sentence and run
+  the causal ones as `docs/g3-joins.md`, "G3.31-a-a". Fabry (49 of 67, 57 is 90) and ALD (26 of 92) are the nearest
+  users; check first that the yield on unplaced signs is not mostly list sentences.
 - **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
   from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
   matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
@@ -786,15 +792,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
-- **G3.31-a-a Three more SemMedDB sign-to-sign pairs, unread before** (tiny; from G3.31-a). Of the 216 proposed pairs
-  75 rows still reach an unjoined sign; past G3.31's ten, three have a causal sentence: angiokeratoma -> hyperkeratosis
-  (Fabry, small, 1-paper bar; 25396132, angiokeratomas "may produce papillomatosis, acanthosis and hyperkeratosis of the
-  epidermis"), peripheral neuropathy -> neurogenic bladder (ALD; 1981126, 30255194, "neurogenic bladder due to
-  peripheral nerve disorders") and peripheral neuropathy -> paraparesis (ALD; 8174334, 8042930). The ALD pairs are a
-  second route beside the cord-axonopathy links (AMN's bladder and paraparesis are spinal), so check D5 and whether a
-  neuropathy route belongs before seeding. Hand link per pair, `sentence_search.py semmed`, `seed --from`, seeds-only
-  Opus run, as `docs/g3-joins.md`, "G3.31-a". The proposer extension to unplaced signs (G3.31-a's "if 5 or more join")
-  was not triggered (2 joined) and is not worth doing on this yield.
 - **G3.21a-o Colorectal: the floor is now symptoms (14.8, 8 of 54); the next lever is the "presents with" decision**
   (decision; from G3.21a-n-a). G3.21a-n-a joined APC (genes 9 of 55, 16.4), lifting genes above symptoms, so symptoms
   (8 of 54) set the floor. CRC's remaining frequent-or-more checklist symptoms are straight presenting-symptom lists D5
@@ -1610,6 +1607,11 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.31-a-a: is Fabry's hyperkeratosis a sign of its own, or the angiokeratoma's keratotic cap?** (decision, tiny;
+  from G3.31-a-a). Hyperkeratosis (HP:0000962) joined off angiokeratoma on three general sentences saying the
+  epidermal change is secondary to the papillary vessel dilatation ("resultant secondary epidermal changes of
+  hyperkeratosis", 25165655). If the checklist term means the angiokeratoma itself, the link is circular: drop the
+  `HAND` entry and Fabry symptoms go back to 48 of 67. `docs/g3-joins.md`, "G3.31-a-a".
 - **G3.21a-d-i-t-b-a-a-c-c-lpl May T2D place LPL on insulin resistance by hand, off curated GO?** (small, design; from
   G3.21a-d-i-t-b-a-a-c-c). LPL has strong evidence for step 4 (insulin resistance): tissue-specific overexpression
   drives ectopic muscle/liver lipid that impairs insulin signalling (3 sound papers on Opus recheck, 2 independent

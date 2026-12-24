@@ -232,4 +232,28 @@ def st_oxidativeStress_axonalDegeneration : Statement where
     { pmid := 40693081, year := 2025, kind := .observational, polarity := .supports, note := "The dysfunction in these cells, in conjunction with oxidative stress and the release of pro-inflammatory cytokines, contributes to axonal degeneration in the central nervous system [6]." }
   ]
 
+def st_peripheralNeuropathy_neurogenicBladder : Statement where
+  id := "st_peripheralNeuropathy_neurogenicBladder"
+  text := "peripheral neuropathy raises neurogenic bladder"
+  claim := .effect p_peripheralNeuropathy .pos (.phenotype p_neurogenicBladder)
+  evidence := [
+    { pmid := 1981126, year := 1990, kind := .observational, polarity := .supports, note := "Bethanechol chloride, a cholinergic agent and bunazosin hydrochloride, an alpha adrenergic blocking agent were administered orally to 28 patients with neurogenic bladder due to peripheral nerve disorders." },
+    { pmid := 36483903, year := 2022, kind := .review, polarity := .supports, note := "Peripheral nerve pathology such as diabetic neuropathy can lead to neurogenic bladder dysfunction due to autonomic and peripheral neuropathy [15]." },
+    { pmid := 36760867, year := 2023, kind := .observational, polarity := .supports, note := "In diabetic patients, due to metabolic disorders, vascular disorders, nerve conduction disorders, and other causes, the peripheral nerves that innervate the bladder and urethral sphincter are damaged, resulting in a neurogenic bladder (4)." },
+    { pmid := 38420055, year := 2024, kind := .observational, polarity := .supports, note := "Additionally, diabetes mellitus is a well-known complication of DM1, and if not properly treated, may cause diabetic polyneuropathy [2], leading to exacerbating of gait instability, distal weakness, and neurogenic bladder." },
+    { pmid := 40831607, year := 2025, kind := .review, polarity := .supports, note := "Some authors suggest that neurogenic bladder disorders that result from peripheral neuropathy, which disrupts the normal communication between the bladder and the nervous system, are associated with CMT." }
+  ]
+
+def st_peripheralNeuropathy_paraparesis : Statement where
+  id := "st_peripheralNeuropathy_paraparesis"
+  text := "peripheral neuropathy raises paraparesis"
+  claim := .effect p_peripheralNeuropathy .pos (.phenotype p_paraparesis)
+  evidence := [
+    { pmid := 8174334, year := 1993, kind := .observational, polarity := .supports, note := "Ten patients with paraparesis due to peripheral neuropathies showed an unusual symptom characterized by an inability to stand still despite the ability to walk." },
+    { pmid := 37587485, year := 2023, kind := .observational, polarity := .supports, note := "In total, the patient presented with pancytopenia with febrile neutropenia, urinary sepsis, bilateral pulmonary embolism and paraparesis due to polyneuropathy." },
+    { pmid := 39180675, year := 2024, kind := .observational, polarity := .supports, note := "Chemotherapy-induced peripheral neuropathy is a delayed effect of a chemotherapy agent, leading a chronic pain syndrome and persistent paraparesis (Staff et al. 2017)." },
+    { pmid := 40201416, year := 2025, kind := .observational, polarity := .supports, note := "Objective To describe a case of paraparesis caused by both peripheral neuropathy and spinal cord injury following a lightning strike, highlighting imaging findings and neurophysiological results to improve understanding and management." },
+    { pmid := 42011407, year := 2026, kind := .observational, polarity := .supports, note := "We report a patient without prior hematologic disease who presented with isolated CNS blast phase with a lymphoid phenotype as the first manifestation of CML, associated with leptomeningeal infiltration and axonal sensorimotor polyneuropathy leading to paraparesis." }
+  ]
+
 end BioLean.Diseases.Adrenoleukodystrophy

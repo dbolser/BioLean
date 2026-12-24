@@ -1,5 +1,5 @@
 {
- "_about": "59 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "60 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Fabry disease",
  "lean": {
   "imports": [
@@ -2083,6 +2083,50 @@
     "name": "st_ischaemicOpticNeuropathy_opticAtrophy",
     "text": "ischaemic optic neuropathy raises optic atrophy",
     "claim": ".effect p_ischaemicOpticNeuropathy .pos (.phenotype p_opticAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "angiokeratomas__hyperkeratosis",
+   "agent": "Angiokeratomas",
+   "effect": "raises",
+   "target": "Hyperkeratosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000962",
+   "placed_by": "hand (G3.12m): the ectatic papillary vessels push up an epidermis that thickens and keratinises over them",
+   "meaning": "Angiokeratomas (angiokeratoma) of any origin give hyperkeratosis (or: Epidermal hyperkeratosis): the ectatic vessels of the papillary dermis produce a thickened, hyperkeratotic epidermis over them. A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-a). The quote must name both ends (or a plain synonym) and say that the angiokeratoma (or its dilated papillary vessels) causes, produces or leads to the hyperkeratosis, in Fabry disease, another disease or in general. D5: it must name hyperkeratosis itself, not acanthosis, papillomatosis or keratosis alone. A histology description that lists hyperkeratosis among an angiokeratoma's features with no word of cause, a list of Fabry features that names both, or an association alone, is not the link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42211051",
+     "40052625"
+    ]
+   },
+   "seed_pmids": [
+    "42211051",
+    "40052625",
+    "27057045",
+    "25165655",
+    "23723496",
+    "25396132"
+   ],
+   "seed_sentences": {
+    "27057045": [
+     "Histologically, angiokeratomas are characterized by ectatic capillaries at the dermoepidermal junction, with reactive hyperkeratosis, acanthosis, and focal papillomatosis of the overlying epidermis.[6] Proposed mechanisms responsible for the development of angiokeratomas include primary degeneration of the vascular elastic tissue, sustained increased venous pressure causing the destruction of elastic fibers resulting in over distension, and chronic inflammation causing phlebectasia.[5]"
+    ],
+    "25165655": [
+     "The term angiokeratoma (AK) is derived from three Greek words meaning vessels, horn, and tumor.[1] These lesions are not true angiomas but are merely telangiectasias of preexisting vessels.[1] The basic abnormality is dilatation of the papillary capillaries with resultant secondary epidermal changes of hyperkeratosis and acanthosis, as a means of preventing further dilatation and rupture.[1] Angiokeratoma circumscriptum (AC) is one of the types of localized angiokeratoma (LAK) and is a rare vascular malformation characterized by asymptomatic hyperkeratotic vascular skin lesions."
+    ],
+    "23723496": [
+     "Angiokeratoma corporis diffusum (Fabry disease) is a widespread form associated with deficiency of Galactosidase A. The localized form includes solitary angiokeratoma, angiokeratoma circumscriptum neviforme, angiokeratoma of Mibelli and angiokeratoma of Fordyce.[2] Angiokeratomas are a group of telangiectasias with secondary epidermal hyperkeratosis."
+    ],
+    "25396132": [
+     "Angiokeratomas are a group of vascular ectasias that involve the papillary dermis and may produce papillomatosis, acanthosis and hyperkeratosis of the epidermis."
+    ]
+   },
+   "lean": {
+    "name": "st_angiokeratomas_hyperkeratosis",
+    "text": "angiokeratoma raises hyperkeratosis",
+    "claim": ".effect p_angiokeratomas .pos (.phenotype p_hyperkeratosis)"
    },
    "need": 1
   }

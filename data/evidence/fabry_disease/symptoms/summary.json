@@ -1066,13 +1066,31 @@
    "seed_papers_read": 9,
    "seed_papers_with_sound_support": 6,
    "settled_by_seeds": true
+  },
+  {
+   "link": "angiokeratomas__hyperkeratosis",
+   "statement": "Angiokeratomas raises Hyperkeratosis",
+   "papers_read": 6,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.126053,
+   "cost_checker_usd": 0.009703,
+   "cost_per_sound_quote_usd": 0.027151,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
   }
  ],
  "cost_searcher_usd": 0.491595,
  "cost_checker_usd": 0.378883,
  "links_not_run": 57,
  "links_waiting": 0,
- "sound_quotes": 99,
+ "sound_quotes": 104,
  "cost_total_usd": 0.870478,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

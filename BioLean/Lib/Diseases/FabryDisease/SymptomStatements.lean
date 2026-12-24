@@ -393,4 +393,14 @@ def st_ischaemicOpticNeuropathy_opticAtrophy : Statement where
     { pmid := 38778943, year := 2024, kind := .observational, polarity := .supports, note := "Nonarteritic anterior ischemic optic neuropathy (NAAION), the most common form of ischemic optic neuropathy, is characterized by sudden painless loss of vision and visual field (VF) defects accompanied by optic disk edema, which leads to optic atrophy in several months [[1], [2], [3]]." }
   ]
 
+def st_angiokeratomas_hyperkeratosis : Statement where
+  id := "st_angiokeratomas_hyperkeratosis"
+  text := "angiokeratoma raises hyperkeratosis"
+  claim := .effect p_angiokeratomas .pos (.phenotype p_hyperkeratosis)
+  evidence := [
+    { pmid := 23723496, year := 2013, kind := .observational, polarity := .supports, note := "Angiokeratoma corporis diffusum (Fabry disease) is a widespread form associated with deficiency of Galactosidase A. The localized form includes solitary angiokeratoma, angiokeratoma circumscriptum neviforme, angiokeratoma of Mibelli and angiokeratoma of Fordyce.[2] Angiokeratomas are a group of telangiectasias with secondary epidermal hyperkeratosis." },
+    { pmid := 25165655, year := 2014, kind := .observational, polarity := .supports, note := "The term angiokeratoma (AK) is derived from three Greek words meaning vessels, horn, and tumor.[1] These lesions are not true angiomas but are merely telangiectasias of preexisting vessels.[1] The basic abnormality is dilatation of the papillary capillaries with resultant secondary epidermal changes of hyperkeratosis and acanthosis, as a means of preventing further dilatation and rupture.[1] Angiokeratoma circumscriptum (AC) is one of the types of localized angiokeratoma (LAK) and is a rare vascular malformation characterized by asymptomatic hyperkeratotic vascular skin lesions." },
+    { pmid := 25396132, year := 2014, kind := .observational, polarity := .supports, note := "Angiokeratomas are a group of vascular ectasias that involve the papillary dermis and may produce papillomatosis, acanthosis and hyperkeratosis of the epidermis." }
+  ]
+
 end BioLean.Diseases.FabryDisease

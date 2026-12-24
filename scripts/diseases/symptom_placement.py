@@ -410,9 +410,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0008163": [("Adrenocortical dysfunction", "VLCFA-laden adrenocortical cells make too little cortisol")],
         "HP:0003154": [("Adrenocortical dysfunction", "low cortisol lifts the pituitary's ACTH by lost feedback")],
         "HP:0000011": [("Adrenomyeloneuropathy spinal cord axonopathy", "long-tract loss in the cord denervates the "
-                                                                        "bladder")],
+                                                                        "bladder"),
+                       ("Peripheral neuropathy", "autonomic and sacral nerve loss denervates the bladder")],  # G3.31-a-a
         "HP:0002607": [("Adrenomyeloneuropathy spinal cord axonopathy", "the cord lesion takes sphincter control")],
-        "HP:0002385": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss weakens the legs")],
+        "HP:0002385": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss weakens the legs"),
+                       ("Peripheral neuropathy", "motor nerve loss weakens both legs")],  # G3.31-a-a
         "HP:0002064": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss makes the gait "
                                                                         "spastic"),
                        ("Spasticity", "spastic leg muscles make the gait stiff and spastic")],  # G3.30a
@@ -591,6 +593,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
     # G3.30a (Fabry): sign-to-sign links off joined signs, from the G3.30 candidate list. None dropped. Lipiduria also
     # gets Fabry's own route, the renal storage step (Gb3-laden cells shed into the urine, "Maltese crosses").
     "fabry_disease": {
+        # G3.31-a-a: SemMedDB's angiokeratoma -> hyperkeratosis (25396132), a sign-to-sign link beside the anatomy
+        # placement under cutaneous vascular storage.
+        "HP:0000962": [("Angiokeratomas", "the ectatic papillary vessels push up an epidermis that thickens and "
+                                          "keratinises over them")],
         "HP:0001903": [("Renal insufficiency", "the failing kidney makes too little erythropoietin, giving anaemia")],
         "HP:0012378": [("Renal insufficiency", "uraemia and the anaemia of kidney failure give fatigue"),
                        ("Congestive heart failure", "a low cardiac output tires the muscles")],
