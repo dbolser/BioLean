@@ -31,7 +31,7 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 214 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 215 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
@@ -1363,7 +1363,7 @@ def cell_CL_0000909 : Cell := Cell.mark hubmap_CL_0000909 <| Cell.go mgi_CL_0000
   []⟩
 
 /-- cytotoxic T cell -/
-def cell_CL_0000910 : Cell := Cell.mark hubmap_CL_0000910 <| Cell.go (gocam_CL_0000910 ++ mgi_CL_0000910 ++ logdef_CL_0000910) <| Cell.cite [(18395547, 2008)] ⟨CL_0000910,
+def cell_CL_0000910 : Cell := Cell.quote quoted_CL_0000910 <| Cell.mark hubmap_CL_0000910 <| Cell.go (gocam_CL_0000910 ++ mgi_CL_0000910 ++ logdef_CL_0000910) <| Cell.cite [(18395547, 2008)] ⟨CL_0000910,
   [isA .inferred CL_0000910 CL_0000911],
   [],
   [capableOfP .subclass CL_0000910 GO_0001913]⟩
