@@ -256,4 +256,35 @@ def st_peripheralNeuropathy_paraparesis : Statement where
     { pmid := 42011407, year := 2026, kind := .observational, polarity := .supports, note := "We report a patient without prior hematologic disease who presented with isolated CNS blast phase with a lymphoid phenotype as the first manifestation of CML, associated with leptomeningeal infiltration and axonal sensorimotor polyneuropathy leading to paraparesis." }
   ]
 
+def st_neurodegeneration_mentalDeterioration : Statement where
+  id := "st_neurodegeneration_mentalDeterioration"
+  text := "neurodegeneration raises mental deterioration"
+  claim := .effect p_neurodegeneration .pos (.phenotype p_mentalDeterioration)
+  evidence := [
+    { pmid := 25834699, year := 2015, kind := .review, polarity := .supports, note := "AD is characterized by memory impairment and cognitive decline due to neuronal loss mainly in the neocortex and the hippocampus." },
+    { pmid := 29765853, year := 2017, kind := .review, polarity := .supports, note := "As we age, cognitive decline, though not inevitable, is a common occurrence resulting from the process of neurodegeneration." },
+    { pmid := 29653606, year := 2018, kind := .review, polarity := .supports, note := "Many in the field are convinced that amyloidosis induces or facilitates the spread of pathologic tau (perhaps by promoting pathologic tau strains [218,219]), pathologic tau is immediately proximate to neurodegeneration, and neurodegeneration is the proximate cause of cognitive decline (C)." },
+    { pmid := 32949546, year := 2020, kind := .review, polarity := .supports, note := "Many patients with multiple sclerosis have progressive cognitive decline due to neurodegeneration.69 Gradual slowing on CPS tests such as the SDMT70 is related to a loss of grey matter volume (eg, thalamic atrophy)71 and is partly mitigated by the effects of cognitive reserve.72, 73 Monitoring for progressing cognitive dysfunction is, therefore, one goal for screening in clinical settings." },
+    { pmid := 37920607, year := 2023, kind := .observational, polarity := .supports, note := "Cerebrovascular disease and neurodegeneration are causes of cognitive decline and dementia, for which primary prevention options are currently lacking." }
+  ]
+
+def st_peripheralNeuropathy_incoordination : Statement where
+  id := "st_peripheralNeuropathy_incoordination"
+  text := "peripheral neuropathy raises incoordination"
+  claim := .effect p_peripheralNeuropathy .pos (.phenotype p_incoordination)
+  evidence := [
+    { pmid := 17872358, year := 2007, kind := .review, polarity := .supports, note := "Large-nerve fiber neuropathy produces numbness, ataxia, and incoordination, thus impairing activities of daily living and causing falls and fractures." },
+    { pmid := 38845187, year := 2025, kind := .review, polarity := .supports, note := "Neuropathies that cause sensory loss can worsen fine motor incoordination and impair protective sensation due to hyper or hyposensitivity to touch, pain, proprioception, and temperature." }
+  ]
+
+def st_hypogonadism_erectileDysfunction : Statement where
+  id := "st_hypogonadism_erectileDysfunction"
+  text := "hypogonadism raises erectile dysfunction"
+  claim := .effect p_hypogonadism .pos (.phenotype p_erectileDysfunction)
+  evidence := [
+    { pmid := 15308386, year := 2004, kind := .review, polarity := .supports, note := "The high prevalence of erectile dysfunction in patients with diabetes is caused mainly by vascular and neurological conditions;nevertheless, hypogonadism may also contribute to erectile dysfunction and to changes in mood, libido, body composition, and bone density." },
+    { pmid := 15496851, year := 2004, kind := .review, polarity := .supports, note := "Prominent diseases of the endocrine system, such as diabetes mellitus, hypogonadism, and hyperprolactinemia, may cause erectile dysfunction (ED)." },
+    { pmid := 30549861, year := 2017, kind := .review, polarity := .supports, note := "Late-onset hypogonadism (LOH) is diagnosed when declining testosterone con- centrations in the aging male cause ED and the metabolic syndrome (MetS)." }
+  ]
+
 end BioLean.Diseases.Adrenoleukodystrophy

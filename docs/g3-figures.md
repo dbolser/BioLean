@@ -41,6 +41,6 @@ Headline: 0 of 10 large diseases at 90 percent or more, 5 of 100 small.
 - alpha-mannosidosis (`alpha_mannosidosis`): lowest 32.6 percent, set by symptoms; symptoms 30 of 92 (32.6), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 5 of 5 (100.0).
 - achondroplasia (`achondroplasia`): lowest 81.0 percent, set by symptoms; symptoms 51 of 63 (81.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
 - Rett syndrome (`rett_syndrome`): lowest 58.7 percent, set by symptoms; symptoms 27 of 46 (58.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
-- adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 28.3 percent, set by symptoms; symptoms 26 of 92 (28.3), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
+- adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 31.5 percent, set by symptoms; symptoms 29 of 92 (31.5), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - cystinosis (`cystinosis`): lowest 90.2 percent, set by symptoms, at 90 or more; symptoms 83 of 92 (90.2), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
 - Friedreich ataxia (`friedreich_ataxia`): lowest 42.1 percent, set by symptoms; symptoms 24 of 57 (42.1), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 9 (77.8).

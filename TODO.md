@@ -57,12 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.31-a-b SemMedDB proposer on the unplaced unjoined signs, now that 5 of 13 checked pairs joined** (small; from
-  G3.31-a-a). G3.31-a joined 2 of 10 and judged the extension not worth it; G3.31-a-a joined 3 of 3, so the
-  G3.31-a trigger ("if 5 or more join") is now met over both. Make `g3.py --json` list the unplaced unjoined symptoms
-  too, rerun `semmed.py propose` on them (it saw only the 322 placed ones), read each pair's first sentence and run
-  the causal ones as `docs/g3-joins.md`, "G3.31-a-a". Fabry (49 of 67, 57 is 90) and ALD (26 of 92) are the nearest
-  users; check first that the yield on unplaced signs is not mostly list sentences.
+- **G3.31-a-b-a SemMedDB proposals on unplaced signs, beyond Fabry and ALD** (small; from G3.31-a-b). `semmed.py
+  propose` now reads `g3.py --json`'s `unplaced_items`: 378 rows reach 93 unplaced signs. G3.31-a-b read only Fabry's
+  (8, all noise) and ALD's (40, 3 joined). Read the first sentences for Gaucher (141 rows, 22 signs; symptoms 71 of
+  147), then cerebrotendinous xanthomatosis (26, 6), colorectal cancer (22, 8), Smith-Magenis (14, 7) and chronic
+  granulomatous disease (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a `HAND` entry, which
+  places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
 - **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
   from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
   matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or

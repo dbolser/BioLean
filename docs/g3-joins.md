@@ -31122,6 +31122,76 @@ origin" (the G3.10e pattern). The ALD meanings exclude the myelopathy and say a 
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/<slug>.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 12 reads
 
+## G3.31-a-b: SemMedDB on the unplaced unjoined signs (adrenoleukodystrophy symptoms 26 -> 29 of 92; Fabry none)
+
+**Three adrenoleukodystrophy signs join; Fabry gains nothing.** Adrenoleukodystrophy's lowest share goes from 28.3 to
+31.5 percent, still set by symptoms. Erectile dysfunction joins off hypogonadism, incoordination off peripheral
+neuropathy and mental deterioration off neurodegeneration: three signs no model entity held before (the link files
+place them). No other figure moves. Cost $0.84 (Opus extraction on seeds and Haiku check $0.44, Opus recheck $0.41).
+
+**The change.** `g3.py --json` now lists each disease's `unplaced_items`: kept symptoms no model entity places, so
+neither covered nor in `mapped_uncovered_items` (a test checks the three lists split the checklist). `semmed.py
+propose` reads both lists and marks each row `effect_placed` yes or no. Over all diseases it gives 576 rows (216 in
+G3.31) reaching 166 unjoined signs in 25 diseases; 378 rows reach 93 unplaced signs. The proposed TSV is not kept
+(UMLS licence); rerun it with the commands below.
+
+**Yield check first (Fabry and ALD, the nearest users).** Fabry's 8 rows on unplaced signs (arthritis, atypical
+behaviour, muscle spasm) are all noise: a drug's side-effect list, risk factors, a case history. ALD's 40 rows on 15
+unplaced signs are mostly the same noise (risk factors, side-effect lists, HPO parent and child such as peripheral
+neuropathy -> polyneuropathy); 3 pairs have a causal sentence (below). So about 1 in 10 unplaced rows is worth a run,
+as for the placed ones. Fabry's 17 unjoined signs have no SemMedDB route left; reaching 61 of 67 needs another one.
+
+| link | seeds (SemMedDB) | Opus sound | kept papers |
+|---|---|---|---|
+| hypogonadism -> erectile dysfunction | 5 (5) | 6 of 7 papers | 15496851, 30549861, 15308386 (lead turned down 43090903, 35323197, 39525446) |
+| peripheral neuropathy -> incoordination | 2 (1) | 2 of 2 | 17872358, 38845187 |
+| neurodegeneration -> mental deterioration | 5 (1) | 5 of 5 | 37920607, 29653606, 32949546, 29765853, 25834699 |
+
+- **Erectile dysfunction.** "hypogonadism, and hyperprolactinemia, may cause erectile dysfunction" (15496851),
+  "declining testosterone concentrations in the aging male cause ED" (30549861) and "hypogonadism may also contribute to
+  erectile dysfunction" (15308386). 376314 ("Impotence secondary to postpuberal hypogonadism", a title) was not found
+  word for word. The lead turned down three rows Opus passed and Haiku did not: each lists erectile dysfunction among
+  the symptoms of testicular failure ("presents as", "symptoms ... include", symptoms to look for), which the meaning
+  excludes. Two of them are ALD papers; 43090903 adds that in AMN the sign "may also have a neurological or autonomic
+  origin and should not be attributed exclusively to testosterone deficiency".
+- **Incoordination.** "Large-nerve fiber neuropathy produces numbness, ataxia, and incoordination" (17872358, SemMedDB)
+  and "Neuropathies that cause sensory loss can worsen fine motor incoordination" (38845187).
+- **Mental deterioration.** HPO's synonym is cognitive decline. "neurodegeneration are causes of cognitive decline"
+  (37920607, SemMedDB), "neurodegeneration is the proximate cause of cognitive decline" (29653606), "progressive
+  cognitive decline due to neurodegeneration" (32949546, multiple sclerosis), "cognitive decline ... resulting from the
+  process of neurodegeneration" (29765853) and "cognitive decline due to neuronal loss" (25834699, Alzheimer's). The
+  meaning turns away a disease named as neurodegenerative "leading to" decline (that names the disease, not the neuron
+  loss); none was seeded.
+- **Other-disease reads (G3.15s).** 10 rows: 6 general, 4 other (Alzheimer's twice, multiple sclerosis, diabetes).
+  Each join keeps at least 2 general papers.
+- **Cautions.** No person has checked the marks. No kept quote is about adrenoleukodystrophy. In AMN the erectile
+  dysfunction is often spinal and the incoordination often a sensory ataxia from the dorsal columns; these links are
+  general claims and one route each, not a claim about which route dominates.
+- **Checks.** `stamp_link_hash.py --only data/evidence/adrenoleukodystrophy`: the 1 stale row G3.31-a-a found, no new
+  one. `paper_versions.py --check` and `check_marks_current.py` clean; `uv run pytest` 856 passed, 5 skipped.
+
+**Left.** Gaucher holds 141 of the 378 unplaced rows (22 signs; symptoms 71 of 147), then cerebrotendinous
+xanthomatosis (26 rows, 6 signs), colorectal cancer (22, 8), Smith-Magenis (14, 7) and chronic granulomatous disease
+(9, 7). Not read here.
+
+    X=<scratch>; S=scripts/evidence; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*'
+    uv run python scripts/coverage/g3.py --json > $X/g3.json
+    uv run python $S/semmed.py propose --g3 $X/g3.json --disease fabry_disease --disease adrenoleukodystrophy --out $X/prop_fa.tsv  # 62 rows
+    uv run python $S/semmed.py propose --g3 $X/g3.json --out $X/prop_all.tsv   # 576 rows, 378 with effect_placed no
+    uv run python $S/sentence_search.py semmed --cause HP:0000135 --effect HP:0100639 --out $X/ed.tsv   # 16; rows 1, 6, 12, 15, 16 seeded
+    uv run python $S/sentence_search.py semmed --cause HP:0009830 --effect HP:0002311 --out $X/inc.tsv  # 1, seeded
+    uv run python $S/sentence_search.py semmed --cause HP:0002180 --effect HP:0001268 --out $X/md.tsv   # 8; row 7 seeded
+    uv run python $S/sentence_search.py search --query '(neuropathy OR polyneuropathy) AND incoordination AND OPEN_ACCESS:y' --n 300 \
+        --term 'neuropath\w*|polyneuropath\w*|peripheral nerve' --term 'incoordinat\w*|uncoordinat\w*' --term "$C" --out $X/inc_s.tsv  # 9 in 9; row 4
+    uv run python $S/sentence_search.py search --query 'neurodegeneration AND "cognitive decline" AND OPEN_ACCESS:y' --n 300 --sort 'CITED desc' \
+        --term 'neurodegenerat\w*|neuronal loss|neuron loss|loss of neurons' --term 'cognitive decline|mental deterioration|cognitive deterioration' \
+        --term "$C" --out $X/md_s.tsv   # 65 in 53; rows 2, 23, 24, 30
+    # HAND entries (HP:0100639, HP:0002311, HP:0001268 adrenoleukodystrophy), then
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids hypogonadism__erectileDysfunction,peripheralNeuropathy__incoordination,neurodegeneration__mentalDeterioration
+    # meanings edited by hand; `seed --links <file> --id <link> --from pick-<x>.tsv` for each; then run, check, review and
+    # skeleton_chains.py as in G3.31-a-a, the three rejected rows added before `review`, and
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 10 reads
+
 ## G3.41-b-b and G3.41-a-a-b-a: Huntington disease, involuntary eye movements and an HD hyperreflexia sentence (none found; symptoms stay 35 of 47)
 
 **No figure moves.** Free Europe PMC sentence searches only; nothing was seeded and no checker ran ($0).

@@ -1,5 +1,5 @@
 {
- "_about": "42 links from a step of adrenoleukodystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "45 links from a step of adrenoleukodystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "adrenoleukodystrophy",
  "lean": {
   "imports": [
@@ -1463,6 +1463,139 @@
     "name": "st_peripheralNeuropathy_paraparesis",
     "text": "peripheral neuropathy raises paraparesis",
     "claim": ".effect p_peripheralNeuropathy .pos (.phenotype p_paraparesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodegeneration__mentalDeterioration",
+   "agent": "Neurodegeneration",
+   "effect": "raises",
+   "target": "Mental deterioration",
+   "checklist": "symptoms",
+   "item_id": "HP:0001268",
+   "placed_by": "hand (G3.12m): neuron loss in the brain gives cognitive decline",
+   "meaning": "Neurodegeneration (progressive loss of neurons in the brain) of any origin gives mental deterioration (cognitive decline). A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-b): the neuron loss itself, not the white matter demyelination (a separate route in adrenoleukodystrophy). The quote must name both ends (or a plain synonym, such as cognitive decline, cognitive deterioration, neuronal loss or neuron death) and say that the first causes, leads to or results in the second, in adrenoleukodystrophy, another disease or in general. D5: it must name a decline, not static cognitive impairment or dementia alone. A sentence where a third thing (amyloid, inflammation, a disease) causes both, a biomarker that predicts decline, or a correlation alone is not the link; a disease named as neurodegenerative \"leading to cognitive decline\" names the disease as the cause, not the neuron loss, and is not the link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "37920607",
+    "29653606",
+    "32949546",
+    "29765853",
+    "25834699"
+   ],
+   "seed_sentences": {
+    "37920607": [
+     "Introduction: Cerebrovascular disease and neurodegeneration are causes of cognitive decline and dementia, for which primary prevention options are currently lacking."
+    ],
+    "29653606": [
+     "Many in the field are convinced that amyloidosis induces or facilitates the spread of pathologic tau (perhaps by promoting pathologic tau strains [218,219]), pathologic tau is immediately proximate to neurodegeneration, and neurodegeneration is the proximate cause of cognitive decline (C)."
+    ],
+    "32949546": [
+     "Many patients with multiple sclerosis have progressive cognitive decline due to neurodegeneration.69 Gradual slowing on CPS tests such as the SDMT70 is related to a loss of grey matter volume (eg, thalamic atrophy)71 and is partly mitigated by the effects of cognitive reserve.72, 73 Monitoring for progressing cognitive dysfunction is, therefore, one goal for screening in clinical settings."
+    ],
+    "29765853": [
+     "As we age, cognitive decline, though not inevitable, is a common occurrence resulting from the process of neurodegeneration."
+    ],
+    "25834699": [
+     "AD is characterized by memory impairment and cognitive decline due to neuronal loss mainly in the neocortex and the hippocampus."
+    ]
+   },
+   "lean": {
+    "name": "st_neurodegeneration_mentalDeterioration",
+    "text": "neurodegeneration raises mental deterioration",
+    "claim": ".effect p_neurodegeneration .pos (.phenotype p_mentalDeterioration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNeuropathy__incoordination",
+   "agent": "Peripheral neuropathy",
+   "effect": "raises",
+   "target": "Incoordination",
+   "checklist": "symptoms",
+   "item_id": "HP:0002311",
+   "placed_by": "hand (G3.12m): sensory and proprioceptive nerve loss makes movement uncoordinated",
+   "meaning": "Peripheral neuropathy (polyneuropathy, peripheral nerve disease, large-fibre or sensory neuropathy) of any origin gives incoordination: poorly coordinated movement from lost sensory and proprioceptive input. A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-b): the peripheral nerve disease itself, not a cerebellar or spinal cord lesion. The quote must name both ends (or a plain synonym, such as uncoordinated movement or poor motor coordination) and say that the first causes, produces or worsens the second, in adrenoleukodystrophy, another disease or in general. D5: it must name incoordination itself, not ataxia, unsteady gait or falls alone. A list of features that names both, or a drug that causes both, is not the link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41373793"
+    ]
+   },
+   "seed_pmids": [
+    "41373793",
+    "17872358",
+    "38845187"
+   ],
+   "seed_sentences": {
+    "17872358": [
+     "Large-nerve fiber neuropathy produces numbness, ataxia, and incoordination, thus impairing activities of daily living and causing falls and fractures."
+    ],
+    "38845187": [
+     "Neuropathies that cause sensory loss can worsen fine motor incoordination and impair protective sensation due to hyper or hyposensitivity to touch, pain, proprioception, and temperature."
+    ]
+   },
+   "lean": {
+    "name": "st_peripheralNeuropathy_incoordination",
+    "text": "peripheral neuropathy raises incoordination",
+    "claim": ".effect p_peripheralNeuropathy .pos (.phenotype p_incoordination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypogonadism__erectileDysfunction",
+   "agent": "Hypogonadism",
+   "effect": "raises",
+   "target": "Erectile dysfunction",
+   "checklist": "symptoms",
+   "item_id": "HP:0100639",
+   "placed_by": "hand (G3.12m): too little testosterone gives erectile dysfunction",
+   "meaning": "Hypogonadism (testosterone deficiency, testicular insufficiency) of any origin gives erectile dysfunction (impotence). A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-b): the androgen deficiency itself, not the spinal cord lesion (a myelopathy is a separate route). The quote must name both ends (or a plain synonym, such as low testosterone, impotence or erectile failure) and say that the first causes, leads to or contributes to the second, in adrenoleukodystrophy, another disease or in general. D5: it must name erectile dysfunction itself, not low libido or sexual dysfunction in general. A list of risk factors, an association or a prevalence alone is not the link; \"a rare cause\" or \"an uncommon cause\" still states the cause, and a patient group named by cause (\"impotence secondary to hypogonadism\") states it.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41667276",
+     "43090903",
+     "35323197",
+     "24020038",
+     "30467211",
+     "39525446"
+    ]
+   },
+   "seed_pmids": [
+    "41667276",
+    "43090903",
+    "35323197",
+    "24020038",
+    "30467211",
+    "39525446",
+    "376314",
+    "15496851",
+    "30549861",
+    "35557229",
+    "15308386"
+   ],
+   "seed_sentences": {
+    "376314": [
+     "Impotence secondary to postpuberal hypogonadism."
+    ],
+    "15496851": [
+     "Prominent diseases of the endocrine system, such as diabetes mellitus, hypogonadism, and hyperprolactinemia, may cause erectile dysfunction (ED)."
+    ],
+    "30549861": [
+     "Late-onset hypogonadism (LOH) is diagnosed when declining testosterone con- centrations in the aging male cause ED and the metabolic syndrome (MetS)."
+    ],
+    "35557229": [
+     "Hypogonadism is a direct cause of ED and is characterized by the diminishing functionality of the testes in producing testosterone."
+    ],
+    "15308386": [
+     "The high prevalence of erectile dysfunction in patients with diabetes is caused mainly by vascular and neurological conditions;nevertheless, hypogonadism may also contribute to erectile dysfunction and to changes in mood, libido, body composition, and bone density."
+    ]
+   },
+   "lean": {
+    "name": "st_hypogonadism_erectileDysfunction",
+    "text": "hypogonadism raises erectile dysfunction",
+    "claim": ".effect p_hypogonadism .pos (.phenotype p_erectileDysfunction)"
    },
    "need": 1
   }

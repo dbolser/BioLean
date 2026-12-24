@@ -12,10 +12,12 @@ def p_adrenocorticalAbnormality : Entity .phenotype := ⟨"HP:0000849", "Adrenoc
 def p_abnormalSkinPigmentation : Entity .phenotype := ⟨"HP:0001000", "Abnormal skin pigmentation"⟩
 def p_spasticity : Entity .phenotype := ⟨"HP:0001257", "Spasticity"⟩
 def p_spasticParaplegia : Entity .phenotype := ⟨"HP:0001258", "Spastic paraplegia"⟩
+def p_mentalDeterioration : Entity .phenotype := ⟨"HP:0001268", "Mental deterioration"⟩
 def p_hemiparesis : Entity .phenotype := ⟨"HP:0001269", "Hemiparesis"⟩
 def p_gaitDisturbance : Entity .phenotype := ⟨"HP:0001288", "Gait disturbance"⟩
 def p_spasticGait : Entity .phenotype := ⟨"HP:0002064", "Spastic gait"⟩
 def p_neurodegeneration : Entity .phenotype := ⟨"HP:0002180", "Neurodegeneration"⟩
+def p_incoordination : Entity .phenotype := ⟨"HP:0002311", "Incoordination"⟩
 def p_paraparesis : Entity .phenotype := ⟨"HP:0002385", "Paraparesis"⟩
 def p_abnormalPeriventricularWhiteMatterMorphology : Entity .phenotype := ⟨"HP:0002518", "Abnormal periventricular white matter morphology"⟩
 def p_bowelIncontinence : Entity .phenotype := ⟨"HP:0002607", "Bowel incontinence"⟩
@@ -35,6 +37,7 @@ def p_fatigue : Entity .phenotype := ⟨"HP:0012378", "Fatigue"⟩
 def p_abnormalityOfPeripheralNervousSystemElectrophysiology : Entity .phenotype := ⟨"HP:0030177", "Abnormality of peripheral nervous system electrophysiology"⟩
 def p_impairedContinence : Entity .phenotype := ⟨"HP:0031064", "Impaired continence"⟩
 def p_axonalDegeneration : Entity .phenotype := ⟨"HP:0040078", "Axonal degeneration"⟩
+def p_erectileDysfunction : Entity .phenotype := ⟨"HP:0100639", "Erectile dysfunction"⟩
 def p_lipHyperpigmentation : Entity .phenotype := ⟨"HP:0100816", "Lip hyperpigmentation"⟩
 
 end BioLean.Diseases.Adrenoleukodystrophy
