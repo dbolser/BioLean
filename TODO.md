@@ -85,10 +85,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
   non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
   "G3.12w-g-a and G3.12w-g-b".
-- **G3.31-a-b-a-b-a-a CGD ascites off abscess** (tiny; from G3.31-a-b-a-b-a). SemMedDB's one causal row is a bowel
-  perforation case ("A growing abscess ... causing bacterial ascites", 37665490). A free sentence search for an
-  intra-abdominal or liver abscess giving ascites, then a `HAND` entry for ascites (HP:0001541) off abscess
-  (HP:0025615, joined). Skip if every sentence is peritonitis from perforation. `docs/g3-joins.md`, "G3.31-a-b-a-b-a".
 - **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
   from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
   matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
