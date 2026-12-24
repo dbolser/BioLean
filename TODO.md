@@ -57,6 +57,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12w-g-a Cerebrotendinous xanthomatosis: does dystonia belong off step 8?** (tiny, read; from G3.12w-g). Dystonia
+  joins off step 9 (extrapyramidal involvement) on 38476584's deposition sentence, but the same paper's own cases had
+  dystonia with cerebellar, not basal ganglia, lesions (Opus: sound against), and it suggests cerebellar outflow. Decide
+  whether to keep it, or add a hand link from step 8 (cerebellar pathway dysfunction) to dystonia. `docs/g3-joins.md`, "G3.12w-g".
+- **G3.12w-g-b Cerebrotendinous xanthomatosis: a CTX sentence for axonopathy -> spasticity** (tiny; from G3.12w-g). The
+  hand link out of step 10 rests on two hereditary spastic paraplegia sentences (other-disease line) and the link in on one
+  hedged sentence (20602799). Look for a CTX sentence tying cortical or corticospinal axon degeneration to spasticity
+  (spinal cord pathology, DTI or iPSC papers) and seed it. No figure moves. `docs/g3-joins.md`, "G3.12w-g".
 - **G3.43-c-a-d-a-a NF1: lower limb muscle weakness and paresthesia, a second paper** (tiny, later; from
   G3.43-c-a-d-a). Both join on one paper (35140902, 28867317). Four searches found no other sentence naming a spinal
   neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory
@@ -377,13 +385,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
   including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
   transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
-- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 8 of 11 (step 7, ocular cholestanol deposition, came back in G3.12w-f).
-  Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
-  sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
-  none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
-  nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
-  Candidate seed for the link into step 9: 38476584 (brain deposition "leading to" dystonia and atypical parkinsonism;
-  G3.12w-f-a-a, PR 584).
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
