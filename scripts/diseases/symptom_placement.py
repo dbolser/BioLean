@@ -272,6 +272,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0030831": [("Mucus Hypersecretion", "secretions in the larger airways are heard as rhonchi")],
         "HP:0011947": [("Mucus Hypersecretion", "mucus plugging and impaired mucociliary clearance let bacteria "
                                                 "colonise the airways")],
+        # G3.43-a-b-a: recurrent lower respiratory tract infections placed off mucus too (DisMech's mucus step is
+        # "impaired mucociliary clearance ... mucus plugging"); it was placed only off the copper and senescence steps.
+        "HP:0002783": [("Mucus Hypersecretion", "retained airway secretions and impaired mucociliary clearance let "
+                                                "bacteria colonise the airways and recur as lower respiratory tract "
+                                                "infections")],
         # G3.43-a-b: two checklist signs no import places.
         "HP:0030830": [("Mucus Hypersecretion", "air passing through retained airway secretions is heard as coarse "
                                                 "crackles")],

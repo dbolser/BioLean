@@ -65,7 +65,14 @@ def st_mucusHypersecretion_chronicBronchitis : Statement where
 
 -- st_cellularSenescence_respiratoryTractInfection: no sound quote, no statement.
 
--- st_mucusHypersecretion_respiratoryTractInfection: no sound quote, no statement.
+def st_mucusHypersecretion_respiratoryTractInfection : Statement where
+  id := "st_mucusHypersecretion_respiratoryTractInfection"
+  text := "mucus hypersecretion raises respiratory tract infection"
+  claim := .effect s_mucusHypersecretion .pos (.phenotype p_respiratoryTractInfection)
+  evidence := [
+    { pmid := 41607630, year := 2026, kind := .review, polarity := .supports, note := "These dysfunctions increase mucus retention and peripheral airway obstruction, leading to frequent pulmonary exacerbations, recurrent respiratory tract infections, and ultimately structural airway damage [20]." },
+    { pmid := 41767071, year := 2026, kind := .observational, polarity := .supports, note := "This impairs mucociliary clearance, causing chronic respiratory infections, sinusitis, and bronchiectasis, while embryonic nodal cilia dysfunction disrupts left–right asymmetry, leading to situs inversus in ~50% of cases or rarer partial defects like isolated dextrocardia [1, 2, 3, 4, 5, 6, 9, 10]." }
+  ]
 
 def st_alveolarDestruction_hypoxemia : Statement where
   id := "st_alveolarDestruction_hypoxemia"
@@ -130,6 +137,16 @@ def st_mucusHypersecretion_crackles : Statement where
     { pmid := 40431580, year := 2025, kind := .mechanistic, polarity := .supports, note := "In humans with BE, lung crackles are frequently auscultated, primarily due to retained secretions in damaged and dilated bronchi [25,26]." },
     { pmid := 41749710, year := 2026, kind := .other, polarity := .supports, note := "Coarse crackles, on the other hand, are low-pitched, bubble-like sounds that usually occur in bronchitis and chronic obstructive pulmonary disease (COPD) due to significant mucus accumulation." },
     { pmid := 42523583, year := 2026, kind := .observational, polarity := .supports, note := "Crackles are thought to originate from airway collapse and reopening associated with airway inflammation and retained secretions [5], and their improvement likely reflected reduced inflammation and decreased secretions with treatment." }
+  ]
+
+def st_mucusHypersecretion_recurrentLowerRespiratoryTractInfections : Statement where
+  id := "st_mucusHypersecretion_recurrentLowerRespiratoryTractInfections"
+  text := "mucus hypersecretion raises recurrent lower respiratory tract infections"
+  claim := .effect s_mucusHypersecretion .pos (.phenotype p_recurrentLowerRespiratoryTractInfections)
+  evidence := [
+    { pmid := 39109305, year := 2024, kind := .observational, polarity := .supports, note := "Clinically, MKS often manifests as recurrent lower respiratory tract infections due to ineffective mucociliary clearance with resultant secretion accumulation, though patients can also be asymptomatic." },
+    { pmid := 40507467, year := 2025, kind := .observational, polarity := .supports, note := "PCD is characterized by impaired mucociliary clearance, leading to recurrent upper and lower respiratory tract infections [3]." },
+    { pmid := 42232444, year := 2026, kind := .observational, polarity := .supports, note := "Chronic retention of secretions promotes recurrent upper and lower respiratory tract infection, persistent inflammation, and bacterial colonization." }
   ]
 
 end BioLean.Diseases.Copd
