@@ -31,7 +31,7 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 219 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 222 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
@@ -241,7 +241,7 @@ def cell_CL_0000129 : Cell := Cell.quote quoted_CL_0000129 <| Cell.go (go_CL_000
   [capableOfP .subclass CL_0000129 GO_0045087]⟩
 
 /-- professional antigen presenting cell -/
-def cell_CL_0000145 : Cell := Cell.go (go_CL_0000145 ++ gocam_CL_0000145) <| ⟨CL_0000145,
+def cell_CL_0000145 : Cell := Cell.quote quoted_CL_0000145 <| Cell.go (go_CL_0000145 ++ gocam_CL_0000145) <| ⟨CL_0000145,
   [isA .subclass CL_0000145 CL_0000738],
   [],
   [capableOfP .subclass CL_0000145 GO_0002504]⟩
@@ -697,7 +697,7 @@ def cell_CL_0000792 : Cell := Cell.cite [(19464985, 2009), (22343568, 2012)] ⟨
   [capableOfP .equivalence CL_0000792 GO_0050777]⟩
 
 /-- CD4-positive, alpha-beta intraepithelial T cell -/
-def cell_CL_0000793 : Cell := ⟨CL_0000793,
+def cell_CL_0000793 : Cell := Cell.quote quoted_CL_0000793 <| ⟨CL_0000793,
   [isA .inferred CL_0000793 CL_0000624,
    isA .subclass CL_0000793 CL_0000797,
    developsFrom .subclass CL_0000793 CL_0000810],
@@ -713,7 +713,7 @@ def cell_CL_0000794 : Cell := Cell.quote quoted_CL_0000794 <| Cell.mark hubmap_C
    capableOfP .subclass CL_0000794 GO_0033380]⟩
 
 /-- CD8-positive, alpha-beta regulatory T cell -/
-def cell_CL_0000795 : Cell := ⟨CL_0000795,
+def cell_CL_0000795 : Cell := Cell.quote quoted_CL_0000795 <| ⟨CL_0000795,
   [isA .inferred CL_0000795 CL_0000625,
    isA .subclass CL_0000795 CL_0000815],
   [],
