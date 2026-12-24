@@ -1,5 +1,5 @@
 {
- "_about": "The 65 DisMech links of cerebrotendinous xanthomatosis (BioLean/Lib/Diseases/CerebrotendinousXanthomatosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 3 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 65 DisMech links of cerebrotendinous xanthomatosis (BioLean/Lib/Diseases/CerebrotendinousXanthomatosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 4 hand links (`hand`), which DisMech lacks.",
  "context": "cerebrotendinous xanthomatosis",
  "lean": {
   "imports": [
@@ -1295,6 +1295,32 @@
     "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dystonia",
     "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises dystonia",
     "claim": ".effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_dystonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__intellectualDisability",
+   "hand": true,
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Intellectual disability",
+   "meaning": "G3.31-a-b-a-ctx-a-a-a-b hand link: cholestanol accumulation (raised cholestanol levels, or raised formation, storage or deposition of cholestanol, or of cholesterol and cholestanol, in tissues) causes intellectual disability in cerebrotendinous xanthomatosis. The quote must name intellectual disability itself (mental retardation, low IQ) and say that the cholestanol accumulation or deposition, in any tissues or none named, causes, results in or leads to it; it may name other signs beside it. A quote naming only CYP27A1 deficiency or cerebrotendinous xanthomatosis as the cause, listing the sign only as a feature without that cause, naming a broader sign (cognitive impairment, neurological dysfunction) or a neighbouring one (learning difficulties, developmental delay, intellectual decline, dementia), or saying only that lowering cholestanol improves it, is not this link.",
+   "seed_pmids": [
+    "36959818",
+    "27225395"
+   ],
+   "seed_sentences": {
+    "36959818": [
+     "Due to the disruption of bile acid synthesis leading to cholesterol and cholestanol accumulation, CTX manifests as premature cataracts, chronic diarrhea, and intellectual disability in childhood and adolescence."
+    ],
+    "27225395": [
+     "Pathogenic variants in CYP27A1 cause elevated cholestanol levels in the body, which leads to a variable clinical presentation that often includes cataracts, intellectual disability, neurological features, tendon xanthomas, and chronic diarrhea."
+    ]
+   },
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_intellectualDisability",
+    "text": "cholestanol and bile alcohol accumulation raises intellectual disability",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_intellectualDisability)"
    },
    "need": 1
   }

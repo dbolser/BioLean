@@ -394,4 +394,13 @@ def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dystonia : Statement w
     { pmid := 38476584, year := 2024, kind := .review, polarity := .supports, note := "In this regard, abnormal cerebellar outflow due to dentate abnormality or dysfunction of networks involved in sensorimotor integration due to the involvement of various tracts could play a role in the pathogenesis of dystonia in CTX." }
   ]
 
+def st_cholestanolAndBileAlcoholAccumulation_intellectualDisability : Statement where
+  id := "st_cholestanolAndBileAlcoholAccumulation_intellectualDisability"
+  text := "cholestanol and bile alcohol accumulation raises intellectual disability"
+  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_intellectualDisability)
+  evidence := [
+    { pmid := 27225395, year := 2016, kind := .observational, polarity := .supports, note := "Pathogenic variants in CYP27A1 cause elevated cholestanol levels in the body, which leads to a variable clinical presentation that often includes cataracts, intellectual disability, neurological features, tendon xanthomas, and chronic diarrhea." },
+    { pmid := 36959818, year := 2023, kind := .observational, polarity := .supports, note := "Due to the disruption of bile acid synthesis leading to cholesterol and cholestanol accumulation, CTX manifests as premature cataracts, chronic diarrhea, and intellectual disability in childhood and adolescence." }
+  ]
+
 end BioLean.Diseases.CerebrotendinousXanthomatosis
