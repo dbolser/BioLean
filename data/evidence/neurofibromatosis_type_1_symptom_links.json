@@ -88,7 +88,8 @@
         "33872193",
         "16961930",
         "35267600",
-        "30187267"
+        "30187267",
+        "20301288"
       ],
       "seed_sentences": {
         "33872193": [
@@ -171,7 +172,9 @@
       "imported_pmids": {
         "earlier quoted papers that name the symptom": []
       },
-      "seed_pmids": [],
+      "seed_pmids": [
+        "20301288"
+      ],
       "lean": {
         "name": "st_neurodevelopmentalGABAergicPlasticityDefect_mildIntellectualDisability",
         "text": "neurodevelopmental gabaergic plasticity defect raises mild intellectual disability",
@@ -191,7 +194,9 @@
       "imported_pmids": {
         "earlier quoted papers that name the symptom": []
       },
-      "seed_pmids": [],
+      "seed_pmids": [
+        "20301288"
+      ],
       "lean": {
         "name": "st_neurodevelopmentalGABAergicPlasticityDefect_globalDevelopmentalDelay",
         "text": "neurodevelopmental gabaergic plasticity defect raises global developmental delay",
@@ -215,7 +220,8 @@
         "38675481",
         "41362125",
         "29290338",
-        "30187267"
+        "30187267",
+        "20301288"
       ],
       "seed_sentences": {
         "38675481": [
@@ -347,7 +353,9 @@
       "imported_pmids": {
         "earlier quoted papers that name the symptom": []
       },
-      "seed_pmids": [],
+      "seed_pmids": [
+        "20301288"
+      ],
       "lean": {
         "name": "st_osteoblastOsteoclastRemodelingDefect_genuValgum",
         "text": "osteoblast-osteoclast remodeling defect raises genu valgum",
@@ -367,7 +375,9 @@
       "imported_pmids": {
         "earlier quoted papers that name the symptom": []
       },
-      "seed_pmids": [],
+      "seed_pmids": [
+        "20301288"
+      ],
       "lean": {
         "name": "st_osteoblastOsteoclastRemodelingDefect_slenderLongBone",
         "text": "osteoblast-osteoclast remodeling defect raises slender long bone",
@@ -447,7 +457,9 @@
       "imported_pmids": {
         "earlier quoted papers that name the symptom": []
       },
-      "seed_pmids": [],
+      "seed_pmids": [
+        "20301288"
+      ],
       "lean": {
         "name": "st_melanocytePigmentationProgramActivation_generalizedHyperpigmentation",
         "text": "melanocyte pigmentation program activation raises generalized hyperpigmentation",
@@ -643,7 +655,8 @@
       },
       "seed_pmids": [
         "35267600",
-        "30187267"
+        "30187267",
+        "20301288"
       ],
       "seed_sentences": {
         "35267600": [
@@ -1052,7 +1065,8 @@
       "seed_pmids": [
         "20543202",
         "38448973",
-        "35885913"
+        "35885913",
+        "20301288"
       ],
       "seed_sentences": {
         "38448973": [
