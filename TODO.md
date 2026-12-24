@@ -75,11 +75,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   progressive spasticity (HP:0002191) and absent speech (HP:0001344). Regrounding (as `data/diseases/step_terms.tsv`,
   G3.4b) would let the old quotes stand under the step's own name; then reset `target`/`meaning` and recheck. Same
   question for Huntington's Developmental Regression and Delay (grounded at regression; all 6 papers say delay).
-- **G3.17g-a-next-2-ms-genes-c-next-b-b Five skeleton symptom links whose DisMech target names a different sign**
-  (tiny; from G3.17g-a-next-2-ms-genes-c-next-b-a). `data/diseases/skeleton_target_vs_term.tsv`, class `different`:
-  Huntington hostility (term: anger), sickle cell acute chest syndrome (respiratory distress) and splenic sequestration
-  (splenomegaly), Fabry renal Gb3 inclusions twice (Gb3 measurement). Decide per link whether to name the term in
-  `target`/`meaning` (and recheck its sound quotes) or reground the step.
 - **G3.12w-g-b-a Cerebrotendinous xanthomatosis: a CTX spinal cord autopsy sentence for axonopathy -> spasticity** (tiny,
   later; from G3.12w-g-b). Two open-access full-text searches found no CTX sentence tying axon or corticospinal
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
@@ -1601,6 +1596,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.17g-a-next-2-ms-genes-c-next-b-b-a Sickle cell's Acute Chest Syndrome is grounded at respiratory distress: reground?**
+  (tiny, needs a person's call; from G3.17g-a-next-2-ms-genes-c-next-b-b). The syndrome is a new lung infiltrate with
+  chest pain, fever or breathing signs; respiratory distress (HP:0002098) is one possible sign, so its 2 sound papers (on the syndrome) back
+  a Lean claim on a sign they need not name. HPO has no term; MONDO:0005632 and NCIT:C138179 do, or a local id. No sickle
+  cell checklist holds either, so no figure moves. Symptom grounding comes straight from DisMech (`dismech_skeleton.py`;
+  `step_terms.tsv` covers steps only), so this needs the same symptom override as the Gaucher and Rett reground
+  (G3.17g-a-next-2-ms-genes-c-next-b-a-a); decide both together. Fabry's renal Gb3 inclusions could move from NCIT:C209593
+  to HP:0033064 the same way (no checklist holds it). `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-b-b".
 - **G3.43-c-a-d-b-b NF1: count the 9 microdeletion-only signs as out of reach?** (tiny, checklist call; from
   G3.43-c-a-d-b-a). Coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral fissures,
   long foot, proportionate tall stature, large hands and joint hypermobility stay in NF1's symptom checklist because NF1
