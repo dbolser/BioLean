@@ -257,6 +257,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # step between: no sentence says the neural crest defect gives a named facial sign (only "craniofacial
         # abnormalities", too broad, D5); Tahir says the face defects are "accompanied with" it.
         "HP:0011800": [("RAI1 Haploinsufficiency", "Rai1 loss in the developing face gives midface hypoplasia")],
+        # G3.43-d-c-a: Rai1+/- and Rai1-deficient mice have an abnormal EEG (29138588, 36256819, 19949547); deletion
+        # carriers have more renal defects than RAI1-mutation carriers, "reflecting the haploinsufficiency of other
+        # genes" (29138588, the sentence that holds heart, hypotonia, hearing and short stature); deletion-carrier
+        # cortical organoids have enlarged ventricles while the Rai1 mouse does not (40882620).
+        "HP:0002353": [("RAI1 Haploinsufficiency", "Rai1 loss makes neural circuits hyperexcitable and the EEG "
+                                                   "abnormal")],
+        "HP:0012210": [("Contiguous-Gene Deletion at 17p11.2", "genes the deletion removes beside RAI1 disturb "
+                                                               "kidney development")],
+        "HP:0002119": [("Contiguous-Gene Deletion at 17p11.2", "the deletion slows cortical progenitor proliferation "
+                                                               "and enlarges the ventricles")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.
