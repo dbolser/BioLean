@@ -56,12 +56,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
-  (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
-  magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
-  while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
-  Claimed: Opus 5.5, branch t3/alzheimers-last-six-signs, 2026-12-24.
 ## Ready
+- **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
+  from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
+  matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
+  myelopathy, not a tract. Untried: cervical myelopathy reviews that name "posterior column" or "corticospinal tract"
+  damage with long-tract signs (`CITES:34449818_MED`, and its refs 12 and 15). Cortical spongiform change has one
+  causal sentence (39830037), which calls it status spongiosis "rather than classical spongiform degeneration"; decide
+  whether status spongiosus is the sign before seeding. Hypertonia, dystonia and abnormal speech pattern off tangles: no
+  lead in one search each, drop unless a tau-lesion case sentence turns up. Moves no figure while genes are the floor.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-b".
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
   cornea, valve, cartilage, keloid and tumour, never the arterial wall; it does not join. LIPA was already covered by
