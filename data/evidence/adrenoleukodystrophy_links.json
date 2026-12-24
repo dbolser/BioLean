@@ -275,8 +275,8 @@
    "id": "adrenomyeloneuropathySpinalCordAxonopathy__bladderAndBowelDysfunctionAMN",
    "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
    "effect": "raises",
-   "target": "Bladder and Bowel Dysfunction (AMN)",
-   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to bladder and bowel dysfunction. \"Bladder and Bowel Dysfunction (AMN)\" is one DisMech symptom with two parts; a quote names it if it names either part (bladder dysfunction, such as urinary urgency or incontinence, or bowel dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
+   "target": "Urinary incontinence (HP:0000020)",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to urinary incontinence (HP:0000020: involuntary leakage of urine; bladder incontinence, loss of bladder control). DisMech names the step Bladder and Bowel Dysfunction (AMN); the Lean entity is the narrower HPO term. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). Urinary incontinence, urge incontinence or loss of bladder control names it; bladder or sphincter dysfunction in general, urgency, frequency or retention without leakage, and bowel dysfunction or faecal incontinence do not.",
    "seed_pmids": [
     "20301491"
    ],

@@ -603,8 +603,8 @@
    "id": "neuronalDysfunctionAndLoss__spasticity",
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
-   "target": "Spasticity",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to progressive spasticity. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "target": "Progressive spasticity (HP:0002191)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to progressive spasticity (HP:0002191: spasticity that increases with time). DisMech names the step Spasticity; the Lean entity is the narrower HPO term. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spasticity that progresses or worsens (progressive spasticity, or spasticity from a progressive process the quote names); spasticity with no word of progression does not name it.",
    "seed_pmids": [
     "28218669"
    ],
