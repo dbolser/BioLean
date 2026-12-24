@@ -18,23 +18,36 @@ def _load_builder():
     return mod
 
 
-def test_render_site_produces_valid_dashboard(tmp_path: Path) -> None:
+def test_render_site_produces_valid_dashboard_and_svgs(tmp_path: Path) -> None:
     builder = _load_builder()
-    payload = builder.render_site(out_dir=tmp_path)
+    svg_dir = tmp_path / "assets"
+    payload = builder.render_site(out_dir=tmp_path, docs_assets_dir=svg_dir)
 
     index_html = (tmp_path / "index.html").read_text(encoding="utf-8")
     data_json = json.loads((tmp_path / "data.json").read_text(encoding="utf-8"))
 
     assert "__BIOLEAN_INLINE_DATA__" not in index_html
     assert "Interactive Architecture &amp; Research Tech Tree" in index_html
+    assert "Progress Log &amp; Key Milestones" in index_html
     assert (tmp_path / ".nojekyll").exists()
+
+    for svg_path in (
+        tmp_path / "progress-dark.svg",
+        tmp_path / "progress-light.svg",
+        svg_dir / "progress-dark.svg",
+        svg_dir / "progress-light.svg",
+    ):
+        assert svg_path.exists()
+        svg_txt = svg_path.read_text(encoding="utf-8")
+        assert svg_txt.startswith("<svg ")
+        assert "BioLean Formalization Trajectory" in svg_txt
 
     assert data_json["g1"]["rows"] == 301
     assert data_json["g1"]["share"] >= 90.0
     assert len(data_json["g2"]["lists"]) == 5
     assert data_json["g3"]["large_total"] == 10
     assert data_json["g3"]["small_total"] == 100
-    assert data_json["g3"]["small_at_90"] >= 2
+    assert data_json["g3"]["small_at_90"] >= 4
 
     node_ids = {n["id"] for n in payload["tech_tree"]["nodes"]}
     assert len(node_ids) >= 20
@@ -50,3 +63,5 @@ def test_render_site_produces_valid_dashboard(tmp_path: Path) -> None:
     dates = [row["date"] for row in payload["history"]]
     assert dates == sorted(dates)
     assert len(set(dates)) == len(dates)
+    assert "2026-12-22" in dates
+    assert "2026-12-23" in dates

@@ -2,13 +2,19 @@
 
 Formal, evidence-weighted biology in Lean 4.
 
-**[Live Dashboard: Interactive Tech Tree, Coverage Over Time & Open Decisions →](https://dbolser.github.io/BioLean/)**
+**[Live Interactive Dashboard →](https://dbolser.github.io/BioLean/)** · **[Progress Report & Trajectory (`docs/progress.md`) →](docs/progress.md)** · **[G3 Disease Figures →](docs/g3-figures.md)**
 
 BioLean represents biological claims as ontology-grounded `Statement`s (GO, ChEBI, UniProt, Cell Ontology, HPO, MONDO, UBERON, NCBITaxon) backed by PubMed IDs, ECO evidence codes, and verified verbatim quotes. Lean's kernel checks the logical structure of multi-step `Derivation`s—enforcing domain/range types, Relation Ontology property chains, and species/tissue contexts so mouse and human evidence never silently merge—while exact subjective-logic opinions over `ℚ` compute belief, disbelief, and uncertainty.
 
 ## Coverage Benchmarks
 
-Progress is measured automatically against pinned external specifications and databases (target: **≥ 90%** on each goal; tracked live on [GitHub Pages](https://dbolser.github.io/BioLean/#progress) and [TODO.md](TODO.md)):
+Progress is measured automatically against pinned external specifications and databases (target: **≥ 90%** on each goal; tracked live on [GitHub Pages](https://dbolser.github.io/BioLean/#progress), [docs/progress.md](docs/progress.md), and [TODO.md](TODO.md)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/progress-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/progress-light.svg">
+  <img alt="BioLean Formalization Trajectory and Benchmark Standings" src="docs/assets/progress-light.svg" width="100%">
+</picture>
 
 | Goal | Scope & External Denominator | Measure Command |
 |---|---|---|
