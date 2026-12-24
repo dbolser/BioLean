@@ -56,13 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
-- **C-step-out-hpoa-a-a NF1: GeneReviews chapters are read as abstracts only** (note, tiny, optional; from
-  C-step-out-hpoa-a). Orphanet's NF1 GeneReviews seed (20301288) gave 0 quotes on 10 links because the chapter is on
-  NCBI Bookshelf (NBK1109), not PMC, so `link_evidence.py` reads its abstract (a feature list). A Bookshelf full-text
-  reader would let every GeneReviews seed be read whole (they are most of Orphanet's sources); worth it only if a
-  chapter's body is known to hold causal sentences. Do not seed NF1's other Orphanet papers: cohorts and case reports,
-  5 of 7 abstract-only. `changelog.d/2026-12-24-C-step-out-hpoa-a.md`.
 - **G3.31-a-b-a-ctx-a-a-a CTX: the 32 signs the model names but no sound quote covers** (small; from
   G3.31-a-b-a-ctx-a-a). CTX is 27 of 67, but 59 of 67 signs are in the model: 32 sit on skeleton or placed links with
   no sound quote (dysarthria, nystagmus, gait disturbance, visual impairment, optic disc pallor, intellectual disability,
@@ -72,6 +65,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cholestanol comes mostly from the precursor 7-alpha-hydroxy-4-cholesten-3-one, so the step may be the precursor
   synthesis, but no sentence names the CSF), ankle clonus and delayed somatosensory conduction ("indicating" sentences
   only). The 8 unplaced signs have no causal sentence. `docs/g3-joins.md`, "G3.31-a-b-a-ctx-a-a".
+  Claimed by Opus 5.5 (T3 child of thread 3b80c77d, branch t3/ctx-uncovered-signs-seeds-search), 2026-12-24.
+## Ready
+- **C-step-out-hpoa-a-a NF1: GeneReviews chapters are read as abstracts only** (note, tiny, optional; from
+  C-step-out-hpoa-a). Orphanet's NF1 GeneReviews seed (20301288) gave 0 quotes on 10 links because the chapter is on
+  NCBI Bookshelf (NBK1109), not PMC, so `link_evidence.py` reads its abstract (a feature list). A Bookshelf full-text
+  reader would let every GeneReviews seed be read whole (they are most of Orphanet's sources); worth it only if a
+  chapter's body is known to hold causal sentences. Do not seed NF1's other Orphanet papers: cohorts and case reports,
+  5 of 7 abstract-only. `changelog.d/2026-12-24-C-step-out-hpoa-a.md`.
 - **G3.17g-a-next-2-ms-genes-c-next-b-a-a Reground Gaucher's Spasticity and Rett's Loss of Spoken Language at their own
   HPO terms** (tiny, needs a person's call; from G3.17g-a-next-2-ms-genes-c-next-b-a). Narrowing the checker to the
   Lean terms cost Gaucher gait disturbance and flexion contracture (75 -> 73 of 147) and Rett absent speech and hand
