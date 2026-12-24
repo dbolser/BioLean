@@ -7,6 +7,7 @@ namespace BioLean.Diseases.NeurofibromatosisType1
 
 def v_contiguousGeneDeletionAt17q112 : Entity .variant := ⟨"BIOLEAN:neurofibromatosis_type_1.contiguous_gene_deletion_17q11_2", "Contiguous-Gene Deletion at 17q11.2"⟩
 def p_tallStature : Entity .phenotype := ⟨"HP:0000098", "Tall stature"⟩
+def p_hearingImpairment : Entity .phenotype := ⟨"HP:0000365", "Hearing impairment"⟩
 def p_abnormalityOfVision : Entity .phenotype := ⟨"HP:0000504", "Abnormality of vision"⟩
 def p_proptosis : Entity .phenotype := ⟨"HP:0000520", "Proptosis"⟩
 def p_pectusExcavatum : Entity .phenotype := ⟨"HP:0000767", "Pectus excavatum"⟩

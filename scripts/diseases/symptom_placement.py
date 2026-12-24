@@ -193,6 +193,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # syndrome the co-deleted RNF135 (NF1-REPa to REPb deletion) gives, so it hangs off the same deletion root.
         "HP:0000256": [("Contiguous-Gene Deletion at 17q11.2", "the NF1-REP deletion co-deleting RNF135 "
                                                       "contributes to an overgrowth syndrome including macrocephaly")],
+        # G3.43-c-a-d-b-a: hearing impairment is annotated to NF1 itself (ORPHA:636) as well as to the microdeletion,
+        # and no deletion paper gives it a cause; NF1 reviews name it among the deficits a plexiform neurofibroma gives
+        # by where it grows (as proptosis), so it hangs off the tumour.
+        "HP:0000365": [("Plexiform Neurofibromas", "a plexiform neurofibroma of the ear or temporal region "
+                                                   "impairs hearing")],
         # G3.43-c-b: pheochromocytoma arises from biallelic NF1 loss in adrenal chromaffin cells, which hyperactivates
         # RAS-MAPK and drives the tumour (step 2 is the hyperactivation node the two-hit reaches).
         "HP:0002666": [("RAS-MAPK Pathway Hyperactivation", "biallelic NF1 loss in adrenal chromaffin cells "
