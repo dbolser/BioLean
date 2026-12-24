@@ -32135,6 +32135,89 @@ seeds-only (Opus extracting, Haiku checking), then an Opus recheck of every quot
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cerebrotendinous_xanthomatosis_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 11 reads
+## G3.31-a-b-a-ctx-a-a: CTX xanthomatosis off cholestanol accumulation (symptoms 26 -> 27 of 67)
+
+**One join.** Cerebrotendinous xanthomatosis's lowest share goes from 38.8 to 40.3 percent, still set by symptoms.
+Xanthomatosis (HP:0000991) joins through a new `HAND` entry under "Cholestanol and bile alcohol accumulation"
+(`cholestanolAndBileAlcoholAccumulation__xanthomatosis`). 32 derivations (31 before). Under the G3.15s line (Blocked on
+Dan) CTX goes to 27 of 67 too: all three papers are about CTX. Cost $0.56 (Opus extraction and Haiku check $0.38, Opus
+recheck $0.17).
+
+**Why a new step.** The tendon link stays without a sound quote: every sentence that puts xanthomas on tendons names
+tendon xanthomas, the child term. The papers that name xanthomas unqualified put them on cholestanol deposited in
+tissues in general, which is the accumulation step. The meaning asks for xanthomas or xanthomatosis named
+unqualified, and turns away tendon, skin or brain xanthomas alone.
+
+| quote | paper | Haiku | Opus |
+|---|---|---|---|
+| "accumulation of toxic precursors such as cholestanol cause chronic diarrhea, bilateral juvenile cataracts, tissue deposition of cholestanol and cholesterol (xanthomas), and ..." | 34485606 (mouse gene therapy, background) | sound | sound |
+| "accumulation in other tissues causes xanthomas, juvenile-onset atherosclerosis and cataracts" | 29434128 (case report) | sound | sound |
+| "formation of cholestanol is increased and it deposits in multiple tissues ... leading to disease manifestations such as cataract, xanthomas, and ..." | 41324091 (review) | sound | sound |
+
+Both checkers turned down "The xanthomas in CTX consist of tissue depositions of cholesterol and cholestanol crystals"
+(34485606: what they are made of, not a cause) and "bile alcohols that form xanthomas in tendons" (31018107: tendons
+only).
+
+**Searched, nothing sound (left as they were).**
+- **CSF cholestanol.** The decision asked for: the leaky barrier is not the step. The sentences that name CSF
+  cholestanol read it as a sign of a leaky blood-brain barrier (37508912, 33967188, 36619921); the checkers turned these
+  down in G3.31-a-b-a-ctx-a. The wider literature says plasma cholestanol barely crosses the barrier (17012751: "the
+  blood-brain barrier was intact to the passage of [4-14C]cholesterol and [4-14C]cholestanol"); brain cholestanol comes
+  mostly from the precursor 7-alpha-hydroxy-4-cholesten-3-one, which crosses about 100 times faster and is turned into
+  cholestanol in the brain (17325385, 33659184, 20511491). That would put CSF cholestanol under the disinhibited
+  precursor synthesis step, but none of those sentences names the CSF.
+- **Cerebellar and cerebral atrophy.** Three searches (CTX and cholestanol with atrophy or apoptosis; a general one on
+  sterol accumulation and brain atrophy, 500 most-cited papers). The nearest: "toxic effect on the neurons and myelinated
+  axons leading to atrophy" (27299000; atrophy of nothing named) and "Because patients with CTX have brain atrophy, it is
+  postulated that the adverse effects of cholestanol may be caused by increased apoptosis pathways" (23682184; it reasons
+  from the atrophy, it does not say what causes it).
+- **Ankle clonus and delayed somatosensory central conduction time.** The only candidates are "indicating" sentences, a
+  diagnosis drawn from the sign ("bilateral positive ankle clonus, indicating that the pyramidal tracts were damaged
+  bilaterally", 35949830), the same form the recheck turned down for 33655933. The conduction one is about hereditary
+  spastic paraplegia (35578252, "suggesting the presence of demyelination").
+- **The 8 unplaced signs.** Delusion: CTX papers list psychosis or hallucinations, and none gives a cause. Myocardial
+  infarction and angina: CTX sentences put premature atherosclerosis or coronary artery disease on cholestanol in the
+  vessel wall (32201602, 29951035), never myocardial infarction or angina, and the skeleton has no vascular step.
+  Respiratory insufficiency, abnormal circulating cholesterol, EMG axonal abnormality, lower limb weakness, EEG slowing:
+  no causal CTX sentence ("diffuse slow waves" in 38669366 is a finding; EEG sentences are about chenodiol improving it).
+
+- **Cautions.** No person has checked the marks. 34485606's "(xanthomas)" glosses the tissue deposition, so the paper
+  calls the deposit a xanthoma rather than saying it causes one; both checkers accepted it, and 29434128 and 41324091
+  state the cause outright.
+- **Checks.** `stamp_link_hash.py --only data/evidence/cerebrotendinous_xanthomatosis`: 0 stale. `paper_versions.py
+  --check` and `check_marks_current.py` clean. `lake.sh build BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.Chains`
+  clean. `uv run pytest` 858 passed, 5 skipped.
+
+    D=data/evidence/cerebrotendinous_xanthomatosis; M=BioLean/Lib/Diseases/CerebrotendinousXanthomatosis; SS=scripts/evidence/sentence_search.py
+    ID=cholestanolAndBileAlcoholAccumulation__xanthomatosis; CTX='(cerebrotendinous OR "sterol 27-hydroxylase" OR CYP27A1)'
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*|form\w*|deposit\w*|accumul\w*'
+    uv run python $SS search --n 400 --query "$CTX AND xanthom* AND OPEN_ACCESS:y" --term '\bxanthomas?\b|xanthomata|xanthomatosis' \
+        --term 'cholestanol|sterol|cholesterol|lipid' --term "$C" --out xan.tsv   # 34485606, 29434128 cut to xan-cut.tsv
+    uv run python $SS search --query 'cholestanol AND ("blood-brain barrier" OR "blood brain barrier" OR BBB)' \
+        --query 'cholestanol AND ("blood-brain barrier" OR BBB) AND OPEN_ACCESS:y' --n 500 --n 300 --term cholestanol --term 'barrier|BBB' \
+        --term 'cross\w*|enter\w*|penetrat\w*|pass\w*|transport\w*|leak\w*|permeab\w*|deriv\w*|origin\w*|plasma|circulat\w*|blood' --out bbb.tsv   # 34 in 20, no CSF
+    uv run python $SS search --n 400 --query "$CTX AND (\"cerebrospinal fluid\" OR CSF) AND OPEN_ACCESS:y" --term 'CSF|cerebrospinal' --term 'cholestanol|sterol' \
+        --term 'blood.brain barrier|apolipoprotein|apo ?B|LDL|lipoprotein|cross\w*|plasma|enter\w*|transport\w*' --out csf.tsv
+    uv run python $SS search --query '(cholestanol OR cerebrotendinous) AND ("cerebellar atrophy" OR "cerebral atrophy" OR "brain atrophy" OR "cortical atrophy" OR "cerebellum atrophy")' \
+        --query '(cholestanol OR cerebrotendinous) AND ("cerebellar atrophy" OR "cerebral atrophy" OR "brain atrophy" OR "cortical atrophy") AND OPEN_ACCESS:y' --n 600 --n 400 \
+        --term '(cerebellar|cerebral|brain|cortical|cerebellum|supratentorial|infratentorial)\w* .{0,30}atroph\w*|atrophy of the (cerebellum|cerebrum|brain|cerebral)' \
+        --term 'cholestanol|sterol|cholesterol|bile alcohol\w*|lipid|xanthom\w*' --out atr2.tsv   # 47 in 36, none causal
+    uv run python $SS search --query '("cerebellar atrophy" OR "cerebral atrophy" OR "brain atrophy") AND (cholesterol OR sterol OR oxysterol) AND (accumulation OR deposition) AND OPEN_ACCESS:y' \
+        --n 500 --sort 'CITED desc' --term '(cerebellar|cerebral|brain)\w* atroph\w*' --term 'cholesterol|sterol|cholestanol' --term 'accumul\w*|deposit\w*|storage|load\w*' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|secondary|induc\w*|contribut\w*|owing|underl\w*' --out atr3.tsv   # 2, neither
+    # also CTX searches on atrophy/apoptosis, clonus/evoked potentials, delusion/psychosis, MI/angina/coronary, EMG/weakness, EEG/respiratory/cholesterol
+    uv run python scripts/diseases/symptom_placement.py links cerebrotendinous_xanthomatosis --ids $ID   # after the HAND entry; meaning then edited by hand
+    uv run python $SS seed --links ${D}_symptom_links.json --id $ID --from xan-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $ID --keep-earlier --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 \
+        --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus \
+        --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cerebrotendinous_xanthomatosis_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
 ## G3.31-a-b-a-b-a-a: chronic granulomatous disease, ascites off abscess (symptoms 29 -> 30 of 60)
 
 **One join.** CGD's lowest share goes from 48.3 to 50.0 percent, still set by symptoms: ascites (HP:0001541) joins off

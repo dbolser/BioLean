@@ -121,4 +121,14 @@ def st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_e
     { pmid := 33977023, year := 2021, kind := .observational, polarity := .supports, note := "When activity of sterol 27‐hydroxylase is deficient, it's major substrate, 5β‐cholestane‐3α,7α,12α‐triol, accumulates in the liver and is metabolized by alternative pathways that result in elevated levels of C27 bile alcohols, detectable predominantly as bile tetrol glucuronides in plasma and bile pentol glucuronides in urine." }
   ]
 
+def st_cholestanolAndBileAlcoholAccumulation_xanthomatosis : Statement where
+  id := "st_cholestanolAndBileAlcoholAccumulation_xanthomatosis"
+  text := "cholestanol and bile alcohol accumulation raises xanthomatosis"
+  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_xanthomatosis)
+  evidence := [
+    { pmid := 29434128, year := 2018, kind := .observational, polarity := .supports, note := "The leading hypothesis is that accumulation of cholestanol and cholesterol in the plasma membrane induces apoptosis of the neurons, and accumulation in other tissues causes xanthomas, juvenile-onset atherosclerosis and cataracts (12, 13)." },
+    { pmid := 34485606, year := 2021, kind := .mechanistic, polarity := .supports, note := "Disruption of the bile acid biosynthesis pathway and accumulation of toxic precursors such as cholestanol cause chronic diarrhea, bilateral juvenile cataracts, tissue deposition of cholestanol and cholesterol (xanthomas), and progressive motor/neuropsychiatric alterations." },
+    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." }
+  ]
+
 end BioLean.Diseases.CerebrotendinousXanthomatosis
