@@ -1068,11 +1068,19 @@
    },
    "seed_pmids": [
     "31551819",
-    "37365666"
+    "37365666",
+    "39748904",
+    "33375093"
    ],
    "seed_sentences": {
     "37365666": [
      "Dietary tryptophan deficiency may contribute to serotonin depletion in the central nervous system (CNS) and cause self-mutilation and aggression [30, 31]."
+    ],
+    "39748904": [
+     "Taken together, these findings imply that 5-HT depletion can trigger aggression both inwardly (i.e., self-harm or suicide), and outwardly (i.e., emotional abuse or physical attacks); this aligns well with experimental results on 5-HT depletion in humans (55)."
+    ],
+    "33375093": [
+     "Disorders in serotonin neurotransmission lead to learning difficulties, especially in relation to the development of speech and verbal abilities [220] and generally have negative effect on cognitive abilities and behavior (self-harm, anxiety, depression, aggression, antisocial behavior)."
     ]
    },
    "lean": {

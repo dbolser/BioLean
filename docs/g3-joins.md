@@ -29061,6 +29061,39 @@ Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b,
     # cut each to the chosen sentences, `seed --from`, then the G3.12w-e-a run / check / review / skeleton_chains.py /
     # other_disease_quotes.py --write / g3.py --write-figures block above, with --ids $IDS
 
+## G3.12w-h-a: phenylketonuria, self-mutilation off low serotonin synthesis: no sound sentence (no figure moves)
+
+**Negative.** Phenylketonuria stays at 77.8 percent, set by symptoms (28 of 36). Self-mutilation (HP:0000742) off
+reduced serotonin biosynthesis (step 11) found no sound sentence.
+
+**Search.** One free Europe PMC full-text sentence search, wider on the agent than G3.12w-h's (Tph2, 5,7-DHT, PCPA,
+Pet-1, "serotonin-deficient", low serotonin, 5-HIAA) and on the sign (self-injury, self-biting, self-harm, barbering,
+excessive grooming, ulcerative dermatitis): 373 papers, 16 sentences in 14. No sentence names a Tph2 knockout or a
+serotonergic lesion as causing self-injury; most are associations (low CSF 5-HIAA in suicide attempters, TPH2
+polymorphisms), lists of risk factors, or antidepressant side effects. Two were seeded with `seed --from` and read
+seeds-only (Opus extract, Haiku check) then an Opus recheck, with the earlier 37365666 seed:
+
+| pmid | quote (short) | Haiku | Opus | why not |
+|---|---|---|---|---|
+| 37365666 | "Dietary tryptophan deficiency may contribute to serotonin depletion ... and cause self-mutilation" | no | no | cause is tryptophan deficiency; depletion and self-mutilation listed in parallel |
+| 39748904 | "5-HT depletion can trigger aggression ... inwardly (i.e., self-harm or suicide)" | no | no | depletion, not synthesis; self-harm or suicide is broader than self-mutilation |
+| 33375093 | "Disorders in serotonin neurotransmission lead to ... behavior (self-harm, ...)" | no | no | neurotransmission, not synthesis; the paragraph is about raised blood serotonin in ASD |
+
+**Where this leaves it.** Two sentence searches (G3.12w-h, G3.12w-h-a) give no sentence that names low serotonin
+synthesis as the cause of self-mutilation itself. The literature ties low serotonin to self-harm and suicide (broader
+than the sign) or to aggression, and the animal self-injury models (Lesch-Nyhan, isolation-reared monkeys) are
+off-mechanism. Drop this route; phenylketonuria's ceiling question goes back to Dan (G3.12w-a-d).
+
+**Cost.** Seeds-only run $0.21, Opus recheck $0.09. The search cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` as in G3.12w-b, `C` as in G3.12w-h plus `develop\w*|display\w*|exhibit\w*|show\w*`,
+and `ID=reducedSerotoninBiosynthesis__selfMutilation`:
+
+    SER='serotonin|5-HT\b|serotonergic|5-hydroxytryptamine|5-HIAA|tryptophan hydroxylase|TPH2?\b|5,7-DHT|5,7-dihydroxytryptamine|PCPA|p-chlorophenylalanine|para-chlorophenylalanine|Pet-?1'
+    uv run python $SS search --n 400 --query '("self-injurious" OR "self-injury" OR "self-mutilation" OR "self-mutilating" OR "self-biting" OR "self-harm" OR "barbering" OR "skin lesions" OR "ulcerative dermatitis" OR "excessive grooming") AND ("Tph2" OR "tryptophan hydroxylase 2" OR "5,7-dihydroxytryptamine" OR "5,7-DHT" OR "p-chlorophenylalanine" OR "PCPA" OR "Pet-1" OR "serotonin-deficient" OR "serotonin deficient" OR "lack of serotonin" OR "low serotonin" OR "5-HIAA") AND OPEN_ACCESS:y' \
+        --term 'self[- ]?(injur\w*|mutilat\w*|harm\w*|bit\w*)|barbering|excessive grooming|ulcerative dermatitis' --term "$SER" --term "$C" --out sib2.tsv
+    # cut sib2.tsv to the 39748904 and 33375093 sentences, `seed --from`, then the G3.12w-e-a run / check / review block
+
 ## G3.17h-a-next-2-genes: type 1 diabetes, six genes join by the MS-genes route (genes 6 -> 12 of 31)
 
 **Type 1 diabetes genes 6 -> 12 of 31 (19.4 -> 38.7 percent).** T1D's lowest share rises from 19.4 percent (set by

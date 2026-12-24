@@ -463,12 +463,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (novelty seeking falling in de novo or drug-naive Parkinson's) would firm it. One sentence search, seeds-only run
   (`docs/g3-joins.md`, "G3.13o-b"). The remaining Parkinson's symptoms not joined all wait on Dan (G3.13h, G3.15s) or
   found no causal sentence (G3.13o, o-a, o-b).
-- **G3.12w-h-a Phenylketonuria: self-mutilation off low serotonin synthesis** (tiny, low yield; from G3.12w-h). The one
-  sentence found (37365666, "Dietary tryptophan deficiency may ... cause self-mutilation and aggression") names
-  tryptophan deficiency, a step upstream of serotonin synthesis, so Opus held it unsound. A sentence naming low brain
-  serotonin (or a Tph2 knockout, or 5,7-DHT lesion) as the cause of self-injurious behaviour would join it (step 11 ->
-  self-mutilation is placed and ready, 28 -> 29 of 36). Lesch-Nyhan papers are off-mechanism (purine, not serotonin).
-  `docs/g3-joins.md`, "G3.12w-h".
 - **G3.30a-ald-next-b Adrenoleukodystrophy: the five white-matter terms** (small, study; from G3.30a-ald-next). CNS
   demyelination, abnormal cerebral white matter morphology and their children (periventricular white matter,
   diffuse cerebral demyelination, cerebral dysmyelination) sit off inflammatory cerebral demyelination with 0 seeds:
@@ -1652,7 +1646,8 @@ Any time:
   gait imbalance link and take malaria to 100. `docs/g3-joins.md`, "G3.32-n-a".
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 28 of 36
   (77.8, since G3.12w-h joined compulsive behaviour off low serotonin synthesis) set the floor; 90 percent needs 33.
-  Self-mutilation is the one live route left (G3.12w-h-a, 29 of 36 if it joins). The rest leave no route:
+  No live route is left: self-mutilation off low serotonin synthesis found no sound sentence in a second search
+  (G3.12w-h-a; quotes name depletion, self-harm or suicide, or neurotransmission). The rest leave no route either:
   ADHD found no sound sentence in four searches, so it is unreachable under D5 for now (G3.12w-c-a; it would join
   only if "ADHD symptoms" may stand for ADHD, quote 39339712, 29 of 36, 80.6); cerebral
   calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), self-mutilation only tryptophan-deficiency
