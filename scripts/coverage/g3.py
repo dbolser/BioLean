@@ -988,6 +988,9 @@ class ChecklistCoverage:
     # Steps only, reported beside the share and not taken from it (G3.21a-d-i-t-d-a-a-c-a-a-a): covered steps
     # that DisMech gives a parent step but that no sound effect link reaches (`sound_link_reaches`).
     unlinked_items: list[str] = field(default_factory=list)
+    # Symptoms only: checklist items no model entity places, so neither covered nor mapped (G3.31-a-b: the
+    # SemMedDB proposer reads them as candidate effects).
+    unplaced_items: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -1284,6 +1287,7 @@ def evaluate_disease(
 
             covered_sym: list[str] = []
             mapped_uncov_sym: list[str] = []
+            unplaced_sym: list[str] = []
             for hid, label in sorted(kept_hpos.items()):
                 ent_names = _resolve_item_entities(
                     "symptoms", hid, [hid], mappings, model
@@ -1294,6 +1298,7 @@ def evaluate_disease(
                 sym_ents = ent_names - step_ents
                 disease_symptom_entities.update(sym_ents)
                 if not ent_names:
+                    unplaced_sym.append(f"{hid} ({label})" if label else hid)
                     continue
                 if any(
                     br.end_entity in sym_ents and br.end_target_kind in EFFECT_TARGET_KINDS
@@ -1314,6 +1319,7 @@ def evaluate_disease(
                 unfiltered_total=len(by_hpo),
                 covered_items=covered_sym,
                 mapped_uncovered_items=mapped_uncov_sym,
+                unplaced_items=unplaced_sym,
             )
 
         # Qualifying cause-to-symptom derivations:

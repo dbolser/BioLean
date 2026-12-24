@@ -153,6 +153,11 @@ def test_real_repo_g3_baseline() -> None:
     assert "HP:0000298 (Mask-like facies)" not in pd.checklists["symptoms"].mapped_uncovered_items
     assert "HP:0002362 (Shuffling gait)" in pd.checklists["symptoms"].mapped_uncovered_items
     assert "HP:0002396 (Cogwheel rigidity)" not in pd.checklists["symptoms"].mapped_uncovered_items
+    # G3.31-a-b: the unplaced items close the partition of the kept symptoms.
+    sym = pd.checklists["symptoms"]
+    parts = [sym.covered_items, sym.mapped_uncovered_items, sym.unplaced_items]
+    assert sum(map(len, parts)) == sym.total and len(set().union(*parts)) == sym.total
+    assert sym.unplaced_items
     assert pd.checklists["treatments"].total == 27
     # G3.13c states serotonergic transmission, not step 11 (raphe neuron loss); G3.16a, b add iron accumulation
     # (step 29) and REM atonia loss (step 22), and put 27 more steps in the model (StepEntities.lean)
