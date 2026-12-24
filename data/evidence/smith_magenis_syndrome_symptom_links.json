@@ -1,6 +1,6 @@
 {
- "_about": "33 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
- "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed). G3.43-d-b (2026-12-22): 2 `HAND` links added off the deletion, hypotonia and motor delay (the genotype-phenotype papers find both commoner with the deletion than with RAI1 mutations); seeds cleared, meanings written by hand, seeded from a citing-paper search (CITES: Girirajan 2006, Edelman 2007). G3.43-d-c (2026-12-22): 1 `HAND` link off RAI1 haploinsufficiency, midface retrusion (Rai1 knockdown in Xenopus gives midface hypoplasia, Tahir 2014); no craniofacial step added (no sentence says the neural crest defect gives a named facial sign; only the broader craniofacial abnormalities, D5); seeds cleared, meaning written by hand, seeded from a free sentence search. G3.43-d-c-a (2026-12-24): 3 `HAND` links, EEG abnormality off RAI1 haploinsufficiency (Rai1+/- and Rai1-deficient mice have an abnormal EEG), abnormal renal morphology and ventriculomegaly off the deletion (29138588's genotype sentence; deletion-carrier cortical organoids, 40882620); seeds cleared, meanings written by hand, seeded from a free sentence search.",
+ "_about": "35 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed). G3.43-d-b (2026-12-22): 2 `HAND` links added off the deletion, hypotonia and motor delay (the genotype-phenotype papers find both commoner with the deletion than with RAI1 mutations); seeds cleared, meanings written by hand, seeded from a citing-paper search (CITES: Girirajan 2006, Edelman 2007). G3.43-d-c (2026-12-22): 1 `HAND` link off RAI1 haploinsufficiency, midface retrusion (Rai1 knockdown in Xenopus gives midface hypoplasia, Tahir 2014); no craniofacial step added (no sentence says the neural crest defect gives a named facial sign; only the broader craniofacial abnormalities, D5); seeds cleared, meaning written by hand, seeded from a free sentence search. G3.43-d-c-a (2026-12-24): 3 `HAND` links, EEG abnormality off RAI1 haploinsufficiency (Rai1+/- and Rai1-deficient mice have an abnormal EEG), abnormal renal morphology and ventriculomegaly off the deletion (29138588's genotype sentence; deletion-carrier cortical organoids, 40882620); seeds cleared, meanings written by hand, seeded from a free sentence search. G3.31-a-b-a-ctx (2026-12-24): 2 `HAND` sign-to-sign links SemMedDB proposed, hearing impairment -> hyperacusis and sleep disturbance -> atypical behavior (the direct claim on HPO's exact synonym behavioural problems, not the child-term placement dropped in G3.43-d); meanings written by hand, seeded from SemMedDB and free sentence searches.",
  "context": "Smith-Magenis syndrome",
  "lean": {
   "imports": [
@@ -827,6 +827,130 @@
     "name": "st_contiguousGeneDeletionAt17p112_abnormalRenalMorphology",
     "text": "contiguous-gene deletion at 17p11.2 raises abnormal renal morphology",
     "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_abnormalRenalMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sleepDisturbance__atypicalBehavior",
+   "agent": "Sleep disturbance",
+   "effect": "raises",
+   "target": "Atypical behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000708",
+   "placed_by": "hand (G3.12m): disturbed sleep worsens daytime behaviour",
+   "meaning": "Sleep disturbance (poor, short, fragmented or disrupted sleep, sleep problems or difficulties) of any origin gives atypical behavior: behavioural problems, such as daytime behaviour problems, tantrums, aggression or externalizing behaviour. A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-b-a-ctx): the disturbed sleep itself, not the circadian or RAI1 defect behind it. The quote must name both ends (behavioural problems, behaviour problems, behavioural difficulties or disturbances, problem or challenging behaviour) and say that the first causes, contributes to, worsens or raises the risk of the second, in Smith-Magenis syndrome, another disease or in general. A correlation or co-occurrence alone (\"associated with\", \"predicted\", \"correlated\"), a list of features that names both, or a drug that causes both, is not the link. D5: it must name behaviour problems in general or a behaviour problem, not anxiety, attention, mood or cognition alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34316024",
+     "40443456",
+     "24519454",
+     "42245471",
+     "29329513",
+     "39126013"
+    ]
+   },
+   "seed_pmids": [
+    "20301487",
+    "34316024",
+    "40443456",
+    "24519454",
+    "42245471",
+    "29329513",
+    "39126013",
+    "36335370",
+    "38147644",
+    "28579842",
+    "33972922",
+    "19300564",
+    "23129488",
+    "35693977",
+    "29751511",
+    "28689312"
+   ],
+   "seed_sentences": {
+    "36335370": [
+     "The results suggest that deterioration in sleep quality, sleep difficulties, daytime arousal difficulties, and sleep disturbances may increase the risk of behavioral problems in adolescents."
+    ],
+    "38147644": [
+     "The model suggests that sensory sensitivity and sleep difficulties may contribute to behavioral issues among preschoolers."
+    ],
+    "28579842": [
+     "Short-term consequences of sleep disruption include increased stress responsivity; somatic problems; reduced quality of life (QoL); emotional distress; mood disorders and other mental health problems; cognition, memory, and performance deficits; and behavior problems in otherwise healthy individuals."
+    ],
+    "33972922": [
+     "Poor sleep causes a higher percentage of behavioural problems (such as stereotypy and self-injurious behaviour) than observed with good sleep."
+    ],
+    "19300564": [
+     "Poor sleep quality can exacerbate behavioral problems among patients and add to the burden experienced by caregivers."
+    ],
+    "23129488": [
+     "Children with neurological and developmental disorders have a higher prevalence of sleep disturbances than their unaffected peers.1 Sleeping difficulties are often chronic and can result in additional learning and behaviour problems,2 affect the whole family’s health and wellbeing, and impair ability to continue in employment or further education.3 Despite limited evidence of the effectiveness of exogenous melatonin and some concerns regarding safety, it is commonly prescribed to children with neurodevelopmental delay, with wide variations in dose,4 because of its sleep phase shifting and hypnotic properties5 6."
+    ],
+    "35693977": [
+     "Sleep problems contribute to heightened daytime cognitive, adaptive and behavioral problems among children and adolescents (68)."
+    ],
+    "29751511": [
+     "Sleep disturbances may also contribute to stress in families of children with ASD, and may also worsen problem behaviors in this clinical population [96]."
+    ],
+    "28689312": [
+     "Sleep disturbances in children can lead to emotional and behavioral problems, as well as to cognitive deterioration within the executive function domain, affecting functions such as mental flexibility, cognitive inhibition, and working memory [2]."
+    ]
+   },
+   "lean": {
+    "name": "st_sleepDisturbance_atypicalBehavior",
+    "text": "sleep disturbance raises atypical behavior",
+    "claim": ".effect p_sleepDisturbance .pos (.phenotype p_atypicalBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hearingImpairment__hyperacusis",
+   "agent": "Hearing impairment",
+   "effect": "raises",
+   "target": "Hyperacusis",
+   "checklist": "symptoms",
+   "item_id": "HP:0010780",
+   "placed_by": "hand (G3.12m): hearing loss raises central auditory gain and gives hyperacusis",
+   "meaning": "Hearing impairment (hearing loss, deafness, cochlear damage, noise-induced or sensorineural hearing loss) of any origin gives hyperacusis: over-sensitivity to sounds of ordinary loudness, often through raised central auditory gain. A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-b-a-ctx): the hearing loss itself, not the RAI1 or deletion defect behind it. The quote must name both ends and say that the first causes, gives rise to or leads to the second, in Smith-Magenis syndrome, another disease or in general. D5: it must name hyperacusis itself (or sound or noise hypersensitivity), not loudness recruitment, tinnitus or misophonia alone. A list of features that names both, or one that only says the two occur together, is not the link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40724914"
+    ]
+   },
+   "seed_pmids": [
+    "20301487",
+    "40724914",
+    "22641191",
+    "31669363",
+    "25386157",
+    "25962854",
+    "25679778",
+    "25028612"
+   ],
+   "seed_sentences": {
+    "22641191": [
+     "The present study uses a systems engineering approach to delineate the relationship between tinnitus and hyperacusis as a result of either hearing loss in the ear or an imbalanced state in the brain."
+    ],
+    "31669363": [
+     "Noise-induced hearing loss generally induces loudness recruitment, but sometimes gives rise to hyperacusis, a debilitating condition in which moderate intensity sounds are perceived abnormally loud."
+    ],
+    "25386157": [
+     "Hearing loss often gives rise to subjective tinnitus, a phantom ringing, buzzing, or hissing sensation that occurs in the absence of an external sound, and hyperacusis, an auditory hypersensitivity disorder in which low- to moderate-intensity sounds are perceived as intolerably loud or even painful (2–4)."
+    ],
+    "25962854": [
+     "Hearing loss often triggers an inescapable buzz (tinnitus) and causes everyday sounds to become intolerably loud (hyperacusis), but exactly where and how this occurs in the brain is unknown."
+    ],
+    "25679778": [
+     "While increased excitability might arise from early auditory regions, cochlear hearing loss has been shown to elicit central increases in gain, which may lead to hyperacusis [44, 45]."
+    ],
+    "25028612": [
+     "Furthermore, as hearing loss may be etiologically responsible for the development of a number of secondary diseases, like hyperacusis (for review see [5]), tinnitus [6, 7], or depression due to social isolation [8], the problem of NIHL should be of immensely growing importance."
+    ]
+   },
+   "lean": {
+    "name": "st_hearingImpairment_hyperacusis",
+    "text": "hearing impairment raises hyperacusis",
+    "claim": ".effect p_hearingImpairment .pos (.phenotype p_hyperacusis)"
    },
    "need": 1
   }

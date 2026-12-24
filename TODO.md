@@ -62,12 +62,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
   non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
   "G3.12w-g-a and G3.12w-g-b".
-- **G3.31-a-b-a SemMedDB proposals on unplaced signs, beyond Fabry and ALD** (small; from G3.31-a-b). `semmed.py
-  propose` now reads `g3.py --json`'s `unplaced_items`: 378 rows reach 93 unplaced signs. G3.31-a-b read only Fabry's
-  (8, all noise) and ALD's (40, 3 joined). Read the first sentences for Gaucher (141 rows, 22 signs; symptoms 71 of
-  147), then cerebrotendinous xanthomatosis (26, 6), colorectal cancer (22, 8), Smith-Magenis (14, 7) and chronic
-  granulomatous disease (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a `HAND` entry, which
-  places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
+- **G3.31-a-b-a SemMedDB proposals on unplaced signs: Gaucher, colorectal cancer, CGD** (small; from G3.31-a-b).
+  `semmed.py propose` reads `g3.py --json`'s `unplaced_items`. Read so far: Fabry (8 rows, all noise), ALD (40, 3
+  joined), CTX (28, all noise) and Smith-Magenis (14, 2 joined; G3.31-a-b-a-ctx). Left: Gaucher (141 rows, 22 signs;
+  symptoms 71 of 147), colorectal cancer (22, 8) and chronic granulomatous disease (9, 7); expect about 1 in 10 causal.
+  A join on an unplaced sign needs a `HAND` entry, which places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
+- **G3.31-a-b-a-ctx-a Cerebrotendinous xanthomatosis: place the unplaced signs its own steps name** (small; from
+  G3.31-a-b-a-ctx). CTX symptoms are 17 of 67, and SemMedDB gave nothing on its 23 unplaced signs. Several are named by
+  CTX's own DisMech steps: cataract (ocular cholestanol deposition and cataractogenesis), elevated circulating and
+  urinary bile alcohol and CSF cholestanol (cholestanol and bile alcohol accumulation), xanthomatosis, xanthelasma and
+  tuberous xanthoma (sterol deposition in tendons, or a skin deposition node), diarrhoea (chenodeoxycholic acid
+  deficiency), cerebellar and cerebral atrophy and periventricular white matter (CNS sterol deposition). First find why
+  cataract is unplaced although a step names it, then `HAND` entries and sentence searches; up to about 10 signs.
+  `docs/g3-joins.md`, "G3.31-a-b-a-ctx".
 - **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
   from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
   matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
