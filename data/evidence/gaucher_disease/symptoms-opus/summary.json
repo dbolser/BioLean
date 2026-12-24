@@ -1361,14 +1361,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.110153,
    "cost_per_sound_quote_usd": 0.055077
+  },
+  {
+   "link": "feedingDifficulties__growthDelay",
+   "statement": "Feeding difficulties raises Growth delay",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 11,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 9,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.295695,
+   "cost_per_sound_quote_usd": 0.026881
+  },
+  {
+   "link": "anemia__growthDelay",
+   "statement": "Anemia raises Growth delay",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.142099,
+   "cost_per_sound_quote_usd": 0.02842
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.353394,
- "links_not_run": 93,
+ "cost_checker_usd": 0.437794,
+ "links_not_run": 97,
  "links_waiting": 0,
- "sound_quotes": 185,
- "cost_total_usd": 0.353394,
+ "sound_quotes": 201,
+ "cost_total_usd": 0.437794,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

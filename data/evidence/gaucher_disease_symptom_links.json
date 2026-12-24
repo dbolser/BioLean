@@ -1,5 +1,5 @@
 {
- "_about": "97 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "99 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -3325,6 +3325,126 @@
     "name": "st_dysphagia_cough",
     "text": "dysphagia raises cough",
     "claim": ".effect p_dysphagia .pos (.phenotype p_cough)"
+   },
+   "need": 1
+  },
+  {
+   "id": "feedingDifficulties__growthDelay",
+   "agent": "Feeding difficulties",
+   "effect": "raises",
+   "target": "Growth delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001510",
+   "placed_by": "hand (G3.12m): an infant who feeds poorly takes in too little to grow",
+   "meaning": "In Gaucher disease, feeding difficulties (or: poor feeding, feeding problems, inadequate feeding) leads to growth delay. A symptom-to-symptom link (G3.31-a-b-a-gaucher-a): feeding difficulties of any origin. A list of features that names both is not the link, nor a syndrome or gene named as causing both; growth delay named as coming from malnutrition the poor feeding gives counts. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name growth delay itself (or growth retardation, growth failure, poor growth, delayed or retarded growth, growth deficiency, its exact synonyms; impaired growth or growth suppression as plain words for them), not a broader, narrower or neighbouring sign: fetal or intrauterine growth restriction, short stature and stunting (a low height for age), failure to thrive, low or decreased body weight and poor weight gain are other signs.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41751844",
+     "39767201",
+     "28933363",
+     "38929247",
+     "41181181"
+    ]
+   },
+   "seed_pmids": [
+    "41751844",
+    "39767201",
+    "28933363",
+    "38929247",
+    "41181181",
+    "32606703",
+    "19812589",
+    "24942262",
+    "32674427",
+    "33805950",
+    "26512256",
+    "7324572",
+    "41577671",
+    "40452674"
+   ],
+   "seed_sentences": {
+    "32606703": [
+     "Feeding difficulties among children with CP play an important role in the pathogenesis of malnutrition and increase the risk of growth failure.65 Physical growth is a fundamental measure of heath and well-being in children.66 Besides growth failure, the consequences of malnutrition include decreased cerebral function, impaired immune function, impaired circulation with poor wound healing, and diminished respiratory muscle strength.62"
+    ],
+    "19812589": [
+     "Advances in neonatal intensive care have increased survival along with the consequences of airway and digestive morbidities as well as increased resource usage to improve quality of life.1, 2, 3 Inadequate feeding capabilities in premature infants often lead to poor nutritional status and growth failure with their consequences on the subsequent stages of growth and neurodevelopmental milestones.4 Although the prevalence of feeding difficulties in premature infants is well recognized, the nature of feeding milestones including the timeline for acquisition of independent swallowing abilities as well as the impact of co-morbidity factors influencing these skills among premature neonates has not been well described."
+    ],
+    "24942262": [
+     "Similarly, gastrointestinal issues such as constipation, reflux, and feeding difficulties remained prevalent [7,8] and may contribute to poor growth [11]."
+    ],
+    "32674427": [
+     "Children with non-IgE-GI-FA can experience poor growth, which may be attributed to increased losses due to intestinal malabsorption and/or to limited food intake due to feeding difficulties, which are found in up to 30% of these patients [64,168]."
+    ],
+    "33805950": [
+     "Kabuki syndrome patients frequently present with poor feeding and nutrition, which leads to poor growth."
+    ],
+    "26512256": [
+     "KS patients are typically born with normal growth parameters, but fail to thrive during infancy and show postnatal growth retardation because of feeding problems caused by poorly coordinated sucking and swallowing, as well as gastroesophageal reflux in some patients5)."
+    ],
+    "7324572": [
+     "Feeding problems due to recurrent fistulae have led to growth retardation in another patient, while a third patient has regurgitation symptoms."
+    ],
+    "41577671": [
+     "Eight patients suffered from feeding difficulties, with the need for a gastrointestinal tube during infancy for six of them, resulting in growth delay or low weight."
+    ],
+    "40452674": [
+     "Other clinical features reported in A-T include oral feeding problems, hypothyroidism, and gonadal failure, which cause low body weight with myopenia, altered body composition, and general growth failure [5]."
+    ]
+   },
+   "lean": {
+    "name": "st_feedingDifficulties_growthDelay",
+    "text": "feeding difficulties raises growth delay",
+    "claim": ".effect p_feedingDifficulties .pos (.phenotype p_growthDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "anemia__growthDelay",
+   "agent": "Anemia",
+   "effect": "raises",
+   "target": "Growth delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001510",
+   "placed_by": "hand (G3.12m): chronic anaemia starves growing tissue of oxygen and slows growth",
+   "meaning": "In Gaucher disease, anemia (a low haemoglobin or red cell count, from marrow infiltration and hypersplenism) leads to growth delay. A symptom-to-symptom link (G3.31-a-b-a-gaucher-a): chronic anaemia of any origin, such as thalassaemia. A list of features that names both is not the link, nor a disease, gene, infection or hypersplenism named as causing both; anaemia named as one contributing factor among others counts. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name growth delay itself (or growth retardation, growth failure, poor growth, delayed or retarded growth, growth deficiency, its exact synonyms; impaired growth or growth suppression as plain words for them), not a broader, narrower or neighbouring sign: fetal or intrauterine growth restriction, short stature and stunting (a low height for age), failure to thrive, low or decreased body weight and poor weight gain are other signs.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41751844",
+     "39767201",
+     "28933363",
+     "38929247",
+     "41181181"
+    ]
+   },
+   "seed_pmids": [
+    "41751844",
+    "39767201",
+    "28933363",
+    "38929247",
+    "41181181",
+    "35928543",
+    "27478602",
+    "24275591",
+    "10025873"
+   ],
+   "seed_sentences": {
+    "35928543": [
+     "Key contributing factors to stunted growth in patients with TM include chronic anemia, transfusion-related iron overload, and chelation toxicity."
+    ],
+    "27478602": [
+     "In children with CKD the risk factors that contribute to impaired growth include: malnutrition, metabolic acidosis, mineral and bone disorders, anaemia, and fluid and electrolyte abnormalities [48–51]."
+    ],
+    "24275591": [
+     "A major clinical feature of patients with thalassemia is growth retardation due to anemia, therefore, the hematological parameters, weanling weight and post-weanling weight of pups obtained from vitrified warmed embryo transfers were studied for the first time in this report."
+    ],
+    "10025873": [
+     "In addition, body growth suppression, presumed to be due to anemia and/or intussusception as a consequence of numerous polyps in the intestine, was alleviated."
+    ]
+   },
+   "lean": {
+    "name": "st_anemia_growthDelay",
+    "text": "anemia raises growth delay",
+    "claim": ".effect p_anemia .pos (.phenotype p_growthDelay)"
    },
    "need": 1
   }

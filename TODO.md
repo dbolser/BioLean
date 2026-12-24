@@ -87,11 +87,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   perforation case ("A growing abscess ... causing bacterial ascites", 37665490). A free sentence search for an
   intra-abdominal or liver abscess giving ascites, then a `HAND` entry for ascites (HP:0001541) off abscess
   (HP:0025615, joined). Skip if every sentence is peritonitis from perforation. `docs/g3-joins.md`, "G3.31-a-b-a-b-a".
-- **G3.31-a-b-a-gaucher-a Gaucher growth delay off feeding difficulties or anaemia** (tiny; from G3.31-a-b-a-gaucher).
-  SemMedDB has one causal sentence each ("Feeding problems ... have led to growth retardation", 7324572; "growth
-  retardation due to anemia", thalassaemia, 24275591); not run. A free sentence search for each, then a `HAND` entry
-  for growth delay (HP:0001510); failure to thrive -> growth delay is circular (FTT is growth failure), skip it.
-  `docs/g3-joins.md`, "G3.31-a-b-a-gaucher".
 - **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
   from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
   matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
