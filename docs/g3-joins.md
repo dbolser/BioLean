@@ -28326,6 +28326,79 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next-b-a: 13 more skeleton symptom links ask for their HPO term (Gaucher symptoms 75 -> 73 of 147, Rett 27 -> 25 of 46)
+
+**Two figures fall.** Gaucher disease symptoms 75 -> 73 of 147 (51.0 -> 49.7 percent; gait disturbance and flexion
+contracture hung off progressive spasticity); Rett syndrome symptoms 27 -> 25 of 46 (58.7 -> 54.3 percent; stereotypical
+hand wringing and absent speech). Both are still set by symptoms. No other figure moves.
+
+**The list.** `data/diseases/skeleton_target_vs_term.tsv` lists every skeleton symptom link (a link in a
+`skeleton_links.py` file whose Lean claim ends on a phenotype; hand links left out) whose DisMech `target` differs from
+the label at the end of `lean.text`: 132 of 892. (The 79 of 1,067 in G3.17g-a-next-2-ms-genes-c-next-b came from a
+count whose rule is not recorded; this one is case-blind and exact.) 106 are synonyms or ask for a narrower sign
+(Hemarthrosis, joint hemorrhage; "Infantile form cataract", cataract), which the checker can only make stricter. 15 ask
+for a broader sign: MS's two fixed in G3.17g-a-next-2-ms-genes-c-next-b and 13 fixed here. 6 look broader but are not
+(asthma's "Rapid breathing" and Smith-Magenis's "Developmental delay" are HPO exact synonyms of the term; CTX's
+"Abnormal enzyme/coenzyme activity" is HP:0012379's old label; café-au-lait macules, Erlenmeyer flask deformity and optic
+pathway glioma are near synonyms in their disease). 5 name a different thing, not a broader one (hostility for anger,
+acute chest syndrome for respiratory distress, splenic sequestration for splenomegaly, Fabry's renal Gb3 inclusions for a
+Gb3 measurement, twice): next step in `TODO.md`.
+
+**The 13.** Each `target` is now "Label (HP:id)" and each `meaning` names the term, says DisMech's step name is broader,
+and says what names the term and what does not (as MS's hypoesthesia). A rerun of `skeleton_links.py` keeps both.
+
+| disease | DisMech target -> HPO term | sound papers before -> after |
+|---|---|---|
+| achondroplasia | Disproportionate short stature -> disproportionate short-limb short stature (HP:0008873) | 1 -> 0 |
+| adrenoleukodystrophy | Bladder and Bowel Dysfunction (AMN) -> urinary incontinence (HP:0000020) | 0 -> 0 |
+| chronic granulomatous disease | Gastric outlet obstruction -> pyloric stenosis (HP:0002021) | 1 -> 1 |
+| cystic fibrosis | Reduced Female Fertility -> female infertility (HP:0008222) | 0 -> 0 |
+| Duchenne muscular dystrophy | Cardiomyopathy -> dilated cardiomyopathy (HP:0001644) | 3 -> 2 |
+| Gaucher disease | Spasticity -> progressive spasticity (HP:0002191) | 1 -> 0 |
+| Huntington disease | Developmental Regression and Delay -> developmental regression (HP:0002376) | 6 -> 0 |
+| multiple sclerosis | Gait and Balance Issues -> gait disturbance (HP:0001288) | 2 -> 2 |
+| neurofibromatosis type 1 | Learning Difficulties -> specific learning disability (HP:0001328) | 3 -> 1 |
+| phenylketonuria | Hypopigmentation -> hypopigmentation of the skin (HP:0001010) | 1 -> 1 |
+| Rett syndrome | Stereotypical Hand Movements -> stereotypical hand wringing (HP:0012171) | 1 -> 0 |
+| Rett syndrome | Loss of Spoken Language -> absent speech (HP:0001344) | 1 -> 0 |
+| sickle cell disease | Stroke -> ischemic stroke (HP:0002140) | 3 -> 2 |
+
+**Recheck.** The links' 29 sound quotes (in 10 diseases) were rechecked by Opus under the new link text
+(`<disease>/opus-g3.17g-a-next-2-ms-genes-c-next-b-a`, MS `steps-opus-...`; $1.78), then `review`ed into each disease's
+marks. What fell, and why: Huntington's 6 GLUT1-deficiency papers all say developmental delay, which is a lag, not a
+loss; Gaucher's one quote says "weakness and spasticity" with no progression; Rett's two say "stereotypic hand
+movements" (no wringing) and "loss of speech" (not said to be complete); NF1 keeps 36351971 ("Like NF1 patients ...
+deficits in learning") and loses a mouse spatial-learning quote not tied to patients (34576341) and an association
+("related to", 41755573); Duchenne loses 42851489 (falling ejection fraction, no dilatation) and one quote naming
+cardiomyopathy of unnamed kind; sickle cell loses 42164002 ("stroke" of unnamed kind). Achondroplasia's one quote
+(42028063, "rhizomelic shortening of the limbs, leading to disproportionate short stature") names the term, but Opus
+now says it does not name the agent (reduced growth of endochondral bones); that is not the narrowing, and the verdict
+stands as the checker gave it (as 41918765 in G3.17g-a-next-2-ms-genes-c-next-b). Its earlier `opus` row had no link
+hash, so `check_marks_current.py` saw two rechecks disagree; the row now carries the hash of the link it was judged
+under (201cd46aee), and the folder is current.
+
+**What it shows.** Two of the falls are the skeleton's grounding, not the evidence: DisMech names Spasticity and Loss
+of Spoken Language, and the Gaucher and Rett checklists hold spasticity (HP:0001257) and loss of acquired spoken
+language (HP:6001483) themselves (both covered by other links), but the skeleton grounds the steps at narrower terms. Regrounding
+them is the next step in `TODO.md`; it needs a person's call, as `data/diseases/step_terms.tsv` did (G3.4b).
+
+**Cautions.** No person has checked the marks. A rerun of `skeleton_links.py` is not byte for byte on four files
+(achondroplasia, cystic fibrosis, Huntington, phenylketonuria: the `_about` and the place of hand links move); that is
+so on main too, and the 13 edits survive it.
+
+Rerun (cached). `T=g3.17g-a-next-2-ms-genes-c-next-b-a`; per disease `L=data/evidence/<slug>`, `M` its Lean folder:
+
+    # $L/opus-$T/sound.tsv: the link's sound rows of $L/links/marks.tsv (MS: $L/steps, folder steps-opus-$T)
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/opus-$T/sound.tsv \
+        --out $L/opus-$T --checker-model opus --full-text pmc --ids <the disease's links>
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/links --recheck $L/opus-$T \
+        --rejected $L/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${L}_links.json $M/Statements.lean $M/Chains.lean \
+        ${L}_symptom_links.json $M/SymptomStatements.lean [--mapping data/diseases/mappings/<slug>.tsv]
+    scripts/dev/lake.sh build Diseases
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes-c-next-b: multiple sclerosis, two demyelination links now ask for their HPO term (no figure moves)
 
 **No figure moves: MS symptoms stay 21 of 22.** `demyelination__sensoryDisturbances` and

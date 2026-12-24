@@ -57,14 +57,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.17g-a-next-2-ms-genes-c-next-b-a Skeleton symptom links whose DisMech target is broader than the Lean term**
-  (tiny; from G3.17g-a-next-2-ms-genes-c-next-b). 79 of 1,067 skeleton symptom links (`*_links.json` written by
-  `skeleton_links.py`) give the checker a DisMech target that differs from the Lean term's label. Most are synonyms
-  (Hemarthrosis, joint hemorrhage), but some ask for a broader sign than the term (MS "Gait and Balance Issues" for gait
-  disturbance; achondroplasia "Disproportionate short stature" for the short-limb kind; asthma "Rapid Breathing" for
-  hyperventilation). List the 79 (target against the label at the end of `lean.text`), mark which are broader, then for
-  those name the HPO term in `target` and `meaning` (a rerun keeps both now) and recheck their sound quotes with Opus,
-  as `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-b" did. A figure can fall.
+- **G3.17g-a-next-2-ms-genes-c-next-b-a-a Reground Gaucher's Spasticity and Rett's Loss of Spoken Language at their own
+  HPO terms** (tiny, needs a person's call; from G3.17g-a-next-2-ms-genes-c-next-b-a). Narrowing the checker to the
+  Lean terms cost Gaucher gait disturbance and flexion contracture (75 -> 73 of 147) and Rett absent speech and hand
+  wringing (27 -> 25 of 46). DisMech names the steps Spasticity and Loss of Spoken Language, and the checklists hold
+  spasticity (HP:0001257) and loss of acquired spoken language (HP:6001483), but the skeleton grounds them at
+  progressive spasticity (HP:0002191) and absent speech (HP:0001344). Regrounding (as `data/diseases/step_terms.tsv`,
+  G3.4b) would let the old quotes stand under the step's own name; then reset `target`/`meaning` and recheck. Same
+  question for Huntington's Developmental Regression and Delay (grounded at regression; all 6 papers say delay).
+- **G3.17g-a-next-2-ms-genes-c-next-b-b Five skeleton symptom links whose DisMech target names a different sign**
+  (tiny; from G3.17g-a-next-2-ms-genes-c-next-b-a). `data/diseases/skeleton_target_vs_term.tsv`, class `different`:
+  Huntington hostility (term: anger), sickle cell acute chest syndrome (respiratory distress) and splenic sequestration
+  (splenomegaly), Fabry renal Gb3 inclusions twice (Gb3 measurement). Decide per link whether to name the term in
+  `target`/`meaning` (and recheck its sound quotes) or reground the step.
 - **G3.12w-g-b-a Cerebrotendinous xanthomatosis: a CTX spinal cord autopsy sentence for axonopathy -> spasticity** (tiny,
   later; from G3.12w-g-b). Two open-access full-text searches found no CTX sentence tying axon or corticospinal
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
