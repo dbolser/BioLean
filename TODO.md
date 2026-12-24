@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
+  local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
+  matrix breakdown and remodeling side by side as results of elastase, not injury causing remodeling. Add it to
+  `data/evidence/cystic_fibrosis/rejected.tsv` for `neutrophilElastaseMediatedTissueInjury__airwayRemodeling`, rerun
+  `link_evidence.py review` (no model call) and `skeleton_chains.py`; 42397467 alone keeps the link at the bar, so CF
+  steps should not move (check with `g3.py`). Recipe in `docs/g3-joins.md`, "G3.12r-g".
 - **G2.19f batch 8: Checked quotes for ~20 of the last ~35 clean human group-9 processes + g2.19f7-reviews**
   (bulk, ~1 hour; from G2.19f batch 7). Unpinned human group-9 processes: antigen processing and presentation variants
   (MHC class Ib, proteolysis within ER / endosome / lysosome, proteasomal, pinocytosis, receptor-mediated uptake,
