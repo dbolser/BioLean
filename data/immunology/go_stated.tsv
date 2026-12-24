@@ -42,8 +42,8 @@ processes	GO:0002224	toll-like receptor signaling pathway	16	10	cells:gocam goca
 processes	GO:0002227	innate immune response in mucosa	17	5	cells:cl
 processes	GO:0002228	natural killer cell mediated immunity	3	2	cells:cl cells:logdef gocam:gocam
 processes	GO:0002232	leukocyte chemotaxis involved in inflammatory response	3	3	
-processes	GO:0002233	leukocyte chemotaxis involved in immune response	0	0	
-processes	GO:0002249	lymphocyte anergy	0	0	
+processes	GO:0002233	leukocyte chemotaxis involved in immune response	0	0	cells:quote
+processes	GO:0002249	lymphocyte anergy	0	0	cells:quote
 processes	GO:0002250	adaptive immune response	42	19	
 processes	GO:0002251	organ or tissue specific immune response	1	1	
 processes	GO:0002252	immune effector process	1	1	
@@ -130,7 +130,7 @@ processes	GO:0002363	alpha-beta T cell lineage commitment	0	0
 processes	GO:0002364	NK T cell lineage commitment	0	0	
 processes	GO:0002365	gamma-delta T cell lineage commitment	0	0	
 processes	GO:0002366	leukocyte activation involved in immune response	1	1	
-processes	GO:0002367	cytokine production involved in immune response	0	0	
+processes	GO:0002367	cytokine production involved in immune response	0	0	cells:quote
 processes	GO:0002368	B cell cytokine production	0	0	cells:quote
 processes	GO:0002369	T cell cytokine production	0	0	cells:cl
 processes	GO:0002370	natural killer cell cytokine production	0	0	cells:quote
@@ -153,7 +153,7 @@ processes	GO:0002401	tolerance induction in mucosal-associated lymphoid tissue	0
 processes	GO:0002402	B cell tolerance induction in mucosal-associated lymphoid tissue	0	0	
 processes	GO:0002403	T cell tolerance induction in mucosal-associated lymphoid tissue	0	0	
 processes	GO:0002404	antigen sampling in mucosal-associated lymphoid tissue	0	0	
-processes	GO:0002405	antigen sampling by dendritic cells in mucosal-associated lymphoid tissue	0	0	
+processes	GO:0002405	antigen sampling by dendritic cells in mucosal-associated lymphoid tissue	0	0	cells:quote
 processes	GO:0002406	antigen sampling by M cells in mucosal-associated lymphoid tissue	0	0	
 processes	GO:0002407	dendritic cell chemotaxis	12	4	cells:cl cells:logdef
 processes	GO:0002408	myeloid dendritic cell chemotaxis	2	2	cells:logdef
@@ -161,7 +161,7 @@ processes	GO:0002409	Langerhans cell chemotaxis	0	0	cells:quote
 processes	GO:0002410	plasmacytoid dendritic cell chemotaxis	0	0	cells:quote
 processes	GO:0002411	T cell tolerance induction to tumor cell	0	0	
 processes	GO:0002412	antigen transcytosis by M cells in mucosal-associated lymphoid tissue	0	0	
-processes	GO:0002413	tolerance induction to tumor cell	0	0	
+processes	GO:0002413	tolerance induction to tumor cell	0	0	cells:quote
 processes	GO:0002415	immunoglobulin transcytosis in epithelial cells mediated by polymeric immunoglobulin receptor	1	3	
 processes	GO:0002417	B cell antigen processing and presentation mediated by B cell receptor uptake of antigen	0	0	
 processes	GO:0002418	immune response to tumor cell	2	2	
@@ -251,9 +251,9 @@ processes	GO:0002505	antigen processing and presentation of polysaccharide antig
 processes	GO:0002507	tolerance induction	1	2	
 processes	GO:0002508	central tolerance induction	0	0	
 processes	GO:0002509	central tolerance induction to self antigen	1	1	
-processes	GO:0002510	central B cell tolerance induction	0	0	
-processes	GO:0002511	central B cell receptor editing	0	0	
-processes	GO:0002512	central T cell tolerance induction	0	0	
+processes	GO:0002510	central B cell tolerance induction	0	0	cells:quote
+processes	GO:0002511	central B cell receptor editing	0	0	cells:quote
+processes	GO:0002512	central T cell tolerance induction	0	0	cells:quote
 processes	GO:0002513	tolerance induction to self antigen	1	1	
 processes	GO:0002514	B cell tolerance induction	0	0	cells:quote
 processes	GO:0002515	B cell anergy	0	0	cells:cl
@@ -272,8 +272,8 @@ processes	GO:0002552	serotonin secretion by mast cell	0	0	cells:quote
 processes	GO:0002553	histamine secretion by mast cell	1	1	cells:logdef
 processes	GO:0002556	serotonin secretion by basophil	0	0	cells:quote
 processes	GO:0002557	histamine secretion by basophil	0	0	cells:quote
-processes	GO:0002558	type I hypersensitivity mediated by mast cells	0	0	
-processes	GO:0002559	type I hypersensitivity mediated by basophils	0	0	
+processes	GO:0002558	type I hypersensitivity mediated by mast cells	0	0	cells:quote
+processes	GO:0002559	type I hypersensitivity mediated by basophils	0	0	cells:quote
 processes	GO:0002560	basophil mediated immunity	0	0	cells:quote
 processes	GO:0002561	basophil degranulation	0	0	cells:quote
 processes	GO:0002562	somatic diversification of immune receptors via germline recombination within a single locus	0	0	
@@ -376,7 +376,7 @@ processes	GO:0034134	toll-like receptor 2 signaling pathway	3	3	gocam:gocam
 processes	GO:0034138	toll-like receptor 3 signaling pathway	9	7	cells:go gocam:gocam reactome:pathway
 processes	GO:0034142	toll-like receptor 4 signaling pathway	21	19	cells:go cells:gocam gocam:gocam reactome:pathway
 processes	GO:0034146	toll-like receptor 5 signaling pathway	3	3	gocam:gocam reactome:pathway
-processes	GO:0034150	toll-like receptor 6 signaling pathway	0	0	
+processes	GO:0034150	toll-like receptor 6 signaling pathway	0	0	cells:quote
 processes	GO:0034154	toll-like receptor 7 signaling pathway	2	3	cells:quote gocam:gocam
 processes	GO:0034158	toll-like receptor 8 signaling pathway	2	3	
 processes	GO:0034162	toll-like receptor 9 signaling pathway	8	7	gocam:gocam reactome:pathway
@@ -443,11 +443,11 @@ processes	GO:0035769	B cell chemotaxis across high endothelial venule	0	0
 processes	GO:0035782	mature natural killer cell chemotaxis	1	1	
 processes	GO:0035783	CD4-positive, alpha-beta T cell costimulation	1	1	
 processes	GO:0035872	nucleotide-binding domain, leucine rich repeat containing receptor signaling pathway	1	1	reactome:pathway
-processes	GO:0035944	perforin production	0	0	
+processes	GO:0035944	perforin production	0	0	cells:quote
 processes	GO:0036037	CD8-positive, alpha-beta T cell activation	3	9	cells:logdef
 processes	GO:0036145	dendritic cell homeostasis	3	1	cells:logdef
 processes	GO:0036230	granulocyte activation	0	0	cells:quote
-processes	GO:0036262	granulysin production	0	0	
+processes	GO:0036262	granulysin production	0	0	cells:quote
 processes	GO:0036336	dendritic cell migration	2	1	cells:logdef cells:quote gocam:gocam
 processes	GO:0038096	Fc-gamma receptor signaling pathway involved in phagocytosis	3	1	reactome:pathway
 processes	GO:0038097	positive regulation of mast cell activation by Fc-epsilon receptor signaling pathway	0	0	
@@ -535,7 +535,7 @@ processes	GO:0048007	antigen processing and presentation, exogenous lipid antige
 processes	GO:0048245	eosinophil chemotaxis	8	4	cells:logdef
 processes	GO:0048246	macrophage chemotaxis	9	7	cells:go cells:logdef gocam:gocam
 processes	GO:0048247	lymphocyte chemotaxis	7	7	cells:logdef gocam:gocam
-processes	GO:0048289	isotype switching to IgE isotypes	0	0	
+processes	GO:0048289	isotype switching to IgE isotypes	0	0	cells:quote
 processes	GO:0048290	isotype switching to IgA isotypes	0	0	
 processes	GO:0048291	isotype switching to IgG isotypes	1	1	
 processes	GO:0048292	isotype switching to IgD isotypes	0	0	
@@ -570,7 +570,7 @@ processes	GO:0060333	type II interferon-mediated signaling pathway	10	13	gocam:g
 processes	GO:0060337	type I interferon-mediated signaling pathway	38	24	gocam:gocam reactome:pathway
 processes	GO:0060345	spleen trabecula formation	0	0	
 processes	GO:0061057	peptidoglycan recognition protein signaling pathway	0	0	
-processes	GO:0061082	myeloid leukocyte cytokine production	0	0	
+processes	GO:0061082	myeloid leukocyte cytokine production	0	0	cells:quote
 processes	GO:0061146	Peyer's patch morphogenesis	0	0	
 processes	GO:0061470	T follicular helper cell differentiation	4	3	gocam:gocam
 processes	GO:0061485	memory T cell proliferation	1	1	cells:logdef
@@ -590,7 +590,7 @@ processes	GO:0070947	neutrophil-mediated killing of fungus	3	3
 processes	GO:0071346	cellular response to type II interferon	33	24	cells:go gocam:gocam
 processes	GO:0071357	cellular response to type I interferon	36	2	
 processes	GO:0071358	cellular response to type III interferon	0	0	
-processes	GO:0071613	granzyme B production	0	0	
+processes	GO:0071613	granzyme B production	0	0	cells:quote
 processes	GO:0071621	granulocyte chemotaxis	3	3	cells:logdef
 processes	GO:0071674	mononuclear cell migration	1	1	cells:go cells:logdef
 processes	GO:0071707	immunoglobulin heavy chain V-D-J recombination	0	0	cells:cl
@@ -616,7 +616,7 @@ processes	GO:0072683	T cell extravasation	0	0	cells:quote
 processes	GO:0090634	microglial cell mediated cytotoxicity	0	0	cells:quote
 processes	GO:0090644	age-related resistance	0	0	
 processes	GO:0090713	immunological memory process	0	0	
-processes	GO:0090714	innate immunity memory response	0	0	
+processes	GO:0090714	innate immunity memory response	0	0	cells:quote
 processes	GO:0090715	immunological memory formation process	0	0	
 processes	GO:0090716	adaptive immune memory response	1	1	
 processes	GO:0090717	adaptive immune memory response involving T cells and B cells	2	1	
@@ -627,7 +627,7 @@ processes	GO:0090721	primary adaptive immune response involving T cells and B ce
 processes	GO:0097021	lymphocyte migration into lymphoid organs	1	2	
 processes	GO:0097022	lymphocyte migration into lymph node	2	2	cells:go
 processes	GO:0097279	histamine secretion mediated by IgE immunoglobulin	0	0	
-processes	GO:0097280	histamine secretion mediated by immunoglobulin	0	0	
+processes	GO:0097280	histamine secretion mediated by immunoglobulin	0	0	cells:quote
 processes	GO:0097281	immune complex formation	0	0	
 processes	GO:0097282	immunoglobulin-mediated neutralization	0	0	
 processes	GO:0097350	neutrophil clearance	2	2	

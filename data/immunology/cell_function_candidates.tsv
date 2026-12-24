@@ -451,3 +451,26 @@ CL:0000914	immature NK T cell	GO:0032633	interleukin-4 production	RO:0002215	G2.
 CL:0000882	thymic medullary macrophage	GO:0032753	positive regulation of interleukin-4 production	RO:0002215	G2.17m: "iNKT2 cells are licensed to secrete IL-4 specifically by thymic medullary macrophages" (PMID 36182863, mouse review citing PMID 31611396)	36182863
 CL:0000882	thymic medullary macrophage	GO:0051135	positive regulation of NK T cell activation	RO:0002215	G2.17m: as positive regulation of interleukin-4 production	36182863
 CL:0000882	thymic medullary macrophage	GO:0032602	chemokine production	RO:0002215	G2.17m: "CCL1/I-309, which was found to be produced by either thymic medullary macrophages or fibrous septa epithelial cells" (PMID 12163566, human thymus)	12163566
+# G2.19f batch 5 (processes no GO annotation line states, from groups 8, 6 and 9): 22 processes on 12 cells (all 9 remaining group 8, 2 human group 6, 11 group 9), seeded with the GO definition's own papers; a human or unstated sound quote counts the process
+CL:0000542	lymphocyte	GO:0002249	lymphocyte anergy	RO:0000056	G2.19f batch 5: route doc group 8 (process acts on lymphocyte)	
+CL:0000542	lymphocyte	GO:0090715	immunological memory formation process	RO:0002215	G2.19f batch 5: route doc group 8 (lymphocytes form immunological memory)	26086132|26831526
+CL:0000623	natural killer cell	GO:0035746	granzyme A production	RO:0002215	G2.19f batch 5: route doc group 8 (NK cells produce granzyme A)	
+CL:0000623	natural killer cell	GO:0071613	granzyme B production	RO:0002215	G2.19f batch 5: route doc group 8 (NK cells produce granzyme B)	
+CL:0000766	myeloid leukocyte	GO:0061082	myeloid leukocyte cytokine production	RO:0002215	G2.19f batch 5: route doc group 8 (myeloid leukocytes produce cytokines)	
+CL:0000235	macrophage	GO:0034150	toll-like receptor 6 signaling pathway	RO:0002215	G2.19f batch 5: route doc group 8 (macrophages signal via TLR6)	16551253|17328678
+CL:0000738	leukocyte	GO:0002367	cytokine production involved in immune response	RO:0002215	G2.19f batch 5: route doc group 8 (leukocytes produce cytokines in immune response)	
+CL:0000084	T cell	GO:0070238	activated T cell autonomous cell death	RO:0000056	G2.19f batch 5: route doc group 8 (activated T cells undergo autonomous cell death)	
+CL:0000815	regulatory T cell	GO:0002413	tolerance induction to tumor cell	RO:0002215	G2.19f batch 5: route doc group 8 (regulatory T cells mediate tolerance induction to tumors)	
+CL:0000738	leukocyte	GO:0002233	leukocyte chemotaxis involved in immune response	RO:0002215	G2.19f batch 5: route doc group 6 (leukocyte chemotaxis in immune response)	
+CL:0000815	regulatory T cell	GO:0002462	tolerance induction to nonself antigen	RO:0002215	G2.19f batch 5: route doc group 6 (regulatory T cells induce tolerance to nonself antigen)	
+CL:0000910	cytotoxic T cell	GO:0035944	perforin production	RO:0002215	G2.19f batch 5: route doc group 9 (cytotoxic T cells produce perforin)	
+CL:0000910	cytotoxic T cell	GO:0036262	granulysin production	RO:0002215	G2.19f batch 5: route doc group 9 (cytotoxic T cells produce granulysin)	
+CL:0000084	T cell	GO:0002512	central T cell tolerance induction	RO:0000056	G2.19f batch 5: route doc group 9 (T cells undergo central tolerance in the thymus)	
+CL:0000236	B cell	GO:0002510	central B cell tolerance induction	RO:0000056	G2.19f batch 5: route doc group 9 (B cells undergo central tolerance in the bone marrow)	16460922
+CL:0000236	B cell	GO:0002511	central B cell receptor editing	RO:0002215	G2.19f batch 5: route doc group 9 (B cells undergo central receptor editing in the bone marrow)	16460922
+CL:0000236	B cell	GO:0048289	isotype switching to IgE isotypes	RO:0002215	G2.19f batch 5: route doc group 9 (activated B cells undergo class switching to IgE)	12370374|2113175|9186655
+CL:0000097	mast cell	GO:0002558	type I hypersensitivity mediated by mast cells	RO:0002215	G2.19f batch 5: route doc group 9 (mast cells mediate type I hypersensitivity)	
+CL:0000097	mast cell	GO:0097280	histamine secretion mediated by immunoglobulin	RO:0002215	G2.19f batch 5: route doc group 9 (mast cells secrete histamine upon IgE crosslinking)	11490155|1719184
+CL:0000767	basophil	GO:0002559	type I hypersensitivity mediated by basophils	RO:0002215	G2.19f batch 5: route doc group 9 (basophils mediate type I hypersensitivity)	
+CL:0000451	dendritic cell	GO:0002405	antigen sampling by dendritic cells in mucosal-associated lymphoid tissue	RO:0002215	G2.19f batch 5: route doc group 9 (dendritic cells sample antigen in MALT)	11896763|15681746
+CL:0000576	monocyte	GO:0090714	innate immunity memory response	RO:0002215	G2.19f batch 5: route doc group 9 (monocytes mount trained innate immune memory responses)	26086132
