@@ -24,6 +24,10 @@ def test_a_cell_synonym_that_names_a_marker_names_every_one():
                            "lung TRM CD8-positive, integrin alpha E-positive cell", set())
     assert not cell_widens("CD16-negative, CD56-bright natural killer cell, human",
                            "CD56-bright cytokine secreting NK cell", set())
+    assert not cell_widens("CD16-positive, CD56-dim natural killer cell, human", "cytotoxic CD56-dim NK cell", set())
+    # CD56-bright stands for CD16-negative only, CD56-dim for CD16-positive only
+    assert cell_widens("CD16-positive, CD56-bright natural killer cell", "CD56-bright natural killer cell", set())
+    assert cell_widens("CD16-negative, CD56-dim natural killer cell", "CD56-dim natural killer cell", set())
 
 
 def test_a_one_word_cell_synonym_needs_no_qualifier_but_may_not_name_a_parent():
