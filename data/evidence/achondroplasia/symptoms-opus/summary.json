@@ -45,14 +45,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.072572,
    "cost_per_sound_quote_usd": 0.072572
+  },
+  {
+   "link": "floppyInfant__polyhydramnios",
+   "statement": "Floppy infant raises Polyhydramnios",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.133885,
+   "cost_per_sound_quote_usd": 0.026777
+  },
+  {
+   "link": "polyhydramnios__prematureRuptureOfMembranes",
+   "statement": "Polyhydramnios raises Premature rupture of membranes",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.145472,
+   "cost_per_sound_quote_usd": 0.029094
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.072572,
- "links_not_run": 36,
+ "cost_checker_usd": 0.279357,
+ "links_not_run": 38,
  "links_waiting": 0,
- "sound_quotes": 6,
- "cost_total_usd": 0.072572,
+ "sound_quotes": 16,
+ "cost_total_usd": 0.279357,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
