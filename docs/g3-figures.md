@@ -6,7 +6,7 @@ it by hand. Per disease: the lowest of the four shares (G3's measure), the check
 each checklist as covered of total (percent). The history of how each figure moved is in
 `docs/g3-history.md`.
 
-Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
+Headline: 0 of 10 large diseases at 90 percent or more, 5 of 100 small.
 
 ## Large diseases (10 of 10 have a checklist)
 
@@ -42,5 +42,5 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - achondroplasia (`achondroplasia`): lowest 77.8 percent, set by symptoms; symptoms 49 of 63 (77.8), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
 - Rett syndrome (`rett_syndrome`): lowest 58.7 percent, set by symptoms; symptoms 27 of 46 (58.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 26.1 percent, set by symptoms; symptoms 24 of 92 (26.1), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
-- cystinosis (`cystinosis`): lowest 85.9 percent, set by symptoms; symptoms 79 of 92 (85.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
+- cystinosis (`cystinosis`): lowest 90.2 percent, set by symptoms, at 90 or more; symptoms 83 of 92 (90.2), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
 - Friedreich ataxia (`friedreich_ataxia`): lowest 42.1 percent, set by symptoms; symptoms 24 of 57 (42.1), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 9 (77.8).

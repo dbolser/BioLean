@@ -99,7 +99,7 @@ def test_real_repo_g3_baseline() -> None:
     assert report.large_total == 10
     assert report.small_total == 100
     assert report.large_at_90 == 0
-    assert report.small_at_90 == 4  # atypical HUS (G3.12k); sickle cell 27 of 28 symptoms (96.4, G3.12n; 24 before); cystic fibrosis (G3.12r-s); malaria (G3.32-n)
+    assert report.small_at_90 == 5  # cystinosis 83 of 92 symptoms (90.2, G3.15z-c); atypical HUS (G3.12k); sickle cell 27 of 28 symptoms (96.4, G3.12n; 24 before); cystic fibrosis (G3.12r-s); malaria (G3.32-n)
 
     by_slug = {d.slug: d for d in report.large_diseases}
     pd = by_slug["parkinsons"]
@@ -273,7 +273,7 @@ def test_real_repo_g3_baseline() -> None:
 
     rendered = format_report(report)
     assert "no checklist" in rendered
-    assert "G3 headline: 0/10 large diseases at >= 90%, 4/100 small diseases at >= 90%" in rendered
+    assert "G3 headline: 0/10 large diseases at >= 90%, 5/100 small diseases at >= 90%" in rendered
 
 
 def _write_synthetic_repo(
@@ -670,7 +670,7 @@ def test_real_repo_unlinked_steps_ahus_cf(capsys: pytest.CaptureFixture[str]) ->
         report = compute_g3_report(repo_root=REPO_ROOT, disease_filter=disease)
         assert report.small_diseases[0].checklists["steps"].unlinked_items == []
     assert main(["--unlinked-steps"]) == 0
-    assert "small 4 -> 4 of 100" in capsys.readouterr().out
+    assert "small 5 -> 5 of 100" in capsys.readouterr().out  # 4 before G3.15z-c (cystinosis)
 
 
 def test_drop_unreached_sign_branches() -> None:

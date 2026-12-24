@@ -838,7 +838,26 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.30a-cystinosis-next-g: off CTNS, as the skin pigment term: the one causal sentence a search of 200 papers
         # finds is the ctns-/- zebrafish's (34502306, loss of cystinosin "leading to ... delayed development").
         "HP:0001263": [("CTNS lysosomal cystine transporter deficiency", "without cystinosin, stored cystine slows "
-                                                                         "development")],
+                                                                         "development"),
+                       # G3.15z-c: a second route. Two cystinosis papers give the infant Fanconi syndrome (its
+                       # urinary losses) as the cause: "These losses also result in failure to thrive, developmental
+                       # delay and rickets" (33822926), "Fanconi syndrome causes ... developmental delays" (28950840).
+                       ("Proximal tubule cell dysfunction and renal Fanconi syndrome", "the infant Fanconi tubule "
+                                                                                       "wastes water, salts and "
+                                                                                       "nutrients, which slows "
+                                                                                       "development")],
+        # G3.15z-c: sign to sign, off the joined proteinuria: filtered protein reabsorbed by the tubule injures it and
+        # the interstitium ("urinary protein is renotoxic ... by causing tubulointerstitial abnormalities", 21525165).
+        "HP:0001969": [("Proteinuria", "protein reabsorbed from the tubular fluid overloads and injures the tubule "
+                                       "cells and the interstitium around them")],
+        # G3.15z-c: neurologic deterioration (an HPO exact synonym) off storage, as cerebral atrophy: "muscular and
+        # neurological deterioration, appear due to the accumulation of cystine in different organs" (11121245).
+        "HP:0002344": [("Extrarenal tissue cystine accumulation", "cystine stored in the brain wears down nerve "
+                                                                  "function over the years")],
+        # G3.15z-c: growth abnormality off the skeleton's Rickets symptom, as the rickets signs above; the general
+        # rickets literature names it ("hypophosphatemic rickets leading to growth abnormalities", 38117452). The
+        # import's route off step 4 must name the wasting, not rickets.
+        "HP:0001507": [("Rickets", "unmineralised growth plates grow poorly and bend, so the bones grow abnormally")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
