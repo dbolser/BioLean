@@ -38,3 +38,13 @@ copd	small	Chronic_Obstructive_Pulmonary_Disease.yaml	BioLean.Lib.Diseases.Copd	
 chronic_granulomatous_disease	small	Chronic_Granulomatous_Disease.yaml	BioLean.Lib.Diseases.ChronicGranulomatousDisease	8	3	0	4	0	1	0	16	0	6	0	25	10	15	0	0	6	19	0	yes
 neurofibromatosis_type_1	small	Neurofibromatosis_Type_1.yaml	BioLean.Lib.Diseases.NeurofibromatosisType1	12	2	0	7	1	2	0	18	0	1	0	25	14	11	0	0	1	24	0	yes
 smith_magenis_syndrome	small	Smith-Magenis_Syndrome.yaml	BioLean.Lib.Diseases.SmithMagenisSyndrome	5	0	0	1	4	0	0	29	0	1	0	32	4	28	0	0	0	32	0	yes
+hyper_igm_syndrome_type_1	small	Hyper-IgM_Syndrome_Type_1.yaml	BioLean.Lib.Diseases.HyperIgmSyndromeType1	6	3	2	1	0	0	0	13	0	1	0	16	5	11	0	0	16	0	0	yes
+combined_immunodeficiency_due_to_dock8_deficiency	small	Combined_Immunodeficiency_Due_To_DOCK8_Deficiency.yaml	BioLean.Lib.Diseases.CombinedImmunodeficiencyDueToDock8Deficiency	16	9	1	5	0	1	0	23	0	1	0	34	18	16	0	0	0	34	0	yes
+hepatic_veno_occlusive_disease_immunodeficiency_syndrome	small	Hepatic_Veno-occlusive_Disease-Immunodeficiency_Syndrome.yaml	BioLean.Lib.Diseases.HepaticVenoOcclusiveDiseaseImmunodeficiencySyndrome	7	1	4	1	0	1	0	6	0	1	0	7	6	1	0	0	1	6	0	yes
+x_linked_lymphoproliferative_disease_due_to_xiap_deficiency	small	X-linked_Lymphoproliferative_Disease_Due_To_XIAP_Deficiency.yaml	BioLean.Lib.Diseases.XLinkedLymphoproliferativeDiseaseDueToXiapDeficiency	7	2	1	4	0	0	0	8	0	1	0	15	8	7	0	0	17	0	0	yes
+x_linked_lymphoproliferative_disease_due_to_sh2d1a_deficiency	small	X-linked_Lymphoproliferative_Disease_Due_To_SH2D1A_Deficiency.yaml	BioLean.Lib.Diseases.XLinkedLymphoproliferativeDiseaseDueToSh2d1aDeficiency	10	8	0	2	0	0	0	15	0	1	0	26	12	14	0	0	0	26	0	yes
+immunodeficiency_49	small	Immunodeficiency_49.yaml	BioLean.Lib.Diseases.Immunodeficiency49	13	6	2	1	3	1	0	29	0	1	0	39	13	26	0	0	0	39	0	yes
+autosomal_agammaglobulinemia	small	Autosomal_Agammaglobulinemia.yaml	BioLean.Lib.Diseases.AutosomalAgammaglobulinemia	31	4	27	0	0	0	0	31	0	13	0	55	30	25	0	0	33	23	23	yes
+griscelli_syndrome_type_2	small	Griscelli_Syndrome_Type_2.yaml	BioLean.Lib.Diseases.GriscelliSyndromeType2	6	2	2	1	0	1	0	8	0	1	0	13	5	8	0	0	13	0	0	yes
+lymphoproliferative_syndrome_1	small	Lymphoproliferative_Syndrome_1.yaml	BioLean.Lib.Diseases.LymphoproliferativeSyndrome1	7	4	1	1	0	1	0	19	0	1	0	19	7	12	0	0	20	2	2	yes
+hyper_ige_recurrent_infection_syndrome_4a_autosomal_dominant	small	hyper-IgE_Recurrent_Infection_Syndrome_4A_Autosomal_Dominant.yaml	BioLean.Lib.Diseases.HyperIgeRecurrentInfectionSyndrome4aAutosomalDominant	3	1	0	2	0	0	0	12	0	1	0	12	2	10	0	0	0	12	0	yes

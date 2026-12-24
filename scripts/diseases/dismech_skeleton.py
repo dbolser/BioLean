@@ -3,7 +3,7 @@
 One entity per step, one unsigned link per DisMech link, DisMech's cited PMIDs as candidates.
 The Lean types are in `BioLean/Lib/Diseases/Skeleton.lean`; the rules are in `docs/disease-skeletons.md`.
 
-    uv run python scripts/diseases/dismech_skeleton.py             # the 39 pinned diseases
+    uv run python scripts/diseases/dismech_skeleton.py             # the 49 pinned diseases
     uv run python scripts/diseases/dismech_skeleton.py --compile   # and compile each module
     uv run python scripts/diseases/dismech_skeleton.py --file X.yaml --slug x --out X.lean
 
@@ -43,13 +43,19 @@ STEP_TERMS_PATH = DISEASES_DIR / "step_terms.tsv"
 # How many small diseases to take from each category, in the order of `small.tsv`.
 SMALL_PICK = {"inborn_error_of_immunity": 4, "alevel": 3, "single_gene_dismech": 3}
 # Small diseases added by name after that pick: the nearest of G3.12b's complete checklists (G3.12d),
-# then the 8 single-gene diseases Dan's D3 swapped in (G3.15), then two more on the small list with a DisMech file (G3.12u), then Huntington disease (G3.41), Duchenne muscular dystrophy (G3.42), COPD (G3.43-a), chronic granulomatous disease (G3.43-b), NF1 (G3.43-c) and Smith-Magenis syndrome (G3.43-d).
+# then the 8 single-gene diseases Dan's D3 swapped in (G3.15), then two more on the small list with a DisMech file (G3.12u), then Huntington disease (G3.41), Duchenne muscular dystrophy (G3.42), COPD (G3.43-a), chronic granulomatous disease (G3.43-b), NF1 (G3.43-c) and Smith-Magenis syndrome (G3.43-d), then the first 10 on the small list with three of four sources and no skeleton (G3.40-c).
 SMALL_ADDED = ("atypical_hemolytic_uremic_syndrome", "sickle_cell_disease", "hemophilia_a",
                "gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
                "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia",
                "phenylketonuria", "cerebrotendinous_xanthomatosis", "huntington_disease",
                "duchenne_muscular_dystrophy", "copd", "chronic_granulomatous_disease",
-               "neurofibromatosis_type_1", "smith_magenis_syndrome")
+               "neurofibromatosis_type_1", "smith_magenis_syndrome",
+               "hyper_igm_syndrome_type_1", "combined_immunodeficiency_due_to_dock8_deficiency",
+               "hepatic_veno_occlusive_disease_immunodeficiency_syndrome",
+               "x_linked_lymphoproliferative_disease_due_to_xiap_deficiency",
+               "x_linked_lymphoproliferative_disease_due_to_sh2d1a_deficiency", "immunodeficiency_49",
+               "autosomal_agammaglobulinemia", "griscelli_syndrome_type_2", "lymphoproliferative_syndrome_1",
+               "hyper_ige_recurrent_infection_syndrome_4a_autosomal_dominant")
 # D3 (Dan, 2026-12-13) took cholera off the small list; its G3.3 skeleton stays, picked where it was.
 SWAPPED_OUT_SKELETONS = ({"slug": "cholera", "category": "alevel", "dismech_file": "Cholera.yaml"},)
 
@@ -455,7 +461,7 @@ def render(sk: Skeleton, source: str) -> str:
 
 
 def pinned_diseases() -> list[tuple[str, str, str]]:
-    """(slug, size, DisMech file) for the 33 diseases: every large one with a file, ten small by category
+    """(slug, size, DisMech file) for the pinned diseases: every large one with a file, ten small by category
     from `small.tsv`, then the `SMALL_ADDED` ones."""
     picked: list[tuple[str, str, str]] = []
     with (DISEASES_DIR / "large.tsv").open(encoding="utf-8") as fh:

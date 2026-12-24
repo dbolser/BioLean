@@ -180,8 +180,8 @@ def test_every_unmarked_or_shared_term_of_the_pinned_skeletons_is_judged():
                     unjudged.append((slug, step.name))
     assert not unjudged
     assert seen == set(judged)
-    # 54 since NF1's mast cell microenvironment and glial progenitor steps (G3.43-c); 52 since chronic granulomatous disease's mitochondrial ROS signalling step (G3.43-b); 51 since COPD's airflow limitation, NLRP3 inflammasome and airway remodelling steps (G3.43-a); 48 since Duchenne's 7 steps whose term is a consequence or another step's (G3.42); 41 since Huntington's somatic expansion and break accumulation steps (G3.41); 39 since G3.4d's 6 marked terms that do not name their step; 33 since Rett's glial injury and soma size steps (G3.15b); 31 since phenylketonuria's protein insufficiency step (G3.12u); 30 since Fabry's peripheral storage step (G3.15b)
-    assert sum(v == "local" for _, v in judged.values()) == 54
+    # 59 since G3.40-c's 5: one each in DOCK8, VODI, immunodeficiency 49 and Griscelli 2 (a step sharing a term) and ITK's Fas ligand step (unmarked); 54 since NF1's mast cell microenvironment and glial progenitor steps (G3.43-c); 52 since chronic granulomatous disease's mitochondrial ROS signalling step (G3.43-b); 51 since COPD's airflow limitation, NLRP3 inflammasome and airway remodelling steps (G3.43-a); 48 since Duchenne's 7 steps whose term is a consequence or another step's (G3.42); 41 since Huntington's somatic expansion and break accumulation steps (G3.41); 39 since G3.4d's 6 marked terms that do not name their step; 33 since Rett's glial injury and soma size steps (G3.15b); 31 since phenylketonuria's protein insufficiency step (G3.12u); 30 since Fabry's peripheral storage step (G3.15b)
+    assert sum(v == "local" for _, v in judged.values()) == 59
 
 
 def test_links_are_unsigned_with_candidates(sk):
@@ -227,11 +227,11 @@ def test_module_name_never_starts_with_a_digit():
     assert ds.module_name("22q11_2_deletion") == "D22q112Deletion"
 
 
-def test_pinned_thirty_nine():
-    picked = ds.pinned_diseases()  # 31 before phenylketonuria and cerebrotendinous xanthomatosis (G3.12u); 33 before Huntington (G3.41); 34 before Duchenne (G3.42); 35 before COPD (G3.43-a); 36 before chronic granulomatous disease (G3.43-b); 37 before NF1 (G3.43-c); 38 before Smith-Magenis syndrome (G3.43-d)
-    assert len(picked) == 39 and len({p[0] for p in picked}) == 39 and len({p[2] for p in picked}) == 39
+def test_pinned_forty_nine():
+    picked = ds.pinned_diseases()  # 31 before phenylketonuria and cerebrotendinous xanthomatosis (G3.12u); 33 before Huntington (G3.41); 34 before Duchenne (G3.42); 35 before COPD (G3.43-a); 36 before chronic granulomatous disease (G3.43-b); 37 before NF1 (G3.43-c); 38 before Smith-Magenis syndrome (G3.43-d); 39 before G3.40-c's 10
+    assert len(picked) == 49 and len({p[0] for p in picked}) == 49 and len({p[2] for p in picked}) == 49
     assert sum(p[1] == "large" for p in picked) == 10
-    assert [p[0] for p in picked[-19:]] == list(ds.SMALL_ADDED)
+    assert [p[0] for p in picked[-29:]] == list(ds.SMALL_ADDED)
 
 
 def test_stats_table_matches_modules():
