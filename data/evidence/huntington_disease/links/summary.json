@@ -224,21 +224,21 @@
   },
   {
    "link": "highlyExpandedPediatricHDCerebralHypometabolicState__developmentalRegressionAndDelay",
-   "statement": "Highly Expanded Pediatric HD Cerebral Hypometabolic State raises Developmental Regression and Delay",
+   "statement": "Highly Expanded Pediatric HD Cerebral Hypometabolic State raises Developmental regression (HP:0002376)",
    "papers_read": 11,
    "quotes_proposed": 19,
    "quotes_found_in_paper": 19,
-   "sound_supports": 10,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 6,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.535947,
    "cost_checker_usd": 0.036828,
-   "cost_per_sound_quote_usd": 0.057277,
+   "cost_per_sound_quote_usd": null,
    "seed_pmids": 12,
    "seed_papers_read": 11,
-   "seed_papers_with_sound_support": 6,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "highlyExpandedPediatricHDCerebralHypometabolicState__seizures",
@@ -1455,7 +1455,7 @@
  "cost_checker_usd": 0.004584,
  "links_not_run": 90,
  "links_waiting": 0,
- "sound_quotes": 138,
+ "sound_quotes": 128,
  "cost_total_usd": 0.109572,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

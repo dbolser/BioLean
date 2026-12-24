@@ -1,0 +1,30 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/huntington_disease/opus-g3.17g-a-next-2-ms-genes-c-next-b-a/sound.tsv",
+ "links": [
+  {
+   "link": "highlyExpandedPediatricHDCerebralHypometabolicState__developmentalRegressionAndDelay",
+   "statement": "Highly Expanded Pediatric HD Cerebral Hypometabolic State raises Developmental regression (HP:0002376)",
+   "papers_read": null,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 1.215532,
+   "cost_per_sound_quote_usd": null
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 1.215532,
+ "links_not_run": 90,
+ "links_waiting": 0,
+ "sound_quotes": 0,
+ "cost_total_usd": 1.215532,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

@@ -110,13 +110,7 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_bowingOfTheLegs : Sta
     { pmid := 41140768, year := 2025, kind := .observational, polarity := .supports, note := "Abnormal endochondral ossification leads to shortened proximal long bones and characteristic genu varum [2]." }
   ]
 
-def st_reducedLongitudinalGrowthOfEndochondralBones_disproportionateShortStature : Statement where
-  id := "st_reducedLongitudinalGrowthOfEndochondralBones_disproportionateShortStature"
-  text := "reduced longitudinal growth of endochondral bones raises disproportionate short-limb short stature"
-  claim := .effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_disproportionateShortStature)
-  evidence := [
-    { pmid := 42028063, year := 2026, kind := .review, polarity := .supports, note := "Symptoms include macrocephaly, frontal bossing, spinal stenosis, cervicomedullary compression, thoracolumbar kyphosis, lumbar lordosis, reduced elbow range of motion, genu varum, and rhizomelic shortening of the limbs, leading to disproportionate short stature." }
-  ]
+-- st_reducedLongitudinalGrowthOfEndochondralBones_disproportionateShortStature: no sound quote, no statement.
 
 -- st_reducedLongitudinalGrowthOfEndochondralBones_rhizomelia: no sound quote, no statement.
 

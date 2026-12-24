@@ -393,9 +393,8 @@ def st_myocardialFibrosis_cardiomyopathy : Statement where
   text := "myocardial fibrosis raises dilated cardiomyopathy"
   claim := .effect s_myocardialFibrosis .pos (.phenotype p_cardiomyopathy)
   evidence := [
-    { pmid := 42524785, year := 2026, kind := .review, polarity := .supports, note := "Over time, progressive myocardial fibrosis leads to ventricular dilation, systolic dysfunction, impaired diastolic relaxation, and an increased risk of ventricular arrhythmias." },
-    { pmid := 42634433, year := 2026, kind := .review, polarity := .supports, note := "The most common manifestation of cardiac involvement in BMD is dilated cardiomyopathy (dCMP), which results from the replacement of cardiomyocytes by fibrous tissue, leading to impaired contractility and thus dilation of the left and right ventricles (Table 1)." },
-    { pmid := 42851489, year := 2026, kind := .observational, polarity := .supports, note := "Even when left ventricular ejection fraction remains preserved, late gadolinium enhancement (late gadolinium enhancement, LGE) can reveal the burden of myocardial fibrosis and has been linked to increasing age and subsequent deterioration in left ventricular systolic function (3, 4)." }
+    { pmid := 42524785, year := 2026, kind := .observational, polarity := .supports, note := "Over time, progressive myocardial fibrosis leads to ventricular dilation, systolic dysfunction, impaired diastolic relaxation, and an increased risk of ventricular arrhythmias." },
+    { pmid := 42634433, year := 2026, kind := .review, polarity := .supports, note := "The most common manifestation of cardiac involvement in BMD is dilated cardiomyopathy (dCMP), which results from the replacement of cardiomyocytes by fibrous tissue, leading to impaired contractility and thus dilation of the left and right ventricles (Table 1)." }
   ]
 
 def st_exonSkippingAmenableDMDPreMRNAProcessingVulnerability_dystrophinDeficiency : Statement where

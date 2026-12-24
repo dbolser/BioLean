@@ -1,0 +1,44 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/rett_syndrome/opus-g3.17g-a-next-2-ms-genes-c-next-b-a/sound.tsv",
+ "links": [
+  {
+   "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__stereotypicalHandMovements",
+   "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Stereotypical hand wringing (HP:0012171)",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.024941,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__lossOfSpokenLanguage",
+   "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Absent speech (HP:0001344)",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.035847,
+   "cost_per_sound_quote_usd": null
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.060788,
+ "links_not_run": 27,
+ "links_waiting": 0,
+ "sound_quotes": 0,
+ "cost_total_usd": 0.060788,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

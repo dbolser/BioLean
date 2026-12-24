@@ -205,7 +205,7 @@
   },
   {
    "link": "cftrDysfunction__reducedFemaleFertility",
-   "statement": "CFTR Dysfunction raises Reduced Female Fertility",
+   "statement": "CFTR Dysfunction raises Female infertility (HP:0008222)",
    "papers_read": 24,
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
