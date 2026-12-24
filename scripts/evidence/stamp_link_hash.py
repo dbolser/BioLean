@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/evidence"))
 from link_evidence import (CACHE_VERSION, DEFAULT_CACHE, LINK_HASH_COLUMN, Cache, Link, _key, check_schema, judged,
-                           judged_elsewhere, link_hash, link_text, parse_links, read_tsv, systems)  # fmt: skip  # noqa: E402
+                           judged_elsewhere, verdict_reason, link_hash, link_text, parse_links, read_tsv, systems)  # fmt: skip  # noqa: E402
 
 MODELS = ("haiku", "opus", "sonnet")  # the checker aliases the runs used; a summary's checker_model adds its own
 SUFFIX = {"links": "_links.json", "opus": "_links.json", "search": "_links.json", "joins": "_join_links.json", "symptoms": "_symptom_links.json"}
@@ -118,14 +118,15 @@ def links_file_for(marks: Path, ids: set[str], files: dict[Path, dict[str, Link]
 
 def answered(cache: Cache, link: Link, row: dict[str, str], models: tuple[str, ...]) -> bool:
     """Some model's cached answer to this version of the link, for this paper and quote, is the row's verdict: its mark,
-    study type and reason (a recheck's or a rejection's reason holds the checker's). The reason tells apart two models'
-    answers, or one model's answers to two versions, that share a mark (C21-e-fa-a's discarded recheck is cached too)."""
+    study type and reason (`verdict_reason`: not the overruled first checker's, which a recheck's reason quotes,
+    C21-e-fa-i). The reason tells apart two models' answers, or one model's answers to two versions, that share a mark
+    (C21-e-fa-a's discarded recheck is cached too)."""
     for quote in dict.fromkeys((row["quote"], " ".join(row["quote"].split()))):
         for m in models:
             hit = cache.get("same", _key([m, CACHE_VERSION, systems(link)[2], ["check", link_text(link), row["pmid"], quote],
                                           check_schema(link)]))  # fmt: skip
             o = hit and hit["output"]
-            if o and o["mark"] == row["mark"] and o["study_type"] == row["study_type"] and " ".join(o["reason"].split()) in row["reason"]:
+            if o and o["mark"] == row["mark"] and o["study_type"] == row["study_type"] and " ".join(o["reason"].split()) == verdict_reason(row["reason"]):
                 return True
     return False
 
@@ -134,7 +135,9 @@ def stamp(rows: list[dict[str, str]], now: dict[str, Link], past: History, writt
           models: tuple[str, ...]) -> tuple[list[str], Counter[str]]:  # fmt: skip
     """Each row's hash ("" when unknown) and the count of fresh, stale, unknown and unchecked rows. `written`: the
     commit that last wrote each row's line. A row last written before its link took its current wording is stale even
-    when the cache cannot say which wording it answers: it takes the wording of that commit."""
+    when the cache cannot say which wording it answers: it takes the wording of that commit. That is the newest wording
+    the verdict can answer, not always the one it does (a line rewritten without a new verdict), but it is never today's,
+    so the row is named stale either way; a blank would hide that (Sol S2 on PR 387, declined)."""
     hashes, n = [], Counter()
     for r, wrote in zip(rows, written, strict=True):
         link = now[r["link"]]
