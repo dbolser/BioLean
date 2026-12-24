@@ -61,5 +61,6 @@ def join_gene_TMEM175_autophagyLysosomePathwayDysfunction : Derivation (.effect 
 def join_gene_CTSB_autophagyLysosomePathwayDysfunction : Derivation (.effect g_ctsb .pos (.process autophagy)) := lit gene_CTSB_autophagyLysosomePathwayDysfunction
 def join_gene_ITPKB_alphaSynucleinAggregation : Derivation (.effect g_itpkb .neg (.process inclusionAssembly)) := lit gene_ITPKB_alphaSynucleinAggregation
 def join_gene_CD38_neuroinflammation : Derivation (.effect g_cd38 .pos (.process neuroinflammation)) := lit gene_CD38_neuroinflammation
+def join_gene_PACRG_endoplasmicReticulumStress : Derivation (.effect g_pacrg .neg (.phenotype endoplasmicReticulumStress)) := lit gene_PACRG_endoplasmicReticulumStress
 
 end BioLean.Stress.Parkinsons

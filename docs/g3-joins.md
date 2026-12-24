@@ -4791,6 +4791,57 @@ unsigned, no quote; no GO-CAM model; SIGNOR's Parkinson's pathway does not name 
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv \
         --lean BioLean/Stress/Parkinsons/JoinStatements.lean
 
+## G3.44-pd: Parkinson's, PACRG joins on endoplasmic reticulum stress
+
+**Genes 27 to 28 of 39 (69.2 to 71.8 percent); Parkinson's lowest share moves off genes to symptoms, 41 of 58
+(70.7 percent; was 69.2).** Steps (35 of 38) and treatments (22 of 27) unchanged.
+
+PACRG (HGNC:19152) was one of the 11 genes G3.17u/Blocked-on-Dan had parked with "no Parkinson's mechanism" — but it
+was never searched (G3.17s judged it from GO alone). `step_similarity.py parkinsons -v` is the lead: it flags PACRG as
+one of only two unplaced genes with a clear new step (0.98 to step 27 Endoplasmic Reticulum Stress, via GO cellular
+response to unfolded protein; the other is BST1 -> step 17, dropped in G3.17f). PACRG is the Parkin co-regulated gene
+product, a Lewy-body molecular-chaperone-complex protein that buffers accumulated unfolded/misfolded protein and
+suppresses unfolded-protein / ER-stress-induced cell death — a real, Parkinson's-specific proteostasis role.
+
+Placed by hand on step 27 (`gene_link_decisions.tsv`, effect **lowers**; entity `g_pacrg` in `JoinEntities.lean`).
+The step's Lean entity already exists (`endoplasmicReticulumStress : Entity .phenotype`, StepEntities.lean) and the
+step node is grounded on GO:0034976 (response to ER stress) and GO:0030968 (ER unfolded protein response). Link
+meaning scopes the step to count aggresome formation / clearance of misfolded protein, the unfolded protein response,
+or unfolded-protein / ER-stress-induced cell death; general protein aggregation with no such tie does not count.
+
+**Seeds-only run (Opus searcher, extractor and checker; PMC full text; `--max-papers 0 --keep-earlier`): 4 papers,
+5 quotes, 4 sound across 3 papers** (large-disease bar is 2 sound papers).
+
+| PMID | mark | the quote, in short |
+|---|---|---|
+| 29760428 | sound (x2) | over-expression of PACRG significantly increased aggresome number in vitro; shRNA knockdown of PACRG decreased aggresome formation after proteasome inhibition (a bidirectional manipulation, the experimental backbone) |
+| 35076500 | sound | PACRG protein suppresses cell death caused by the accumulation of an unfolded protein substrate of Parkin |
+| 26236009 | sound | PACRG forms a complex with heat shock proteins (incl. HSPA4) to suppress cell death in response to an accumulation of unfolded protein |
+| 33923444 | turned down | PACRG decreases Pael-R-induced cell death, but never names unfolded protein / ER stress, so the target end is not named (Opus; I agree on D5) |
+
+- **Read against D5 (by hand).** The direct manipulation (29760428) reads out aggresome formation / misfolded-protein
+  handling; the two unfolded-protein-specific sentences (35076500, 26236009) are sound but are background citations of
+  the original (non-open-access) PACRG--Pael-R paper, which PMC cannot read, so a dedicated search for the primary
+  (`PACRG AND Pael-R/unfolded protein AND OPEN_ACCESS:y`) returned only these citing sentences. All four agree in
+  direction. An honest, moderate join — not forced — but its unfolded-protein-specific evidence is secondary and its
+  primary manipulation reads aggresomes, a misfolded-protein response adjacent to (not identical with) the ER UPR.
+- **Ceiling unchanged otherwise.** The other 10 unjoined genes still have no Parkinson's mechanism (G3.17u), so genes
+  still cannot carry Parkinson's to 90 percent under D12 (Blocked on Dan). This join lifts the floor one checklist, to
+  symptoms.
+- **Chains:** unchanged (step 27 ER stress already has its step-to-step links out; the render reproduces main's
+  `Chains.lean`). `Joins.lean` builds (32 joins).
+
+Rerun (cached, so free):
+
+    S=scripts/evidence; L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    uv run python $S/link_evidence.py run --links $L --out $D --rejected $D/rejected.tsv \
+        --lean BioLean/Stress/Parkinsons/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --seed-paragraphs 30 --ids G-PACRG
+    uv run python scripts/diseases/render_joins.py $L \
+        BioLean/Stress/Parkinsons/JoinStatements.lean BioLean/Stress/Parkinsons/Joins.lean
+    scripts/dev/lake.sh build BioLean.Stress.Parkinsons.Joins
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17s: Parkinson's, the 21 unjoined genes
 
 **Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;

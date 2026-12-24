@@ -90,6 +90,7 @@ def g_cd38 : Entity .gene := ⟨"HGNC:1667", "CD38"⟩
 def g_ctsb : Entity .gene := ⟨"HGNC:2527", "CTSB"⟩
 def g_itpkb : Entity .gene := ⟨"HGNC:6179", "ITPKB"⟩
 def g_nr4a2 : Entity .gene := ⟨"HGNC:7981", "NR4A2"⟩
+def g_pacrg : Entity .gene := ⟨"HGNC:19152", "PACRG"⟩
 def g_tmem175 : Entity .gene := ⟨"HGNC:28709", "TMEM175"⟩
 
 end BioLean.Stress.Parkinsons

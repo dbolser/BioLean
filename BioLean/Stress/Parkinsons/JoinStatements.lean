@@ -590,4 +590,14 @@ def gene_CD38_neuroinflammation : Statement where
     { pmid := 43090433, year := 2026, kind := .review, polarity := .supports, note := "Likewise, pharmacologic inhibition of CD38 in APP/PS1 mice improved cerebral NAD+ metabolism, reduced amyloid pathology and neuroinflammation, and significantly improved cognitive performance." }
   ]
 
+def gene_PACRG_endoplasmicReticulumStress : Statement where
+  id := "gene_PACRG_endoplasmicReticulumStress"
+  text := "PACRG lowers endoplasmic reticulum stress"
+  claim := .effect g_pacrg .neg (.phenotype endoplasmicReticulumStress)
+  evidence := [
+    { pmid := 26236009, year := 2015, kind := .observational, polarity := .supports, note := "PACRG, the Parkin co-regulated gene product, forms a complex with heat shock proteins (including HSPA4) and other chaperones to suppress cell death in response to an accumulation of unfolded protein." },
+    { pmid := 29760428, year := 2018, kind := .inVitro, polarity := .supports, note := "PACRG is a major component of aggresomes following proteasome inhibition, and over-expression of the protein significantly increased the number of aggresomes in vitro." },
+    { pmid := 35076500, year := 2021, kind := .observational, polarity := .supports, note := "PACRG protein suppresses cell death caused by the accumulation of an unfolded protein substrate of Parkin [30]." }
+  ]
+
 end BioLean.Stress.Parkinsons
