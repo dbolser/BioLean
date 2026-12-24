@@ -24995,6 +24995,46 @@ searches are free.
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17j: type 2 diabetes IGF1R joins after a sign flip (genes 33 -> 34 of 243)
+
+**Type 2 diabetes genes 34 of 243 (13.6 -> 14.0 percent); genes still the floor.** Closes the sibling read task
+G3.21a-d-i-t-b-a-a-c-b. The other 13 of G3.17j's 14 genes were already settled (6 joined in PR 539; IL12B, PNPLA3,
+PTPN22, PDE3A dropped; ACSL1, PGM1 parked under -a; LPL parked under -c-lpl), so IGF1R was the only one left with a
+pure-evidence path, and it needed the sign corrected first.
+
+**The sign was wrong.** G3.17a placed IGF1R on step 4 (Insulin Resistance, normal process = insulin receptor
+signalling) by `involved_in GO:0008286`, which the GO rule reads as *raises*. IGF1R in fact restrains insulin receptor
+signalling: it forms insulin-resistant IGF1R/IR hybrids, so clean loss of IGF1R raises insulin sensitivity. The flip is
+`raises -> lowers` (`.pos -> .neg`), recorded as a `gene_link_decisions.tsv` row (`effect = lowers`) so the
+GO-reproduction test (`test_reproduces_the_g3_17a_type_2_diabetes_gene_links`) reproduces it.
+
+| gene | link | step | sound papers for | against | what the papers show |
+|---|---|---|---:|---:|---|
+| **IGF1R** | lowers insulin receptor signalling | 4 | 2 | 0 | endothelial IGF-1R is "a negative regulator of ... insulin sensitivity"; siRNA/haploinsufficiency raise EC insulin sensitivity (`21677284`); IGF-IR(-/-) brown adipocytes gain insulin sensitivity and IRS-1 phosphorylation (`11872675`). The muscle dominant-negative MKR evidence for *raises* (`15231693`, `16507604`) is confounded: a kinase-dead IGF-IR also blocks IR through hybrids. |
+
+Paid cost about $0.91 (Opus extractor $0.15, Opus final check $0.74). No person has checked the IGF1R marks.
+
+**Rerun (cached).** `S` holds `igf1r.tsv` from the `search` below (same query as G3.21a-d-i-t-b-a-a-c):
+
+    # 1. flip the sign: gene_link_decisions.tsv gains a type_2_diabetes IGF1R row with effect=lowers + reason;
+    #    the json's G-IGF1R effect/lean are edited to match (raises->lowers, .pos->.neg).
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/type_2_diabetes_join_links.json \
+        --id G-IGF1R --from $S/igf1r.tsv 21677284 11872675
+    D=data/evidence/type_2_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/type_2_diabetes_join_links.json --ids G-IGF1R \
+        --out $D --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus \
+        --checker-model haiku --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 \
+        --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    # the new G-IGF1R rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/type_2_diabetes_join_links.json \
+        --quotes new.tsv --ids G-IGF1R --out $D-opus-g3.17j --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json \
+        --out $D --recheck $D-opus-g3.17j --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json \
+        BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.43-c-a-a: neurofibromatosis type 1, no sound quote for the freckling signs (symptoms stay 13 of 76)
 
 **Neurofibromatosis type 1 symptoms stay 13 of 76 (17.1 percent), its lowest share; nothing joins.** Free Europe PMC
