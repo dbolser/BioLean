@@ -13079,6 +13079,15 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+**G3.26-f-a: a human sentence for anorexia off the carcinoma.** One search (400 open-access papers, anorexia with a
+colorectal tumour and GDF15, IL-6, cytokines or cachexia; 30 sentences in 21 papers). One seed, 42143365 (a 2026
+review): "CRC can lead to increased levels of ghrelin and suppressed leptin signaling, disrupting energy homeostasis
+and exacerbating cancer-related anorexia and cachexia [84]." Haiku and Opus both sound; kept on the lead's D5 read
+(names anorexia and the tumour; hedged, "can lead to"; raised ghrelin would be expected to increase appetite, so its
+mechanism is not evidence). The link now has 4 sound papers, 1 of them on human disease and not an animal model. It
+moves no figure. The same paper's GDF15 sentence was turned down by Haiku (the cause named is GDF15, not the tumour).
+The recheck run also applied an earlier lead rejection (G3.26-i-a, 36768460) to `opus/marks.tsv`. Cost: $0.16.
+
 ## G3.26-e-a: colorectal, the step-8 Angiogenesis genes; BMP4, FGFR2 and TGFBR2 join
 
 **Colorectal genes 14 -> 17 of 55 (25.5 -> 30.9 percent). Since G3.26-f genes were the floor, so colorectal's

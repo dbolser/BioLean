@@ -175,6 +175,7 @@ def st_adenomaCarcinomaSequence_anorexia : Statement where
   evidence := [
     { pmid := 24963216, year := 2014, kind := .mechanistic, polarity := .supports, note := "Our study demonstrates that the SJDBT ameliorates cancer-induced anorexia and cachexia in CT-26 tumor-bearing mouse model by altering the production of IL-6, MCP-1, PYY, and GLP-1." },
     { pmid := 26636649, year := 2015, kind := .mechanistic, polarity := .supports, note := "While the two week exercise protocol does not affect, or even reduces, food intake in the C26 hosts (Figure S1B), eight week training prevents C26-induced anorexia (Figure S2B)." },
+    { pmid := 42143365, year := 2026, kind := .review, polarity := .supports, note := "In addition, CRC can lead to increased levels of ghrelin and suppressed leptin signaling, disrupting energy homeostasis and exacerbating cancer-related anorexia and cachexia [84]." },
     { pmid := 43034609, year := 2026, kind := .mechanistic, polarity := .supports, note := "Therefore, we investigated the protective effects of ARE against colon cancer-induced anorexia, skeletal muscle wasting, and adipose tissue loss in CT26 tumor-bearing BALB/c mice and explored the underlying mechanisms of action." }
   ]
 

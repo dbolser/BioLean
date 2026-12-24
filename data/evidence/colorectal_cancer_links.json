@@ -281,7 +281,8 @@
    "seed_pmids": [
     "43034609",
     "24963216",
-    "26636649"
+    "26636649",
+    "42143365"
    ],
    "seed_sentences": {
     "43034609": [
@@ -292,6 +293,10 @@
     ],
     "26636649": [
      "While the two week exercise protocol does not affect, or even reduces, food intake in the C26 hosts (Figure S1B), eight week training prevents C26-induced anorexia (Figure S2B)."
+    ],
+    "42143365": [
+     "In addition, CRC can lead to increased levels of ghrelin and suppressed leptin signaling, disrupting energy homeostasis and exacerbating cancer-related anorexia and cachexia [84].",
+     "For example, GDF15, which is significantly elevated in the serum and tissues of CRC patients, can trigger anorexia-cachexia syndrome by binding to the GFRAL receptor in the area postrema of the brainstem, and its levels are closely related to poor prognosis [86]."
     ]
    },
    "lean": {
