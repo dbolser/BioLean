@@ -56,7 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
 - **G2.19f batch 7: Checked quotes for ~20 more clean human group-9 processes nothing annotates + g2.19f6-reviews**
   (bulk, ~1 hour; from G2.19f batch 6). Remaining ~47 clean human group-9 processes (`central`/`peripheral B cell selection`,
   `anergy`, `deletion`, `positive`/`negative selection`, `peripheral B cell receptor editing`, `pre-B cell receptor
@@ -67,6 +66,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   proteolysis antigen processing and presentation variants, `type IIb`/`III hypersensitivity`, `immunoglobulin-mediated
   neutralization`, etc.) plus `g2.19f6-reviews` (`block-reviews --block "G2.19f batch 6"` with `go_meanings`) for batch
   6's 13 uncounted processes (9 misses, 3 mouse-only, 1 deduplicated `GO:0002404`). `changelog.d/2026-12-24-G2.19f-batch.md`.
+  Claimed: Opus 5.5, thread 3b80c77d (branch t3/g2-19f-batch-7-quotes), 2026-12-24.
+## Ready
 - **G3.31-a-b-a-ctx-a-a-a-a CTX: pes cavus and distal amyotrophy need a CTX or general neuropathy sentence** (tiny,
   later; from G3.31-a-b-a-ctx-a-a-a). Both joined only on sentences about other diseases (CMT, diabetic neuropathy,
   Smith-Magenis, CoPAN), so they drop under the G3.15s line (Blocked on Dan): 34 of 67 now, 32 under that line. A general
