@@ -910,6 +910,24 @@
         "35076500",
         "26236009"
       ]
+    },
+    {
+      "id": "G-BST1",
+      "checklist": "genes",
+      "item_id": "HGNC:1118",
+      "item_label": "BST1",
+      "dismech_step": "17",
+      "agent": "BST1 (CD157, bone marrow stromal cell antigen 1)",
+      "effect": "raises",
+      "target": "Intestinal Inflammation and Barrier Dysfunction",
+      "meaning": "BST1/CD157: its normal product raises intestinal inflammation and barrier dysfunction (the step Intestinal Inflammation and Barrier Dysfunction). BST1/CD157 is a GPI-anchored ectoenzyme expressed on myeloid cells, neutrophils and intestinal epithelium that promotes leukocyte adhesion, transendothelial migration and recruitment and inflammatory signalling. A quote that changing BST1/CD157 changes intestinal or mucosal inflammation, gut epithelial barrier/permeability, or intestinal leukocyte (neutrophil/myeloid) recruitment or inflammatory signalling in the gut counts; inflammation outside the gut with no intestinal tie, or Parkinson's genetic association with BST1 alone, does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+      "basis": "placed by hand (G3.44-pd-a decision): no curated GO row reaches a step (GO gives reactive-oxygen/superoxide metabolism, TAS, no direction); BST1/CD157 is a gut-expressed ectoenzyme on myeloid cells and intestinal epithelium that promotes leukocyte recruitment and intestinal inflammation; PD has an enteric arm (step 17)",
+      "lean": {
+        "name": "gene_BST1_intestinalInflammation",
+        "text": "BST1 raises intestinal inflammation and barrier dysfunction",
+        "claim": ".effect g_bst1 .pos (.phenotype intestinalInflammationAndBarrierDysfunction)"
+      },
+      "seed_pmids": []
     }
   ]
 }

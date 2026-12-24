@@ -86,6 +86,7 @@ def g_sh3gl2 : Entity .gene := ⟨"HGNC:10831", "SH3GL2"⟩
 def g_stk39 : Entity .gene := ⟨"HGNC:17717", "STK39"⟩
 
 -- Checklist genes with no curated GO row on a step, placed by hand (G3.17s).
+def g_bst1 : Entity .gene := ⟨"HGNC:1118", "BST1"⟩
 def g_cd38 : Entity .gene := ⟨"HGNC:1667", "CD38"⟩
 def g_ctsb : Entity .gene := ⟨"HGNC:2527", "CTSB"⟩
 def g_itpkb : Entity .gene := ⟨"HGNC:6179", "ITPKB"⟩

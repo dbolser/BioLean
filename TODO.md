@@ -57,6 +57,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.44-pd-a-note BST1's gut angle is searched out; CD157/BST1 intestinal inflammation needs non-open-access**
+  (note, tiny, later; from G3.44-pd-a). BST1 (CD157) was placed by hand on step 17 (Intestinal Inflammation,
+  effect raises) and searched (Opus searcher/extractor/checker, 4 queries, 24 PMC papers): **0 quotes, does not
+  join.** No sentence names a BST1/CD157 change together with intestinal inflammation. Kept as a placed-but-unjoined
+  link (`G-BST1`, like GAK). Do not repeat the four searches in `docs/g3-joins.md`, "G3.44-pd-a"; the one route left
+  is a CD157/BST1 gut manipulation in a non-open-access full text (abstracts only in the search). Genes stay 28 of
+  39; no figure moves. BST1 is back among G3.17u's genes with no modellable Parkinson's mechanism (Blocked on Dan).
 - **G2.19f batch 7: Checked quotes for ~20 more clean human group-9 processes nothing annotates + g2.19f6-reviews**
   (bulk, ~1 hour; from G2.19f batch 6). Remaining ~47 clean human group-9 processes (`central`/`peripheral B cell selection`,
   `anergy`, `deletion`, `positive`/`negative selection`, `peripheral B cell receptor editing`, `pre-B cell receptor
@@ -278,14 +285,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PR 563). Steps are 6 of 7; step 7 has no DisMech link out, so it lies on no chain to a symptom. A hand link "P2Y12
   antagonist occupancy lowers plaque rupture and thrombosis" (platelet aggregation in the thrombus) would make 7 of 7.
   Moves no floor: genes (9.7) set it. Same recipe as `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-a".
-- **G3.44-pd-a Parkinson's: the next unplaced gene, BST1 on intestinal inflammation (step 17)** (tiny, optional; from
-  G3.44-pd). `step_similarity.py parkinsons -v` flags only two unplaced genes with a clear new step: PACRG (done,
-  G3.44-pd) and BST1 -> step 17 Intestinal Inflammation (1.00 via inflammatory response). G3.17f dropped BST1 (its tie
-  is genetic association; GO gives only regulation of superoxide, no direction, no neural evidence), but it was never
-  searched for the gut angle. BST1/CD157 is a gut-expressed ectoenzyme; a sentence search for a CD157/BST1 manipulation
-  changing intestinal inflammation (PD has an enteric arm) is the one untried route. If it joins, genes 28 -> 29 of 39,
-  but symptoms (41 of 58) still set the floor, so no figure moves. The other 10 unjoined Parkinson's genes still have no
-  mechanism (G3.17u, Blocked on Dan): genes cannot reach 90 percent under D12. `docs/g3-joins.md`, "G3.44-pd".
 - **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
   found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
   of 29. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
