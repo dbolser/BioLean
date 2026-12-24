@@ -502,15 +502,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (leniolisib for activated PI3K-delta syndrome, emapalumab for hereditary HLH). Do not rerun `build_all` whole: GenCC
   and ClinGen are not pinned and a fresh export can reshuffle the small list; write the new checklists alone, or
   rebuild and check `small.tsv` is unchanged. `docs/g3-small-sources.md`.
-- **G3.40-b After G3.40-a: register the 7 skeletons that have no checklist** (small; from G3.40). Netherton,
-  cartilage-hair hypoplasia, Schimke, Chediak-Higashi, Sotos, Smith-Lemli-Opitz and Mowat-Wilson already compile
-  (`skeletons.tsv`); once they have checklists, add them to `lean_models.json` and regenerate `docs/g3-figures.md`
-  for their first figures.
-- **G3.40-c After G3.40-a: skeletons for the next 10** (small; from G3.40). The first 10 on the small list with three
-  of four sources and no skeleton: hyper-IgM 1, DOCK8 deficiency, hepatic veno-occlusive disease with
-  immunodeficiency, XIAP deficiency, SH2D1A deficiency, immunodeficiency 49, autosomal agammaglobulinemia, Griscelli
-  2, lymphoproliferative syndrome 1, hyper-IgE 4A. `dismech_skeleton.py` (add them to `SMALL_ADDED`), then
-  `scripts/dev/lake.sh build` each module.
+- **G3.40-b After G3.40-a: register the 17 skeletons that have no checklist** (small; from G3.40). Netherton,
+  cartilage-hair hypoplasia, Schimke, Chediak-Higashi, Sotos, Smith-Lemli-Opitz and Mowat-Wilson, and G3.40-c's 10
+  (hyper-IgM 1 to hyper-IgE 4A, the last 10 of `SMALL_ADDED`) already compile (`skeletons.tsv`); once they have checklists, add them to
+  `lean_models.json` and regenerate `docs/g3-figures.md` for their first figures.
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
