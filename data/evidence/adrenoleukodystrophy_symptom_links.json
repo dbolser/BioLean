@@ -1,5 +1,5 @@
 {
- "_about": "40 links from a step of adrenoleukodystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "42 links from a step of adrenoleukodystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "adrenoleukodystrophy",
  "lean": {
   "imports": [
@@ -1359,6 +1359,110 @@
     "name": "st_oxidativeStress_axonalDegeneration",
     "text": "oxidative stress raises axonal degeneration",
     "claim": ".effect s_oxidativeStress .pos (.phenotype p_axonalDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNeuropathy__neurogenicBladder",
+   "agent": "Peripheral neuropathy",
+   "effect": "raises",
+   "target": "Neurogenic bladder",
+   "checklist": "symptoms",
+   "item_id": "HP:0000011",
+   "placed_by": "hand (G3.12m): autonomic and sacral nerve loss denervates the bladder",
+   "meaning": "Peripheral neuropathy (polyneuropathy, peripheral nerve disease) of any origin gives neurogenic bladder: loss of the autonomic or sacral nerves to the bladder. A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-a): the peripheral nerve disease itself, not the myelopathy (a spinal cord lesion is a separate link). The quote must name both ends (or a plain synonym, such as neuropathic bladder or neurogenic bladder dysfunction) and say that the first causes or leads to the second, in adrenoleukodystrophy, another disease (diabetes, Guillain-Barre syndrome) or in general. D5: it must name neurogenic bladder itself, not urinary incontinence, retention or lower urinary tract symptoms alone. A list of features that names both, a risk factor or an association alone is not the link; a patient group named by cause (\"neurogenic bladder due to peripheral nerve disorders\") states the cause.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42469918",
+     "39810751"
+    ]
+   },
+   "seed_pmids": [
+    "42469918",
+    "39810751",
+    "40831607",
+    "38420055",
+    "36483903",
+    "36760867",
+    "1981126"
+   ],
+   "seed_sentences": {
+    "40831607": [
+     "Some authors suggest that neurogenic bladder disorders that result from peripheral neuropathy, which disrupts the normal communication between the bladder and the nervous system, are associated with CMT."
+    ],
+    "38420055": [
+     "Additionally, diabetes mellitus is a well-known complication of DM1, and if not properly treated, may cause diabetic polyneuropathy [2], leading to exacerbating of gait instability, distal weakness, and neurogenic bladder."
+    ],
+    "36483903": [
+     "Peripheral nerve pathology such as diabetic neuropathy can lead to neurogenic bladder dysfunction due to autonomic and peripheral neuropathy [15]."
+    ],
+    "36760867": [
+     "In diabetic patients, due to metabolic disorders, vascular disorders, nerve conduction disorders, and other causes, the peripheral nerves that innervate the bladder and urethral sphincter are damaged, resulting in a neurogenic bladder (4)."
+    ],
+    "1981126": [
+     "Bethanechol chloride, a cholinergic agent and bunazosin hydrochloride, an alpha adrenergic blocking agent were administered orally to 28 patients with neurogenic bladder due to peripheral nerve disorders."
+    ]
+   },
+   "lean": {
+    "name": "st_peripheralNeuropathy_neurogenicBladder",
+    "text": "peripheral neuropathy raises neurogenic bladder",
+    "claim": ".effect p_peripheralNeuropathy .pos (.phenotype p_neurogenicBladder)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralNeuropathy__paraparesis",
+   "agent": "Peripheral neuropathy",
+   "effect": "raises",
+   "target": "Paraparesis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002385",
+   "placed_by": "hand (G3.12m): motor nerve loss weakens both legs",
+   "meaning": "Peripheral neuropathy (polyneuropathy, peripheral nerve disease) of any origin gives paraparesis: weakness of both legs from motor nerve loss. A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a-a): the peripheral nerve disease itself, not the myelopathy (a spinal cord lesion is a separate link). The quote must name both ends (or a plain synonym, such as paraparesis or weakness of both legs) and say that the first causes or leads to the second, in adrenoleukodystrophy, another disease or in general. D5: it must name paraparesis itself, not distal leg weakness, tetraparesis or spastic paraparesis from the cord. A list of features that names both, an association alone is not the link; a patient group named by cause (\"paraparesis due to peripheral neuropathy\") states the cause.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "42469918",
+     "42036046",
+     "41871978",
+     "42310927",
+     "40868148"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "42469918",
+    "42036046",
+    "41871978",
+    "42310927",
+    "40868148",
+    "42011407",
+    "40201416",
+    "39180675",
+    "37587485",
+    "8174334"
+   ],
+   "seed_sentences": {
+    "42011407": [
+     "We report a patient without prior hematologic disease who presented with isolated CNS blast phase with a lymphoid phenotype as the first manifestation of CML, associated with leptomeningeal infiltration and axonal sensorimotor polyneuropathy leading to paraparesis."
+    ],
+    "40201416": [
+     "Objective To describe a case of paraparesis caused by both peripheral neuropathy and spinal cord injury following a lightning strike, highlighting imaging findings and neurophysiological results to improve understanding and management."
+    ],
+    "39180675": [
+     "Chemotherapy-induced peripheral neuropathy is a delayed effect of a chemotherapy agent, leading a chronic pain syndrome and persistent paraparesis (Staff et al. 2017)."
+    ],
+    "37587485": [
+     "In total, the patient presented with pancytopenia with febrile neutropenia, urinary sepsis, bilateral pulmonary embolism and paraparesis due to polyneuropathy."
+    ],
+    "8174334": [
+     "Ten patients with paraparesis due to peripheral neuropathies showed an unusual symptom characterized by an inability to stand still despite the ability to walk."
+    ]
+   },
+   "lean": {
+    "name": "st_peripheralNeuropathy_paraparesis",
+    "text": "peripheral neuropathy raises paraparesis",
+    "claim": ".effect p_peripheralNeuropathy .pos (.phenotype p_paraparesis)"
    },
    "need": 1
   }

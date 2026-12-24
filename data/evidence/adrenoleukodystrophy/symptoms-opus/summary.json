@@ -563,14 +563,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.352445,
    "cost_per_sound_quote_usd": 0.058741
+  },
+  {
+   "link": "peripheralNeuropathy__neurogenicBladder",
+   "statement": "Peripheral neuropathy raises Neurogenic bladder",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.137071,
+   "cost_per_sound_quote_usd": 0.027414
+  },
+  {
+   "link": "peripheralNeuropathy__paraparesis",
+   "statement": "Peripheral neuropathy raises Paraparesis",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.19068,
+   "cost_per_sound_quote_usd": 0.023835
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.283864,
- "links_not_run": 39,
+ "cost_checker_usd": 0.327751,
+ "links_not_run": 40,
  "links_waiting": 0,
- "sound_quotes": 72,
- "cost_total_usd": 0.283864,
+ "sound_quotes": 85,
+ "cost_total_usd": 0.327751,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
