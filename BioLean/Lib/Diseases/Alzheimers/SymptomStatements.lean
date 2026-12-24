@@ -122,7 +122,16 @@ def st_corticalStructuralConnectivityDegeneration_dysarthria : Statement where
 
 -- st_amyloidPlaqueFormation_spasticTetraparesis: no sound quote, no statement.
 
--- st_corticalStructuralConnectivityDegeneration_spasticTetraparesis: no sound quote, no statement.
+def st_corticalStructuralConnectivityDegeneration_spasticTetraparesis : Statement where
+  id := "st_corticalStructuralConnectivityDegeneration_spasticTetraparesis"
+  text := "cortical structural connectivity degeneration raises spastic tetraparesis"
+  claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_spasticTetraparesis)
+  evidence := [
+    { pmid := 25834750, year := 2015, kind := .observational, polarity := .supports, note := "The ensuing lesions of the pyramidal tracts (anterior and posterior limbs of the internal capsule to the brain stem) resulted in spastic quadriparesis and swallowing disorders." },
+    { pmid := 27610136, year := 2016, kind := .observational, polarity := .supports, note := "Involvement of the corticospinal tracts in the pons and midbrain, resulting in spastic quadriparesis and pseudobulbar palsy, is a characteristic neurological finding and renders this condition its name [2]." },
+    { pmid := 40546635, year := 2025, kind := .observational, polarity := .supports, note := "FMM may present with a progressive spastic quadriparesis (or hemiparesis) because of the compression of the pyramidal tracts at the cervico-medullary junction, where the lower extremities are usually affected before the arms because of the somatotopic organization of the corticospinal tract." },
+    { pmid := 40606583, year := 2025, kind := .review, polarity := .supports, note := "When the pons is affected, the clinical presentation includes dysarthria, dysphagia due to the involvement of the corticobulbar tracts, progressive spastic quadriparesis secondary to the damage of the corticospinal tract, pseudobulbar palsy, and ataxia." }
+  ]
 
 def st_corticalStructuralConnectivityDegeneration_gaitDisturbance : Statement where
   id := "st_corticalStructuralConnectivityDegeneration_gaitDisturbance"
@@ -273,7 +282,13 @@ def st_corticalStructuralConnectivityDegeneration_lowerLimbHyperreflexia : State
     { pmid := 38186854, year := 2023, kind := .observational, polarity := .supports, note := "Hereditary spastic paraplegia (HSP) consists of a group of neurological disorders characterised by length-dependent corticospinal tract and dorsal column degeneration, typically resulting in bilateral lower limb spasticity, hyperreflexia, and extensor plantar responses [1]." }
   ]
 
--- st_corticalStructuralConnectivityDegeneration_longTractSign: no sound quote, no statement.
+def st_corticalStructuralConnectivityDegeneration_longTractSign : Statement where
+  id := "st_corticalStructuralConnectivityDegeneration_longTractSign"
+  text := "cortical structural connectivity degeneration raises long-tract sign"
+  claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_longTractSign)
+  evidence := [
+    { pmid := 34449818, year := 2021, kind := .observational, polarity := .supports, note := "Objective findings include long tract signs [12,14], which are brought about by the failure of the white matter [12,15] of the spinal cord conduction pathway." }
+  ]
 
 def st_neurofibrillaryTangleFormation_languageImpairment : Statement where
   id := "st_neurofibrillaryTangleFormation_languageImpairment"
