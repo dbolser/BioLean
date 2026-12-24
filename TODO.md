@@ -927,12 +927,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   grouping, not at MAN2B1. The seed review's oligomannoside and IL-2 receptor sentence (PMID 18651971) was turned
   down for naming the oligomannosides, not their storage, and for "speculated". **Next step:** decide whether the
   stored oligomannosides name the storage step (widen the meaning), then rerun storage to each grouping at 48 papers.
-- **G3.15l Gaucher disease: taliglucerase alfa** (tiny; from G3.15g). The last unjoined Gaucher treatment (4 of 5):
-  no sound quote in 22 papers (17 found, 5 seeds) under G3.15g's widened meaning. Its papers name it in production
-  (carrot cells), product comparisons with imiglucerase, or clinical outcomes; one lyso-Gb1 fall (38464899) never
-  names the marker in the sentence, and the 2009 preclinical paper calls it prGCD. **Next step:** decide whether a
-  quote may name the drug by its code (prGCD) when the paper says it is taliglucerase, or seed the phase 3 papers
-  with lyso-Gb1 results (`docs/g3-joins.md`, "G3.15g").
 - **G3.15p Place and seed-read the missing symptoms of the other 7 small diseases** (bulk; from G3.15c). One disease
   per PR, in this order: ~~Gaucher disease~~ (done, G3.15p Gaucher, symptoms unchanged at 12 of 147: spasticity's
   placed link reached the bar but it already counted; `docs/g3-joins.md`, "G3.15p: Gaucher disease");

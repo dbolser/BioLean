@@ -1,7 +1,8 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -35,20 +36,20 @@
   {
    "link": "T-taliglucerase",
    "statement": "Taliglucerase alfa raises Glucosylceramidase activity (the step Glucocerebrosidase Deficiency)",
-   "papers_read": 22,
-   "quotes_proposed": 9,
-   "quotes_found_in_paper": 9,
-   "sound_supports": 0,
+   "papers_read": 8,
+   "quotes_proposed": 12,
+   "quotes_found_in_paper": 12,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null,
-   "seed_pmids": 5,
-   "seed_papers_read": 5,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.45717,
+   "cost_checker_usd": 0.019686,
+   "cost_per_sound_quote_usd": 0.238428,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "T-eliglustat",
@@ -97,14 +98,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_searcher_usd": 0.45717,
+ "cost_checker_usd": 0.019686,
  "links_not_run": 5,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-9f9cf5f1-cd0a8b4e303aef35/9298a054-f88a-4d9c-a09d-1bf363fa0de8/scratchpad/p14.json",
- "sound_quotes": 15,
- "cost_total_usd": 0.0,
+ "sound_quotes": 17,
+ "cost_total_usd": 0.476856,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

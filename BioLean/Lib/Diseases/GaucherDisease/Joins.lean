@@ -8,7 +8,7 @@ open Derivation
 
 -- drug_imiglucerase_glucosylceramidaseActivity: a treatment stated directly on its target; the statement is the join.
 -- drug_velaglucerase_glucosylceramidaseActivity: a treatment stated directly on its target; the statement is the join.
--- drug_taliglucerase_glucosylceramidaseActivity: no statement, no join.
+-- drug_taliglucerase_glucosylceramidaseActivity: a treatment stated directly on its target; the statement is the join.
 -- drug_eliglustat_increasedGlucosylceramideSynthesis: a treatment stated directly on its target; the statement is the join.
 -- drug_miglustat_increasedGlucosylceramideSynthesis: a treatment stated directly on its target; the statement is the join.
 def join_gene_GBA1_impairedSphingolipidCatabolism : Derivation (.effect g_gba .pos (.process s_impairedSphingolipidCatabolism)) := lit gene_GBA1_impairedSphingolipidCatabolism

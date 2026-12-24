@@ -36,7 +36,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Smith-Magenis syndrome (`smith_magenis_syndrome`): lowest 17.4 percent, set by symptoms; symptoms 19 of 109 (17.4), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 4 of 5 (80.0).
 - neurofibromatosis type 1 (`neurofibromatosis_type_1`): lowest 27.6 percent, set by symptoms; symptoms 21 of 76 (27.6), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 11 of 12 (91.7).
 - cerebrotendinous xanthomatosis (`cerebrotendinous_xanthomatosis`): lowest 25.4 percent, set by symptoms; symptoms 17 of 67 (25.4), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 11 of 11 (100.0).
-- Gaucher disease (`gaucher_disease`): lowest 48.3 percent, set by symptoms; symptoms 71 of 147 (48.3), genes 1 of 1 (100.0), treatments 4 of 5 (80.0), steps 19 of 21 (90.5).
+- Gaucher disease (`gaucher_disease`): lowest 48.3 percent, set by symptoms; symptoms 71 of 147 (48.3), genes 1 of 1 (100.0), treatments 5 of 5 (100.0), steps 19 of 21 (90.5).
 - Fabry disease (`fabry_disease`): lowest 71.6 percent, set by symptoms; symptoms 48 of 67 (71.6), genes 1 of 1 (100.0), treatments 4 of 4 (100.0), steps 18 of 18 (100.0).
 - alpha-mannosidosis (`alpha_mannosidosis`): lowest 32.6 percent, set by symptoms; symptoms 30 of 92 (32.6), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 5 of 5 (100.0).
 - achondroplasia (`achondroplasia`): lowest 77.8 percent, set by symptoms; symptoms 49 of 63 (77.8), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
