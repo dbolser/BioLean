@@ -889,7 +889,7 @@
   },
   {
    "link": "impairedMelaninBiosynthesis__hypopigmentation",
-   "statement": "Impaired Melanin Biosynthesis raises Hypopigmentation",
+   "statement": "Impaired Melanin Biosynthesis raises Hypopigmentation of the skin (HP:0001010)",
    "papers_read": 1,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,

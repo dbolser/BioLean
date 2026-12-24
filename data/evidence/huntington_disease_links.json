@@ -303,8 +303,8 @@
    "id": "highlyExpandedPediatricHDCerebralHypometabolicState__developmentalRegressionAndDelay",
    "agent": "Highly Expanded Pediatric HD Cerebral Hypometabolic State",
    "effect": "raises",
-   "target": "Developmental Regression and Delay",
-   "meaning": "Cerebral (frontal cortical) glucose hypometabolism in juvenile Huntington disease with a highly expanded repeat and so causes developmental regression or delay in Huntington disease. The quote must name developmental regression or delay itself and say that cerebral glucose hypometabolism, reduced brain glucose uptake or a cortical hypometabolic state causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "target": "Developmental regression (HP:0002376)",
+   "meaning": "Cerebral (frontal cortical) glucose hypometabolism in juvenile Huntington disease with a highly expanded repeat causes developmental regression (HP:0002376: a child loses developmental milestones already reached). DisMech names the step Developmental Regression and Delay; the Lean entity is the narrower HPO term. The quote must name developmental regression itself (loss of acquired or developmental milestones, psychomotor or neurodevelopmental regression) and say that cerebral glucose hypometabolism, reduced brain glucose uptake or transport or a cortical hypometabolic state causes or contributes to it (in Huntington disease or in general). Developmental delay, which is a lag and not a loss, does not name it. A quote listing it only as a Huntington symptom, without that cause, is not this link.",
    "seed_pmids": [
     "37898095",
     "41274961",

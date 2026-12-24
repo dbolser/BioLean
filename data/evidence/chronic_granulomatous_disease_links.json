@@ -444,8 +444,8 @@
    "id": "dysregulatedInflammationAndGranulomaFormation__gastricOutletObstruction",
    "agent": "Dysregulated inflammation and granuloma formation",
    "effect": "raises",
-   "target": "Gastric outlet obstruction",
-   "meaning": "In chronic granulomatous disease, granulomas in the stomach wall narrow the gastric outlet, so patients get gastric outlet obstruction (pyloric stenosis). The quote must name gastric outlet or pyloric obstruction (or narrowing) itself and say that granulomas or granulomatous inflammation cause it. A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "target": "Pyloric stenosis (HP:0002021)",
+   "meaning": "In chronic granulomatous disease, granulomas in the stomach wall narrow the pylorus, so patients get pyloric stenosis (HP:0002021: narrowing of the pylorus). DisMech names the step Gastric outlet obstruction; the Lean entity is the narrower HPO term. The quote must name pyloric stenosis, pyloric obstruction or narrowing of the pylorus itself and say that granulomas or granulomatous inflammation cause it. Gastric outlet obstruction, antral narrowing or gastric obstruction that the quote does not place at the pylorus does not name it. A quote listing it only as a CGD symptom, without that cause, is not this link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_dysregulatedInflammationAndGranulomaFormation_gastricOutletObstruction",

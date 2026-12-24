@@ -190,8 +190,8 @@
    "id": "vasoOcclusion__stroke",
    "agent": "Vaso-Occlusion",
    "effect": "raises",
-   "target": "Stroke",
-   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in cerebral arteries (with a large-vessel vasculopathy) gives ischaemic stroke. The quote must link sickle cell vaso-occlusion or cerebral vasculopathy to ischaemic stroke.",
+   "target": "Ischemic stroke (HP:0002140)",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in cerebral arteries (with a large-vessel vasculopathy) gives ischaemic stroke (HP:0002140: sudden loss of blood flow to part of the brain). DisMech names the step Stroke; the Lean entity is the narrower HPO term. The quote must link sickle cell vaso-occlusion or cerebral vasculopathy to ischaemic stroke, cerebral infarction or an occlusive stroke. Stroke of unnamed kind, haemorrhagic stroke, silent infarcts and cerebrovascular disease in general do not name it.",
    "seed_pmids": [],
    "lean": {
     "name": "st_vasoOcclusion_stroke",

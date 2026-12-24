@@ -200,9 +200,7 @@ def st_neurodevelopmentalGABAergicPlasticityDefect_learningDifficulties : Statem
   text := "neurodevelopmental gabaergic plasticity defect raises specific learning disability"
   claim := .effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_learningDifficulties)
   evidence := [
-    { pmid := 34576341, year := 2021, kind := .mechanistic, polarity := .supports, note := "A previous study showed that the specific deletion of neurofibromin in GABAergic neurons, but not pyramidal neurons, results in deficits in spatial learning (Morris water maze) that are caused by enhanced Erk activation in GABAergic neurons, increase in GABA release and subsequent deficits in hippocampal long-term potentiation LTP [56]." },
-    { pmid := 36351971, year := 2022, kind := .mechanistic, polarity := .supports, note := "Like NF1 patients, they have deficits in synaptic plasticity leading to deficits in learning and memory formation in various neurobehavioral tests, including visual-spational motor learning." },
-    { pmid := 41755573, year := 2026, kind := .review, polarity := .supports, note := "Animal model studies suggest that learning alterations in NF1 are related to enhanced Ras activity, leading to increased gamma-aminobutyric acid (GABA)-mediated inhibition and reduced long-term synaptic potentiation, which partially explains the observed deficits in working memory and executive functions [50]." }
+    { pmid := 36351971, year := 2022, kind := .mechanistic, polarity := .supports, note := "Like NF1 patients, they have deficits in synaptic plasticity leading to deficits in learning and memory formation in various neurobehavioral tests, including visual-spational motor learning." }
   ]
 
 def st_osteoblastOsteoclastRemodelingDefect_scoliosis : Statement where

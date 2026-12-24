@@ -36,11 +36,11 @@ Headline: 0 of 10 large diseases at 90 percent or more, 5 of 100 small.
 - Smith-Magenis syndrome (`smith_magenis_syndrome`): lowest 22.0 percent, set by symptoms; symptoms 24 of 109 (22.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 4 of 5 (80.0).
 - neurofibromatosis type 1 (`neurofibromatosis_type_1`): lowest 38.2 percent, set by symptoms; symptoms 29 of 76 (38.2), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 11 of 12 (91.7).
 - cerebrotendinous xanthomatosis (`cerebrotendinous_xanthomatosis`): lowest 25.4 percent, set by symptoms; symptoms 17 of 67 (25.4), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 11 of 11 (100.0).
-- Gaucher disease (`gaucher_disease`): lowest 51.0 percent, set by symptoms; symptoms 75 of 147 (51.0), genes 1 of 1 (100.0), treatments 5 of 5 (100.0), steps 19 of 21 (90.5).
+- Gaucher disease (`gaucher_disease`): lowest 49.7 percent, set by symptoms; symptoms 73 of 147 (49.7), genes 1 of 1 (100.0), treatments 5 of 5 (100.0), steps 19 of 21 (90.5).
 - Fabry disease (`fabry_disease`): lowest 74.6 percent, set by symptoms; symptoms 50 of 67 (74.6), genes 1 of 1 (100.0), treatments 4 of 4 (100.0), steps 18 of 18 (100.0).
 - alpha-mannosidosis (`alpha_mannosidosis`): lowest 32.6 percent, set by symptoms; symptoms 30 of 92 (32.6), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 5 of 5 (100.0).
 - achondroplasia (`achondroplasia`): lowest 81.0 percent, set by symptoms; symptoms 51 of 63 (81.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
-- Rett syndrome (`rett_syndrome`): lowest 58.7 percent, set by symptoms; symptoms 27 of 46 (58.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
+- Rett syndrome (`rett_syndrome`): lowest 54.3 percent, set by symptoms; symptoms 25 of 46 (54.3), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 31.5 percent, set by symptoms; symptoms 29 of 92 (31.5), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - cystinosis (`cystinosis`): lowest 90.2 percent, set by symptoms, at 90 or more; symptoms 83 of 92 (90.2), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
 - Friedreich ataxia (`friedreich_ataxia`): lowest 42.1 percent, set by symptoms; symptoms 24 of 57 (42.1), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 9 (77.8).
