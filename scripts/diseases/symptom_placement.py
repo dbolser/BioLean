@@ -159,9 +159,6 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                           "delays development")],
         "HP:0012758": [("Neurodevelopmental GABAergic Plasticity Defect", "the neurodevelopmental plasticity defect "
                                                                           "delays development")],
-        "HP:0007018": [("Neurodevelopmental GABAergic Plasticity Defect", "disturbed inhibitory and dopaminergic "
-                                                                          "signalling in NF1 brains gives attention "
-                                                                          "deficits")],
         "HP:0001252": [("Neurodevelopmental GABAergic Plasticity Defect", "the neurodevelopmental defect lowers "
                                                                           "muscle tone")],
         "HP:0009592": [("Glial Progenitor Hyperproliferation", "NF1-null glial progenitors overgrow and form "
@@ -216,6 +213,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002315": [("Optic Pathway Glioma", "the glioma raises intracranial pressure and gives headache")],
         "HP:0002410": [("Glioma", "a tectal glioma obstructs the aqueduct of Sylvius")],
         "HP:0001251": [("Glioma", "a cerebellar or brainstem glioma disturbs coordination and gives ataxia")],
+        # G3.43-c-b-a: ADHD through a dopaminergic deficit (`HAND_NODE`), moved off the GABAergic Plasticity Defect,
+        # whose meaning needs raised inhibition or impaired LTP: NF1's attention evidence is dopaminergic. Neurofibromin
+        # loss lowers cAMP in dopaminergic neurons and so striatal dopamine (Nf1 mice); methylphenidate or L-dopa,
+        # which restore it, rescue the attention deficits.
+        "BIOLEAN:neurofibromatosis_type_1.dopaminergic_deficit": [
+            ("NF1 Tumor Suppressor Loss", "neurofibromin loss lowers striatal dopamine and dopaminergic signalling")],
+        "HP:0007018": [("Dopaminergic deficit", "reduced striatal dopamine signalling gives the attention deficits "
+                                                "of NF1")],
     },
     # G3.42-a: Duchenne muscular dystrophy's checklist signs the skeleton lacks hang off the step clinical papers blame:
     # the motor and orthopaedic signs off progressive muscle degeneration, the breathing ones off respiratory muscle
@@ -618,6 +623,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # Not off dysphagia: adult Gaucher weight loss is hypermetabolic, and that link found no sentence (G3.30a).
         "HP:0004325": [("Feeding difficulties", "an infant who feeds poorly takes in too little and stays "
                                                 "underweight")],
+        # G3.31-a-b-a-gaucher: unplaced signs SemMedDB proposed off joined signs, whose first sentence is causal.
+        "HP:0000726": [("Cerebral atrophy", "loss of cerebral tissue gives dementia")],
+        "HP:0002104": [("Seizures", "a seizure that spreads to the brainstem and amygdala stops breathing (ictal "
+                                    "and postictal apnoea)")],
+        "HP:0012735": [("Dysphagia", "food and liquid entering the airway through a failing swallow give cough")],
+        "HP:0002039": [("Dysphagia", "painful, difficult swallowing puts the patient off food")],
     },
     # G3.30a (Fabry): sign-to-sign links off joined signs, from the G3.30 candidate list. None dropped. Lipiduria also
     # gets Fabry's own route, the renal storage step (Gb3-laden cells shed into the urine, "Maltese crosses").
@@ -1260,7 +1271,12 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     "neurofibromatosis_type_1": {"BIOLEAN:neurofibromatosis_type_1.vasculopathy": (
         "NF1 vasculopathy", "vasculopathy", "NF1-related vasculopathy", "NF1-associated vasculopathy",
         "renal vasculopathy", "arterial stenosis", "renal artery stenosis", "neointima formation",
-        "vascular stenosis")},
+        "vascular stenosis"),
+        # G3.43-c-b-a: as Rett's below; NF1 papers name it as reduced (striatal) dopamine as often as by a word for
+        # the deficit.
+        "BIOLEAN:neurofibromatosis_type_1.dopaminergic_deficit": (
+            "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
+            "dopamine dysfunction", "reduced dopamine", "reduced striatal dopamine", "reduced dopamine signaling")},
     "rett_syndrome": {"BIOLEAN:rett_syndrome.dopaminergic_deficit": (
         "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
         "dopamine dysfunction")},

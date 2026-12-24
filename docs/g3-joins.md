@@ -30568,6 +30568,25 @@ nothing (G3.43-c). Full findings, seeds and rerun in `changelog.d/2026-12-24-G3.
   all name a **dopaminergic** mechanism (40801272, 39407332), which the placed GABAergic node's meaning rejects (a
   target/meaning mismatch). ADHD wants a dopaminergic deficit node off step 1 (G3.43-c-b-a).
 
+## G3.43-c-b-a: neurofibromatosis type 1, ADHD off a dopaminergic deficit node (symptoms 28 -> 29 of 76)
+
+**Neurofibromatosis type 1 symptoms 28 to 29 of 76 (36.8 to 38.2 percent), still its lowest share: ADHD joins**
+through a hand node, "Dopaminergic deficit" (`HAND_NODE`, `BIOLEAN:neurofibromatosis_type_1.dopaminergic_deficit`,
+as Rett's), placed off step 1 (NF1 Tumor Suppressor Loss): neurofibromin loss lowers striatal dopamine and dopamine
+signalling, and the deficit gives the attention deficits that methylphenidate or L-dopa reverse in Nf1 mice. ADHD
+moved off the GABAergic Plasticity Defect (its old link, unseeded and unquoted, is gone). Paid cost about $2.32
+(seeds-only run $1.41, Opus recheck of the 29 new quotes $0.91). Quotes, cautions and rerun:
+`changelog.d/2026-12-24-G3.43-c-b-a.md`.
+
+| link | sound (Haiku) | sound (Opus) | papers (Opus) |
+|---|---:|---:|---:|
+| NF1 Tumor Suppressor Loss -> Dopaminergic deficit | 12 of 15 | 13 of 15 | 6 |
+| Dopaminergic deficit -> ADHD | 10 of 14 | 11 of 14 | 8 |
+
+The ADHD meaning counts "attention deficit(s)" as ADHD (HPO's exact, layperson-marked synonyms), and nearly every
+sound quote is about Nf1 mutant mice; see the changelog's cautions. Searches (do not repeat): NF1 and dopamine with a
+causal word (148 sentences in 51 of 120 papers); NF1, dopamine and ADHD or attention (63 in 34 of 76).
+
 ## G3.43-c-a-d-b-a: neurofibromatosis type 1, hearing impairment joins off plexiform neurofibromas; the other 9 microdeletion signs stay dry (symptoms 23 -> 24 of 76)
 
 **Neurofibromatosis type 1 symptoms 23 -> 24 of 76 (30.3 -> 31.6 percent), still its lowest share: hearing impairment
@@ -31376,6 +31395,84 @@ sterol deposition; diarrhoea by chenodeoxycholic acid deficiency), so `HAND` ent
     # meanings edited by hand; `seed --links $L --id <link> --from pick-<x>.tsv` for each; then run (Opus extraction, Haiku
     # check), check (Opus), review and skeleton_chains.py (no --mapping) as in G3.43-d-c-a, and
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 15 reads
+
+## G3.31-a-b-a-gaucher: SemMedDB on Gaucher's unplaced signs (symptoms 71 -> 75 of 147)
+
+**Four Gaucher signs join off joined signs; respiratory distress does not.** Gaucher disease's lowest share goes from
+48.3 to 51.0 percent, still set by symptoms (steps 19 of 21, 90.5 percent). Dementia joins off cerebral atrophy, apnea
+off seizures, cough and anorexia off dysphagia: four signs no model entity held before (the `HAND` entries place them).
+167 derivations (155 before). Under the G3.15s line (Blocked on Dan) Gaucher is 64 of 147 (60 before). Cost $1.03
+(Opus extraction on seeds and Haiku check $0.68, Opus recheck $0.35).
+
+**Read.** `semmed.py propose --disease gaucher_disease` gives 170 rows, 141 of them on 22 unplaced signs. As in
+G3.31-a-b, most are risk-factor lines ("X predicts dementia"), side-effect lists, case histories naming both, or tumour
+"growth delay" and hyperthermia. 11 of 141 first sentences were causal and sign to sign; the lead ran 5 of them.
+Not run: feeding difficulties -> growth delay and anaemia -> growth delay (one sentence each, a fistula case and
+thalassaemia; a free sentence search is the next step), failure to thrive -> growth delay (failure to thrive is defined as growth failure, so circular), rigidity ->
+abnormal speech pattern (parkinsonian speech, one 1984 sentence), cerebral atrophy -> ataxia (the sentences name
+cerebellar atrophy, which HPO keeps apart from cerebral atrophy) and hepatomegaly -> respiratory distress (one
+neuroblastoma case).
+
+| link | seeds (SemMedDB) | Opus sound | kept papers |
+|---|---|---|---|
+| cerebral atrophy -> dementia | 5 (3) | 4 of 5 quotes | 21816039, 31074810, 38694926 (lead turned down 16283097) |
+| seizures -> apnea | 3 (3) | 3 of 3 | 37535709, 37788112 |
+| dysphagia -> cough | 3 (3) | 2 of 5 | 16967713 (lead turned down 42884745) |
+| dysphagia -> anorexia | 2 (1) | 3 of 3 | 27681828, 39082045 |
+| interstitial lung disease -> respiratory distress | 0 | not run | none |
+
+- **Dementia.** "Cerebral atrophy, likely a consequence of neuron loss, contributes to dementia" (38694926, a paper
+  already quoted on neuronal loss -> cerebral atrophy), "Brain atrophy and vascular lesions contribute to dementia"
+  (31074810, SemMedDB) and "mixed forms of dementia due to cortical atrophy and vascular lesions" (21816039,
+  neurospirochetoses). The meaning lets cortical or brain atrophy name the agent and turns away atrophy named only as a
+  predictor or marker. The lead turned down 16283097 (Opus sound, Haiku not): it explains a raised risk of dementia in
+  diabetes by a "dual pathology", a risk attribution. 31074810's title line was not found word for word; its first
+  abstract sentence was.
+- **Apnea.** "Initial severe seizures led to ictal and postictal apneas" (37535709, SS Kcnj16-/- rats) and "amygdala
+  seizures can cause postictal apnea" (37788112, epilepsy patients, with "focal seizures were sufficient to induce both
+  ictal and postictal apnea"). The meaning turns away an apnoeic seizure (apnoea as the seizure's form).
+- **Cough.** "episodic coughing ... occurred due to the dysphagia" (16967713). The lead turned down 42884745 (Opus
+  sound, Haiku not): dysphagia "may present clinically as chronic cough" is a presentation, as G3.31-a-b read "presents
+  as". 18196338's title was not found word for word, and its "should be included in the differential diagnosis" and
+  16428705's "Cough may be an indicator of aspiration due to ... dysphagia" were turned down by both checkers.
+- **Anorexia.** "Dysphagia may result in anorexia, weight loss, protein-energy malnutrition" (27681828, SemMedDB, stroke)
+  and "anorexia due to dysphagia" (39082045, an oculopharyngeal muscular dystrophy case). The meaning keeps anorexia as
+  loss of appetite and drops HPO's eating-disorder synonyms (deliberately not eating, obsessive dieting).
+- **Respiratory distress.** SemMedDB's 10 interstitial lung disease rows all say dyspnoea, HPO's parent of the sign, not
+  respiratory distress (D5). A free search (34 sentences in 29 papers) found only acute respiratory distress syndrome, a
+  syndrome, not the sign, and surfactant gene variants named as causing both. Nothing seeded.
+- **Other-disease reads (G3.15s).** 8 rows: 5 general, 3 other (neurospirochetoses, OPMD, a rat seizure model). Each
+  join keeps at least 1 general paper.
+- **Cautions.** No person has checked the marks. No kept quote is about Gaucher disease. Gaucher dementia (type 1 with
+  parkinsonism, type 3) and type 2 apnoea and bulbar signs are general claims here, one route each.
+- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py` clean. `lake.sh build` of the Gaucher statements and chains: clean. `uv run pytest` 857
+  passed, 5 skipped.
+
+**Left.** Cerebrotendinous xanthomatosis (26 rows, 6 signs), colorectal cancer (22, 8), Smith-Magenis (14, 7) and
+chronic granulomatous disease (9, 7) are not read.
+
+    W=<scratch>; S=scripts/evidence; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*'
+    uv run python scripts/coverage/g3.py --json > $W/g3.json
+    uv run python $S/semmed.py propose --g3 $W/g3.json --disease gaucher_disease --out $W/prop_g.tsv   # 170 rows, 141 effect_placed no
+    uv run python $S/sentence_search.py semmed --cause HP:0002059 --effect HP:0000726 --out $W/dem.tsv   # 27; rows 13, 16, 21 seeded
+    uv run python $S/sentence_search.py semmed --cause HP:0001250 --effect HP:0002104 --out $W/apn.tsv   # 5; rows 2, 3, 4
+    uv run python $S/sentence_search.py semmed --cause HP:0002015 --effect HP:0012735 --out $W/cou.tsv   # 6; rows 1, 2, 4
+    uv run python $S/sentence_search.py semmed --cause HP:0002015 --effect HP:0002039 --out $W/ano.tsv   # 1, seeded
+    uv run python $S/sentence_search.py semmed --cause HP:0006530 --effect HP:0002098 --out $W/rd.tsv    # 10, all dyspnoea
+    uv run python $S/sentence_search.py search --query '("cerebral atrophy" OR "brain atrophy") AND dementia AND OPEN_ACCESS:y' --n 300 --sort 'CITED desc' \
+        --term 'cerebral atrophy|brain atrophy|cortical atrophy' --term 'dementia|demented' --term "$C" --out $W/dem_s.tsv   # 36 in 27; row 33
+    uv run python $S/sentence_search.py search --query 'dysphagia AND anorexia AND OPEN_ACCESS:y' --n 300 \
+        --term 'dysphagi\w*|swallowing difficult\w*|difficulty swallowing' --term 'anorexi\w*|loss of appetite|poor appetite' --term "$C" --out $W/ano_s.tsv   # 86 in 65; row 62
+    uv run python $S/sentence_search.py search --query '("interstitial lung disease" OR "pulmonary infiltration" OR "interstitial infiltrat*") AND "respiratory distress" AND OPEN_ACCESS:y' --n 300 \
+        --term 'interstitial|infiltrat\w*' --term 'respiratory distress|laboured breathing|labored breathing' --term "$C" --out $W/rd_s.tsv   # 34 in 29; none
+    # HAND entries (HP:0000726, HP:0002104, HP:0012735, HP:0002039 gaucher_disease), then
+    IDS=cerebralAtrophy__dementia,seizures__apnea,dysphagia__cough,dysphagia__anorexia
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS
+    # meanings edited by hand; `seed --links <file> --id <link> --from pick-<x>.tsv` for each (dementia also seeds
+    # 38694926's sentence from the cerebral atrophy link's marks); then run, check, review and skeleton_chains.py as in
+    # G3.30a-gaucher-next-e, the two rejected rows added before `review`, and
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 8 reads
 
 ## G3.41-b-b and G3.41-a-a-b-a: Huntington disease, involuntary eye movements and an HD hyperreflexia sentence (none found; symptoms stay 35 of 47)
 

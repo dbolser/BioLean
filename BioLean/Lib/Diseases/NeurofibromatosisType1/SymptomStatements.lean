@@ -67,8 +67,6 @@ def st_osteoblastOsteoclastRemodelingDefect_recurrentFractures : Statement where
 
 -- st_mastCellRichNeurofibromaMicroenvironment_symmetricSpinalNerveRootNeurofibromas: no sound quote, no statement.
 
--- st_neurodevelopmentalGABAergicPlasticityDefect_attentionDeficitHyperactivityDisorder: no sound quote, no statement.
-
 -- st_melanocytePigmentationProgramActivation_fewCafeAuLaitSpots: no sound quote, no statement.
 
 -- st_melanocytePigmentationProgramActivation_generalizedHyperpigmentation: no sound quote, no statement.
@@ -301,6 +299,34 @@ def st_glioma_aqueductalStenosis : Statement where
   evidence := [
     { pmid := 31655505, year := 2019, kind := .observational, polarity := .supports, note := "3D-SPACE (T2W with variant FA mode) (A, B) and contrast-material enhanced MPRAGE (C–F) images of an NF-1 patient with optic pathway glioma (arrows) and aqueduct stenosis due to tectal glioma (dashed arrow)." },
     { pmid := 41703635, year := 2026, kind := .review, polarity := .supports, note := "Most are asymptomatic, however tectal gliomas may obstruct the aqueduct of Sylvius, leading to hydrocephalus [5, 27]." }
+  ]
+
+def st_nf1TumorSuppressorLoss_dopaminergicDeficit : Statement where
+  id := "st_nf1TumorSuppressorLoss_dopaminergicDeficit"
+  text := "regulation of Ras protein signal transduction lowers dopaminergic deficit"
+  claim := .effect s_nf1TumorSuppressorLoss .neg (.phenotype p_dopaminergicDeficit)
+  evidence := [
+    { pmid := 26032208, year := 2015, kind := .review, polarity := .supports, note := "Decreased dopamine levels in the striatum have also been identified in a further Nf1+/- mouse model with bi-allelic NF1 inactivation in glia[46]." },
+    { pmid := 28694877, year := 2017, kind := .review, polarity := .supports, note := "Consistent with this, NF1-deficient mice perform poorly on spatial and learning tasks that are dependent upon dopaminergic function, and neural progenitor cells from NF1 patients exhibit reduced dopamine levels [88]." },
+    { pmid := 31915440, year := 2019, kind := .observational, polarity := .supports, note := "Recent studies suggest that neurofibromin deficiencies lead to reduced dopamine signaling, which might be responsible not only for impairments in learning and memory [9], but even more so for attention problems in NF1 [10]." },
+    { pmid := 35188187, year := 2022, kind := .review, polarity := .supports, note := "NF1 mutation in both human and mouse neurons leads to reduced levels of the neurotransmitter, dopamine (Anastasaki et al., 2015; Brown et al., 2010a; Diggs-Andrews et al., 2013), and pharmacological elevation of dopamine (L-DOPA) reverses spatial learning and memory abnormalities exhibited by heterozygous Nf1-mutant mice (Diggs-Andrews et al., 2013)." },
+    { pmid := 36037004, year := 2022, kind := .review, polarity := .supports, note := "At baseline, the frequency of spontaneous dopaminergic transients (Box 1) was lower in Nf1+/− mice." },
+    { pmid := 40801272, year := 2026, kind := .mechanistic, polarity := .supports, note := "For example, several lines of evidence indicate that mutation of nf1 results in impaired dopamine signaling." }
+  ]
+
+def st_dopaminergicDeficit_attentionDeficitHyperactivityDisorder : Statement where
+  id := "st_dopaminergicDeficit_attentionDeficitHyperactivityDisorder"
+  text := "dopaminergic deficit raises attention deficit hyperactivity disorder"
+  claim := .effect p_dopaminergicDeficit .pos (.phenotype p_attentionDeficitHyperactivityDisorder)
+  evidence := [
+    { pmid := 23762458, year := 2013, kind := .mechanistic, polarity := .supports, note := "Previously, we demonstrated that Nf1 OPG mice have mild spatial learning and memory impairments, as well as significant nonselective and selective attention deficits that result from reduced striatal dopamine levels [5]." },
+    { pmid := 28262833, year := 2017, kind := .observational, polarity := .supports, note := "Several lines of evidence from animal models suggest that NF1 is associated with dysfunctional dopaminergic neural transmission16171819, likely leading to deficits in attentional selection processes and hyperkinetic symptoms161720." },
+    { pmid := 31600280, year := 2019, kind := .mechanistic, polarity := .supports, note := "A conditional NF1 deletion in neuroglial progenitor cells (Nf1+/–GFAP conditional knockout mice) was originally developed to model optic pathway gliomas [63], but these mice also display attention and memory deficits that result from reduced striatal dopamine levels [42,64,65]." },
+    { pmid := 31915440, year := 2019, kind := .observational, polarity := .supports, note := "Recent studies suggest that neurofibromin deficiencies lead to reduced dopamine signaling, which might be responsible not only for impairments in learning and memory [9], but even more so for attention problems in NF1 [10]." },
+    { pmid := 35869419, year := 2022, kind := .mechanistic, polarity := .supports, note := "In specific types of Nf1 +/− mice, decreased exploratory and attentional behaviors were found to be a consequence of reduced striatal dopamine, and both the neurochemical and behavioral deficits were reversed by treatment with methylphenidate [8, 86]." },
+    { pmid := 36037004, year := 2022, kind := .review, polarity := .supports, note := "These mice have defects in dopaminergic projections to the striatum, and defects in behavioral responses to novel objects and environmental stimuli – considered to be measures of attention in rodents (Fig. 3) (Brown et al., 2010a). Treatment of Nf1+/−GFAP CKO mice with methylphenidate or the dopamine precursor l-DOPA rescues the behavioral responses." },
+    { pmid := 39407332, year := 2024, kind := .observational, polarity := .supports, note := "Animal model studies suggest that dopaminergic dysfunction in NF1 contributes to attentional deficits [38]." },
+    { pmid := 40801272, year := 2026, kind := .mechanistic, polarity := .supports, note := "In addition, Nf1 mutant mice have reduced striatal dopamine and attention defects that are normalized by treatment with drugs that promote dopamine signaling (eg, methylphenidate) [89], and nf1 mutant Drosophila show hyperactivity at night due to impaired dopaminergic signaling that is rescued by treatment with methylphenidate [90]." }
   ]
 
 end BioLean.Diseases.NeurofibromatosisType1

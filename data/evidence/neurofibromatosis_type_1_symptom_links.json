@@ -1,5 +1,5 @@
 {
-  "_about": "48 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "49 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "neurofibromatosis type 1",
   "lean": {
     "imports": [
@@ -412,26 +412,6 @@
         "name": "st_mastCellRichNeurofibromaMicroenvironment_symmetricSpinalNerveRootNeurofibromas",
         "text": "mast cell-rich neurofibroma microenvironment raises symmetric spinal nerve root neurofibromas",
         "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_symmetricSpinalNerveRootNeurofibromas)"
-      },
-      "need": 1
-    },
-    {
-      "id": "neurodevelopmentalGABAergicPlasticityDefect__attentionDeficitHyperactivityDisorder",
-      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-      "effect": "raises",
-      "target": "Attention deficit hyperactivity disorder",
-      "checklist": "symptoms",
-      "item_id": "HP:0007018",
-      "placed_by": "hand (G3.12m): disturbed inhibitory and dopaminergic signalling in NF1 brains gives attention deficits",
-      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause attention deficit hyperactivity disorder (or: ADHD). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name attention deficit hyperactivity disorder itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-      "imported_pmids": {
-        "earlier quoted papers that name the symptom": []
-      },
-      "seed_pmids": [],
-      "lean": {
-        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_attentionDeficitHyperactivityDisorder",
-        "text": "neurodevelopmental gabaergic plasticity defect raises attention deficit hyperactivity disorder",
-        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_attentionDeficitHyperactivityDisorder)"
       },
       "need": 1
     },
@@ -1617,6 +1597,124 @@
         "name": "st_glioma_aqueductalStenosis",
         "text": "glioma raises aqueductal stenosis",
         "claim": ".effect p_glioma .pos (.phenotype p_aqueductalStenosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "nf1TumorSuppressorLoss__dopaminergicDeficit",
+      "agent": "NF1 Tumor Suppressor Loss",
+      "effect": "raises",
+      "target": "Dopaminergic deficit",
+      "checklist": "symptoms",
+      "item_id": "BIOLEAN:neurofibromatosis_type_1.dopaminergic_deficit",
+      "placed_by": "hand (G3.12m): neurofibromin loss lowers striatal dopamine and dopaminergic signalling",
+      "meaning": "In neurofibromatosis type 1, loss of NF1 (neurofibromin deficiency, an NF1 mutation, or Nf1-deficient or Nf1 heterozygous neurons, progenitor cells, mice or flies) causes a dopaminergic deficit: less dopamine (in the striatum or elsewhere in the brain), or reduced or impaired dopamine signalling or dopaminergic neurotransmission. The quote must name both ends and say that the NF1 loss causes, leads to, results in or underlies the deficit; a sentence that NF1 or Nf1 mutant cells, mice or flies have reduced dopamine levels or impaired dopamine signalling counts. Neurofibromin named only as a regulator of dopamine homeostasis, without saying its loss lowers dopamine, is not the link; nor is a raised dopamine level, a dopamine receptor in a tumour, or a list of NF1 features.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "31600280",
+          "39217323",
+          "36037004",
+          "35188187",
+          "41755573"
+        ]
+      },
+      "seed_pmids": [
+        "31600280",
+        "39217323",
+        "36037004",
+        "35188187",
+        "41755573",
+        "40801272",
+        "31915440",
+        "26032208",
+        "28694877"
+      ],
+      "seed_sentences": {
+        "40801272": [
+          "For example, several lines of evidence indicate that mutation of nf1 results in impaired dopamine signaling.",
+          "NF1 patient-derived neural progenitor cells have reduced dopamine levels, and a dose-dependent relationship between NF1 level, dopamine signaling, and cognitive deficits was observed in Nf1 mutant mice [88].",
+          "In addition, Nf1 mutant mice have reduced striatal dopamine and attention defects that are normalized by treatment with drugs that promote dopamine signaling (eg, methylphenidate) [89], and nf1 mutant Drosophila show hyperactivity at night due to impaired dopaminergic signaling that is rescued by treatment with methylphenidate [90]."
+        ],
+        "31915440": [
+          "Recent studies suggest that neurofibromin deficiencies lead to reduced dopamine signaling, which might be responsible not only for impairments in learning and memory [9], but even more so for attention problems in NF1 [10]."
+        ],
+        "26032208": [
+          "Decreased dopamine levels in the striatum have also been identified in a further Nf1+/- mouse model with bi-allelic NF1 inactivation in glia[46]."
+        ],
+        "28694877": [
+          "Consistent with this, NF1-deficient mice perform poorly on spatial and learning tasks that are dependent upon dopaminergic function, and neural progenitor cells from NF1 patients exhibit reduced dopamine levels [88]."
+        ]
+      },
+      "lean": {
+        "name": "st_nf1TumorSuppressorLoss_dopaminergicDeficit",
+        "text": "regulation of Ras protein signal transduction lowers dopaminergic deficit",
+        "claim": ".effect s_nf1TumorSuppressorLoss .neg (.phenotype p_dopaminergicDeficit)"
+      },
+      "need": 1
+    },
+    {
+      "id": "dopaminergicDeficit__attentionDeficitHyperactivityDisorder",
+      "agent": "Dopaminergic deficit",
+      "effect": "raises",
+      "target": "Attention deficit hyperactivity disorder",
+      "checklist": "symptoms",
+      "item_id": "HP:0007018",
+      "placed_by": "hand (G3.12m): reduced striatal dopamine signalling gives the attention deficits of NF1",
+      "meaning": "In neurofibromatosis type 1, a dopaminergic deficit (reduced striatal or brain dopamine, or reduced or impaired dopamine signalling or dopaminergic neurotransmission) causes attention deficit hyperactivity disorder (or: ADHD; HPO's exact synonyms also include attention deficit, attention deficits and attention deficit disorder). The quote must name both ends and say that the dopamine deficit causes, results in, underlies or contributes to ADHD or the attention deficits (in NF1 patients, in Nf1 mutant mice or flies, or in general); attention deficits that restoring dopamine (methylphenidate, L-dopa) reverses, in animals shown to have the deficit, count. Hyperactivity alone (a broader HPO term), a learning or memory deficit alone, a GABAergic or Ras cause with no dopamine deficit, an attention deficit named only as an NF1 sign, or methylphenidate named only as an NF1 treatment, is not the link.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "39217323",
+          "36037004",
+          "41987183",
+          "40274012",
+          "41755573",
+          "40725763"
+        ]
+      },
+      "seed_pmids": [
+        "20543202",
+        "39217323",
+        "36037004",
+        "41987183",
+        "40274012",
+        "41755573",
+        "40725763",
+        "40801272",
+        "39407332",
+        "35869419",
+        "31915440",
+        "28262833",
+        "31600280",
+        "23762458"
+      ],
+      "seed_sentences": {
+        "40801272": [
+          "In addition, Nf1 mutant mice have reduced striatal dopamine and attention defects that are normalized by treatment with drugs that promote dopamine signaling (eg, methylphenidate) [89], and nf1 mutant Drosophila show hyperactivity at night due to impaired dopaminergic signaling that is rescued by treatment with methylphenidate [90]."
+        ],
+        "39407332": [
+          "Animal model studies suggest that dopaminergic dysfunction in NF1 contributes to attentional deficits [38]."
+        ],
+        "35869419": [
+          "In specific types of Nf1 +/− mice, decreased exploratory and attentional behaviors were found to be a consequence of reduced striatal dopamine, and both the neurochemical and behavioral deficits were reversed by treatment with methylphenidate [8, 86]."
+        ],
+        "31915440": [
+          "Recent studies suggest that neurofibromin deficiencies lead to reduced dopamine signaling, which might be responsible not only for impairments in learning and memory [9], but even more so for attention problems in NF1 [10].",
+          "In a mouse model, Brown and colleagues could trace attention defects in NF1-mutant mice back to reduced dopamine levels and reduced postsynaptic dopamine signaling in the striatum."
+        ],
+        "28262833": [
+          "Several lines of evidence from animal models suggest that NF1 is associated with dysfunctional dopaminergic neural transmission16171819, likely leading to deficits in attentional selection processes and hyperkinetic symptoms161720."
+        ],
+        "31600280": [
+          "A conditional NF1 deletion in neuroglial progenitor cells (Nf1+/–GFAP conditional knockout mice) was originally developed to model optic pathway gliomas [63], but these mice also display attention and memory deficits that result from reduced striatal dopamine levels [42,64,65]."
+        ],
+        "23762458": [
+          "Previously, we demonstrated that Nf1 OPG mice have mild spatial learning and memory impairments, as well as significant nonselective and selective attention deficits that result from reduced striatal dopamine levels [5]."
+        ]
+      },
+      "lean": {
+        "name": "st_dopaminergicDeficit_attentionDeficitHyperactivityDisorder",
+        "text": "dopaminergic deficit raises attention deficit hyperactivity disorder",
+        "claim": ".effect p_dopaminergicDeficit .pos (.phenotype p_attentionDeficitHyperactivityDisorder)"
       },
       "need": 1
     }

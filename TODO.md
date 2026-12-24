@@ -62,11 +62,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
   non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
   "G3.12w-g-a and G3.12w-g-b".
-- **G3.31-a-b-a SemMedDB proposals on unplaced signs: Gaucher, colorectal cancer, CGD** (small; from G3.31-a-b).
-  `semmed.py propose` reads `g3.py --json`'s `unplaced_items`. Read so far: Fabry (8 rows, all noise), ALD (40, 3
-  joined), CTX (28, all noise) and Smith-Magenis (14, 2 joined; G3.31-a-b-a-ctx). Left: Gaucher (141 rows, 22 signs;
-  symptoms 71 of 147), colorectal cancer (22, 8) and chronic granulomatous disease (9, 7); expect about 1 in 10 causal.
-  A join on an unplaced sign needs a `HAND` entry, which places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
+- **G3.31-a-b-a SemMedDB proposals on unplaced signs: colorectal cancer, CGD** (small; from G3.31-a-b,
+  G3.31-a-b-a-gaucher and G3.31-a-b-a-ctx). `semmed.py propose --disease <slug>` reads `g3.py --json`'s
+  `unplaced_items`. Read so far: Fabry (8 rows, all noise), ALD (40, 3 joined), Gaucher (141, 11 causal, 4 joined;
+  G3.31-a-b-a-gaucher), CTX (28, all noise) and Smith-Magenis (14, 2 joined; G3.31-a-b-a-ctx). Left: colorectal cancer
+  (22, 8) and chronic granulomatous disease (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a
+  `HAND` entry, which places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
 - **G3.31-a-b-a-ctx-a Cerebrotendinous xanthomatosis: place the unplaced signs its own steps name** (small; from
   G3.31-a-b-a-ctx). CTX symptoms are 17 of 67, and SemMedDB gave nothing on its 23 unplaced signs. Several are named by
   CTX's own DisMech steps: cataract (ocular cholestanol deposition and cataractogenesis), elevated circulating and
@@ -75,6 +76,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   deficiency), cerebellar and cerebral atrophy and periventricular white matter (CNS sterol deposition). First find why
   cataract is unplaced although a step names it, then `HAND` entries and sentence searches; up to about 10 signs.
   `docs/g3-joins.md`, "G3.31-a-b-a-ctx".
+- **G3.31-a-b-a-gaucher-a Gaucher growth delay off feeding difficulties or anaemia** (tiny; from G3.31-a-b-a-gaucher).
+  SemMedDB has one causal sentence each ("Feeding problems ... have led to growth retardation", 7324572; "growth
+  retardation due to anemia", thalassaemia, 24275591); not run. A free sentence search for each, then a `HAND` entry
+  for growth delay (HP:0001510); failure to thrive -> growth delay is circular (FTT is growth failure), skip it.
+  `docs/g3-joins.md`, "G3.31-a-b-a-gaucher".
 - **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
   from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
   matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
@@ -390,13 +396,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43-c-b-a NF1: a dopaminergic signalling node for ADHD** (small, decision; from G3.43-c-b). ADHD's placed agent
-  is the GABAergic Plasticity Defect, whose meaning needs GABAergic inhibition / impaired LTP as the cause; but NF1's
-  ADHD evidence is **dopaminergic** (40801272: Nf1-mutant mice have reduced striatal dopamine and attention defects
-  normalised by methylphenidate; 39407332: dopaminergic dysfunction in NF1 contributes to attentional deficits). Add a
-  dopaminergic deficit node (like Rett's `dopaminergic_deficit` HAND_NODE), reach it off step 1, and move ADHD (and
-  maybe hyperactivity) onto it; then 40801272 and 39407332 seed it. Moves NF1 symptoms 23 -> 24 of 76 (not the floor's
-  own chain, but counted). `changelog.d/2026-12-24-G3.43-c-b.md`.
+- **G3.43-c-b-a-a NF1 ADHD: a human sentence for the dopaminergic node** (tiny, optional; from G3.43-c-b-a). ADHD
+  joins off the new Dopaminergic deficit node on 8 papers, nearly all on Nf1 mouse attention deficits (Brown 2010 line,
+  Gutmann lab), with the meaning counting "attention deficit(s)" as ADHD (HPO exact, layperson-marked). A human study
+  tying dopamine (PET, DAT, methylphenidate response) to clinical ADHD in NF1 would firm it; and the node could hang
+  off step 4 (cAMP-PKA) instead of step 1 if a sentence says lowered cAMP makes the deficit (38667335). Moves no
+  figure. `changelog.d/2026-12-24-G3.43-c-b-a.md`.
 - **G3.43-c-c NF1: Lisch nodules and the optic glioma branch** (tiny; from G3.43-c). Lisch nodules found no causal
   sentence (only "melanocytic hamartomas"); glial progenitors -> optic glioma none sound (origin sentences about neural
   progenitors). Optic glioma, MPNST and tibial pseudarthrosis are off the filtered checklist, so steps 3, 8, 9, 10

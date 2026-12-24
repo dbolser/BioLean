@@ -1,5 +1,5 @@
 {
- "_about": "93 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "97 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -3137,6 +3137,194 @@
     "name": "st_feedingDifficulties_decreasedBodyWeight",
     "text": "feeding difficulties raises decreased body weight",
     "claim": ".effect p_feedingDifficulties .pos (.phenotype p_decreasedBodyWeight)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cerebralAtrophy__dementia",
+   "agent": "Cerebral atrophy",
+   "effect": "raises",
+   "target": "Dementia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000726",
+   "placed_by": "hand (G3.12m): loss of cerebral tissue gives dementia",
+   "meaning": "In Gaucher disease, cerebral atrophy leads to dementia. A symptom-to-symptom link (G3.31-a-b-a-gaucher, after G3.10e): cerebral atrophy of any origin; cerebral, cortical or brain atrophy names it, atrophy of the hippocampus or the cerebellum alone does not. A list of Gaucher features that names both is not the link, nor is a disease or an infection named as causing both, nor atrophy named only as a predictor, marker or risk factor of dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign such as cognitive decline or cognitive impairment.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "43027850",
+     "43058190",
+     "43028460",
+     "23034917",
+     "41465169"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "43027850",
+    "43058190",
+    "43028460",
+    "23034917",
+    "41465169",
+    "13776985",
+    "31074810",
+    "16283097",
+    "21816039",
+    "38694926"
+   ],
+   "seed_sentences": {
+    "13776985": [
+     "[Cortical blindness and demential syndrome of Pick's type due to cerebral atrophy (Heidenhain syndrome?)]."
+    ],
+    "31074810": [
+     "Importance: Brain atrophy and vascular lesions contribute to dementia and mild cognitive impairment (MCI) in clinical referral populations."
+    ],
+    "16283097": [
+     "The imaging findings support the notion that the increased risk of cognitive decline and dementia in elderly subjects with diabetes is due to dual pathology, involving both cerebrovascular disease and cortical atrophy."
+    ],
+    "21816039": [
+     "As in AD, mixed forms of dementia due to cortical atrophy and vascular lesions frequently occur in neurospirochetoses [29,63], further strengthening the coherence of the association."
+    ],
+    "38694926": [
+     "Cerebral atrophy, likely a consequence of neuron loss, contributes to dementia (Chiara et al., 2023)."
+    ]
+   },
+   "lean": {
+    "name": "st_cerebralAtrophy_dementia",
+    "text": "cerebral atrophy raises dementia",
+    "claim": ".effect p_cerebralAtrophy .pos (.phenotype p_dementia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysphagia__anorexia",
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Anorexia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002039",
+   "placed_by": "hand (G3.12m): painful, difficult swallowing puts the patient off food",
+   "meaning": "In Gaucher disease, dysphagia (difficulty swallowing, as in the bulbar signs of neuronopathic Gaucher disease) leads to anorexia, the loss of appetite (or: Refusing to eat). A symptom-to-symptom link (G3.31-a-b-a-gaucher, after G3.10e): dysphagia of any origin. A list of Gaucher features that names both is not the link, nor a drug or disease named as causing both; anorexia nervosa is not the sign. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name anorexia itself (or loss of appetite, an exact synonym), not a broader, narrower or neighbouring sign such as weight loss or malnutrition.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "36915214"
+    ]
+   },
+   "seed_pmids": [
+    "36915214",
+    "27681828",
+    "39082045"
+   ],
+   "seed_sentences": {
+    "27681828": [
+     "Dysphagia may result in anorexia, weight loss, protein-energy malnutrition, and vitamin and mineral deficiencies."
+    ],
+    "39082045": [
+     "His mother was subsequently found to have ptosis, dry eyes, and anorexia due to dysphagia, thus suggesting a probable family history."
+    ]
+   },
+   "lean": {
+    "name": "st_dysphagia_anorexia",
+    "text": "dysphagia raises anorexia",
+    "claim": ".effect p_dysphagia .pos (.phenotype p_anorexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "seizures__apnea",
+   "agent": "Seizures",
+   "effect": "raises",
+   "target": "Apnea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002104",
+   "placed_by": "hand (G3.12m): a seizure that spreads to the brainstem and amygdala stops breathing (ictal and postictal apnoea)",
+   "meaning": "In Gaucher disease, seizures lead to apnea (or: Absence of spontaneous respiration, Apneic episodes, Apnoea). A symptom-to-symptom link (G3.31-a-b-a-gaucher, after G3.10e): seizures of any origin, in a person or an animal model; ictal and postictal apnoea both name the sign. A list of Gaucher features that names both is not the link, nor a seizure that presents as apnoea (an apnoeic seizure is a form of seizure, not its effect). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name apnea itself (or an exact synonym), not a broader, narrower or neighbouring sign such as hypoventilation or respiratory arrest alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "28933363",
+     "30013199",
+     "38929247",
+     "43082599",
+     "42992142"
+    ]
+   },
+   "seed_pmids": [
+    "22713811",
+    "28218669",
+    "28933363",
+    "30013199",
+    "38929247",
+    "43082599",
+    "42992142",
+    "37535709",
+    "37788112",
+    "18673316"
+   ],
+   "seed_sentences": {
+    "37535709": [
+     "Initial severe seizures led to ictal and postictal apneas and transient decreases in breathing frequency, ventilatory drive, breath-to-breath variability, and brief hypoventilation."
+    ],
+    "37788112": [
+     "Our results indicate that amygdala seizures can cause postictal apnea."
+    ],
+    "18673316": [
+     "Seizure disorder leading to apnea and bradycardia in a 9-year-old child in immediate postoperative period."
+    ]
+   },
+   "lean": {
+    "name": "st_seizures_apnea",
+    "text": "seizure raises apnea",
+    "claim": ".effect p_seizures .pos (.phenotype p_apnea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysphagia__cough",
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Cough",
+   "checklist": "symptoms",
+   "item_id": "HP:0012735",
+   "placed_by": "hand (G3.12m): food and liquid entering the airway through a failing swallow give cough",
+   "meaning": "In Gaucher disease, dysphagia (difficulty swallowing, as in the bulbar signs of neuronopathic Gaucher disease) leads to cough. A symptom-to-symptom link (G3.31-a-b-a-gaucher, after G3.10e): dysphagia of any origin; cough as the response to food or liquid entering the airway through a failing swallow names it. A list of Gaucher features that names both is not the link, nor a cough test or cough induced on purpose to assess or treat dysphagia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cough itself (or coughing), not a broader, narrower or neighbouring sign such as choking or aspiration alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42884745",
+     "43058190",
+     "41976838",
+     "42653437",
+     "41146229",
+     "38929247"
+    ]
+   },
+   "seed_pmids": [
+    "22713811",
+    "42884745",
+    "43058190",
+    "41976838",
+    "42653437",
+    "41146229",
+    "38929247",
+    "18196338",
+    "16967713",
+    "16428705"
+   ],
+   "seed_sentences": {
+    "18196338": [
+     "Cough and aspiration of food and liquids due to oral pharyngeal Dysphagia."
+    ],
+    "16967713": [
+     "A slowed ability to eat a meal, loss of salivary control with drooling, episodic coughing, and choking and nasal regurgitation occurred due to the dysphagia."
+    ],
+    "16428705": [
+     "Cough may be an indicator of aspiration due to oral-pharyngeal dysphagia."
+    ]
+   },
+   "lean": {
+    "name": "st_dysphagia_cough",
+    "text": "dysphagia raises cough",
+    "claim": ".effect p_dysphagia .pos (.phenotype p_cough)"
    },
    "need": 1
   }
