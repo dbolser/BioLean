@@ -1250,6 +1250,10 @@ def test_stamp_finds_the_wording_a_verdict_answers(tmp_path: pathlib.Path, monke
     answer(now, "1", "new reason")
     answer(old, "2", "old reason")
     answer(now, "2", "the discarded recheck under the new words")  # same mark, other reason: not this row's verdict
+    # Sol S1 (C21-e-fa-i): Haiku judged under the new words, an Opus recheck under the old ones turned only `sound`
+    # down; the row quotes Haiku's reason after Opus's, and the verdict is Opus's, so the old words.
+    answer(now, "6", "haiku under new words", "haiku")
+    answer(old, "6", "opus under old words")
 
     class Past:  # the links file's history: `old` until commit B, `now` since
         def versions(self, link: le.Link) -> list[le.Link]:
@@ -1265,10 +1269,14 @@ def test_stamp_finds_the_wording_a_verdict_answers(tmp_path: pathlib.Path, monke
     row = {"link": "X1", "quote": "q", "mark": "supports", "study_type": "human", "found_in": "abstract"}
     rows = [row | {"pmid": "1", "reason": "recheck (opus): new reason"}, row | {"pmid": "2", "reason": "old reason"},
             row | {"pmid": "3", "reason": "uncached"}, row | {"pmid": "4", "reason": "uncached"},
-            row | {"pmid": "5", "found_in": "not found", "mark": "irrelevant"}]  # fmt: skip
-    hashes, n = st.stamp(rows, {"X1": now}, Past(), ["C", "C", "A", "B", "C"], cache, ("haiku", "opus"))
-    assert hashes == [le.link_hash(now), le.link_hash(old), le.link_hash(old), "", le.link_hash(now)]
-    assert n == {"fresh": 1, "stale": 1, "stale, by date": 1, "unknown": 1, "unchecked": 1}
+            row | {"pmid": "5", "found_in": "not found", "mark": "irrelevant"},
+            row | {"pmid": "6", "reason": "recheck (opus): opus under old words First checker (haiku) said supports, "
+                                          "sound yes: haiku under new words"}]  # fmt: skip
+    hashes, n = st.stamp(rows, {"X1": now}, Past(), ["C", "C", "A", "B", "C", "C"], cache, ("haiku", "opus"))
+    assert hashes == [le.link_hash(now), le.link_hash(old), le.link_hash(old), "", le.link_hash(now), le.link_hash(old)]
+    assert n == {"fresh": 1, "stale": 2, "stale, by date": 1, "unknown": 1, "unchecked": 1}
+    assert le.verdict_reason("rejected in review (x): no. Checker's reason: recheck (opus (agent)): b An earlier "
+                             "recheck said a") == "b"
     m = tmp_path / "marks.tsv"
     m.write_text("id\tlink\na\tX1\nb\tX1\n")
     st.append_column(m, ["h1", ""])

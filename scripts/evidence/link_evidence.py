@@ -1273,6 +1273,14 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
     return rows
 
 
+def verdict_reason(reason: str) -> str:
+    """The reason of the checker whose verdict a row carries: `apply_rejections` puts a reviewer's reason before it and
+    `apply_recheck` the overruled checker's after it (C21-e-fa-i)."""
+    reason = reason.split("Checker's reason: ", 1)[-1]
+    m = re.match(r"recheck \(.*?\): (.*?)(?: (?:First checker \(|An earlier recheck said ).*)?$", reason, re.S)
+    return m.group(1) if m else reason
+
+
 def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, ...], str],
                      retracted: dict[str, str] | None = None) -> list[dict[str, str]]:  # fmt: skip
     """Reviewer rejections, then retracted papers (`data/evidence/retracted.tsv`, G3.43-d-d), turn sound marks down."""

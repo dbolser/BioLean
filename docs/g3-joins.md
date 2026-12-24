@@ -32518,3 +32518,17 @@ complication lists without a cause, predictors, abscesses formed in ascites, and
         --quotes $D/symptoms-opus-g3.31-a-b-a-b-a-a/all-quotes.tsv --out $D/symptoms-opus-g3.31-a-b-a-b-a-a --checker-model opus --full-text pmc
     # its marks (no header) appended to $D/symptoms-opus/marks.tsv, then review and skeleton_chains.py as in G3.43-b-a-b,
     # and other_disease_quotes.py --write after the 2 reads
+
+## C21-e-fa-i: the stamp matches the verdict's own reason; no committed hash moves
+
+Sol's review of PR 387 came back after it merged. **S1 (fixed).** `stamp_link_hash.py` accepted a cached answer
+whose reason appeared anywhere in the row's reason. A recheck's reason quotes the first checker's after its own, so
+a first checker that judged under today's wording could vouch for a recheck verdict judged under an older one
+(when both share a mark and study type). It now matches `verdict_reason`: the reason of the checker whose verdict the
+row carries, with a reviewer's rejection before it and the overruled checker's reason after it removed. **Effect on
+committed data: none.** Of 4,432 stamped rows whose reason quotes an overruled checker, the two matches disagree on
+21. In none of them do they pick different wordings. In the 17 where the committed hash came from the loose match,
+the strict match finds no cached answer. Each of the 17 was last written by a later checker run, which stamps the
+true hash itself, and not by the backfill. **S2 (declined).** A row dated by `git blame` takes the wording of the
+commit that last wrote its line. That is the newest wording the verdict could answer, not always the one it did
+answer. But it is never today's wording, so the row is named stale either way, and a blank would hide that.
