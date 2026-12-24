@@ -26,6 +26,7 @@ def g_mme : Entity .gene := ⟨"HGNC:7154", "MME"⟩
 def g_nectin2 : Entity .gene := ⟨"HGNC:9707", "NECTIN2"⟩
 def g_ptk2b : Entity .gene := ⟨"HGNC:9612", "PTK2B"⟩
 def g_tspoap1 : Entity .gene := ⟨"HGNC:16831", "TSPOAP1"⟩
+def g_usp6nl : Entity .gene := ⟨"HGNC:16858", "USP6NL"⟩
 
 -- Checklist genes with a reported CNS/AD mechanism, placed on a step by hand in G3.21a-d-i-b
 -- (`g_ms4a6a` and `g_epha1` are already in `Alzheimers.lean`; see `gene_link_decisions.tsv`).

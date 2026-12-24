@@ -54,5 +54,6 @@ def join_gene_APP_amyloidPlaqueFormation : Derivation (.effect g_app .pos (.phen
 def join_gene_CR1_neuroinflammation : Derivation (.effect g_cr1 .pos (.phenotype s_neuroinflammation)) := lit gene_CR1_neuroinflammation
 def join_gene_CLU_amyloidPlaqueFormation : Derivation (.effect g_clu .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_CLU_amyloidPlaqueFormation
 def join_gene_TREM2_neuroinflammation : Derivation (.effect g_trem2 .neg (.phenotype s_neuroinflammation)) := lit gene_TREM2_neuroinflammation
+def join_gene_USP6NL_amyloidPlaqueFormation : Derivation (.effect g_usp6nl .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_USP6NL_amyloidPlaqueFormation
 
 end BioLean.Diseases.Alzheimers
