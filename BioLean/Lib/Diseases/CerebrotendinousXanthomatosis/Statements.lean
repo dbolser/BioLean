@@ -64,7 +64,13 @@ def st_cholestanolAndBileAlcoholAccumulation_peripheralNerveInvolvement : Statem
 
 -- st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis: no sound quote, no statement.
 
--- st_cholestanolAndBileAlcoholAccumulation_skeletalBoneDensityAndAppendicularInvolvement: no sound quote, no statement.
+def st_cholestanolAndBileAlcoholAccumulation_skeletalBoneDensityAndAppendicularInvolvement : Statement where
+  id := "st_cholestanolAndBileAlcoholAccumulation_skeletalBoneDensityAndAppendicularInvolvement"
+  text := "cholestanol and bile alcohol accumulation raises skeletal, bone-density, and appendicular involvement"
+  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype s_skeletalBoneDensityAndAppendicularInvolvement)
+  evidence := [
+    { pmid := 23682184, year := 2013, kind := .review, polarity := .supports, note := "Cholestanol also gets deposited in the bones, leading to early osteoporosis, and the risk of pathological fractures increases manifold.6" }
+  ]
 
 def st_cholestanolAndBileAlcoholAccumulation_chronicDiarrhea : Statement where
   id := "st_cholestanolAndBileAlcoholAccumulation_chronicDiarrhea"
@@ -94,7 +100,14 @@ def st_sterolDepositionInTendons_abnormalityOfTheAchillesTendon : Statement wher
     { pmid := 42519746, year := 2026, kind := .observational, polarity := .supports, note := "AT xanthoma (ATX) is considered to develop as a consequence of prolonged exposure to elevated low-density lipoprotein cholesterol (LDL-C) leading to cholesterol deposition within extravascular tissues [2]." }
   ]
 
--- st_skeletalBoneDensityAndAppendicularInvolvement_osteoporosis: no sound quote, no statement.
+def st_skeletalBoneDensityAndAppendicularInvolvement_osteoporosis : Statement where
+  id := "st_skeletalBoneDensityAndAppendicularInvolvement_osteoporosis"
+  text := "skeletal, bone-density, and appendicular involvement raises osteoporosis"
+  claim := .effect s_skeletalBoneDensityAndAppendicularInvolvement .pos (.phenotype p_osteoporosis)
+  evidence := [
+    { pmid := 23682184, year := 2013, kind := .review, polarity := .supports, note := "Cholestanol also gets deposited in the bones, leading to early osteoporosis, and the risk of pathological fractures increases manifold.6" },
+    { pmid := 38336741, year := 2024, kind := .review, polarity := .supports, note := "The abnormal bile acid synthesis in CTX patients leads to marked alterations in calcium malabsorption, therefore resulting in an increase in bone resorption and causing osteoporosis." }
+  ]
 
 -- st_skeletalBoneDensityAndAppendicularInvolvement_abnormalFingerMorphology: no sound quote, no statement.
 
@@ -111,9 +124,21 @@ def st_cnsSterolDepositionAndWhiteMatterInjury_cerebellarCorticospinalAndBulbarP
     { pmid := 42318201, year := 2026, kind := .observational, polarity := .supports, note := "The disease is characterized by autonomic dysfunction, motor impairment, and cerebellar ataxia, which result from white matter dystrophy in the brain and spinal cord, including the corticospinal tracts and middle cerebellar peduncles (Guaraldi et al., 2011; Finnsson et al., 2015; Terlizzi et al., 2016)." }
   ]
 
--- st_cnsSterolDepositionAndWhiteMatterInjury_extrapyramidalAndNeuropsychiatricInvolvement: no sound quote, no statement.
+def st_cnsSterolDepositionAndWhiteMatterInjury_extrapyramidalAndNeuropsychiatricInvolvement : Statement where
+  id := "st_cnsSterolDepositionAndWhiteMatterInjury_extrapyramidalAndNeuropsychiatricInvolvement"
+  text := "cns sterol deposition and white-matter injury raises extrapyramidal and neuropsychiatric involvement"
+  claim := .effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype s_extrapyramidalAndNeuropsychiatricInvolvement)
+  evidence := [
+    { pmid := 38476584, year := 2024, kind := .review, polarity := .supports, note := "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy." }
+  ]
 
--- st_cnsSterolDepositionAndWhiteMatterInjury_ctxNeuronalAxonopathy: no sound quote, no statement.
+def st_cnsSterolDepositionAndWhiteMatterInjury_ctxNeuronalAxonopathy : Statement where
+  id := "st_cnsSterolDepositionAndWhiteMatterInjury_ctxNeuronalAxonopathy"
+  text := "cns sterol deposition and white-matter injury raises ctx neuronal axonopathy"
+  claim := .effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype s_ctxNeuronalAxonopathy)
+  evidence := [
+    { pmid := 20602799, year := 2010, kind := .review, polarity := .supports, note := "The toxic accumulation of cholestanol, crystalline clefts, and the presence of gliosis and macrophages may cause axonal damage and further neuronal degeneration." }
+  ]
 
 def st_cnsSterolDepositionAndWhiteMatterInjury_cognitiveImpairment : Statement where
   id := "st_cnsSterolDepositionAndWhiteMatterInjury_cognitiveImpairment"
@@ -229,7 +254,14 @@ def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_paraparesis : Statemen
 
 -- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalMotorEvokedPotentials: no sound quote, no statement.
 
--- st_extrapyramidalAndNeuropsychiatricInvolvement_dystonia: no sound quote, no statement.
+def st_extrapyramidalAndNeuropsychiatricInvolvement_dystonia : Statement where
+  id := "st_extrapyramidalAndNeuropsychiatricInvolvement_dystonia"
+  text := "extrapyramidal and neuropsychiatric involvement raises dystonia"
+  claim := .effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_dystonia)
+  evidence := [
+    { pmid := 38476584, year := 2024, kind := .review, polarity := .supports, note := "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy." },
+    { pmid := 38476584, year := 2024, kind := .observational, polarity := .refutes, note := "Even in our study, none of the three patients with dystonia had basal ganglia involvement, while all had cerebellar abnormality." }
+  ]
 
 def st_extrapyramidalAndNeuropsychiatricInvolvement_parkinsonism : Statement where
   id := "st_extrapyramidalAndNeuropsychiatricInvolvement_parkinsonism"
@@ -284,6 +316,15 @@ def st_cholestanolAndBileAlcoholAccumulation_peripheralNeuropathy : Statement wh
     { pmid := 35050183, year := 2022, kind := .review, polarity := .supports, note := "The latter is a Mendelian disorder consisting of an accumulation of cholestanol leading to progressive neurological dysfunction, including ataxia, dystonia, dementia, epilepsy, psychiatric disorders, peripheral neuropathy and myopathy [27]." },
     { pmid := 38476584, year := 2024, kind := .review, polarity := .supports, note := "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy." },
     { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." }
+  ]
+
+def st_ctxNeuronalAxonopathy_spasticity : Statement where
+  id := "st_ctxNeuronalAxonopathy_spasticity"
+  text := "ctx neuronal axonopathy raises spasticity"
+  claim := .effect s_ctxNeuronalAxonopathy .pos (.phenotype p_spasticity)
+  evidence := [
+    { pmid := 37709208, year := 2023, kind := .review, polarity := .supports, note := "Spastic paraplegia type 11 (SPG11) is a common autosomal recessive form of hereditary spastic paraplegia (HSP) characterized by the degeneration of cortical motor neuron axons, leading to muscle spasticity and weakness." },
+    { pmid := 39503232, year := 2024, kind := .review, polarity := .supports, note := "Axon degeneration of the corticospinal motor neurons in a length-dependent manner is the prime cause of spasticity and locomotion defects in HSP patients [2,3,6,9,10]." }
   ]
 
 end BioLean.Diseases.CerebrotendinousXanthomatosis

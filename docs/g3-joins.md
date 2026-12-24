@@ -22785,6 +22785,89 @@ Rerun (cached), `D`, `M`, `L` as in G3.12w-f, `ID=cnsSterolDepositionAndWhiteMat
         --query '(cerebrotendinous OR cholestanol) AND (seizure* OR epilep*)' --n 300 --term 'seizure|epilep' \
         --term 'cholestanol|sterol' --term 'brain|cerebr|white matter|leukoencephal|demyelin|deposit' --out seiz.tsv
 
+## G3.12w-g: cerebrotendinous xanthomatosis, the three unreached steps joined; dystonia and osteoporosis join
+
+**Cerebrotendinous xanthomatosis's lowest share 22.4 to 25.4 percent; symptoms (15 to 17 of 67) still set it.** Steps
+8 to 11 of 11: skeletal and bone-density involvement (5), extrapyramidal and neuropsychiatric involvement (9) and CTX
+neuronal axonopathy (10) each lie on a chain from step 1 now, with a sound link in and a sound link out. Dystonia
+(HP:0001332) and osteoporosis (HP:0000939) join. Genes and treatments unchanged (1 of 1 each).
+
+**Why step 9 was dark.** Parkinsonism, the one sound link out of step 9 (40863986), is not on the checklist, so no
+chain through step 9 ended at a checklist symptom; a link in would not have been enough. Parkinsonism is an HPO child
+of abnormality of extrapyramidal motor function, which D5 does not let stand for the parent. Step 10 had no link out
+at all (DisMech gives it none).
+
+**Hand link.** One (`"hand": true` in `cerebrotendinous_xanthomatosis_links.json`): CTX neuronal axonopathy to
+spasticity, `s_ctxNeuronalAxonopathy .pos (.phenotype p_spasticity)`. DisMech's own step text calls the axonopathy "a
+cellular bridge ... to progressive long-tract neurologic disease". The quote must name spasticity itself and say that
+cortical or corticospinal motor neuron axon degeneration causes it, in CTX or in general (hereditary spastic
+paraplegia, SPG5 included). Not naming one thing twice: spasticity was already joined off step 8 (corticospinal
+pathway dysfunction), a different entity; it is counted once. No meaning was widened.
+
+**Search.** `sentence_search.py search` in PMC full text, four queries (300 papers each): (cerebrotendinous OR
+cholestanol) with dystonia, parkinsonism, extrapyramidal, movement disorder, basal ganglia or nigra (363 sentences);
+with axonal degeneration or axonopathy (194); with osteoporosis, osteopenia, bone mineral density, fracture or vitamin
+D (159); and (cerebrotendinous OR SPG5 OR CYP7B1 OR "hereditary spastic paraplegia") with axonal degeneration and
+spasticity or pyramidal, open access, a causal word required (101). The lead read the causal sentences and seeded 12
+on 6 links (`seed --from`); seeds-only run (Opus extracting, Haiku checking), then an Opus recheck.
+
+| link | seeds | sound papers (Opus, after the lead's read) |
+|---|---|---|
+| cholestanol accumulation (3) -> skeletal and bone-density involvement (5) | 23682184 | 1 (23682184) |
+| step 5 -> osteoporosis | 23682184, 38336741 | 2 (23682184; 38336741, "abnormal bile acid synthesis ... causing osteoporosis") |
+| CNS sterol deposition (6) -> step 9 | 37937646, 38476584 | 1 (38476584, two sentences) |
+| step 9 -> dystonia | 38476584 | 1 for, 1 against (38476584 both) |
+| step 6 -> CTX neuronal axonopathy (10) | 20602799, 37024986 | 1 (20602799, hedged "may cause") |
+| step 10 -> spasticity (hand) | 37709208, 39503232, 42388704, 34041268 | 2 (37709208, SPG11; 39503232, HSP) |
+
+- **Turned down by Opus, and right:** 37937646 ("cholestanol promotes the aggregation and spreading of α-syn, causing
+  dopaminergic neuronal injury") names no CNS deposition and no sign; 37024986's iPSC sentences ("concurrent with",
+  or cholesterol added to wild-type neurons in culture); 41999399 and 41382361 on osteoporosis again (as G3.12w).
+- **Turned down by the lead (`rejected.tsv`, D5):** four spasticity quotes that name only lower-limb spasticity
+  (HP:0002061, a grandchild of spasticity): 42388704, 34041268, and the second sentences of 37709208 and 39503232.
+- **Against.** Opus marked two of 38476584's own findings sound against step 9 -> dystonia: none of its three patients
+  with dystonia had basal ganglia lesions, all had cerebellar ones, and the paper suggests regions other than the
+  basal ganglia. They argue against the basal ganglia reading of the link, not against brain sterol deposition, which
+  the meaning also accepts. Kept, so the statement carries both; G3.12w-g-a asks whether dystonia belongs off step 8.
+- **Other-disease line (G3.15s).** Both spasticity quotes are about hereditary spastic paraplegia; two read rows
+  (`other`) in `other_disease_reads.tsv`. Spasticity keeps its step-8 quote, so nothing is lost: 17 of 67 either way.
+  Step 10's link out rests on other-disease sentences only (G3.12w-g-b).
+- **Cautions.** One sentence carries two links of a chain twice: 38476584's deposition sentence is the only sound
+  quote on 6 -> 9 and the only support on 9 -> dystonia, and 23682184's on 3 -> 5 and (with 38336741) 5 ->
+  osteoporosis. Every supporting quote is a background sentence (case reports, a case series, a DTI study's
+  discussion, two HSP model papers); their study type is set to review in both `marks.tsv` files, as in G3.12w-f. The
+  link into step 10 is hedged. Steps 4 and 7 are still covered with no sound link in (`g3.py --unlinked-steps`), as
+  before. No person has checked the marks.
+
+**Cost $1.85:** seeds-only run $0.88 (Opus extraction $0.84, Haiku $0.05), Opus recheck $0.97. Searches free.
+
+Rerun (cached), `D`, `M`, `L` as in G3.12w-f; `IDS` the six link ids above:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND (dystonia OR parkinsonism OR extrapyramidal OR "movement disorder" OR "basal ganglia" OR nigr*)' \
+        --n 300 --term 'dyston|parkinson|extrapyramid|movement disorder|basal ganglia|nigr|dopamin|dyskines' \
+        --term 'cholestanol|sterol|CTX|cerebrotendinous|deposit|white matter|leukoenceph|demyelin' --out ep.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND (axonal OR axonopathy OR "axon degeneration" OR "axonal degeneration")' \
+        --n 300 --term 'axon' --term 'cholestanol|sterol|CTX|cerebrotendinous|bile acid|27-hydroxy|CDCA|chenodeoxy|oxysterol' --out ax.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND (osteoporosis OR osteopenia OR "bone mineral density" OR fracture* OR "vitamin D")' \
+        --n 300 --term 'osteopor|osteopen|bone mineral|bone density|BMD|fractur|bone mass' \
+        --term 'vitamin D|bile acid|cholestanol|sterol|CDCA|chenodeoxy|malabsor|calcif|25-hydroxy' --out bone.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR SPG5 OR CYP7B1 OR "hereditary spastic paraplegia") AND ("axonal degeneration" OR axonopathy OR "axon degeneration") AND (spasticity OR pyramidal) AND OPEN_ACCESS:y' \
+        --n 300 --term 'axon' --term 'spasticity|pyramidal sign|hyperreflexi|paraparesis' \
+        --term 'caus|lead|result|due to|underl|respons|produc|give|manifest' --out sp.tsv
+    # cut each TSV to the chosen rows (the PMIDs in the table), `seed --from` each link, then
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $IDS --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 \
+        --paragraphs 20 --full-text pmc --workers 4 --link-workers 3 --keep-earlier
+    # append the 23 new rows of $D/links/marks.tsv to $D/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $IDS --quotes $D/links/marks.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    # study type to review on the 11 supporting background rows in both marks.tsv files, then review,
+    # skeleton_chains.py, other_disease_quotes.py --write and g3.py --write-figures, as in G3.12w-f
+
 ## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
 
 **Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
