@@ -474,3 +474,26 @@ CL:0000097	mast cell	GO:0097280	histamine secretion mediated by immunoglobulin	R
 CL:0000767	basophil	GO:0002559	type I hypersensitivity mediated by basophils	RO:0002215	G2.19f batch 5: route doc group 9 (basophils mediate type I hypersensitivity)	
 CL:0000451	dendritic cell	GO:0002405	antigen sampling by dendritic cells in mucosal-associated lymphoid tissue	RO:0002215	G2.19f batch 5: route doc group 9 (dendritic cells sample antigen in MALT)	11896763|15681746
 CL:0000576	monocyte	GO:0090714	innate immunity memory response	RO:0002215	G2.19f batch 5: route doc group 9 (monocytes mount trained innate immune memory responses)	26086132
+# G2.19f batch 6 (remaining clean human processes from group 9): 22 processes on 12 cells, seeded with the GO definition's own papers; a human or unstated sound quote counts the process
+CL:0000236	B cell	GO:0002346	B cell positive selection	RO:0000056	G2.19f batch 6: route doc group 9 (B cells undergo positive selection)	
+CL:0000236	B cell	GO:0002453	peripheral B cell anergy	RO:0000056	G2.19f batch 6: route doc group 9 (peripheral B cells undergo anergy)	
+CL:0000236	B cell	GO:0002454	peripheral B cell deletion	RO:0000056	G2.19f batch 6: route doc group 9 (peripheral B cells undergo clonal deletion)	
+CL:0000236	B cell	GO:0002417	B cell antigen processing and presentation mediated by B cell receptor uptake of antigen	RO:0002215	G2.19f batch 6: route doc group 9 (B cells process and present antigen internalized via BCR)	15771591
+CL:0000738	leukocyte	GO:0050903	leukocyte activation-dependent arrest	RO:0002215	G2.19f batch 6: route doc group 9 (activated leukocytes undergo integrin-dependent arrest on endothelium)	14680625|14708592|7507411|8600538
+CL:0000789	alpha-beta T cell	GO:0042722	alpha-beta T cell activation by superantigen	RO:0000056	G2.19f batch 6: route doc group 9 (alpha-beta T cells are activated by superantigens)	
+CL:0000893	thymocyte	GO:0072680	extracellular matrix-dependent thymocyte migration	RO:0002215	G2.19f batch 6: route doc group 9 (thymocytes migrate along extracellular matrix components)	20856819
+CL:0000893	thymocyte	GO:0072681	fibronectin-dependent thymocyte migration	RO:0002215	G2.19f batch 6: route doc group 9 (thymocytes migrate on fibronectin)	20856819
+CL:0000084	T cell	GO:0045067	positive extrathymic T cell selection	RO:0000056	G2.19f batch 6: route doc group 9 (T cells undergo positive extrathymic selection)	7880383
+CL:0000084	T cell	GO:0045068	negative extrathymic T cell selection	RO:0000056	G2.19f batch 6: route doc group 9 (T cells undergo negative extrathymic selection)	7880383
+CL:0000084	T cell	GO:0002681	somatic recombination of T cell receptor gene segments	RO:0002215	G2.19f batch 6: route doc group 9 (T cells rearrange TCR gene segments)	
+CL:0000542	lymphocyte	GO:0002261	mucosal lymphocyte homeostasis	RO:0000056	G2.19f batch 6: route doc group 9 (mucosal lymphocytes undergo homeostasis)	15609020
+CL:0000542	lymphocyte	GO:0090718	adaptive immune effector response	RO:0002215	G2.19f batch 6: route doc group 9 (lymphocytes mediate adaptive immune effector responses)	
+CL:0000815	regulatory T cell	GO:0002427	mucosal tolerance induction	RO:0002215	G2.19f batch 6: route doc group 9 (regulatory T cells mediate mucosal tolerance)	
+CL:0000815	regulatory T cell	GO:0002466	peripheral tolerance induction to self antigen	RO:0002215	G2.19f batch 6: route doc group 9 (regulatory T cells induce peripheral tolerance to self antigen)	
+CL:0000235	macrophage	GO:0034130	toll-like receptor 1 signaling pathway	RO:0002215	G2.19f batch 6: route doc group 9 (macrophages signal via TLR1)	16551253|17328678
+CL:0000235	macrophage	GO:0035661	MyD88-dependent toll-like receptor 2 signaling pathway	RO:0002215	G2.19f batch 6: route doc group 9 (macrophages signal via MyD88-dependent TLR2)	20385024
+CL:0000451	dendritic cell	GO:0002404	antigen sampling in mucosal-associated lymphoid tissue	RO:0002215	G2.19f batch 6: route doc group 9 (dendritic cells sample antigen in MALT)	11896763|12843411|15681746
+CL:0000451	dendritic cell	GO:0002750	antigen processing and presentation following macropinocytosis	RO:0002215	G2.19f batch 6: route doc group 9 (dendritic cells present antigen internalized via macropinocytosis)	16556257
+CL:0000451	dendritic cell	GO:0002754	endosomal pattern recognition receptor signaling pathway	RO:0002215	G2.19f batch 6: route doc group 9 (dendritic cells signal via endosomal PRRs)	15199967
+CL:0000576	monocyte	GO:0035703	monocyte migration into blood stream	RO:0002215	G2.19f batch 6: route doc group 9 (monocytes migrate from bone marrow into blood stream)	
+CL:0000775	neutrophil	GO:0140635	neutrophil dispersal	RO:0002215	G2.19f batch 6: route doc group 9 (neutrophils disperse from wound or infection site)	31727891

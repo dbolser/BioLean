@@ -207,6 +207,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.19f2-reviews': EVIDENCE / 'immune_cells-g2.19f2-reviews',
           'g2.19f3-reviews': EVIDENCE / 'immune_cells-g2.19f3-reviews',
           'g2.19f4-reviews': EVIDENCE / 'immune_cells-g2.19f4-reviews',
+          'g2.19f5-reviews': EVIDENCE / 'immune_cells-g2.19f5-reviews',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
           'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g',
           'g2.17k': EVIDENCE / 'immune_cells-functions-g2.17k',
@@ -219,7 +220,7 @@ GATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_gate_links.json'  # G2.18g: is
 GATE_BLOCK = 'G2.18g sample'  # the block of CANDIDATES whose cells `gates` writes
 ALL_LINKS = (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS, GATE_LINKS)  # every links file `pin` reads
 REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3',
-                 'G2.19f batch 2', 'G2.19f batch 3', 'G2.19f batch 4')  # blocks of both candidate files whose short cells `block-reviews` rereads
+                 'G2.19f batch 2', 'G2.19f batch 3', 'G2.19f batch 4', 'G2.19f batch 5')  # blocks of both candidate files whose short cells `block-reviews` rereads
 PROCESS_BLOCK = 'G2.19f'  # a block for the processes share: `block-reviews` rereads its processes, not its cells
 PROCESS_SPECIES = tuple(s for s, mouse in ic.QUOTE_SPECIES.items() if not mouse)  # what counts a process: human, not stated
 # cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;
@@ -679,16 +680,28 @@ def links_by_file():
     return {f: two_vote.le.parse_links(json.loads(f.read_text(encoding='utf-8'))) for f in ALL_LINKS if f.exists()}
 
 
+def round_links(rnd):
+    """Links file a round's checker answered when it holds its own cut or seeded copy (`reviews`, `lineage`, `block-reviews`)."""
+    if rnd == 'reviews' and REVIEW_LINKS.exists(): return REVIEW_LINKS
+    if rnd == 'g2.16f' and LINEAGE_LINKS.exists(): return LINEAGE_LINKS
+    for b in REVIEW_BLOCKS:
+        r, path = block_round(b)
+        if r == rnd and path.exists(): return path
+    return None
+
+
 def stale_rows(links, rejected):
     """Per round, (folder, its stale rows (row, why), the (link, pmid, quote) of the quotes `pin` counts), for both
-    votes: a row judged under another wording of its link than the links files hold now (C21-e-fa-d)."""
+    votes: a row judged under another wording of its link than that round's links file holds now (C21-e-fa-d)."""
     parsed = {k.id: k for ks in links_by_file().values() for k in ks}
     out = {}
     for rnd, d in ROUNDS.items():
         if not (opus_dir(d) / 'marks.tsv').exists(): continue
+        rp = round_links(rnd)
+        own = parsed | {k.id: k for k in two_vote.le.parse_links(json.loads(rp.read_text(encoding='utf-8')))} if rp else parsed
         haiku, opus = read_tsv(d / 'marks.tsv'), read_tsv(opus_dir(d) / 'marks.tsv')
         counted = {(link, r['pmid'], r['quote']) for link, r in confirmed_by_link(links, haiku, opus, rejected)}
-        out[rnd] = [(f, two_vote.stale(rows, parsed), counted) for f, rows in ((d, haiku), (opus_dir(d), opus))]
+        out[rnd] = [(f, two_vote.stale(rows, own), counted) for f, rows in ((d, haiku), (opus_dir(d), opus))]
     return out
 
 
@@ -697,13 +710,15 @@ def cmd_recheck(rnd, ids):
     then Opus), under the link as it reads now; then rerun `pin`."""
     if rnd not in ROUNDS: sys.exit(f'no round {rnd}')
     files = links_by_file()
+    rp = round_links(rnd)
+    rks = {k.id for k in two_vote.le.parse_links(json.loads(rp.read_text(encoding='utf-8')))} if rp else set()
     links = [k for f in ALL_LINKS if f.exists() for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     for f, found, counted in stale_rows(links, rejected_pairs()).get(rnd, []):
         model = 'opus' if f.name.endswith('-opus') else 'haiku'
         for link in ids:
             keys = {(r['pmid'], r['quote']) for r, _ in found if r['link'] == link and (link, r['pmid'], r['quote']) in counted}
             if not keys: print(f'{f.name} {link}: no stale counted rows'); continue
-            path = next(p for p, ks in files.items() if any(k.id == link for k in ks))
+            path = rp if link in rks else next(p for p, ks in files.items() if any(k.id == link for k in ks))
             before, after = two_vote.recheck(f, path, link, model, keys)
             for b, a in zip(before, after):
                 print(f'{f.name}\t{link}\t{b["pmid"]}\t{b["mark"]}/{b["sound"]}/{b.get("object", "")} -> '

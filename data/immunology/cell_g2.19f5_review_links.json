@@ -1,0 +1,82 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000542-function4",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "function",
+   "targets": [
+    "immunological memory formation process"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin. What immunological memory formation process is: Any immunological memory process that can contribute to the formation of immunological memory.",
+   "seed_pmids": [],
+   "cell": "CL:0000542",
+   "objects": {
+    "immunological memory formation process": {
+     "rel": "RO:0002215",
+     "curie": "GO:0090715"
+    }
+   }
+  },
+  {
+   "id": "CL_0000623-function3",
+   "kind": "cell",
+   "agent": "natural killer cell",
+   "effect": "function",
+   "targets": [
+    "granzyme A production"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that can spontaneously kill a variety of target cells without prior antigenic activation via germline encoded activation receptors and also regulate immune responses via cytokine release and direct contact with other cells. Also called: NK cell. What granzyme A production is: The appearance of granzyme A due to biosynthesis or secretion following a cellular stimulus, resulting in an increase in its intracellular or extracellular levels.",
+   "seed_pmids": [],
+   "cell": "CL:0000623",
+   "objects": {
+    "granzyme A production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035746"
+    }
+   }
+  },
+  {
+   "id": "CL_0000084-function4",
+   "kind": "cell",
+   "agent": "T cell",
+   "effect": "function",
+   "targets": [
+    "activated T cell autonomous cell death (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte. What activated T cell autonomous cell death is: A T cell apoptotic process that occurs towards the end of the expansion phase following the initial activation of mature T cells by antigen via the accumulation of pro-apoptotic gene products and decrease in anti-apoptotic gene products.",
+   "seed_pmids": [],
+   "cell": "CL:0000084",
+   "objects": {
+    "activated T cell autonomous cell death (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0070238"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-function",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "tolerance induction to nonself antigen"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg. What tolerance induction to nonself antigen is: Tolerance induction in response to nonself antigens.",
+   "seed_pmids": [],
+   "cell": "CL:0000815",
+   "objects": {
+    "tolerance induction to nonself antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002462"
+    }
+   }
+  }
+ ]
+}
