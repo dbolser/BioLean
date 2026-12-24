@@ -56,15 +56,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.31-a-b-a-ctx-a Cerebrotendinous xanthomatosis: place the unplaced signs its own steps name** (small; Opus 5.5, thread t3/g3-31-ctx-place-unplaced-signs, 2026-12-24; from
-  G3.31-a-b-a-ctx). CTX symptoms are 17 of 67, and SemMedDB gave nothing on its 23 unplaced signs. Several are named by
-  CTX's own DisMech steps: cataract (ocular cholestanol deposition and cataractogenesis), elevated circulating and
-  urinary bile alcohol and CSF cholestanol (cholestanol and bile alcohol accumulation), xanthomatosis, xanthelasma and
-  tuberous xanthoma (sterol deposition in tendons, or a skin deposition node), diarrhoea (chenodeoxycholic acid
-  deficiency), cerebellar and cerebral atrophy and periventricular white matter (CNS sterol deposition). First find why
-  cataract is unplaced although a step names it, then `HAND` entries and sentence searches; up to about 10 signs.
-  `docs/g3-joins.md`, "G3.31-a-b-a-ctx".
 ## Ready
+- **G3.31-a-b-a-ctx-a-a CTX: xanthomatosis, CSF cholestanol, brain atrophy and the 8 signs still unplaced** (small;
+  from G3.31-a-b-a-ctx-a). Seven placed CTX links have no sound quote. Xanthomatosis (HP:0000991, off tendon sterol
+  deposition): every CTX sentence names tendon xanthomas, the child; try a general search for sterol or lipid
+  deposition giving "xanthomas" or "xanthomatosis" unqualified, or place it off cholestanol accumulation (34485606:
+  "tissue deposition of cholestanol and cholesterol (xanthomas)"). CSF cholestanol: no sentence puts it on the plasma
+  excess; try a search on apolipoprotein B or LDL carrying cholestanol across a leaky blood-brain barrier, and decide
+  whether that is the step. Cerebellar and cerebral atrophy off CNS sterol deposition: the CTX seeds gave no quote; a
+  general search (cholestanol-induced neuronal apoptosis, brain atrophy). Unplaced: delusion, myocardial infarction and
+  angina (CTX's premature atherosclerosis has no step), respiratory insufficiency, abnormal circulating cholesterol,
+  EMG axonal abnormality, lower limb weakness, EEG slowing. `docs/g3-joins.md`, "G3.31-a-b-a-ctx-a".
 - **G3.17g-a-next-2-ms-genes-c-next-b-a Skeleton symptom links whose DisMech target is broader than the Lean term**
   (tiny; from G3.17g-a-next-2-ms-genes-c-next-b). 79 of 1,067 skeleton symptom links (`*_links.json` written by
   `skeleton_links.py`) give the checker a DisMech target that differs from the Lean term's label. Most are synonyms
