@@ -1,0 +1,30 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-6ea65043-4b8731ff236060d4/03b2d1c5-7c73-4883-bc50-f28ffa5d886f/scratchpad/lipa_haikusound.tsv",
+ "links": [
+  {
+   "link": "G-LIPA-foamcell",
+   "statement": "LIPA (Lysosomal acid lipase, LAL; the mouse ortholog Lipa) lowers Macrophage foam cell formation (the step Monocyte Recruitment and Macrophage Foam Cell Formation)",
+   "papers_read": null,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 15,
+   "sound_supports": 14,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.482889,
+   "cost_per_sound_quote_usd": 0.034492
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.482889,
+ "links_not_run": 61,
+ "links_waiting": 0,
+ "sound_quotes": 14,
+ "cost_total_usd": 0.482889,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

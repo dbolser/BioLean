@@ -25,6 +25,7 @@ def g_cetp : Entity .gene := ⟨"HGNC:1869", "CETP"⟩
 def g_col4a1 : Entity .gene := ⟨"HGNC:2202", "COL4A1"⟩
 def g_col4a2 : Entity .gene := ⟨"HGNC:2203", "COL4A2"⟩
 def g_fn1 : Entity .gene := ⟨"HGNC:3778", "FN1"⟩
+def g_foxc1 : Entity .gene := ⟨"HGNC:3800", "FOXC1"⟩
 def g_fto : Entity .gene := ⟨"HGNC:24678", "FTO"⟩
 def g_furin : Entity .gene := ⟨"HGNC:8568", "FURIN"⟩
 def g_hgfac : Entity .gene := ⟨"HGNC:4894", "HGFAC"⟩

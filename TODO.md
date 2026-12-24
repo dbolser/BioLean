@@ -57,6 +57,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
+  GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
+  cornea, valve, cartilage, keloid and tumour, never the arterial wall; it does not join. LIPA was already covered by
+  its hypercholesterolemia link, so its (correct) foam-cell join moved no figure. The mouse-ortholog candidate table in
+  G3.21a-d-i-t-a listing LIPA/FOXC1 for CAD is now worked out. `docs/g3-joins.md`, "G3.21a-d-i-t-a-e".
 - **G3.12w-g-a Cerebrotendinous xanthomatosis: does dystonia belong off step 8?** (tiny, read; from G3.12w-g). Dystonia
   joins off step 9 (extrapyramidal involvement) on 38476584's deposition sentence, but the same paper's own cases had
   dystonia with cerebellar, not basal ganglia, lesions (Opus: sound against), and it suggests cerebellar outflow. Decide
@@ -439,12 +444,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
   `docs/g3-joins.md`, "G3.26-j".
-- **G3.21a-d-i-t-a-e Coronary artery disease: LIPA and FOXC1 on their mouse-ortholog steps** (small; from
-  G3.21a-d-i-t-a). LIPA on #3 foam cells (Lipa, cholesterol storage, IMP and IGI, 4 papers); FOXC1 on #4 and #5
-  (collagen fibril organization, `10767326`, a development paper: likely weak). Skip CTAGE1 (Mia2 is MIA2's ortholog).
-  Genes 5 to 7 of 154; genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a join; name
-  the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`,
-  "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-f Colorectal cancer: KLF5 and DMD on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). KLF5
   on #8 angiogenic remodeling (`12101409`); DMD on #4 (ERK1/2, `14718391`, muscle: likely weak). Skip POU5F1B (Pou5f1 is
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row

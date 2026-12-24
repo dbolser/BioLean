@@ -107,5 +107,7 @@ def join_gene_CDKN1A_hypercholesterolemia : Derivation (.effect g_cdkn1a .neg (.
 def join_gene_CDKN1A_hypercholesterolemia_to_step :=
   viaPhenotype (lit gene_CDKN1A_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 def join_gene_LDLR_elevatedLDLC : Derivation (.effect g_ldlr .neg (.phenotype p_elevatedCirculatingLDLCConcentration)) := lit gene_LDLR_elevatedLDLC
+def join_gene_LIPA_monocyteRecruitmentAndMacrophageFoamCellFormation : Derivation (.effect g_lipa .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)) := lit gene_LIPA_monocyteRecruitmentAndMacrophageFoamCellFormation
+-- gene_FOXC1_advancedAtheromaWithNecroticCoreAndFibrousCap: no statement, no join.
 
 end BioLean.Diseases.CoronaryArteryDisease

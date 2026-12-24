@@ -390,4 +390,17 @@ def gene_LDLR_elevatedLDLC : Statement where
     { pmid := 37371118, year := 2023, kind := .review, polarity := .supports, note := "Zhao et al. [210] first generated an LDLR loss-of-function mouse model by introducing a nonsense point mutation using CRISPR base editing technology that caused a remarkable increase in LDL cholesterol on a high-fat diet and severe atherosclerosis in the aortae." }
   ]
 
+def gene_LIPA_monocyteRecruitmentAndMacrophageFoamCellFormation : Statement where
+  id := "gene_LIPA_monocyteRecruitmentAndMacrophageFoamCellFormation"
+  text := "LIPA lowers macrophage foam cell formation"
+  claim := .effect g_lipa .neg (.phenotype s_monocyteRecruitmentAndMacrophageFoamCellFormation)
+  evidence := [
+    { pmid := 25699256, year := 2015, kind := .review, polarity := .supports, note := "As LAL hydrolyzes lipoprotein CE, the loss of LAL function due to excess FC within the lysosome contributes to the formation of foam cells and the altered distribution of lipid stores within these cells." },
+    { pmid := 28402950, year := 2017, kind := .mechanistic, polarity := .supports, note := "Lal-deficient (-/-) macrophages accumulate neutral lipids, mainly cholesteryl esters, within lysosomes." },
+    { pmid := 28882870, year := 2017, kind := .inVitro, polarity := .supports, note := "In nonlipid loaded state, LIPA -/- IPSDM had high levels of cholesteryl ester mass compared with minute amounts in control IPSDM." },
+    { pmid := 29599133, year := 2018, kind := .inVitro, polarity := .supports, note := "Elevated levels of 3H-CE and low 3H-UC in lal−/− macrophages prior to addition of apoAI were recapitulated in lal+/+ macrophages treated with the lysosomal inhibitor chloroquine, confirming the dependence of this observation in lal−/− macrophages on deficiency of LAL activity (Supplemental Figure I)." }
+  ]
+
+-- gene_FOXC1_advancedAtheromaWithNecroticCoreAndFibrousCap: no sound quote, no statement.
+
 end BioLean.Diseases.CoronaryArteryDisease

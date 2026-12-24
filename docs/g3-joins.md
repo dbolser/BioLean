@@ -22459,6 +22459,71 @@ Rerun (cached), `S` the folder holding the search TSVs:
         --out data/evidence/asthma/mouse-ortholog-test --full-text pmc --max-papers 0 \
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2
 
+## G3.21a-d-i-t-a-e: coronary artery disease, LIPA joins foam cells through its mouse ortholog Lipa; FOXC1 does not (no figure moves; LIPA was already covered)
+
+**LIPA joins step 3 (Monocyte Recruitment and Macrophage Foam Cell Formation) on 14 sound quotes from 4 distinct
+papers; FOXC1 does not join steps 4 or 5 (0 sound quotes). No figure moves: CAD genes stay 23 of 154 (14.9 percent,
+the floor).** The task was written when CAD genes were 5 of 154 and LIPA was unjoined, so it expected each of these
+genes to move the figure. Since then LIPA was covered another way (G3.21a-d-i-t-d-a-c joined `G-LIPA-hypercholesterolemia`
+off its mouse null-allele's raised LDL), so this foam-cell link is a second, correct mechanistic edge on LIPA but adds
+no gene. FOXC1 is the only gene here that could have moved the figure (23 -> 24), and it does not join. CTAGE1 was
+skipped as G3.21a-d-i-t-a directed (Mia2 is MIA2's ortholog, not CTAGE1's). Seeds-only run (Opus searcher/extractor,
+Haiku checker), then an Opus recheck of LIPA's 15 Haiku-sound quotes (upheld 14, dropped 1). Paid cost about $1.37
+(seeds run $0.89, Opus recheck $0.48). Europe PMC searches free. No person has checked the marks.
+
+| link | step, sign | sound for | distinct papers | result |
+|---|---|---:|---:|---|
+| LIPA lowers macrophage foam cell formation (through Lipa) | #3, lowers | 14 | 4 (`28882870`, `28402950`, `29599133`, `25699256`) | **joins** (figure unchanged; LIPA already covered) |
+| FOXC1 raises extracellular matrix organization (through Foxc1) | #5, raises | 0 | 0 | **no join** |
+
+- **LIPA (lysosomal acid lipase, LAL), sign lowers.** LAL hydrolyses lysosomal cholesteryl ester (CE) in macrophages;
+  its loss drives macrophage CE accumulation and foam-cell formation, so its normal product lowers the step. The 4
+  MGI seed papers (`24370824`, `25147230`, `25450374`, `31023823`) are all liver, not macrophages, so the seeds came
+  from a sentence search over macrophage/foam-cell full texts instead (as G3.21a-d-i-t-a-a's lesson advises). Sound
+  quotes: LIPA-/- human iPSC-derived macrophages have high CE mass and retain lysosomal CE (`28882870`); Lal-/- mouse
+  macrophages accumulate CE in basal and acLDL-loaded conditions (`28402950`); lal-/- macrophages show increased
+  cellular CE and reduced free cholesterol, corrected by recombinant LAL (`29599133`); and a review states that loss
+  of LAL function "contributes to the formation of foam cells" (`25699256`). The mouse ortholog Lipa is named in the
+  agent, as SIGLEC9's Siglec-E and MS4A6A's Ms4a6d are.
+- **One quote dropped on the Opus recheck.** A fatty-acid-composition quote from `28402950` ("18:2- and 20:4 ... most
+  abundant FAs accumulating in the CE fraction of Lal-/- macrophages") was turned down as a composition detail rather
+  than a statement that LAL loss raises foam-cell CE; `28402950` keeps its other sound quotes, so the join stands on 4
+  papers.
+- **FOXC1 (forkhead box C1), no join.** Its only GO route to a plaque step is collagen fibril organization
+  (GO:0030199), seeded from `10767326`, an ocular-development paper (Foxc1+/- mice have half-diameter collagen bundles
+  in the eye). A 394-paper sentence search (FOXC1/Foxc1 beside atherosclerosis, plaque, fibrous cap, ECM or collagen,
+  and a loss/gain verb) found 40 sentences in 21 papers, none in the arterial wall or atheroma: every FOXC1 ECM or
+  collagen result is in cornea, heart valve (mitral), cartilage (osteoarthritis), keloid skin, osteogenesis or
+  tumour EMT. The checker marked all 18 seeded quotes irrelevant to the atheroma step. FOXC1's ECM role is real but
+  in the wrong tissue, so it does not reach the CAD plaque steps. The `G-FOXC1` link, the `g_foxc1` entity and the
+  seeds stay in place to document the attempt.
+- **Lesson.** A mouse-ortholog GO row seeded from a development or wrong-tissue paper (FOXC1's eye collagen) gives a
+  real function but no disease-step quote, as G3.21a-d-i-t-a-a found for LIPC and RBCK1. Read the seed paper's tissue
+  first; here the sentence search found no qualifying vascular FOXC1 result (within its atheroma/plaque/ECM terms).
+
+Rerun (cached), `S` the folder holding the search TSVs, `L=data/evidence/coronary_artery_disease_join_links.json`,
+`D=data/evidence/coronary_artery_disease/joins`, `R=BioLean/Lib/Diseases/CoronaryArteryDisease`:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|ablat|block|silenc|siRNA|shRNA|inhibit|overexpress|transgen|mutant|restor|replac|reduc|increas|prevent|promot|attenuat|exacerbat'
+    $SS --query '(LIPA OR "lysosomal acid lipase" OR LAL) AND (macrophage* OR "foam cell*") AND (atheroscl* OR foam OR "cholesteryl ester") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bLIPA\b|\bLipa\b|lysosomal acid lipase|\bLAL\b|\blal\b' --term 'foam cell|macrophage.{0,60}(lipid|cholester|CE|ester).{0,30}(accumul|load|storage|droplet)|lipid.laden' --term "$KO" --out $S/lipa.tsv
+    $SS --query '(FOXC1 OR Foxc1 OR "forkhead box C1") AND (atheroscl* OR plaque* OR "vascular smooth muscle" OR "fibrous cap" OR "extracellular matrix" OR collagen) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --query 'TITLE:(FOXC1 OR Foxc1) AND (atheroscl* OR plaque OR vascular OR "smooth muscle" OR endotheli* OR collagen)' --n 100 --sort 'CITED desc' \
+        --term '\bFOXC1\b|\bFoxc1\b|forkhead box C1' --term 'atheroscl|plaque|fibrous cap|necrotic core|lesion|collagen|extracellular matrix|\bECM\b' --term "$KO" --out $S/foxc1.tsv
+    # chosen sentences cut to $S/lipa_seed.tsv (28882870, 28402950, 29599133, 21641547) and $S/foxc1_seed.tsv, then:
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id G-LIPA-foamcell --from $S/lipa_seed.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id G-FOXC1 --from $S/foxc1_seed.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-LIPA-foamcell,G-FOXC1 --out $D --full-text pmc \
+        --max-papers 0 --keep-earlier --paragraphs 20 --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --workers 3 --link-workers 2 --lean $R/JoinStatements.lean
+    # the Haiku-sound LIPA rows of $D/marks.tsv cut to a quotes TSV, then rechecked by Opus:
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids G-LIPA-foamcell --quotes $S/lipa_haikusound.tsv \
+        --out $D-opus-g3.21a-d-i-t-a-e --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-e --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+
+
 ## G3.41: Huntington disease, skeleton, signed and searched, HTT and tetrabenazine joined
 
 **Huntington disease's lowest share 0 to 14.9 percent; symptoms (7 of 47) set it.** Gene 0 to 1 of 1 (HTT), treatment 0
