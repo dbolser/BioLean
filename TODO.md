@@ -185,14 +185,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   and neurogenic bladder (HP:0000011), so off-target quotes passed the checker and were caught only in review. Name the
   HPO term in the target and meaning (check `skeleton_links.py` keeps it on a rerun), then recheck those two links'
   sound quotes (cached; Opus).
-- **G3.17g-a-next-2-ms-genes-c-steps-a MS: the four dark steps (3, 5, 6, 11)** (small, optional; from
-  G3.17g-a-next-2-ms-genes-c-steps). Does not move MS's floor (treatments set it since -c-next). Step 5 (SEMA4A skewing -> step 4):
-  one sound paper; the primary (32169103) was turned down because it names the Th17 arm only, so add the "any one of
-  them" line to the meaning for "Th1/Th17" (as the generator writes for names joined by "and") and reread from the
-  cache. Step 3 (EBNA1-GlialCAM mimicry -> inflammatory lesions): one sound paper; five found sentences say the
-  mimicry gives demyelination, so a hand link mimicry -> demyelination would likely join. Step 6 (semaphorin-impaired
-  precursor recruitment -> demyelination): papers say remyelination fails (39384784, 35822550); decide whether the
-  meaning admits lesions that stay demyelinated. Step 11 (microglial NLRP3): no sentence found; a new search or dark.
+- **G3.17g-a-next-2-ms-genes-c-steps-a-a MS step 6: split "remyelination failure" off demyelination?** (decision, Dan;
+  from G3.17g-a-next-2-ms-genes-c-steps-a). Step 6 (`semaphorinImpairedOligodendrocytePrecursorRecruitment__demyelination`)
+  stays dark: the literature frames it as remyelination *failure* (SEMA3A inhibits OPC recruitment into already-demyelinated
+  lesions, which then fail to remyelinate), not demyelination causation. Options: leave dark, or split the downstream into
+  a "remyelination failure / persistently demyelinated lesion" node whose meaning asks for impaired OPC recruitment
+  sustaining the demyelinated state (then 39384784, 23595275, 24242317 seed it). Step 11 (microglial NLRP3) is declared
+  dark — a 250-paper search found no sound MS causal sentence from microglial NLRP3 to axonal damage. `docs/g3-joins.md`,
+  "G3.17g-a-next-2-ms-genes-c-steps-a".
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
@@ -772,9 +772,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Lever (c) done (G3.17g-a-next-2-ms-genes): MS genes 1 -> 5 of 15; lowest 6.7 -> 7.7 percent, now set by steps.**
   CBLB, CD5, CD40 and TAGAP join on step 4 (Th1/Th17-Mediated Neuroinflammation); the per-gene table and what is left
   are in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes", and the -a, -b, -c tasks above.
-  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, and -c-steps): MS steps 1 -> 9 of 13, symptoms 3 -> 6 of 22;
-  lowest 27.3 percent, set by symptoms.** Hand links continue DisMech's dead ends (step 4 and inflammatory lesions ->
-  demyelination; axonal damage -> three symptoms).
+  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, -c-steps, and -c-steps-a): MS steps 1 -> 10 of 13, symptoms
+  3 -> 6 of 22.** Hand links continue DisMech's dead ends (step 4, inflammatory lesions and EBNA1-GlialCAM mimicry ->
+  demyelination; axonal damage -> three symptoms). Steps are no longer MS's floor (genes, 53.3 percent, are); steps
+  5, 6 and 11 stay dark (G3.17g-a-next-2-ms-genes-c-steps-a-a: step 5 lit then dropped on the Carbon review as
+  disease-as-a-whole).
   **Gene full-text rerun done (G3.17g-a-next-2 genes, PR 307): no lift.** MS CBLB/GATA3/TNFSF14 and T1D CTSH/IL10/PTPN2
   reread with PMC full text (`--full-text pmc`, 24 papers, Opus recheck); each still one sound support (PTPN2 0), none
   reaching the 2-paper bar, so MS genes stay 1 of 15 and T1D genes 2 of 31 (both lowest shares unchanged). The

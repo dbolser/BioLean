@@ -1,5 +1,5 @@
 {
- "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 6 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 37 DisMech links of multiple sclerosis (BioLean/Lib/Diseases/MultipleSclerosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 7 hand links (`hand`), which DisMech lacks.",
  "_notes": "G3.17g-a-next-2-ms-genes-c added the hand link Th1/Th17-mediated neuroinflammation (step 4) -> demyelination (step 1). G3.17g-a-next-2-ms-genes-c-steps added four more (`hand`), which DisMech lacks: inflammatory lesions (step 7) -> demyelination, so steps 3 and 7 can lie on a chain to a symptom (DisMech gives inflammatory lesions no link onward); and axonal damage (step 2) -> cognitive impairment, spasticity and muscle weakness, so the mtDNA chain (steps 12 -> 13 -> 2) and compartmentalized CNS inflammation (step 8 -> 2) can. Seeds for these four and for seven DisMech links came from Europe PMC sentence searches (`seed_sentences`; docs/g3-joins.md, \"G3.17g-a-next-2-ms-genes-c-steps\"). G3.17g-a-next-2-ms-genes-c-next-a added the hand link internuclear ophthalmoplegia -> diplopia, a symptom-to-symptom link (G3.30a), since DisMech gives diplopia no link; seeds from SemMedDB (`data/diseases/joins/semmed_proposed.tsv`) and a Europe PMC sentence search.",
  "context": "multiple sclerosis",
  "lean": {
@@ -820,7 +820,7 @@
    "agent": "SEMA4A-Driven Th1/Th17 Skewing",
    "effect": "raises",
    "target": "Th1/Th17-Mediated Neuroinflammation",
-   "meaning": "In multiple sclerosis, sema4a-driven th1/th17 skewing leads to th1/th17-mediated neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In multiple sclerosis, sema4a-driven th1/th17 skewing leads to th1/th17-mediated neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"SEMA4A-Driven Th1/Th17 Skewing\" and \"Th1/Th17-Mediated Neuroinflammation\" each name Th1 and Th17 joined by \"/\": at each end, a quote that names either Th1 or Th17 (or an IFN-gamma- or IL-17-producing T-helper response) names it, and both need not appear.",
    "seed_pmids": [
     "22491253",
     "32169103",
@@ -1086,6 +1086,48 @@
     "name": "st_cnsMitochondrialRespiratoryDeficiency_axonalDamage",
     "text": "cns mitochondrial respiratory deficiency raises axonal damage",
     "claim": ".effect s_cnsMitochondrialRespiratoryDeficiency .pos (.phenotype s_axonalDamage)"
+   },
+   "need": 2
+  },
+  {
+   "id": "ebna1GlialCAMMolecularMimicry__demyelination",
+   "hand": true,
+   "agent": "EBNA1-GlialCAM Molecular Mimicry",
+   "effect": "raises",
+   "target": "Demyelination",
+   "meaning": "In multiple sclerosis, EBNA1-GlialCAM molecular mimicry leads to demyelination. D5: the quote must name molecular mimicry (or antibody / T-cell cross-reactivity) between Epstein-Barr virus nuclear antigen 1 (EBNA1 / EBNA-1) and the glial cell adhesion molecule GlialCAM, and demyelination (myelin loss, damage, destruction or breakdown; demyelinated lesions or plaques), and say that the first causes, drives, induces, mediates or leads to the second, in multiple sclerosis, in experimental autoimmune encephalomyelitis or in general. EBNA1 cross-reactivity with other myelin antigens alone (MBP, CRYAB, ANO2) without GlialCAM named, or the two features listed side by side with no causal link, is not the link. EAE evidence counts.",
+   "seed_pmids": [
+    "42830637",
+    "42553698",
+    "41772963",
+    "42183201",
+    "36366470",
+    "36430309"
+   ],
+   "seed_sentences": {
+    "42830637": [
+     "Furthermore, molecular mimicry between EBNA‐1 and host proteins (GlialCAM, MBP, CRYAB, ANO2) drives antibody‐mediated demyelination, while direct infection of neurons, glia, and endothelial cells contributes to localised neurodegeneration."
+    ],
+    "42553698": [
+     "The mechanism by which EBV infection causes MS is thought to involve molecular mimicry for EBV transcription factor EBNA 1 and the GlialCAM CNS protein and thus autoimmunity resulting in demyelination,1 as well as the involvement of CNS proteins alpha-B crystallin (CRYAB), anoctamin-2 (ANO2), and glial cellular adhesion molecule (GlialCAM).33 The delay between EBV infection and diagnosis of MS is consistent with research showing that EBV seroreactivity was present 10 years before the first sign of neuroaxonal injury prior to clinical MS onset.8 This damage was associated with anoctamin 2 (a protein that may cross-react) antibodies produced around the time of EBV infection.8 Other studies have also demonstrated an average duration of 10–20 years between primary EBV infection and clinical MS onset.34,35"
+    ],
+    "41772963": [
+     "EBNA1 epitopes that mimic GlialCAM exacerbate EAE, functionally linking a viral mimic to CNS demyelination [14] ."
+    ],
+    "42183201": [
+     "In MS, clonally expanded B cells in the cerebrospinal fluid (CSF) produce oligoclonal immunoglobulins that specifically recognize EBNA1 and cross-react with the glial cell adhesion molecule (GlialCAM), thereby mediating immune-driven demyelination (24)."
+    ],
+    "36366470": [
+     "Another study found that EBV could contribute to the pathogenesis of MS through antigen mimicry between the viral protein EBV transcription factor EBV nuclear antigen 1 (EBNA1) and the host central nervous system protein glial cell adhesion molecule (GlialCAM) to induce autoimmune demyelination [87]."
+    ],
+    "36430309": [
+     "On the other hand, high-affinity molecular mimicry between the EBNA1 and the central nervous system protein glial cell adhesion molecule (GlialCAM) was found to contribute to demyelination and the development of MS [13]."
+    ]
+   },
+   "lean": {
+    "name": "st_ebna1GlialCAMMolecularMimicry_demyelination",
+    "text": "ebna1-glialcam molecular mimicry raises demyelination",
+    "claim": ".effect s_ebna1GlialCAMMolecularMimicry .pos (.phenotype s_demyelination)"
    },
    "need": 2
   },

@@ -349,6 +349,18 @@ def st_cnsMitochondrialRespiratoryDeficiency_axonalDamage : Statement where
     { pmid := 42642835, year := 2026, kind := .review, polarity := .supports, note := "In MS, dimethyl fumarate provides clear benefits in relapsing‐remitting forms by activating Nrf2 and suppressing NF‐κB, but it does not fully halt progressive axonal degeneration caused by mitochondrial energy failure (Okuda et al. 2023)." }
   ]
 
+def st_ebna1GlialCAMMolecularMimicry_demyelination : Statement where
+  id := "st_ebna1GlialCAMMolecularMimicry_demyelination"
+  text := "ebna1-glialcam molecular mimicry raises demyelination"
+  claim := .effect s_ebna1GlialCAMMolecularMimicry .pos (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 36366470, year := 2022, kind := .review, polarity := .supports, note := "Another study found that EBV could contribute to the pathogenesis of MS through antigen mimicry between the viral protein EBV transcription factor EBV nuclear antigen 1 (EBNA1) and the host central nervous system protein glial cell adhesion molecule (GlialCAM) to induce autoimmune demyelination [87]." },
+    { pmid := 36430309, year := 2022, kind := .observational, polarity := .supports, note := "On the other hand, high-affinity molecular mimicry between the EBNA1 and the central nervous system protein glial cell adhesion molecule (GlialCAM) was found to contribute to demyelination and the development of MS [13]." },
+    { pmid := 42183201, year := 2026, kind := .review, polarity := .supports, note := "In MS, clonally expanded B cells in the cerebrospinal fluid (CSF) produce oligoclonal immunoglobulins that specifically recognize EBNA1 and cross-react with the glial cell adhesion molecule (GlialCAM), thereby mediating immune-driven demyelination (24)." },
+    { pmid := 42553698, year := 2026, kind := .observational, polarity := .supports, note := "The mechanism by which EBV infection causes MS is thought to involve molecular mimicry for EBV transcription factor EBNA 1 and the GlialCAM CNS protein and thus autoimmunity resulting in demyelination,1 as well as the involvement of CNS proteins alpha-B crystallin (CRYAB), anoctamin-2 (ANO2), and glial cellular adhesion molecule (GlialCAM).33 The delay between EBV infection and diagnosis of MS is consistent with research showing that EBV seroreactivity was present 10 years before the first sign of neuroaxonal injury prior to clinical MS onset.8 This damage was associated with anoctamin 2 (a protein that may cross-react) antibodies produced around the time of EBV infection.8 Other studies have also demonstrated an average duration of 10–20 years between primary EBV infection and clinical MS onset.34,35" },
+    { pmid := 42830637, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, molecular mimicry between EBNA‐1 and host proteins (GlialCAM, MBP, CRYAB, ANO2) drives antibody‐mediated demyelination, while direct infection of neurons, glia, and endothelial cells contributes to localised neurodegeneration." }
+  ]
+
 def st_th1Th17MediatedNeuroinflammation_demyelination : Statement where
   id := "st_th1Th17MediatedNeuroinflammation_demyelination"
   text := "th1/th17-mediated neuroinflammation raises demyelination"
