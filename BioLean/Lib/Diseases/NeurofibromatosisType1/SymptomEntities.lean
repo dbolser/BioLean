@@ -6,11 +6,13 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 namespace BioLean.Diseases.NeurofibromatosisType1
 
 def v_contiguousGeneDeletionAt17q112 : Entity .variant := ⟨"BIOLEAN:neurofibromatosis_type_1.contiguous_gene_deletion_17q11_2", "Contiguous-Gene Deletion at 17q11.2"⟩
+def p_nf1Vasculopathy : Entity .phenotype := ⟨"BIOLEAN:neurofibromatosis_type_1.vasculopathy", "NF1 vasculopathy"⟩
 def p_tallStature : Entity .phenotype := ⟨"HP:0000098", "Tall stature"⟩
 def p_hearingImpairment : Entity .phenotype := ⟨"HP:0000365", "Hearing impairment"⟩
 def p_abnormalityOfVision : Entity .phenotype := ⟨"HP:0000504", "Abnormality of vision"⟩
 def p_proptosis : Entity .phenotype := ⟨"HP:0000520", "Proptosis"⟩
 def p_pectusExcavatum : Entity .phenotype := ⟨"HP:0000767", "Pectus excavatum"⟩
+def p_hypertension : Entity .phenotype := ⟨"HP:0000822", "Hypertension"⟩
 def p_cafeAuLaitSpot : Entity .phenotype := ⟨"HP:0000957", "Cafe-au-lait spot"⟩
 def p_largeHands : Entity .phenotype := ⟨"HP:0001176", "Large hands"⟩
 def p_intellectualDisability : Entity .phenotype := ⟨"HP:0001249", "Intellectual disability"⟩

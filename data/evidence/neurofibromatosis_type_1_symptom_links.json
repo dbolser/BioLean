@@ -1,5 +1,5 @@
 {
-  "_about": "43 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "45 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "neurofibromatosis type 1",
   "lean": {
     "imports": [
@@ -1328,6 +1328,182 @@
         "name": "st_plexiformNeurofibromas_hearingImpairment",
         "text": "plexiform neurofibroma raises hearing impairment",
         "claim": ".effect p_plexiformNeurofibromas .pos (.phenotype p_hearingImpairment)"
+      },
+      "need": 1
+    },
+    {
+      "id": "nf1TumorSuppressorLoss__nf1Vasculopathy",
+      "agent": "NF1 Tumor Suppressor Loss",
+      "effect": "raises",
+      "target": "NF1 vasculopathy",
+      "checklist": "symptoms",
+      "item_id": "BIOLEAN:neurofibromatosis_type_1.vasculopathy",
+      "placed_by": "hand (G3.12m): neurofibromin loss in vessel-wall and myeloid cells drives intimal proliferation that narrows arteries",
+      "meaning": "In neurofibromatosis type 1, loss of NF1 (neurofibromin deficiency or dysfunction, an NF1 mutation, or Nf1-deficient or Nf1 heterozygous cells or mice) causes the NF1 vasculopathy: proliferation of vessel-wall (smooth muscle, endothelial) or myeloid cells that thickens the intima and narrows arteries. The quote must name both ends and say that the NF1 loss causes, leads to, underlies or is responsible for the vasculopathy. The vasculopathy may be named as NF1 vasculopathy (NF1-related or NF1-associated vasculopathy), as arterial stenosis (renal, carotid or other artery stenosis, vascular stenosis) or as neointima formation; an aneurysm, fragility or arteriovenous fistula alone is not the link, nor is a list of NF1 features that names no cause.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41036607",
+          "42764387",
+          "29695767",
+          "40274012"
+        ]
+      },
+      "seed_pmids": [
+        "41036607",
+        "42764387",
+        "29695767",
+        "40274012",
+        "41752873",
+        "41959909",
+        "38680880",
+        "38131619",
+        "36831560",
+        "36980803",
+        "36239750",
+        "34934133",
+        "37345107",
+        "38316674",
+        "26180607",
+        "30214218",
+        "24952383",
+        "32683805",
+        "36127977"
+      ],
+      "seed_sentences": {
+        "41752873": [
+          "Thus, dysfunction of vascular smooth muscle cells due to neurofibromin deficiency may contribute to the development of vasculopathy."
+        ],
+        "41959909": [
+          "Furthermore, the loss of neurofibromin, the protein product of the NF1 gene, in the endothelium causes these patients to develop vasculopathy over time (37–39)."
+        ],
+        "38680880": [
+          "Instead, the loss of neurofibromin 1, the protein encoded by the NF1 gene, is likely responsible for the excessive proliferation of vascular smooth muscle cells, eventually causing arterial stenosis (i).75 Furthermore, it has been suggested that Selumetinib, a drug used for treating severe NF1-related tumors, may interfere with cerebral neovascularization in patients with MMS requiring surgical revascularization.76 In terms of surgical management, there has been indication that patients with a positive overall prognosis and initial cerebrovascular disease could benefit from prophylactic surgical revascularization to prevent cognitive impairment due to the progression of vasculopathy.77 Lastly, it has been found that the spatial coefficient of variation of arterial spin labeling cerebral blood flow (ASL-CoV) may contribute to predict surgical outcomes in pediatric MMS patients undergoing encephalo-duro-arterio-myo-synangiosis (EDAMS).78 These findings underscore the importance of understanding the unique challenges and considerations in managing NF1-associated cerebral vasculopathy."
+        ],
+        "38131619": [
+          "Loss of neurofibromin expression by these cells is believed to be responsible for the development of NF1‐related vasculopathy (Norton et al., 1995)."
+        ],
+        "36831560": [
+          "The loss of neurofibromin by some means underlies NF1 vasculopathy, which can affect any blood vessel and district."
+        ],
+        "36980803": [
+          "It has been shown that the loss of neurofibromin in human endothelial cells increases migration and proliferation in response to growth factors via hyperactivation of the Ras pathway, which could contribute to the development of arterial stenosis (narrowing of the arteries) and other vascular pathologies [29]."
+        ],
+        "36239750": [
+          "The vasculopathy mechanisms in NF1 are not well known, but probably the defect in neurofibromin production causes proliferation of smooth muscle cells and consequent hyperplasia of the intima of the vessel and occlusion of the lumen."
+        ],
+        "34934133": [
+          "Loss of neurofibromin enhances neutrophil and macrophage function and induces robust neointima formation, but the individual contributions of these differentiated myeloid cells to arterial stenosis in NF1 is poorly understood."
+        ],
+        "37345107": [
+          "The loss of neurofibromin in vascular smooth muscle cells leads to the neointimal proliferation of smooth muscle and subsequent vasculopathy [66]."
+        ],
+        "38316674": [
+          "The main hypothesis is that the loss of neurofibromin, the protein encoded by the NF1 gene, in vascular endothelial cells may be responsible for the excessive proliferation of vascular smooth muscle cells causing stenosis of the carotid arteries [7, 5]."
+        ],
+        "26180607": [
+          "The loss of NF1 can evoke inappropriate proliferation of vascular endothelial cells and smooth muscle cells leading to vascular wall thickening and stenosis."
+        ],
+        "30214218": [
+          "Vascular abnormalities that can occur in NF1 patients are stenosis, aneurysms, and arteriovenous malformations due to cellular proliferation, degeneration, healing, and smooth-muscle loss and fibrosis caused by deficiency in neurofibromin with proliferation of the vessel wall."
+        ],
+        "24952383": [
+          "Based on microscopic evaluation of the affected vessels, it has been proposed that the vasculopathy of NF-1 patients results from abnormal neurofibromin function that leads to excessive proliferation of vascular smooth muscle cells during normal maintenance of the vessel."
+        ],
+        "32683805": [
+          "The pathogenesis of NF1-related vasculopathy is poorly understood; however, impaired neurofibromin expression in vascular endothelial cells is likely to result in abnormal vascular proliferation and growth [29]."
+        ],
+        "36127977": [
+          "Neurofibromatosis type 1, an autosomal dominant disorder, results in the stenosis of the vertebral artery due to the altered function of neurofibromin."
+        ]
+      },
+      "lean": {
+        "name": "st_nf1TumorSuppressorLoss_nf1Vasculopathy",
+        "text": "regulation of Ras protein signal transduction lowers nf1 vasculopathy",
+        "claim": ".effect s_nf1TumorSuppressorLoss .neg (.phenotype p_nf1Vasculopathy)"
+      },
+      "need": 1
+    },
+    {
+      "id": "nf1Vasculopathy__hypertension",
+      "agent": "NF1 vasculopathy",
+      "effect": "raises",
+      "target": "Hypertension",
+      "checklist": "symptoms",
+      "item_id": "HP:0000822",
+      "placed_by": "hand (G3.12m): renal artery stenosis or aortic narrowing from the vasculopathy gives renovascular hypertension",
+      "meaning": "In neurofibromatosis type 1, the NF1 vasculopathy (renal artery stenosis, renal or aortic vasculopathy, abdominal aortic coarctation or mid-aortic syndrome) leads to hypertension, through less blood reaching the kidney and more renin. The quote must name both ends and say that the vasculopathy or the stenosis causes, results in or underlies hypertension (in NF1 or in general); naming it among the causes of hypertension counts. Renovascular or secondary hypertension counts as hypertension (a hypertension named by its cause). Pheochromocytoma or essential hypertension as the cause, or a sentence that says only that both occur in NF1, is not the link.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42266657",
+          "42764387",
+          "41133725",
+          "27257370",
+          "42491403",
+          "34604833"
+        ]
+      },
+      "seed_pmids": [
+        "26178382",
+        "29290338",
+        "42266657",
+        "42764387",
+        "41133725",
+        "27257370",
+        "42491403",
+        "34604833",
+        "41975758",
+        "40301971",
+        "39659826",
+        "39799317",
+        "38131619",
+        "40568288",
+        "38022201",
+        "35677927",
+        "37562365",
+        "41752873",
+        "34988040"
+      ],
+      "seed_sentences": {
+        "41975758": [
+          "NF1 is a recognized cause of hypertension due to renal artery stenosis [1]."
+        ],
+        "40301971": [
+          "Background Renal artery stenosis due to neurofibromatosis type 1 is a known important source of secondary renovascular hypertension in pediatric patients.",
+          "NF1 can also lead to vasculopathies, such as renal artery stenosis (RAS) and abdominal aorta coarctation, which may manifest as renovascular hypertension (HTN)."
+        ],
+        "39659826": [
+          "Neurofibromatosis type 1 (NF1) is a congenital vasculopathy that can affect the renal arteries, causing renovascular hypertension."
+        ],
+        "39799317": [
+          "The incidence of hypertension in patients with NF1 is approximately 16%, and is mostly due to renal artery stenosis.",
+          "Renal artery ostial stenosis is the most common NF1-associated vascular stenosis, leading to decreased blood flow to the kidneys, which in turn increases renin production and results in renal hypertension [4]."
+        ],
+        "38131619": [
+          "Secondary hypertension in patients with NF1 is frequent since NF1‐associated vasculopathy may manifest as a renal artery stenosis leading to renovascular hypertension (Ferner et al., 2007; Friedman et al., 2002)."
+        ],
+        "40568288": [
+          "Additionally, NF1 can cause vascular abnormalities, skeletal dysplasia (such as scoliosis and tibial dysplasia), cognitive impairment, and hypertension due to renal artery stenosis or pheochromocytomas [1]."
+        ],
+        "38022201": [
+          "Among patients with NF1, vascular involvement is uncommon, including renal artery stenosis resulting in secondary hypertension, vessel occlusion resulting in organ infarcts, aneurysms, and arteriovenous fistula resulting in spontaneous hemorrhage."
+        ],
+        "35677927": [
+          "The incidence of hypertension in NF1 patients is approximately 16%, 2 , 3 and it is mostly caused by renal artery stenosis 4 , 5 and pheochromocytoma/paraganglioma 6 , 7 in children."
+        ],
+        "37562365": [
+          "Renal vasculopathy is the primary cause of refractory renovascular hypertension in patients with NF-1, accounting for approximately 1% of patients [25, 26]."
+        ],
+        "41752873": [
+          "The causes of arterial hypertension in these patients can include renal artery stenosis and, less commonly, underlying pheochromocytoma."
+        ],
+        "34988040": [
+          "Hypertension is not rare in patients with NF-1 (with a prevalence of 16–19% in children), no matter whether it is the essential form or secondary to renal or aortic vasculopathy, or pheochromocytoma (6, 7)."
+        ]
+      },
+      "lean": {
+        "name": "st_nf1Vasculopathy_hypertension",
+        "text": "nf1 vasculopathy raises hypertension",
+        "claim": ".effect p_nf1Vasculopathy .pos (.phenotype p_hypertension)"
       },
       "need": 1
     }
