@@ -635,6 +635,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Mitochondrial dysfunction and oxidative stress", "failing mitochondria and reactive oxygen "
                                                                           "species injure renal cells, so filtration "
                                                                           "falls")],
+        # G3.30a-fabry-next-d: optic atrophy through a node for ischaemic optic neuropathy (`HAND_NODE`): a Fabry review
+        # names it as the cause (37373893), and GL-3 deposits destabilise the optic nerve's vessels (31246960).
+        "BIOLEAN:fabry_disease.ischaemic_optic_neuropathy": [
+            ("Vascular endothelial glycosphingolipid storage and dysfunction", "Gb3 storage in the vessels feeding the "
+                                                                              "optic nerve starves it of blood")],
+        "HP:0000648": [("Ischaemic optic neuropathy", "the infarcted nerve fibres die, leaving a pale, atrophic disc")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -1170,6 +1176,9 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
         "Altered haematopoiesis", "alteration of haematopoiesis homeostasis", "emergency haematopoiesis",
         "emergency hematopoiesis", "emergency granulopoiesis", "enhanced myelopoiesis", "myeloid hyperplasia",
         "extramedullary haematopoiesis", "extramedullary hematopoiesis")},
+    # G3.30a-fabry-next-d: HPO has only the two subtypes (arteritic, nonarteritic anterior), not their parent.
+    "fabry_disease": {"BIOLEAN:fabry_disease.ischaemic_optic_neuropathy": (
+        "Ischaemic optic neuropathy", "ischemic optic neuropathy", "anterior ischemic optic neuropathy")},
     # G3.15ah-d: Rett papers name a dopaminergic deficit as the cause of dystonia and bradykinesia (40448273, 34673817,
     # 38250256). HPO has only CSF dopamine (HP:0012656) and nigral neuron loss (HP:0034694, which Rett lacks); GO's
     # dopamine biosynthesis or secretion would make the node a process whose loss is the cause, flipping every sign.

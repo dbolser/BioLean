@@ -56,6 +56,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (Claude Sonnet 5.6, thread
+  t3/fabry-ischaemic-optic-neuropathy-sign, 2026-12-24).
 ## Ready
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
@@ -199,13 +201,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sustaining the demyelinated state (then 39384784, 23595275, 24242317 seed it). Step 11 (microglial NLRP3) is declared
   dark — a 250-paper search found no sound MS causal sentence from microglial NLRP3 to axonal damage. `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-genes-c-steps-a".
-- **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
-  G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
-  neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
-  and instability of the vascular lumen" (31246960). Add ischaemic optic neuropathy as a hand sign off step 10
-  (vascular endothelial storage), as arrhythmia was in G3.30a-fabry-next-b, then a sign-to-sign link to optic atrophy;
-  one sentence search each (general sentences on ischaemic optic neuropathy giving optic atrophy are common), seeds-only
-  Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
 - **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
   study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
   HdhQ200 and R6/2 mice, no human paper), 5 against (cerebellum spared or enlarged in YAC128, HdhQ150, zQ175 and
