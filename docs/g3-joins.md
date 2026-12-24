@@ -30784,3 +30784,72 @@ and the Kagami-Ogata papers they read named hypotonia, not the chest, as its cau
     uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/achondroplasia.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 7 reads
+
+## G3.31-a-a: three more SemMedDB sign-to-sign pairs (Fabry symptoms 48 -> 49 of 67, adrenoleukodystrophy 24 -> 26 of 92)
+
+**All three join.** Fabry's lowest share goes from 71.6 to 73.1 percent, adrenoleukodystrophy's from 26.1 to 28.3; both
+are still set by symptoms. No other figure moves. The lead expected about half to hold; every link has at least 3
+sound papers on the 1-paper bar.
+
+**Not searched before.** Hyperkeratosis had only the anatomy placement under cutaneous vascular storage; neurogenic
+bladder and paraparesis only the cord-axonopathy links (G3.15p-ald), all three without a sound quote. Each new link is a
+`HAND` entry in `symptom_placement.py` beside the existing one, with a meaning naming both signs and the cause "of any
+origin" (the G3.10e pattern). The ALD meanings exclude the myelopathy and say a patient group named by its cause
+("paraparesis due to peripheral neuropathy") states the cause.
+
+| link | seeds (SemMedDB) | Opus sound | kept papers |
+|---|---|---|---|
+| angiokeratomas -> hyperkeratosis (Fabry) | 4 (1) | 4 of 4 papers | 25396132, 25165655, 23723496 (lead turned down 27057045) |
+| peripheral neuropathy -> neurogenic bladder (ALD) | 5 (1) | 5 of 5 | 40831607, 38420055, 36483903, 36760867, 1981126 |
+| peripheral neuropathy -> paraparesis (ALD) | 5 (1) | 5 of 5 | 42011407, 40201416, 39180675, 37587485, 8174334 |
+
+- **Hyperkeratosis.** "The basic abnormality is dilatation of the papillary capillaries with resultant secondary
+  epidermal changes of hyperkeratosis and acanthosis" (25165655), "may produce papillomatosis, acanthosis and
+  hyperkeratosis of the epidermis" (25396132, SemMedDB) and "telangiectasias with secondary epidermal hyperkeratosis"
+  (23723496). The lead turned down 27057045 (Opus sound, Haiku not): "with reactive hyperkeratosis" in a histology
+  description lists the feature, it does not say the vessels cause it.
+- **Lead's D5 read, for Dan: is hyperkeratosis its own sign here?** The keratotic cap is part of what makes a lesion an
+  angiokeratoma (the name means vessel, horn, tumour). The quotes say the epidermal change is secondary to the vessel
+  dilatation, so the link is causal, not a list; but if Dan reads Fabry's checklist hyperkeratosis as the angiokeratoma
+  itself, the join is circular and goes (48 of 67).
+- **Neurogenic bladder.** Diabetic or general peripheral neuropathy "resulting in a neurogenic bladder" (36760867),
+  "can lead to neurogenic bladder dysfunction" (36483903), "neurogenic bladder disorders that result from peripheral
+  neuropathy" (40831607), and 1981126's trial group "with neurogenic bladder due to peripheral nerve disorders"
+  (SemMedDB). Sentences naming only autonomic neuropathy (a narrower agent) were not seeded.
+- **Paraparesis.** "paraparesis due to peripheral neuropathies" (8174334, SemMedDB), "axonal sensorimotor
+  polyneuropathy leading to paraparesis" (42011407), "paraparesis due to polyneuropathy" (37587485), "chemotherapy-induced
+  peripheral neuropathy ... leading [to] ... persistent paraparesis" (39180675) and a lightning-strike case "caused by
+  both peripheral neuropathy and spinal cord injury" (40201416).
+- **Other-disease reads (G3.15s).** 12 rows: 7 general, 5 other (diabetes, DM1, nitrous-oxide neuropathy, lightning
+  injury, CML). Each join keeps at least 2 general papers, so none is lost on that line.
+- **Cautions.** No person has checked the marks. No quote is about Fabry or adrenoleukodystrophy. In AMN the bladder and
+  the paraparesis are mainly spinal (spastic, from the cord), while a neuropathy gives a flaccid weakness; the links are
+  general "of any origin" claims and a second route beside the cord links, not a claim that ALD's paraparesis is
+  neuropathic.
+- **Checks.** `stamp_link_hash.py --only` both folders: 1 stale row, an older rejected row in ALD symptoms (from
+  G3.21a-d-i-t-d-c-a, not this change). `paper_versions.py --check` and `check_marks_current.py` clean; `uv run pytest`
+  855 passed. Cost about $1.05 (Fabry $0.32, ALD $0.73: Opus extraction on seeds, Haiku check, Opus recheck).
+
+    S=scripts/evidence; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*'
+    uv run python $S/sentence_search.py semmed --cause HP:0001014 --effect HP:0000962 --out ak.tsv   # 1 sentence
+    uv run python $S/sentence_search.py semmed --cause HP:0009830 --effect HP:0000011 --out nb.tsv   # 2
+    uv run python $S/sentence_search.py semmed --cause HP:0009830 --effect HP:0002385 --out pp.tsv   # 2
+    uv run python $S/sentence_search.py search --query 'angiokeratoma AND hyperkeratosis AND OPEN_ACCESS:y' --n 300 \
+        --term 'angiokeratom\w*' --term 'hyperkerat\w*' --term "$C" --out ak_s.tsv   # 14 in 12; rows 3, 5, 7 seeded
+    uv run python $S/sentence_search.py search --query '(neuropathy OR polyneuropathy) AND "neurogenic bladder" AND OPEN_ACCESS:y' --n 300 \
+        --term 'neuropath\w*|polyneuropath\w*|peripheral nerve' --term 'neurogenic bladder|neuropathic bladder' --term "$C" --out nb_s.tsv   # 30 in 28; rows 8, 20, 21, 25
+    uv run python $S/sentence_search.py search --query '(neuropathy OR polyneuropathy) AND paraparesis AND OPEN_ACCESS:y' --n 300 \
+        --term 'neuropath\w*|polyneuropath\w*|peripheral nerve' --term 'paraparesis|paraparetic' --term "$C" --out pp_s.tsv   # 32 in 27; rows 4, 16, 18, 19
+    # HAND entries (HP:0000962 fabry_disease; HP:0000011, HP:0002385 adrenoleukodystrophy), then
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease --ids angiokeratomas__hyperkeratosis
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids peripheralNeuropathy__neurogenicBladder,peripheralNeuropathy__paraparesis
+    # meanings edited by hand; `seed --links <file> --id <link> --from pick-<x>.tsv` for each
+    # per disease (D=data/evidence/<slug>, L=${D}_symptom_links.json, M=BioLean/Lib/Diseases/<Module>):
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    # the 27057045 row in fabry_disease/symptoms-rejected.tsv (no quote: the paper on that link), then
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/<slug>.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 12 reads
