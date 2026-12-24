@@ -56,6 +56,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t-a-e Coronary artery disease: LIPA and FOXC1 on their mouse-ortholog steps** (small; from
+  G3.21a-d-i-t-a). LIPA on #3 foam cells (Lipa, cholesterol storage, IMP and IGI, 4 papers); FOXC1 on #4 and #5
+  (collagen fibril organization, `10767326`, a development paper: likely weak). Skip CTAGE1 (Mia2 is MIA2's ortholog).
+  Genes 5 to 7 of 154; genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a join; name
+  the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`,
+  "G3.21a-d-i-t-a".
+  Claimed by Opus 5.5 (branch t3/g3-21a-cad-lipa-foxc1-mouse-joins), 2026-12-24.
 ## Ready
 - **G3.43-c-a-d-a-a NF1: lower limb muscle weakness and paresthesia, a second paper** (tiny, later; from
   G3.43-c-a-d-a). Both join on one paper (35140902, 28867317). Four searches found no other sentence naming a spinal
@@ -437,12 +444,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
   `docs/g3-joins.md`, "G3.26-j".
-- **G3.21a-d-i-t-a-e Coronary artery disease: LIPA and FOXC1 on their mouse-ortholog steps** (small; from
-  G3.21a-d-i-t-a). LIPA on #3 foam cells (Lipa, cholesterol storage, IMP and IGI, 4 papers); FOXC1 on #4 and #5
-  (collagen fibril organization, `10767326`, a development paper: likely weak). Skip CTAGE1 (Mia2 is MIA2's ortholog).
-  Genes 5 to 7 of 154; genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a join; name
-  the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`,
-  "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-f Colorectal cancer: KLF5 and DMD on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). KLF5
   on #8 angiogenic remodeling (`12101409`); DMD on #4 (ERK1/2, `14718391`, muscle: likely weak). Skip POU5F1B (Pou5f1 is
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
