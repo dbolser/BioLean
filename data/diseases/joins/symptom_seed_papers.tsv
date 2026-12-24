@@ -5,9 +5,6 @@ alpha_mannosidosis	HP:0000212	Gingival overgrowth	Orphanet product 4	12873889; 2
 alpha_mannosidosis	HP:0000280	Coarse facial features	Orphanet product 4	12873889; 20301570; 23760316; 27814608; 31241255	ORPHA:309282; ORPHA:61	2	12873889; 20301570; 23760316; 27814608; 31241255
 alpha_mannosidosis	HP:0000316	Hypertelorism	Orphanet product 4	12873889; 20301570; 23760316; 27814608; 31241255	ORPHA:309282; ORPHA:61	2	12873889; 20301570; 23760316; 27814608; 31241255
 alpha_mannosidosis	HP:0000336	Prominent supraorbital ridges	Orphanet product 4	12873889; 23760316	ORPHA:61	1	12873889; 23760316
-alpha_mannosidosis	HP:0000365	Hearing impairment	Orphanet product 4	12873889; 23760316	ORPHA:61	1	12873889; 23760316
-alpha_mannosidosis	HP:0000388	Otitis media	Orphanet product 4	20301570; 27814608; 31241255	ORPHA:309282	1	20301570; 27814608; 31241255
-alpha_mannosidosis	HP:0000389	Chronic otitis media	Orphanet product 4	12873889; 23760316	ORPHA:61	1	12873889; 23760316
 alpha_mannosidosis	HP:0000400	Macrotia	Orphanet product 4	12873889; 23760316	ORPHA:61	1	12873889; 23760316
 alpha_mannosidosis	HP:0000410	Mixed hearing impairment	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	1	20301570; 27814608; 30792122; 31241255
 alpha_mannosidosis	HP:0000470	Short neck	Orphanet product 4	12873889; 20301570; 23760316; 27814608; 31241255	ORPHA:309282; ORPHA:61	1	12873889; 20301570; 23760316; 27814608; 31241255
@@ -17,12 +14,8 @@ alpha_mannosidosis	HP:0000540	Hypermetropia	Orphanet product 4	20301570; 2781460
 alpha_mannosidosis	HP:0000545	Myopia	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	1	20301570; 27814608; 30792122; 31241255
 alpha_mannosidosis	HP:0000546	Retinal degeneration	HPO phenotype.hpoa	15534274	alpha_mannosidosis (term and disease)	0	
 alpha_mannosidosis	HP:0000736	Short attention span	Orphanet product 4	20301570; 27814608; 31241255	ORPHA:309282	1	20301570; 27814608; 31241255
-alpha_mannosidosis	HP:0000750	Delayed speech and language development	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	1	20301570; 27814608; 30792122; 31241255
 alpha_mannosidosis	HP:0001249	Intellectual disability	Orphanet product 4	12873889; 20301570; 23760316; 27814608; 31241255	ORPHA:309282; ORPHA:61	2	12873889; 20301570; 23760316; 27814608; 31241255
 alpha_mannosidosis	HP:0001256	Mild intellectual disability	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	2	20301570; 27814608; 30792122; 31241255
-alpha_mannosidosis	HP:0001270	Motor delay	Orphanet product 4	20301570; 27814608; 31241255	ORPHA:309282	1	20301570; 27814608; 31241255
-alpha_mannosidosis	HP:0001272	Cerebellar atrophy	HPO phenotype.hpoa	33317989	alpha_mannosidosis (term and disease)	1	33317989
-alpha_mannosidosis	HP:0001272	Cerebellar atrophy	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	1	20301570; 27814608; 30792122; 31241255
 alpha_mannosidosis	HP:0001328	Specific learning disability	Orphanet product 4	20301570; 27814608; 31241255	ORPHA:309282	1	20301570; 27814608; 31241255
 alpha_mannosidosis	HP:0001433	Hepatosplenomegaly	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	1	20301570; 27814608; 30792122; 31241255
 alpha_mannosidosis	HP:0001744	Splenomegaly	Orphanet product 4	12873889; 23760316	ORPHA:61	1	12873889; 23760316
@@ -44,200 +37,137 @@ alpha_mannosidosis	HP:0011842	Abnormal skeletal morphology	Orphanet product 4	20
 alpha_mannosidosis	HP:0012379	Abnormal circulating enzyme concentration or activity	Orphanet product 4	20301570; 27814608; 31241255	ORPHA:309282	1	27814608; 31241255
 alpha_mannosidosis	HP:0025406	Asthenia	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	1	20301570; 27814608; 30792122; 31241255
 alpha_mannosidosis	HP:0031123	Recurrent gastroenteritis	Orphanet product 4	20301570; 27814608; 30792122; 31241255	ORPHA:309282; ORPHA:309288	1	20301570; 27814608; 30792122; 31241255
-achondroplasia	HP:0000242	Parietal bossing	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
-achondroplasia	HP:0000309	Abnormal midface morphology	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
-achondroplasia	HP:0000365	Hearing impairment	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
-achondroplasia	HP:0000452	Choanal stenosis	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0000773	Short ribs	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0001377	Limited elbow extension	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
-achondroplasia	HP:0001561	Polyhydramnios	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0001788	Premature rupture of membranes	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0002089	Pulmonary hypoplasia	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0002098	Respiratory distress	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0002808	Kyphosis	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
-achondroplasia	HP:0002938	Lumbar hyperlordosis	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
-achondroplasia	HP:0002980	Femoral bowing	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
+achondroplasia	HP:0000242	Parietal bossing	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	2	20301331; 29185944; 30606190; 31497119; 31727132
+achondroplasia	HP:0000309	Abnormal midface morphology	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
 achondroplasia	HP:0002986	Radial bowing	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0003015	Flared metaphysis	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0003026	Short long bone	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
 achondroplasia	HP:0003031	Ulnar bowing	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0003097	Short femur	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0003194	Short nasal bridge	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
 achondroplasia	HP:0003375	Narrow greater sciatic notch	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
 achondroplasia	HP:0003375	Narrow greater sciatic notch	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
-achondroplasia	HP:0003498	Disproportionate short stature	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
-achondroplasia	HP:0004565	Severe platyspondyly	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0005257	Thoracic hypoplasia	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	1	16411219
-achondroplasia	HP:0005257	Thoracic hypoplasia	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
-achondroplasia	HP:0005819	Short middle phalanx of finger	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
-achondroplasia	HP:0008445	Cervical spinal canal stenosis	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31727132
-achondroplasia	HP:0008450	Narrow vertebral interpedicular distance	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0008947	Floppy infant	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
-achondroplasia	HP:0010241	Short proximal phalanx of finger	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
-achondroplasia	HP:0011968	Feeding difficulties	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	0	
-achondroplasia	HP:0045086	Knee joint hypermobility	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
-achondroplasia	HP:0045087	Hip joint hypermobility	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	0	
-achondroplasia	HP:6000920	Craniocervical junction constriction	HPO phenotype.hpoa	33103849	achondroplasia (term and disease)	0	
-gaucher_disease	HP:0000211	Trismus	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
-gaucher_disease	HP:0000218	High palate	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
-gaucher_disease	HP:0000225	Gingival bleeding	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
+achondroplasia	HP:0004565	Severe platyspondyly	HPO phenotype.hpoa	16411219	achondroplasia (term and disease)	1	16411219
+achondroplasia	HP:0045086	Knee joint hypermobility	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
+achondroplasia	HP:0045087	Hip joint hypermobility	Orphanet product 4	20301331; 29185944; 30606190; 31497119; 31727132	ORPHA:15	1	20301331; 29185944; 30606190; 31497119; 31727132
+gaucher_disease	HP:0000211	Trismus	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	1	20301446; 29656334; 30612093
 gaucher_disease	HP:0000358	Posteriorly rotated ears	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
 gaucher_disease	HP:0000463	Anteverted nares	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
 gaucher_disease	HP:0000486	Strabismus	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	1	22713811
 gaucher_disease	HP:0000486	Strabismus	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 29656334; 30612093; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77260; ORPHA:77261	1	20301446; 28218669; 28393750; 28846219; 29656334; 30612093; 31130326; 31531808; 37061027; 39544691
 gaucher_disease	HP:0000602	Ophthalmoplegia	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
 gaucher_disease	HP:0000602	Ophthalmoplegia	Orphanet product 4	20301446; 28393750; 29656334; 30612093; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:77260; ORPHA:77261	0	
-gaucher_disease	HP:0000605	Supranuclear gaze palsy	Orphanet product 4	20301446; 29656334; 30612093; 31130326; 37061027; 39544691	ORPHA:2072; ORPHA:77260	0	
 gaucher_disease	HP:0000656	Ectropion	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
 gaucher_disease	HP:0000657	Oculomotor apraxia	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	1	22713811
 gaucher_disease	HP:0000657	Oculomotor apraxia	Orphanet product 4	20301446; 28218669; 28846219; 31130326; 37061027; 39544691	ORPHA:2072; ORPHA:355	1	20301446; 28218669; 28846219; 31130326; 37061027; 39544691
-gaucher_disease	HP:0000716	Depression	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
-gaucher_disease	HP:0000726	Dementia	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 31531808	ORPHA:355; ORPHA:77261	0	
 gaucher_disease	HP:0000737	Irritability	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
 gaucher_disease	HP:0000823	Delayed puberty	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808	ORPHA:355; ORPHA:77259; ORPHA:77261	0	
-gaucher_disease	HP:0000924	Abnormality of the skeletal system	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:0000939	Osteoporosis	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
-gaucher_disease	HP:0000978	Bruising susceptibility	Orphanet product 4	3294411; 20301446; 26674302; 30049986	ORPHA:77259	0	
+gaucher_disease	HP:0000924	Abnormality of the skeletal system	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	1	20301446; 28218669; 28846219
 gaucher_disease	HP:0001081	Cholelithiasis	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986; 31130326; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77259	0	
 gaucher_disease	HP:0001249	Intellectual disability	Orphanet product 4	20301446; 28218669; 28846219; 31130326; 37061027; 39544691	ORPHA:2072; ORPHA:355	0	
 gaucher_disease	HP:0001251	Ataxia	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 31531808	ORPHA:355; ORPHA:77261	0	
 gaucher_disease	HP:0001252	Hypotonia	Orphanet product 4	12838552; 20301446; 28218669; 28846219; 29656334; 30612093; 36220738	ORPHA:355; ORPHA:77260; ORPHA:85212	0	
-gaucher_disease	HP:0001257	Spasticity	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
-gaucher_disease	HP:0001276	Hypertonia	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0001276	Hypertonia	Orphanet product 4	12838552; 20301446; 31130326; 36220738; 37061027; 39544691	ORPHA:2072; ORPHA:85212	0	
-gaucher_disease	HP:0001288	Gait disturbance	Orphanet product 4	20301446; 28393750; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:77261	0	
+gaucher_disease	HP:0001276	Hypertonia	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	1	22713811
+gaucher_disease	HP:0001276	Hypertonia	Orphanet product 4	12838552; 20301446; 31130326; 36220738; 37061027; 39544691	ORPHA:2072; ORPHA:85212	1	12838552; 20301446; 31130326; 36220738; 37061027; 39544691
+gaucher_disease	HP:0001288	Gait disturbance	Orphanet product 4	20301446; 28393750; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:77261	1	20301446; 28393750; 31130326; 31531808; 37061027; 39544691
 gaucher_disease	HP:0001298	Encephalopathy	Orphanet product 4	20301446; 28393750; 29656334; 30612093; 31531808	ORPHA:77260; ORPHA:77261	0	
 gaucher_disease	HP:0001332	Dystonia	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
-gaucher_disease	HP:0001371	Flexion contracture	Orphanet product 4	12838552; 20301446; 29656334; 30612093; 36220738	ORPHA:77260; ORPHA:85212	0	
+gaucher_disease	HP:0001371	Flexion contracture	Orphanet product 4	12838552; 20301446; 29656334; 30612093; 36220738	ORPHA:77260; ORPHA:85212	1	12838552; 20301446; 29656334; 30612093; 36220738
 gaucher_disease	HP:0001373	Joint dislocation	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:0001433	Hepatosplenomegaly	HPO phenotype.hpoa	10649495	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0001433	Hepatosplenomegaly	Orphanet product 4	3294411; 12838552; 20301446; 26674302; 30049986; 31130326; 36220738; 37061027; 39544691	ORPHA:2072; ORPHA:77259; ORPHA:85212	0	
-gaucher_disease	HP:0001508	Failure to thrive	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	1	22713811
-gaucher_disease	HP:0001508	Failure to thrive	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	1	12838552; 20301446; 36220738
-gaucher_disease	HP:0001510	Growth delay	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77259; ORPHA:77261	0	
-gaucher_disease	HP:0001558	Decreased fetal movement	HPO phenotype.hpoa	8929950	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0001558	Decreased fetal movement	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
-gaucher_disease	HP:0001561	Polyhydramnios	HPO phenotype.hpoa	3415310	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0001653	Mitral regurgitation	HPO phenotype.hpoa	34072542	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0001653	Mitral regurgitation	Orphanet product 4	20301446; 31130326; 37061027; 39544691	ORPHA:2072	0	
-gaucher_disease	HP:0001789	Hydrops fetalis	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 31531808	ORPHA:355; ORPHA:77261	0	
-gaucher_disease	HP:0001790	Nonimmune hydrops fetalis	HPO phenotype.hpoa	8929950	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0001790	Nonimmune hydrops fetalis	Orphanet product 4	12838552; 20301446; 29656334; 30612093; 36220738	ORPHA:77260; ORPHA:85212	0	
-gaucher_disease	HP:0001876	Pancytopenia	Orphanet product 4	3294411; 12838552; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31130326; 31531808; 36220738; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77259; ORPHA:77261; ORPHA:85212	0	
-gaucher_disease	HP:0001882	Decreased total leukocyte count	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
-gaucher_disease	HP:0001928	Abnormality of coagulation	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
-gaucher_disease	HP:0001945	Fever	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:0001971	Hypersplenism	Orphanet product 4	3294411; 20301446; 26674302; 30049986	ORPHA:77259	0	
+gaucher_disease	HP:0001790	Nonimmune hydrops fetalis	HPO phenotype.hpoa	8929950	gaucher_disease (term and disease)	2	8929950
+gaucher_disease	HP:0001790	Nonimmune hydrops fetalis	Orphanet product 4	12838552; 20301446; 29656334; 30612093; 36220738	ORPHA:77260; ORPHA:85212	2	12838552; 20301446; 29656334; 30612093; 36220738
 gaucher_disease	HP:0002013	Vomiting	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
 gaucher_disease	HP:0002020	Gastroesophageal reflux	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
 gaucher_disease	HP:0002020	Gastroesophageal reflux	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
-gaucher_disease	HP:0002027	Abdominal pain	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
-gaucher_disease	HP:0002039	Anorexia	Orphanet product 4	3294411; 20301446; 26674302; 30049986	ORPHA:77259	0	
-gaucher_disease	HP:0002069	Bilateral tonic-clonic seizure	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:0002089	Pulmonary hypoplasia	HPO phenotype.hpoa	8929950	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0002094	Dyspnea	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
+gaucher_disease	HP:0002069	Bilateral tonic-clonic seizure	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	1	20301446; 28218669; 28846219
 gaucher_disease	HP:0002098	Respiratory distress	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
-gaucher_disease	HP:0002100	Recurrent aspiration pneumonia	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0002104	Apnea	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0002123	Generalized myoclonic seizure	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 29656334; 30612093; 31531808	ORPHA:355; ORPHA:77260; ORPHA:77261	0	
+gaucher_disease	HP:0002123	Generalized myoclonic seizure	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 29656334; 30612093; 31531808	ORPHA:355; ORPHA:77260; ORPHA:77261	1	20301446; 28218669; 28393750; 28846219; 29656334; 30612093; 31531808
 gaucher_disease	HP:0002179	Opisthotonus	Orphanet product 4	12838552; 20301446; 28218669; 28846219; 29656334; 30612093; 36220738	ORPHA:355; ORPHA:77260; ORPHA:85212	0	
-gaucher_disease	HP:0002205	Recurrent respiratory infections	Orphanet product 4	20301446; 28393750; 29656334; 30612093; 31531808	ORPHA:77260; ORPHA:77261	0	
 gaucher_disease	HP:0002344	Progressive neurologic deterioration	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
 gaucher_disease	HP:0002376	Developmental regression	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:0002653	Bone pain	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808	ORPHA:355; ORPHA:77259; ORPHA:77261	2	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808
-gaucher_disease	HP:0002659	Increased susceptibility to fractures	Orphanet product 4	20301446; 28393750; 31531808	ORPHA:77261	0	
 gaucher_disease	HP:0002750	Delayed skeletal maturation	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808	ORPHA:355; ORPHA:77259; ORPHA:77261	0	
-gaucher_disease	HP:0002757	Recurrent fractures	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
 gaucher_disease	HP:0002793	Abnormal pattern of respiration	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
-gaucher_disease	HP:0002797	Osteolysis	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808	ORPHA:355; ORPHA:77259; ORPHA:77261	0	
-gaucher_disease	HP:0002804	Arthrogryposis multiplex congenita	HPO phenotype.hpoa	8929950	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0002804	Arthrogryposis multiplex congenita	Orphanet product 4	12838552; 20301446; 28218669; 28846219; 29656334; 30612093; 36220738	ORPHA:355; ORPHA:77260; ORPHA:85212	0	
-gaucher_disease	HP:0002829	Arthralgia	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
 gaucher_disease	HP:0002908	Conjugated hyperbilirubinemia	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
-gaucher_disease	HP:0003281	Increased circulating ferritin concentration	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
-gaucher_disease	HP:0003330	Abnormal bone structure	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:0003656	Decreased beta-glucocerebrosidase level	Orphanet product 4	3294411; 12838552; 20301446; 26674302; 28218669; 28846219; 29656334; 30049986; 30612093; 31130326; 36220738; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77259; ORPHA:77260; ORPHA:85212	0	
-gaucher_disease	HP:0004325	Decreased body weight	HPO phenotype.hpoa	10352942	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0004380	Aortic valve calcification	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77261	0	
-gaucher_disease	HP:0004382	Mitral valve calcification	HPO phenotype.hpoa	1333717	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0004382	Mitral valve calcification	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77261	0	
-gaucher_disease	HP:0004963	Calcification of the aorta	Orphanet product 4	20301446; 28393750; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:77261	0	
+gaucher_disease	HP:0003330	Abnormal bone structure	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	1	20301446; 28218669; 28846219
 gaucher_disease	HP:0005280	Depressed nasal bridge	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
-gaucher_disease	HP:0006530	Abnormal pulmonary interstitial morphology	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 29656334; 30049986; 30612093; 31130326; 31531808; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:77259; ORPHA:77260; ORPHA:77261	0	
 gaucher_disease	HP:0007272	Progressive psychomotor deterioration	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
 gaucher_disease	HP:0007479	Congenital nonbullous ichthyosiform erythroderma	HPO phenotype.hpoa	10685993	gaucher_disease (term and disease)	0	
 gaucher_disease	HP:0007479	Congenital nonbullous ichthyosiform erythroderma	Orphanet product 4	12838552; 20301446; 29656334; 30612093; 36220738	ORPHA:77260; ORPHA:85212	0	
-gaucher_disease	HP:0007885	Slowed horizontal saccades	Orphanet product 4	20301446; 28393750; 31531808	ORPHA:77261	0	
-gaucher_disease	HP:0007957	Corneal opacity	Orphanet product 4	12838552; 20301446; 28218669; 28846219; 31130326; 36220738; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:85212	0	
-gaucher_disease	HP:0008064	Ichthyosis	Orphanet product 4	12838552; 20301446; 28218669; 28846219; 29656334; 30612093; 36220738	ORPHA:355; ORPHA:77260; ORPHA:85212	0	
+gaucher_disease	HP:0007957	Corneal opacity	Orphanet product 4	12838552; 20301446; 28218669; 28846219; 31130326; 36220738; 37061027; 39544691	ORPHA:2072; ORPHA:355; ORPHA:85212	1	12838552; 20301446; 28218669; 28846219; 31130326; 36220738; 37061027; 39544691
 gaucher_disease	HP:0008872	Feeding difficulties in infancy	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
 gaucher_disease	HP:0010307	Stridor	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
 gaucher_disease	HP:0010307	Stridor	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
-gaucher_disease	HP:0010702	Increased circulating immunoglobulin concentration	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808	ORPHA:355; ORPHA:77259; ORPHA:77261	0	
-gaucher_disease	HP:0010885	Avascular necrosis	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808	ORPHA:355; ORPHA:77259; ORPHA:77261	1	3294411; 20301446; 26674302; 28218669; 28393750; 28846219; 30049986; 31531808
-gaucher_disease	HP:0011001	Increased bone mineral density	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 31531808	ORPHA:355; ORPHA:77261	0	
 gaucher_disease	HP:0011590	Double aortic arch	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
 gaucher_disease	HP:0011950	Unusual bronchiolitis	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0011968	Feeding difficulties	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:0011968	Feeding difficulties	Orphanet product 4	20301446; 31130326; 37061027; 39544691	ORPHA:2072	0	
-gaucher_disease	HP:0012378	Fatigue	Orphanet product 4	20301446; 28218669; 28393750; 28846219; 31531808	ORPHA:355; ORPHA:77261	1	20301446; 28218669; 28393750; 28846219; 31531808
-gaucher_disease	HP:0012735	Cough	HPO phenotype.hpoa	22713811	gaucher_disease (term and disease)	0	
 gaucher_disease	HP:0025425	Laryngospasm	Orphanet product 4	20301446; 29656334; 30612093	ORPHA:77260	0	
 gaucher_disease	HP:0031830	Pinguecula	Orphanet product 4	3294411; 20301446; 26674302; 30049986	ORPHA:77259	0	
-gaucher_disease	HP:0031956	Elevated circulating aspartate aminotransferase concentration	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	0	
-gaucher_disease	HP:0032640	Elevated circulating CCL18 concentration	Orphanet product 4	3294411; 20301446; 26674302; 28218669; 28846219; 30049986	ORPHA:355; ORPHA:77259	0	
-gaucher_disease	HP:0100022	Abnormality of movement	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:6000213	Elevated circulating angiotensin-converting enzyme concentration	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	0	
-gaucher_disease	HP:6001185	Elevated circulating glucosylsphingosine concentration	HPO phenotype.hpoa	21868580	gaucher_disease (term and disease)	0	
-gaucher_disease	HP:6001185	Elevated circulating glucosylsphingosine concentration	Orphanet product 4	20301446; 31130326; 37061027; 39544691	ORPHA:2072	0	
+gaucher_disease	HP:0031956	Elevated circulating aspartate aminotransferase concentration	Orphanet product 4	12838552; 20301446; 36220738	ORPHA:85212	1	12838552; 20301446; 36220738
+gaucher_disease	HP:0100022	Abnormality of movement	Orphanet product 4	20301446; 28218669; 28846219	ORPHA:355	1	20301446; 28218669; 28846219
 fabry_disease	HP:0000091	Abnormal renal tubule morphology	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0000112	Nephropathy	Orphanet product 4	20301469	ORPHA:324	1	20301469
 fabry_disease	HP:0000179	Thick lower lip vermilion	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0000280	Coarse facial features	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0000518	Cataract	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0000648	Optic atrophy	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0000708	Atypical behavior	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0000790	Hematuria	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0000823	Delayed puberty	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0000962	Hyperkeratosis	Orphanet product 4	20301469	ORPHA:324	1	20301469
 fabry_disease	HP:0001071	Angiokeratoma corporis diffusum	HPO phenotype.hpoa	8993949	fabry_disease (term and disease)	1	8993949
-fabry_disease	HP:0001131	Corneal dystrophy	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0001369	Arthritis	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0001482	Subcutaneous nodule	Orphanet product 4	20301469	ORPHA:324	1	20301469
 fabry_disease	HP:0001646	Abnormal aortic valve morphology	Orphanet product 4	20301469	ORPHA:324	3	20301469
-fabry_disease	HP:0001653	Mitral regurgitation	Orphanet product 4	20301469	ORPHA:324	4	20301469
-fabry_disease	HP:0001678	Atrioventricular block	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0001903	Anemia	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0002024	Malabsorption	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0002039	Anorexia	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0002097	Emphysema	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0002829	Arthralgia	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0003077	Hyperlipidemia	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0003119	Abnormal circulating lipid concentration	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0003326	Myalgia	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0003546	Exercise intolerance	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0004322	Short stature	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0004343	Abnormal glycosphingolipid metabolism	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0005144	Ventricular septal hypertrophy	HPO phenotype.hpoa	19473999	fabry_disease (term and disease)	3	19473999
-fabry_disease	HP:0007957	Corneal opacity	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0011710	Bundle branch block	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0012378	Fatigue	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0012532	Chronic pain	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0031006	Acroparesthesia	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0032567	Lipiduria	HPO phenotype.hpoa	26124059	fabry_disease (term and disease)	0	
-fabry_disease	HP:0032568	Urinary mulberry cells	HPO phenotype.hpoa	28593486	fabry_disease (term and disease)	0	
-fabry_disease	HP:0033595	Elevated circulating globotriaosylceramide concentration	HPO phenotype.hpoa	17073606	fabry_disease (term and disease)	1	17073606
-fabry_disease	HP:0033595	Elevated circulating globotriaosylceramide concentration	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0034864	Decreased alpha-galactosidase A activity	Orphanet product 4	20301469	ORPHA:324	0	
-fabry_disease	HP:0100543	Cognitive impairment	Orphanet product 4	20301469	ORPHA:324	0	
 fabry_disease	HP:0100579	Mucosal telangiectasiae	Orphanet product 4	20301469	ORPHA:324	2	20301469
 fabry_disease	HP:0100585	Telangiectasia of the skin	Orphanet product 4	20301469	ORPHA:324	1	20301469
-fabry_disease	HP:0500008	Cornea verticillata	Orphanet product 4	20301469	ORPHA:324	1	20301469
-sickle_cell_disease	HP:0000952	Jaundice	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
-sickle_cell_disease	HP:0001878	Hemolytic anemia	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
 sickle_cell_disease	HP:0001891	Iron deficiency anemia	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
-sickle_cell_disease	HP:0001923	Reticulocytosis	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
-sickle_cell_disease	HP:0001974	Increased total leukocyte count	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	2	1624972; 3940552; 7296040; 20301551; 29489205
-sickle_cell_disease	HP:0004870	Chronic hemolytic anemia	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
-sickle_cell_disease	HP:0034280	Target cells	HPO phenotype.hpoa	27372866	sickle_cell_disease (term and disease)	1	27372866
-sickle_cell_disease	HP:0100749	Chest pain	Orphanet product 4	1624972; 3940552; 7296040; 20301551; 29489205	ORPHA:232	1	1624972; 3940552; 7296040; 20301551; 29489205
+neurofibromatosis_type_1	HP:0000028	Cryptorchidism	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0000280	Coarse facial features	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	0	
+neurofibromatosis_type_1	HP:0000280	Coarse facial features	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	0	
+neurofibromatosis_type_1	HP:0000316	Hypertelorism	HPO phenotype.hpoa	38596211; 20543202	neurofibromatosis_type_1 (term and disease)	0	
+neurofibromatosis_type_1	HP:0000316	Hypertelorism	Orphanet product 4	20301288; 20513137; 26338194; 28213670; 29618358; 30564341	ORPHA:363700; ORPHA:97685	0	
+neurofibromatosis_type_1	HP:0000343	Long philtrum	Orphanet product 4	17632510; 19291764; 20513137; 26338194; 26368817; 28213670; 29618358	ORPHA:137634; ORPHA:363700	0	
+neurofibromatosis_type_1	HP:0000364	Hearing abnormality	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0000475	Broad neck	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	0	
+neurofibromatosis_type_1	HP:0000475	Broad neck	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	0	
+neurofibromatosis_type_1	HP:0000478	Abnormality of the eye	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0000494	Downslanted palpebral fissures	HPO phenotype.hpoa	38596211	neurofibromatosis_type_1 (term and disease)	0	
+neurofibromatosis_type_1	HP:0000494	Downslanted palpebral fissures	Orphanet product 4	17632510; 19291764; 20301288; 26368817; 30564341	ORPHA:137634; ORPHA:97685	0	
+neurofibromatosis_type_1	HP:0000707	Abnormality of the nervous system	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0000767	Pectus excavatum	HPO phenotype.hpoa	7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 29618358; 29290338; 17160901; 20543202	neurofibromatosis_type_1 (term and disease)	1	7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 29618358; 29290338; 17160901; 20543202
+neurofibromatosis_type_1	HP:0000767	Pectus excavatum	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	1	20513137; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0000823	Delayed puberty	Orphanet product 4	20301288; 25030515; 30564341	ORPHA:636; ORPHA:97685	0	
+neurofibromatosis_type_1	HP:0000924	Abnormality of the skeletal system	Orphanet product 4	20301288; 20513137; 25030515; 26338194; 28213670; 29618358	ORPHA:363700; ORPHA:636	0	
+neurofibromatosis_type_1	HP:0000995	Melanocytic nevus	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0000997	Axillary freckling	HPO phenotype.hpoa	7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 10204844; 29290338; 20543202	neurofibromatosis_type_1 (term and disease)	1	7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 10204844; 29290338; 20543202
+neurofibromatosis_type_1	HP:0000997	Axillary freckling	Orphanet product 4	20301288; 20513137; 25030515; 26338194; 28213670; 29618358	ORPHA:363700; ORPHA:636	1	20301288; 20513137; 25030515; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0001012	Multiple lipomas	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0001100	Heterochromia iridis	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0001176	Large hands	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	1	20543202
+neurofibromatosis_type_1	HP:0001176	Large hands	Orphanet product 4	20301288; 20513137; 26338194; 28213670; 29618358; 30564341	ORPHA:363700; ORPHA:97685	1	20301288; 20513137; 26338194; 28213670; 29618358; 30564341
+neurofibromatosis_type_1	HP:0001252	Hypotonia	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	1	20543202
+neurofibromatosis_type_1	HP:0001252	Hypotonia	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	1	20513137; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0001256	Mild intellectual disability	Orphanet product 4	17632510; 19291764; 20301288; 25030515; 26368817	ORPHA:137634; ORPHA:636	1	17632510; 19291764; 20301288; 25030515; 26368817
+neurofibromatosis_type_1	HP:0001263	Global developmental delay	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	1	20543202
+neurofibromatosis_type_1	HP:0001263	Global developmental delay	Orphanet product 4	20301288; 20513137; 26338194; 28213670; 29618358; 30564341	ORPHA:363700; ORPHA:97685	1	20301288; 20513137; 26338194; 28213670; 29618358; 30564341
+neurofibromatosis_type_1	HP:0001382	Joint hypermobility	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	1	20543202
+neurofibromatosis_type_1	HP:0001382	Joint hypermobility	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	1	20513137; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0001480	Freckling	HPO phenotype.hpoa	20513137; 26178382; 29290338; 17160901; 11704931	neurofibromatosis_type_1 (term and disease)	1	20513137; 26178382; 17160901; 11704931
+neurofibromatosis_type_1	HP:0001480	Freckling	Orphanet product 4	20301288; 30564341	ORPHA:97685	1	20301288; 30564341
+neurofibromatosis_type_1	HP:0001482	Subcutaneous nodule	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0001627	Abnormal heart morphology	Orphanet product 4	20301288; 20513137; 26338194; 28213670; 29618358; 30564341	ORPHA:363700; ORPHA:97685	0	
+neurofibromatosis_type_1	HP:0001833	Long foot	Orphanet product 4	20301288; 20513137; 26338194; 28213670; 29618358; 30564341	ORPHA:363700; ORPHA:97685	0	
+neurofibromatosis_type_1	HP:0002167	Abnormal speech pattern	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0002521	Hypsarrhythmia	HPO phenotype.hpoa	18802710	neurofibromatosis_type_1 (term and disease)	0	
+neurofibromatosis_type_1	HP:0002857	Genu valgum	Orphanet product 4	20301288; 20513137; 25030515; 26338194; 28213670; 29618358	ORPHA:363700; ORPHA:636	1	20301288; 20513137; 25030515; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0002858	Meningioma	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0003100	Slender long bone	Orphanet product 4	20301288; 25030515	ORPHA:636	1	20301288; 25030515
+neurofibromatosis_type_1	HP:0007429	Few cafe-au-lait spots	HPO phenotype.hpoa	20513137; 26178382; 38596211; 29290338	neurofibromatosis_type_1 (term and disease)	1	20513137; 26178382; 38596211; 29290338
+neurofibromatosis_type_1	HP:0007440	Generalized hyperpigmentation	Orphanet product 4	20301288; 25030515	ORPHA:636	1	20301288; 25030515
+neurofibromatosis_type_1	HP:0008069	Neoplasm of the skin	Orphanet product 4	20301288; 25030515	ORPHA:636	0	
+neurofibromatosis_type_1	HP:0009088	Speech articulation difficulties	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	0	
+neurofibromatosis_type_1	HP:0009737	Lisch nodules	HPO phenotype.hpoa	7607663; 20513137; 26178382; 38596211; 36659944; 8664912; 10204844; 29290338; 17160901; 11704931; 9529361; 20543202	neurofibromatosis_type_1 (term and disease)	1	7607663; 20513137; 26178382; 38596211; 36659944; 8664912; 10204844; 29290338; 17160901; 11704931; 9529361; 20543202
+neurofibromatosis_type_1	HP:0009737	Lisch nodules	Orphanet product 4	20301288; 20513137; 25030515; 26338194; 28213670; 29618358; 30564341	ORPHA:363700; ORPHA:636; ORPHA:97685	1	20301288; 20513137; 25030515; 26338194; 28213670; 29618358; 30564341
+neurofibromatosis_type_1	HP:0011407	Proportionate tall stature	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	0	
+neurofibromatosis_type_1	HP:0012062	Bone cyst	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	1	20543202
+neurofibromatosis_type_1	HP:0012062	Bone cyst	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	1	20513137; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0012733	Macule	Orphanet product 4	20301288; 20513137; 25030515; 26338194; 28213670; 29618358	ORPHA:363700; ORPHA:636	0	
+neurofibromatosis_type_1	HP:0012758	Neurodevelopmental delay	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	1	20513137; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0020073	Hypopigmented macule	HPO phenotype.hpoa	17105749	neurofibromatosis_type_1 (term and disease)	0	
+neurofibromatosis_type_1	HP:0030052	Inguinal freckling	HPO phenotype.hpoa	10204844; 26178382; 29290338; 36659944; 38596211; 8664912; 9101303	neurofibromatosis_type_1 (term and disease)	1	10204844; 26178382; 29290338; 36659944; 38596211; 8664912; 9101303
+neurofibromatosis_type_1	HP:0030052	Inguinal freckling	Orphanet product 4	20301288; 20513137; 25030515; 26338194; 28213670; 29618358	ORPHA:363700; ORPHA:636	1	20301288; 20513137; 25030515; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0100698	Subcutaneous neurofibroma	HPO phenotype.hpoa	20543202	neurofibromatosis_type_1 (term and disease)	2	20543202
+neurofibromatosis_type_1	HP:0100698	Subcutaneous neurofibroma	Orphanet product 4	20513137; 26338194; 28213670; 29618358	ORPHA:363700	2	20513137; 26338194; 28213670; 29618358
+neurofibromatosis_type_1	HP:0410263	Brain imaging abnormality	Orphanet product 4	20301288; 20513137; 26338194; 28213670; 29618358; 30564341	ORPHA:363700; ORPHA:97685	0	

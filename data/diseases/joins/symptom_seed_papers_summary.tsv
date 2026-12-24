@@ -1,6 +1,7 @@
 slug	symptoms	unjoined	with_hpo_paper	with_orphanet_paper	with_either	distinct_papers	linked	linked_with_unread_paper	unlinked_with_paper
-alpha_mannosidosis	92	74	4	41	43	8	52	41	2
-achondroplasia	63	45	17	17	32	7	8	8	24
-gaucher_disease	147	137	25	87	96	24	7	6	90
-fabry_disease	67	50	5	38	42	6	21	20	22
-sickle_cell_disease	28	17	1	7	8	6	17	8	0
+alpha_mannosidosis	92	62	3	35	37	8	44	35	2
+achondroplasia	63	12	4	5	8	6	7	5	3
+gaucher_disease	147	73	11	42	45	18	22	14	31
+fabry_disease	67	17	1	12	13	2	8	8	5
+sickle_cell_disease	28	1	0	1	1	5	1	1	0
+neurofibromatosis_type_1	76	47	18	40	43	24	19	17	26

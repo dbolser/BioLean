@@ -17,6 +17,7 @@ and which cited papers those links have not yet read (no row for the link and pa
 
     uv run python scripts/diseases/symptom_seed_papers.py measure
     uv run python scripts/diseases/symptom_seed_papers.py seed alpha_mannosidosis
+    uv run python scripts/diseases/symptom_seed_papers.py seed neurofibromatosis_type_1 --pmids 20301288
 
 `measure` writes `data/diseases/joins/symptom_seed_papers.tsv` (one row per symptom and source) and
 `symptom_seed_papers_summary.tsv` (one row a disease). `seed` adds a disease's unread cited papers to the
@@ -43,7 +44,8 @@ import skeleton_links as sl  # noqa: E402
 import symptom_placement as sp  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, REPO_ROOT  # noqa: E402
 
-SLUGS = ("alpha_mannosidosis", "achondroplasia", "gaucher_disease", "fabry_disease", "sickle_cell_disease")  # G3.12m: + sickle cell
+SLUGS = ("alpha_mannosidosis", "achondroplasia", "gaucher_disease", "fabry_disease", "sickle_cell_disease",  # G3.12m: + sickle cell
+         "neurofibromatosis_type_1")  # C-step-out-hpoa-a
 EVIDENCE = REPO_ROOT / "data" / "evidence"
 OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_seed_papers.tsv"
 SUMMARY = OUT.with_name("symptom_seed_papers_summary.tsv")
@@ -206,23 +208,26 @@ def cmd_seed(a: argparse.Namespace) -> None:
         if r["slug"] != a.slug or not r["unread_pmids"]:
             continue
         for path, ident in links.get(r["hpo_id"], []):
-            per_file[path][ident] += [p for p in r["unread_pmids"].split("; ") if (ident, p) not in read]
+            per_file[path][ident] += [p for p in r["unread_pmids"].split("; ")
+                                      if (ident, p) not in read and (not a.pmids or p in a.pmids)]
     for path, seeds in per_file.items():
         text = path.read_text(encoding="utf-8")
         data = json.loads(text)
         n = add_seeds(data, seeds)
         indent = len(text.splitlines()[1]) - len(text.splitlines()[1].lstrip(" "))  # keep the file's own layout
         path.write_text(json.dumps(data, indent=indent, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{path.relative_to(REPO_ROOT)}: {n} seed papers added to {len(seeds)} links")
+        print(f"{path.relative_to(REPO_ROOT)}: {n} seed papers added to {sum(1 for v in seeds.values() if v)} links")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("measure", help="count and write the seed table for the four diseases").set_defaults(fn=cmd_measure)
+    sub.add_parser("measure", help="count and write the seed table for the SLUGS diseases").set_defaults(fn=cmd_measure)
     s = sub.add_parser("seed", help="add one disease's unread cited papers to its links' seed_pmids")
     s.add_argument("slug", choices=SLUGS)
+    s.add_argument("--pmids", type=lambda v: set(v.split(",")), default=set(),
+                   help="seed only these cited papers (comma-separated PubMed ids)")
     s.set_defaults(fn=cmd_seed)
     a = parser.parse_args()
     a.fn(a)
