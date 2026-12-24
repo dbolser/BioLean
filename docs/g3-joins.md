@@ -32030,3 +32030,63 @@ seeds-only (Opus extracting, Haiku checking), then an Opus recheck of every quot
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cerebrotendinous_xanthomatosis_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 11 reads
+## G3.31-a-b-a-b-a-a: chronic granulomatous disease, ascites off abscess (symptoms 29 -> 30 of 60)
+
+**One join.** CGD's lowest share goes from 48.3 to 50.0 percent, still set by symptoms: ascites (HP:0001541) joins off
+abscess (HP:0025615, joined since G3.43-b-a-b) through a new `HAND` entry. 45 derivations (44 before). Under the G3.15s
+line (Blocked on Dan) CGD goes from 28 to 29 of 60: one paper is a general review, so ascites survives it. Cost $0.10
+(Opus extraction and Haiku check $0.05, Opus recheck $0.05).
+
+**Search.** SemMedDB's one causal row (37665490, "A growing abscess was found around the perforated intestinal wall,
+causing bacterial ascites") is a perforated bowel with an abscess beside it, so it was not seeded. Five free Europe PMC
+searches (below) read 2,074 papers; almost every sentence that names both is a complication list, an imaging finding, a
+predictor of rupture ("ascites ... were strong clinical predictors of ruptured abscess", 39493166), a ruptured abscess
+seen with purulent fluid (40356802, 41541649, 41672531) or an abscess seeded from ascites already there (41767338,
+23874262). Two say the abscess gives the ascites, and both were seeded:
+
+| quote | paper | Haiku | Opus |
+|---|---|---|---|
+| "The most common complications of liver abscesses include ... and refractory ascites secondary to venous thrombosis" | 33145424 (review, hepatobiliary disorders in pregnancy) | partly, not sound (a list) | sound (the step, portal or caval thrombosis, is named) |
+| "However, one patient experienced an ascites due to a splenic abscess." | 35855566 (malaria drug safety cohort) | sound | sound |
+
+The lead keeps both: "complications of liver abscesses" says the abscess gives what follows, and the meaning allows a
+chain through a step the quote names. The meaning accepts an intra-abdominal, liver, splenic or subphrenic abscess of
+any cause giving ascites by rupture, by inflammation of the peritoneum beside it, or by thrombosis, and turns away
+complication lists without a cause, predictors, abscesses formed in ascites, and perforated-bowel peritonitis.
+
+- **Other-disease reads (G3.15s).** 33145424 general (liver abscess in general); 35855566 other (malaria: the patient
+  was in a malaria treatment cohort, though the sentence is about the abscess).
+- **Cautions.** No person has checked the marks. No quote is about CGD, whose liver abscesses are dense and rarely
+  rupture; the join rests on abscesses in general. Each paper has one sentence.
+- **Checks.** `stamp_link_hash.py --only` on the CGD folder: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py` clean. `lake.sh build` of the CGD chains: clean. `uv run pytest` 857 passed, 5 skipped.
+
+**Left.** Nothing for this sign. CGD's other unplaced signs are as G3.31-a-b-a-b-a left them (no causal SemMedDB row).
+
+    W=<scratch>; S=scripts/evidence; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*|rupture\w*'
+    uv run python $S/sentence_search.py semmed --cause HP:0025615 --effect HP:0001541 --out $W/semmed.tsv   # 1, the perforation case
+    uv run python $S/sentence_search.py search --query '(abscess OR abscesses) AND ascites AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' \
+        --term 'absces\w*' --term 'ascit\w*' --term "$C" --out $W/s1.tsv   # 31 in 29, none causal
+    uv run python $S/sentence_search.py search --query '(abscess OR abscesses) AND ascites' --n 500 --no-full-text \
+        --term 'absces\w*' --term 'ascit\w*' --term "$C" --out $W/s2.tsv   # 7, none causal
+    C2="$C|complicat\w*|develop\w*"
+    uv run python $S/sentence_search.py search --no-full-text --n 600 --query '("liver abscess" OR "hepatic abscess" OR "splenic abscess" OR
+        "intra-abdominal abscess" OR "subphrenic abscess" OR "psoas abscess" OR "pyogenic abscess" OR "amoebic liver abscess" OR "amebic liver abscess")
+        AND (ascites OR "ascitic fluid")' --term 'absces\w*' --term 'ascit\w*' --term "$C2" --out $W/s3.tsv   # 10, none causal
+    uv run python $S/sentence_search.py search --n 400 --query '("liver abscess" OR "hepatic abscess" OR "chronic granulomatous disease") AND ascites AND OPEN_ACCESS:y' \
+        --term 'absces\w*' --term 'ascit\w*' --term "$C2" --out $W/s4.tsv   # 83 in 58, none causal
+    uv run python $S/sentence_search.py search --n 300 --query 'abscess AND ("reactive ascites" OR "sympathetic ascites" OR "ascites secondary to" OR
+        "ascites due to" OR "ascites caused by" OR "inflammatory ascites" OR "exudative ascites") AND OPEN_ACCESS:y' --term 'absces\w*' --term 'ascit\w*' \
+        --term 'secondary to|due to|caused by|caus\w+|result\w*|lead\w* to|reactive|sympathetic|inflammat\w*|exudat\w*' --out $W/s5.tsv   # 20 in 18; 33145424, 35855566
+    # HAND entry HP:0001541, then
+    D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
+    uv run python scripts/diseases/symptom_placement.py links chronic_granulomatous_disease --ids abscess__ascites   # meaning by hand
+    uv run python $S/sentence_search.py seed --links ${D}_symptom_links.json --id abscess__ascites --from $W/pick.tsv   # s5's two rows
+    uv run python $S/link_evidence.py run --links ${D}_symptom_links.json --ids abscess__ascites --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+    # the 2 new rows into $D/symptoms-opus-g3.31-a-b-a-b-a-a/all-quotes.tsv, then
+    uv run python $S/link_evidence.py check --links ${D}_symptom_links.json --ids abscess__ascites \
+        --quotes $D/symptoms-opus-g3.31-a-b-a-b-a-a/all-quotes.tsv --out $D/symptoms-opus-g3.31-a-b-a-b-a-a --checker-model opus --full-text pmc
+    # its marks (no header) appended to $D/symptoms-opus/marks.tsv, then review and skeleton_chains.py as in G3.43-b-a-b,
+    # and other_disease_quotes.py --write after the 2 reads

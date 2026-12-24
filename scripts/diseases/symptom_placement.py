@@ -119,6 +119,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.31-a-b-a-b-a: SemMedDB's one causal pair onto an unplaced CGD sign. Enlarged hilar or mediastinal nodes
         # (CGD's lymphadenitis, as in tuberculosis) press on a bronchus and the lung beyond it collapses.
         "HP:0100750": [("Lymphadenopathy", "enlarged lymph nodes compress a bronchus and the lobe beyond collapses")],
+        # G3.31-a-b-a-b-a-a: a liver or splenic abscess (CGD's commonest visceral infection) gives ascites, by
+        # rupture, inflammation of the peritoneum next to it, or portal or caval thrombosis.
+        "HP:0001541": [("Abscess", "a liver or splenic abscess gives ascites")],
         "HP:0011227": [("Dysregulated inflammation and granuloma formation", "the inflammation raises C-reactive "
                                                                              "protein")],
         "HP:0003565": [("Dysregulated inflammation and granuloma formation", "the inflammation raises the "

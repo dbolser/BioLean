@@ -201,4 +201,13 @@ def st_lymphadenopathy_atelectasis : Statement where
     { pmid := 35001143, year := 2022, kind := .review, polarity := .supports, note := "TB lymphadenopathy may be complicated by obstructive consolidation, obstructive atelectasis or hyperinflation secondary to compression of a bronchus by an adjacent enlarged node, perforation of a lymph node into a bronchus, typically at the level of a right lobar bronchus or bronchus intermedius [7, 24], (Fig. 6).Fig. 6A 34-year-old male with Crohn’s disease presented with recurrent pyrexia and raised inflammatory markers." }
   ]
 
+def st_abscess_ascites : Statement where
+  id := "st_abscess_ascites"
+  text := "abscess raises ascites"
+  claim := .effect p_abscess .pos (.phenotype p_ascites)
+  evidence := [
+    { pmid := 33145424, year := 2020, kind := .review, polarity := .supports, note := "The most common complications of liver abscesses include intraabdominal or intrathoracic rupture, thrombosis of the portal vein or inferior vena cava (IVC), hepatopulmonary fistula, and refractory ascites secondary to venous thrombosis [26]." },
+    { pmid := 35855566, year := 2022, kind := .observational, polarity := .supports, note := "However, one patient experienced an ascites due to a splenic abscess." }
+  ]
+
 end BioLean.Diseases.ChronicGranulomatousDisease
