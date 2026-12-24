@@ -689,6 +689,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `symptom_placement.py links` and `parkinsons_step_links.py` still regenerate `_about` whole and rewrite any file at
   their path. Check whether any committed file of theirs carries hand prose in `_about`; if so, move it to `_notes` and
   give both writers the same rule (best in `scripts/evidence/links_file.py`). `changelog.d/2026-12-19-G3.28-d.md`.
+- **C21-f A short chosen sentence can never be a quote** (tiny, code; from PR 369, Sol's late review). `find_quote`
+  in `scripts/evidence/link_evidence.py` rejects any quote under 20 normalised characters, so a sentence a person stored
+  with `sentence_search.py seed --from` ("IL-6 causes fever.", 18) reaches the extractor (PR 369 keeps its paragraph)
+  but cannot pass the checker's text match. Let a quote that equals a link's `seed_sentences` entry skip the length
+  floor, with a test.
 - **G3.28-c Retire the `HAND_SEEDS` tables** (tiny, code; from G3.28-b). Since G3.28-b every links-file writer keeps a
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
