@@ -56,7 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
 - **G3.31-a-b-a-ctx-a-a CTX: xanthomatosis, CSF cholestanol, brain atrophy and the 8 signs still unplaced** (small;
   from G3.31-a-b-a-ctx-a). Seven placed CTX links have no sound quote. Xanthomatosis (HP:0000991, off tendon sterol
   deposition): every CTX sentence names tendon xanthomas, the child; try a general search for sterol or lipid
@@ -67,6 +66,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   general search (cholestanol-induced neuronal apoptosis, brain atrophy). Unplaced: delusion, myocardial infarction and
   angina (CTX's premature atherosclerosis has no step), respiratory insufficiency, abnormal circulating cholesterol,
   EMG axonal abnormality, lower limb weakness, EEG slowing. `docs/g3-joins.md`, "G3.31-a-b-a-ctx-a".
+  Claimed: Opus 5.5, branch t3/ctx-symptom-links-quotes, 2026-12-24.
+## Ready
 - **G3.17g-a-next-2-ms-genes-c-next-b-a-a Reground Gaucher's Spasticity and Rett's Loss of Spoken Language at their own
   HPO terms** (tiny, needs a person's call; from G3.17g-a-next-2-ms-genes-c-next-b-a). Narrowing the checker to the
   Lean terms cost Gaucher gait disturbance and flexion contracture (75 -> 73 of 147) and Rett absent speech and hand
