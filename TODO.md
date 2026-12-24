@@ -383,13 +383,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43-c-b-a NF1: a dopaminergic signalling node for ADHD** (small, decision; from G3.43-c-b). ADHD's placed agent
-  is the GABAergic Plasticity Defect, whose meaning needs GABAergic inhibition / impaired LTP as the cause; but NF1's
-  ADHD evidence is **dopaminergic** (40801272: Nf1-mutant mice have reduced striatal dopamine and attention defects
-  normalised by methylphenidate; 39407332: dopaminergic dysfunction in NF1 contributes to attentional deficits). Add a
-  dopaminergic deficit node (like Rett's `dopaminergic_deficit` HAND_NODE), reach it off step 1, and move ADHD (and
-  maybe hyperactivity) onto it; then 40801272 and 39407332 seed it. Moves NF1 symptoms 23 -> 24 of 76 (not the floor's
-  own chain, but counted). `changelog.d/2026-12-24-G3.43-c-b.md`.
+- **G3.43-c-b-a-a NF1 ADHD: a human sentence for the dopaminergic node** (tiny, optional; from G3.43-c-b-a). ADHD
+  joins off the new Dopaminergic deficit node on 8 papers, nearly all on Nf1 mouse attention deficits (Brown 2010 line,
+  Gutmann lab), with the meaning counting "attention deficit(s)" as ADHD (HPO exact, layperson-marked). A human study
+  tying dopamine (PET, DAT, methylphenidate response) to clinical ADHD in NF1 would firm it; and the node could hang
+  off step 4 (cAMP-PKA) instead of step 1 if a sentence says lowered cAMP makes the deficit (38667335). Moves no
+  figure. `changelog.d/2026-12-24-G3.43-c-b-a.md`.
 - **G3.43-c-c NF1: Lisch nodules and the optic glioma branch** (tiny; from G3.43-c). Lisch nodules found no causal
   sentence (only "melanocytic hamartomas"); glial progenitors -> optic glioma none sound (origin sentences about neural
   progenitors). Optic glioma, MPNST and tibial pseudarthrosis are off the filtered checklist, so steps 3, 8, 9, 10
