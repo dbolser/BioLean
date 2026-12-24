@@ -652,8 +652,31 @@
    "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
    "effect": "raises",
    "target": "Nystagmus",
-   "meaning": "Cerebellar and brainstem damage gives nystagmus. The quote must name nystagmus itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "meaning": "Cerebellar and brainstem damage gives nystagmus. The quote must name nystagmus itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem (in CTX or in general) causes it. A quote naming only a disease (cerebrotendinous xanthomatosis or another) as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "23251840",
+    "28701995",
+    "35158895",
+    "34581223",
+    "21188152"
+   ],
+   "seed_sentences": {
+    "23251840": [
+     "Gait ataxia, dysarthria, intention tremor, gaze-evoked nystagmus, dysmetria and adiadochokinesia can all result from cerebellar dysfunction [13]."
+    ],
+    "28701995": [
+     "Cerebellar pathology may lead to limb, gait, and truncal ataxia, dependent on precise lesional site, as well as other cerebellar features such as gaze-evoked nystagmus, dysarthria, and tremor."
+    ],
+    "35158895": [
+     "The most concerning toxicity caused by cytarabine is cerebellar dysfunction, or pancerebellar syndrome, which causes nystagmus, dysarthria, and ataxia."
+    ],
+    "34581223": [
+     "Central vestibular symptoms and signs such as nausea, vertigo, conjugate nystagmus in any direction, gait and hemi-ataxia are also characteristic of brainstem and cerebellar strokes.2,3 Lesions of the lower brainstem and cerebellum commonly cause true vertigo and conjugate horizontal/rotatory nystagmus, whereas strokes of the upper brainstem and cerebellum cause unsteadiness and gait ataxia."
+    ],
+    "21188152": [
+     "Dysfunction of gaze-holding mechanisms in the brainstem and cerebellum may lead to the drifting of the eyes away from a target followed by involuntary corrective saccades, defined as nystagmus."
+    ]
+   },
    "lean": {
     "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_nystagmus",
     "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises nystagmus",
@@ -666,8 +689,23 @@
    "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
    "effect": "raises",
    "target": "Gait disturbance",
-   "meaning": "Cerebellar and pyramidal damage disturbs gait. The quote must name gait disturbance (gait difficulty, unsteady or spastic gait) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "meaning": "Cerebellar and pyramidal damage disturbs gait. The quote must name gait disturbance (gait difficulty, unsteady or spastic gait) itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem (in CTX or in general) causes it. A quote naming only a disease (cerebrotendinous xanthomatosis or another) as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "33967188",
+    "36676973",
+    "42371281"
+   ],
+   "seed_sentences": {
+    "33967188": [
+     "Pyramidal and/or cerebellar signs typically emerge in the third or fourth decade and lead to gait disturbance in CTX patients 2 , 4 , 9) ."
+    ],
+    "36676973": [
+     "Dysfunction of the cerebellar vermis manifests as trunk imbalance, nystagmus, and head waddling, while impairment of the cerebellar hemispheres results in a gait that veers toward the affected side, with asymmetry of the ipsilateral extremities and a high-stepping gait [1,8,11]."
+    ],
+    "42371281": [
+     "Hereditary ataxias (HAs) comprise a phenotypically and genetically heterogeneous set of progressive neurodegenerative disorders in which cerebellar and brainstem dysfunction leads to gait and limb incoordination, dysarthria, and abnormal eye movements [1, 2]."
+    ]
+   },
    "lean": {
     "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_gaitDisturbance",
     "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises gait disturbance",
@@ -680,8 +718,35 @@
    "agent": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
    "effect": "raises",
    "target": "Dysarthria",
-   "meaning": "Cerebellar and bulbar damage gives slurred speech. The quote must name dysarthria itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "meaning": "Cerebellar and bulbar damage gives slurred speech. The quote must name dysarthria itself and say that damage to the cerebellum, dentate nuclei, corticospinal (pyramidal) tracts or brainstem (in CTX or in general) causes it. A quote naming only a disease (cerebrotendinous xanthomatosis or another) as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "42371281",
+    "23251840",
+    "28701995",
+    "35364683",
+    "35158895",
+    "32526057"
+   ],
+   "seed_sentences": {
+    "42371281": [
+     "Hereditary ataxias (HAs) comprise a phenotypically and genetically heterogeneous set of progressive neurodegenerative disorders in which cerebellar and brainstem dysfunction leads to gait and limb incoordination, dysarthria, and abnormal eye movements [1, 2]."
+    ],
+    "23251840": [
+     "Gait ataxia, dysarthria, intention tremor, gaze-evoked nystagmus, dysmetria and adiadochokinesia can all result from cerebellar dysfunction [13]."
+    ],
+    "28701995": [
+     "Cerebellar pathology may lead to limb, gait, and truncal ataxia, dependent on precise lesional site, as well as other cerebellar features such as gaze-evoked nystagmus, dysarthria, and tremor."
+    ],
+    "35364683": [
+     "Cerebellar disease results in well-known motor problems, including disordered limb coordination, dysarthria, impaired balance, and oculomotor dysfunction."
+    ],
+    "35158895": [
+     "The most concerning toxicity caused by cytarabine is cerebellar dysfunction, or pancerebellar syndrome, which causes nystagmus, dysarthria, and ataxia."
+    ],
+    "32526057": [
+     "Bulbar UMN dysfunction results in spastic dysarthria, which is characterized by slow, laboured and distorted speech."
+    ]
+   },
    "lean": {
     "name": "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dysarthria",
     "text": "cerebellar, corticospinal, and bulbar pathway dysfunction raises dysarthria",
@@ -902,7 +967,14 @@
    "effect": "raises",
    "target": "Atypical behavior",
    "meaning": "Brain involvement gives behavioural change. The quote must name behavioural or psychiatric problems (behavioural change, aggression, agitation, psychosis) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "24002088"
+   ],
+   "seed_sentences": {
+    "24002088": [
+     "Psychiatric manifestations and dementia in CTX are primarily the result of diffuse white matter pathology affecting multiple distributed intrahemispheric and interhemispheric neural networks."
+    ]
+   },
    "lean": {
     "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_atypicalBehavior",
     "text": "extrapyramidal and neuropsychiatric involvement raises atypical behavior",
@@ -946,7 +1018,14 @@
    "effect": "raises",
    "target": "Intellectual disability",
    "meaning": "Brain involvement from childhood gives intellectual disability. The quote must name intellectual disability (mental retardation, low IQ) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "36959818"
+   ],
+   "seed_sentences": {
+    "36959818": [
+     "Due to the disruption of bile acid synthesis leading to cholesterol and cholestanol accumulation, CTX manifests as premature cataracts, chronic diarrhea, and intellectual disability in childhood and adolescence."
+    ]
+   },
    "lean": {
     "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_intellectualDisability",
     "text": "extrapyramidal and neuropsychiatric involvement raises intellectual disability",
@@ -960,7 +1039,14 @@
    "effect": "raises",
    "target": "Neurodevelopmental delay",
    "meaning": "Brain involvement in childhood delays development. The quote must name developmental delay (psychomotor delay) itself and say that basal ganglia or extrapyramidal involvement, or brain damage from cholestanol or sterol deposition, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "37239101"
+   ],
+   "seed_sentences": {
+    "37239101": [
+     "CTX leads to the accumulation of cholesterol metabolites in neuronal and muscular tissue, resulting in cognitive and motor developmental disorders in early childhood and the progressive degradation of motor capabilities in childhood or early adulthood."
+    ]
+   },
    "lean": {
     "name": "st_extrapyramidalAndNeuropsychiatricInvolvement_neurodevelopmentalDelay",
     "text": "extrapyramidal and neuropsychiatric involvement raises neurodevelopmental delay",
@@ -1031,8 +1117,23 @@
    "agent": "Peripheral nerve involvement",
    "effect": "raises",
    "target": "Distal amyotrophy",
-   "meaning": "Axonal neuropathy wastes distal muscles. The quote must name distal muscle wasting (distal amyotrophy, atrophy) itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "meaning": "Axonal neuropathy wastes distal muscles. The quote must name distal muscle wasting (distal amyotrophy, atrophy) itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction (in CTX or in general) causes it. A quote naming only a disease (cerebrotendinous xanthomatosis or another) as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "36983025",
+    "30018047",
+    "24041033"
+   ],
+   "seed_sentences": {
+    "36983025": [
+     "Axonal motor neuropathy causing distal amyotrophia and areflexia with pes cavus can be present."
+    ],
+    "30018047": [
+     "Patients typically exhibit a slowly progressive and length-dependent degeneration of their peripheral nerves resulting in muscle weakness, atrophy in the feet and legs which extend later to the hands, causing reduced tendon reflexes and slight to moderate distal sensory impairment.4 Foot deformities like pes cavus (high-arched foot deformity) is among the frequently reported manifestations of CMT, with patients sometimes also exhibiting hearing loss and hip dysplasia.5 6 These and other additional symptoms that mark the different CMT subtypes may cause a significant decrease in the quality of life of affected individuals.7 8"
+    ],
+    "24041033": [
+     "Our patient showed typical symptoms of this generalized, primarily demyelinating neuropathy with reduced nerve conduction velocities, distal hypoesthesia and distal muscle atrophy leading to steppage gait and foot deformities like pes cavus und claw toes [1]."
+    ]
+   },
    "lean": {
     "name": "st_peripheralNerveInvolvement_distalAmyotrophy",
     "text": "transmission of nerve impulse lowers distal amyotrophy",
@@ -1045,8 +1146,23 @@
    "agent": "Peripheral nerve involvement",
    "effect": "raises",
    "target": "Pes cavus",
-   "meaning": "Long-standing neuropathy deforms the foot. The quote must name pes cavus itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "meaning": "Long-standing neuropathy deforms the foot. The quote must name pes cavus itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction (in CTX or in general) causes it. A quote naming only a disease (cerebrotendinous xanthomatosis or another) as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "34768982",
+    "35205380",
+    "11673479"
+   ],
+   "seed_sentences": {
+    "34768982": [
+     "Muscle atrophy, foot deformity (Charcot arthropathy, claw foot, pes cavus, hallux valgus), and gait abnormalities are caused by motor neuropathy resulting from the loss of myelinated fibers [18]."
+    ],
+    "35205380": [
+     "The occurrence of peripheral neuropathy, once reported in about 75% of patients [9] and more recently estimated at 38% [25], may produce reduced deep tendon reflexes, a peculiar profile of lower limbs (i.e., the inverted champagne bottle appearance), abnormal gait (flapping feet, toe walking), pes cavus or pes planus [9,15]; moreover, the decreased sensitivity to temperature and pain may worsen the consequences of self-injurious behaviors and polyembolokoilamania [19]."
+    ],
+    "11673479": [
+     "In addition, he had bilateral pes cavus, a common finding in patients with inherited neuropathy, probably caused by weakness of the intrinsic muscles of the feet."
+    ]
+   },
    "lean": {
     "name": "st_peripheralNerveInvolvement_pesCavus",
     "text": "transmission of nerve impulse lowers pes cavus",
@@ -1059,8 +1175,23 @@
    "agent": "Peripheral nerve involvement",
    "effect": "raises",
    "target": "Gait disturbance",
-   "meaning": "Neuropathy disturbs gait. The quote must name gait disturbance (gait difficulty, steppage gait) itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
-   "seed_pmids": [],
+   "meaning": "Neuropathy disturbs gait. The quote must name gait disturbance (gait difficulty, steppage gait) itself and say that peripheral neuropathy, axonal or demyelinating nerve damage, or slowed nerve conduction (in CTX or in general) causes it. A quote naming only a disease (cerebrotendinous xanthomatosis or another) as the cause, or the symptom only as a feature of it, is not this link.",
+   "seed_pmids": [
+    "34768982",
+    "35205380",
+    "24041033"
+   ],
+   "seed_sentences": {
+    "34768982": [
+     "Muscle atrophy, foot deformity (Charcot arthropathy, claw foot, pes cavus, hallux valgus), and gait abnormalities are caused by motor neuropathy resulting from the loss of myelinated fibers [18]."
+    ],
+    "35205380": [
+     "The occurrence of peripheral neuropathy, once reported in about 75% of patients [9] and more recently estimated at 38% [25], may produce reduced deep tendon reflexes, a peculiar profile of lower limbs (i.e., the inverted champagne bottle appearance), abnormal gait (flapping feet, toe walking), pes cavus or pes planus [9,15]; moreover, the decreased sensitivity to temperature and pain may worsen the consequences of self-injurious behaviors and polyembolokoilamania [19]."
+    ],
+    "24041033": [
+     "Our patient showed typical symptoms of this generalized, primarily demyelinating neuropathy with reduced nerve conduction velocities, distal hypoesthesia and distal muscle atrophy leading to steppage gait and foot deformities like pes cavus und claw toes [1]."
+    ]
+   },
    "lean": {
     "name": "st_peripheralNerveInvolvement_gaitDisturbance",
     "text": "transmission of nerve impulse lowers gait disturbance",
