@@ -371,7 +371,6 @@ def st_mitochondrialDysfunctionAndOxidativeStress_renalInsufficiency : Statement
     { pmid := 40507673, year := 2025, kind := .review, polarity := .supports, note := "Similarly, in CKD, oxidative stress causes kidney cell injury, exacerbates inflammation, and promotes interstitial fibrosis, driving the decline in renal function and progression to ESKD [90,91]." }
   ]
 
-<<<<<<< HEAD
 def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_ischaemicOpticNeuropathy : Statement where
   id := "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_ischaemicOpticNeuropathy"
   text := "vascular endothelial glycosphingolipid storage and dysfunction raises ischaemic optic neuropathy"
@@ -392,8 +391,8 @@ def st_ischaemicOpticNeuropathy_opticAtrophy : Statement where
     { pmid := 37369321, year := 2023, kind := .review, polarity := .supports, note := "With respect to the vasculopathy theory, a set of prothrombotic effects originating from endothelial dysfunction due to direct involvement of vascular tissue, associated with a state of hypercoagulability, platelet activation and stasis, results in ischemic optic neuropathy which can consequently manifest as optic nerve atrophy." },
     { pmid := 37373893, year := 2023, kind := .review, polarity := .supports, note := "Less reported ocular manifestations are chronic uveitis [98], subfoveal choroidal neovascularization [93,99], disc edema, and optic atrophy caused by ischemic optic neuropathy with enlargement of the blind spot at the visual field [81]." },
     { pmid := 38778943, year := 2024, kind := .observational, polarity := .supports, note := "Nonarteritic anterior ischemic optic neuropathy (NAAION), the most common form of ischemic optic neuropathy, is characterized by sudden painless loss of vision and visual field (VF) defects accompanied by optic disk edema, which leads to optic atrophy in several months [[1], [2], [3]]." }
-||||||| parent of c720653e (G3.31-a-a: three SemMedDB sign-to-sign links join (Fabry 48 -> 49 of 67, ALD 24 -> 26 of 92))
-=======
+  ]
+
 def st_angiokeratomas_hyperkeratosis : Statement where
   id := "st_angiokeratomas_hyperkeratosis"
   text := "angiokeratoma raises hyperkeratosis"
@@ -402,7 +401,6 @@ def st_angiokeratomas_hyperkeratosis : Statement where
     { pmid := 23723496, year := 2013, kind := .observational, polarity := .supports, note := "Angiokeratoma corporis diffusum (Fabry disease) is a widespread form associated with deficiency of Galactosidase A. The localized form includes solitary angiokeratoma, angiokeratoma circumscriptum neviforme, angiokeratoma of Mibelli and angiokeratoma of Fordyce.[2] Angiokeratomas are a group of telangiectasias with secondary epidermal hyperkeratosis." },
     { pmid := 25165655, year := 2014, kind := .observational, polarity := .supports, note := "The term angiokeratoma (AK) is derived from three Greek words meaning vessels, horn, and tumor.[1] These lesions are not true angiomas but are merely telangiectasias of preexisting vessels.[1] The basic abnormality is dilatation of the papillary capillaries with resultant secondary epidermal changes of hyperkeratosis and acanthosis, as a means of preventing further dilatation and rupture.[1] Angiokeratoma circumscriptum (AC) is one of the types of localized angiokeratoma (LAK) and is a rare vascular malformation characterized by asymptomatic hyperkeratotic vascular skin lesions." },
     { pmid := 25396132, year := 2014, kind := .observational, polarity := .supports, note := "Angiokeratomas are a group of vascular ectasias that involve the papillary dermis and may produce papillomatosis, acanthosis and hyperkeratosis of the epidermis." }
->>>>>>> c720653e (G3.31-a-a: three SemMedDB sign-to-sign links join (Fabry 48 -> 49 of 67, ALD 24 -> 26 of 92))
   ]
 
 end BioLean.Diseases.FabryDisease
