@@ -56,15 +56,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 8 of 11 (step 7, ocular cholestanol deposition, came back in G3.12w-f).
-  Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
-  sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
-  none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
-  nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
-  Candidate seed for the link into step 9: 38476584 (brain deposition "leading to" dystonia and atypical parkinsonism;
-  G3.12w-f-a-a, PR 584).
-  Claimed by Opus 5.5 (branch t3/g3-12w-g-ctx-unreached-steps), 2026-12-24.
 ## Ready
+- **G3.12w-g-a Cerebrotendinous xanthomatosis: does dystonia belong off step 8?** (tiny, read; from G3.12w-g). Dystonia
+  joins off step 9 (extrapyramidal involvement) on 38476584's deposition sentence, but the same paper's own cases had
+  dystonia with cerebellar, not basal ganglia, lesions (Opus: sound against), and it suggests cerebellar outflow. Decide
+  whether to keep it, or add a hand link from step 8 (cerebellar pathway dysfunction) to dystonia. `docs/g3-joins.md`, "G3.12w-g".
+- **G3.12w-g-b Cerebrotendinous xanthomatosis: a CTX sentence for axonopathy -> spasticity** (tiny; from G3.12w-g). The
+  hand link out of step 10 rests on two hereditary spastic paraplegia sentences (other-disease line) and the link in on one
+  hedged sentence (20602799). Look for a CTX sentence tying cortical or corticospinal axon degeneration to spasticity
+  (spinal cord pathology, DTI or iPSC papers) and seed it. No figure moves. `docs/g3-joins.md`, "G3.12w-g".
 - **G3.43-c-a-d-a-a NF1: lower limb muscle weakness and paresthesia, a second paper** (tiny, later; from
   G3.43-c-a-d-a). Both join on one paper (35140902, 28867317). Four searches found no other sentence naming a spinal
   neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory
