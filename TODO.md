@@ -57,6 +57,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.17g-a-next-2-ms-genes-c-next-b-a Skeleton symptom links whose DisMech target is broader than the Lean term**
+  (tiny; from G3.17g-a-next-2-ms-genes-c-next-b). 79 of 1,067 skeleton symptom links (`*_links.json` written by
+  `skeleton_links.py`) give the checker a DisMech target that differs from the Lean term's label. Most are synonyms
+  (Hemarthrosis, joint hemorrhage), but some ask for a broader sign than the term (MS "Gait and Balance Issues" for gait
+  disturbance; achondroplasia "Disproportionate short stature" for the short-limb kind; asthma "Rapid Breathing" for
+  hyperventilation). List the 79 (target against the label at the end of `lean.text`), mark which are broader, then for
+  those name the HPO term in `target` and `meaning` (a rerun keeps both now) and recheck their sound quotes with Opus,
+  as `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-b" did. A figure can fall.
 - **G3.12w-g-b-a Cerebrotendinous xanthomatosis: a CTX spinal cord autopsy sentence for axonopathy -> spasticity** (tiny,
   later; from G3.12w-g-b). Two open-access full-text searches found no CTX sentence tying axon or corticospinal
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
@@ -190,13 +198,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   both proposed in G3.17g-a-next-2-ms-genes) and per-gene full-text searches (the parent already ran them). Genes are
   8 of 15; MS's floor is treatments (48.1), so none of this moves a figure. `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-genes-b".
-- **G3.17g-a-next-2-ms-genes-c-next-b MS: two demyelination links ask the checker for DisMech's broad target** (tiny;
-  from G3.17g-a-next-2-ms-genes-c-next, Carbon F1). `demyelination__sensoryDisturbances` and
-  `demyelination__bladderAndBowelDysfunction` in `multiple_sclerosis_links.json` tell the checker "sensory disturbances"
-  and "bladder and bowel dysfunction", while their Lean entities are the narrower HPO terms hypoesthesia (HP:0033748)
-  and neurogenic bladder (HP:0000011), so off-target quotes passed the checker and were caught only in review. Name the
-  HPO term in the target and meaning (check `skeleton_links.py` keeps it on a rerun), then recheck those two links'
-  sound quotes (cached; Opus).
 - **G3.17g-a-next-2-ms-genes-c-steps-a-a MS step 6: split "remyelination failure" off demyelination?** (decision, Dan;
   from G3.17g-a-next-2-ms-genes-c-steps-a). Step 6 (`semaphorinImpairedOligodendrocytePrecursorRecruitment__demyelination`)
   stays dark: the literature frames it as remyelination *failure* (SEMA3A inhibits OPC recruitment into already-demyelinated
