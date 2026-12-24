@@ -169,20 +169,20 @@
   },
   {
    "link": "demyelination__sensoryDisturbances",
-   "statement": "Demyelination raises Sensory Disturbances",
+   "statement": "Demyelination raises Hypoesthesia (HP:0033748)",
    "papers_read": 26,
    "quotes_proposed": 12,
    "quotes_found_in_paper": 12,
-   "sound_supports": 3,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 3,
+   "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.019363,
    "cost_checker_usd": 0.003337,
-   "cost_per_sound_quote_usd": 0.007567,
+   "cost_per_sound_quote_usd": 0.01135,
    "seed_pmids": 7,
    "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 3,
+   "seed_papers_with_sound_support": 2,
    "settled_by_seeds": true
   },
   {
@@ -241,7 +241,7 @@
   },
   {
    "link": "demyelination__bladderAndBowelDysfunction",
-   "statement": "Demyelination raises Bladder and Bowel Dysfunction",
+   "statement": "Demyelination raises Neurogenic bladder (HP:0000011)",
    "papers_read": 26,
    "quotes_proposed": 11,
    "quotes_found_in_paper": 11,
@@ -790,7 +790,7 @@
  "cost_checker_usd": 0.031639,
  "links_not_run": 42,
  "links_waiting": 0,
- "sound_quotes": 176,
+ "sound_quotes": 175,
  "cost_total_usd": 0.477143,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
