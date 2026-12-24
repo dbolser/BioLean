@@ -56,6 +56,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
+  (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
+  magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
+  while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
+  Claimed: Opus 5.5, branch t3/alzheimers-last-six-signs, 2026-12-24.
 ## Ready
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
@@ -280,10 +285,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
   mark them sound against. Moves no figure.
-- **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
-  (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
-  magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
-  while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
 - **G3.43-d-c-a-a Smith-Magenis: spontaneous pneumothorax off FLCN, pain off Rai1, and the mouse face terms** (tiny,
   later; from G3.43-d-c-a). Pneumothorax: 36513625 reports Birt-Hogg-Dubé features in SMS adults through the
   deletion's FLCN, but its pneumothorax sentences are case counts and the first SMS case had an RAI1 point mutation;
