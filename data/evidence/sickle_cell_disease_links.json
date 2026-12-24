@@ -390,8 +390,8 @@
    "id": "chronicOrganDamage__splenicSequestration",
    "agent": "Chronic Organ Damage",
    "effect": "raises",
-   "target": "Splenic Sequestration",
-   "meaning": "Sickled cells pool in the spleen (acute splenic sequestration, with an enlarging spleen) in sickle cell disease. The quote must link sickling or vaso-occlusion in the spleen to splenic sequestration or splenomegaly.",
+   "target": "Splenomegaly (HP:0001744)",
+   "meaning": "In sickle cell disease, sickling injury to the spleen gives splenomegaly (HP:0001744: an enlarged spleen), here through splenic sequestration: sickled red cells pooling in the splenic sinusoids, so that the spleen enlarges. DisMech names the step Splenic Sequestration; the Lean entity is the enlarged spleen, the sign by which sequestration is known. The quote must link sickling, vaso-occlusion or sequestration of sickled cells in the spleen to an enlarged or enlarging spleen (splenomegaly, or hypersplenism with an enlarged spleen). Pooling or trapping of blood in the spleen with no word of its size, splenic infarction, and a small or fibrosed spleen (autosplenectomy) do not name it.",
    "seed_pmids": [],
    "lean": {
     "name": "st_chronicOrganDamage_splenicSequestration",

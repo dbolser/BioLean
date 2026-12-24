@@ -345,7 +345,7 @@
   },
   {
    "link": "renalGlycosphingolipidStorageAndPodocyteInjury__renalGlobotriaosylceramideInclusions",
-   "statement": "Renal glycosphingolipid storage and podocyte injury raises Renal Globotriaosylceramide Inclusions",
+   "statement": "Renal glycosphingolipid storage and podocyte injury raises Globotriaosylceramide measurement (NCIT:C209593)",
    "papers_read": 25,
    "quotes_proposed": 10,
    "quotes_found_in_paper": 10,
@@ -363,7 +363,7 @@
   },
   {
    "link": "renalMicrovascularEndothelialGlycosphingolipidStorage__renalGlobotriaosylceramideInclusions",
-   "statement": "Renal microvascular endothelial glycosphingolipid storage raises Renal Globotriaosylceramide Inclusions",
+   "statement": "Renal microvascular endothelial glycosphingolipid storage raises Globotriaosylceramide measurement (NCIT:C209593)",
    "papers_read": 25,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
