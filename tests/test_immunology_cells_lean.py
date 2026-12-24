@@ -620,6 +620,20 @@ def test_g2_19f_batch_5_reviews_round_rereads_its_misses():
         assert all(f'What {o["curie"]}' not in k['meaning'] and 'What ' in k['meaning'] for o in k['objects'].values())
 
 
+def test_g2_19f_batch_6_reviews_round_rereads_its_misses():
+    """G2.19f batch 7: batch 6's reviews round rereads its 9 misses and 3 mouse-only processes, unseeded and with GO
+    definitions; GO:0002404, pinned under its child GO:0002405, is not reread."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    rnd, path = cq.block_round('G2.19f batch 6')
+    assert rnd == 'g2.19f6-reviews' and rnd in cq.ROUNDS and cq.round_links(rnd) == path
+    links = json.loads(path.read_text(encoding='utf-8'))['links']
+    got = {o['curie'] for k in links for o in k['objects'].values()}
+    assert got == {'GO:0002346', 'GO:0002453', 'GO:0002454', 'GO:0045067', 'GO:0045068', 'GO:0002681', 'GO:0002261',
+                   'GO:0090718', 'GO:0002427', 'GO:0002466', 'GO:0034130', 'GO:0140635'}
+    assert all(k['seed_pmids'] == [] for k in links)
+
+
 def test_gate_links_pair_each_sample_cell_with_its_candidate_function():
     """G2.18g: every cell of the sample block has an is_a and a marker statement in the gate links and a function
     statement in the candidate links; no two kin cells of the block share a candidate GO process (D9)."""

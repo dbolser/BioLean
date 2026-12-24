@@ -31,7 +31,7 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 215 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 219 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
@@ -41,7 +41,7 @@ marker, 320 with a function, 300 with all three. The plan's G2 cells layer count
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 399 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-274 of 576 (`with_all_paper`); without mouse evidence, 219. -/
+274 of 576 (`with_all_paper`); without mouse evidence, 221. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -641,7 +641,7 @@ def cell_CL_0000785 : Cell := Cell.quote quoted_CL_0000785 <| Cell.go mgi_CL_000
    capableOfP .subclass CL_0000785 GO_0042113]⟩
 
 /-- plasma cell -/
-def cell_CL_0000786 : Cell := Cell.mark hubmap_CL_0000786 <| Cell.go mgi_CL_0000786 <| Cell.cite [(19447676, 2009), (20081059, 2010), (20839338, 2010), (20951740, 2011)] ⟨CL_0000786,
+def cell_CL_0000786 : Cell := Cell.quote quoted_CL_0000786 <| Cell.mark hubmap_CL_0000786 <| Cell.go mgi_CL_0000786 <| Cell.cite [(19447676, 2009), (20081059, 2010), (20839338, 2010), (20951740, 2011)] ⟨CL_0000786,
   [isA .inferred CL_0000786 CL_0000946,
    developsFrom .subclass CL_0000786 CL_0000980],
   [pmPartP .subclass CL_0000786 PR_000001935,
@@ -875,14 +875,14 @@ def cell_CL_0000816 : Cell := Cell.quote quoted_CL_0000816 <| Cell.mark hubmap_C
   []⟩
 
 /-- precursor B cell -/
-def cell_CL_0000817 : Cell := Cell.mark hubmap_CL_0000817 <| Cell.go (go_CL_0000817 ++ mgi_CL_0000817) <| ⟨CL_0000817,
+def cell_CL_0000817 : Cell := Cell.quote quoted_CL_0000817 <| Cell.mark hubmap_CL_0000817 <| Cell.go (go_CL_0000817 ++ mgi_CL_0000817) <| ⟨CL_0000817,
   [isA .inferred CL_0000817 CL_0001201],
   [pmPartP .subclass CL_0000817 PR_000001898,
    noPmPartC .subclass CL_0000817 GO_0071753],
   []⟩
 
 /-- transitional stage B cell -/
-def cell_CL_0000818 : Cell := Cell.mark hubmap_CL_0000818 <| Cell.go fnpaper_CL_0000818 <| Cell.cite [(12810111, 2003), (22343568, 2012)] ⟨CL_0000818,
+def cell_CL_0000818 : Cell := Cell.quote quoted_CL_0000818 <| Cell.mark hubmap_CL_0000818 <| Cell.go fnpaper_CL_0000818 <| Cell.cite [(12810111, 2003), (22343568, 2012)] ⟨CL_0000818,
   [isA .inferred CL_0000818 CL_0001201,
    developsFrom .subclass CL_0000818 CL_0000816],
   [pmPartC .subclass CL_0000818 GO_0071753,
@@ -976,7 +976,7 @@ def cell_CL_0000843 : Cell := Cell.go mgi_CL_0000843 <| Cell.cite [(12515816, 20
   []⟩
 
 /-- germinal center B cell -/
-def cell_CL_0000844 : Cell := Cell.mark hubmap_CL_0000844 <| Cell.go mgi_CL_0000844 <| Cell.cite [(19447676, 2009), (20933013, 2011)] ⟨CL_0000844,
+def cell_CL_0000844 : Cell := Cell.quote quoted_CL_0000844 <| Cell.mark hubmap_CL_0000844 <| Cell.go mgi_CL_0000844 <| Cell.cite [(19447676, 2009), (20933013, 2011)] ⟨CL_0000844,
   [isA .inferred CL_0000844 CL_0000785,
    developsFrom .subclass CL_0000844 CL_0000843],
   [pmPartP .subclass CL_0000844 PR_000001289],
@@ -5171,7 +5171,7 @@ theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmp
     300 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 399 := by decide +kernel
 theorem with_all_paper : (cells.filter Cell.withPaper).length = 274 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 219 :=
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 221 :=
   by decide +kernel
 
 end BioLean.Immune.CL

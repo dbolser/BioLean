@@ -497,3 +497,27 @@ CL:0000451	dendritic cell	GO:0002750	antigen processing and presentation followi
 CL:0000451	dendritic cell	GO:0002754	endosomal pattern recognition receptor signaling pathway	RO:0002215	G2.19f batch 6: route doc group 9 (dendritic cells signal via endosomal PRRs)	15199967
 CL:0000576	monocyte	GO:0035703	monocyte migration into blood stream	RO:0002215	G2.19f batch 6: route doc group 9 (monocytes migrate from bone marrow into blood stream)	
 CL:0000775	neutrophil	GO:0140635	neutrophil dispersal	RO:0002215	G2.19f batch 6: route doc group 9 (neutrophils disperse from wound or infection site)	31727891
+# G2.19f batch 7 (more clean human processes from group 9): 23 processes on 12 cells, seeded with the GO definition's own papers; a human or unstated sound quote counts the process
+CL:0000816	immature B cell	GO:0002340	central B cell selection	RO:0000056	G2.19f batch 7: route doc group 9 (immature B cells are selected in the bone marrow)	
+CL:0000816	immature B cell	GO:0002341	central B cell anergy	RO:0000056	G2.19f batch 7: route doc group 9 (autoreactive immature B cells in the bone marrow become anergic)	
+CL:0000816	immature B cell	GO:0002342	central B cell deletion	RO:0000056	G2.19f batch 7: route doc group 9 (autoreactive immature B cells are deleted in the bone marrow)	
+CL:0000816	immature B cell	GO:0002348	central B cell positive selection	RO:0000056	G2.19f batch 7: route doc group 9 (immature B cells are positively selected in the bone marrow)	
+CL:0000816	immature B cell	GO:0002354	central B cell negative selection	RO:0000056	G2.19f batch 7: route doc group 9 (immature B cells are negatively selected in the bone marrow)	
+CL:0000236	B cell	GO:0002343	peripheral B cell selection	RO:0000056	G2.19f batch 7: route doc group 9 (B cells are selected in the periphery)	
+CL:0000236	B cell	GO:0002350	peripheral B cell positive selection	RO:0000056	G2.19f batch 7: route doc group 9 (B cells are positively selected in the periphery)	
+CL:0000236	B cell	GO:0002356	peripheral B cell negative selection	RO:0000056	G2.19f batch 7: route doc group 9 (B cells are negatively selected in the periphery)	
+CL:0000236	B cell	GO:0048292	isotype switching to IgD isotypes	RO:0002215	G2.19f batch 7: route doc group 9 (B cells class switch to IgD)	12370374|2113175|9186655
+CL:0000236	B cell	GO:0035708	interleukin-4-dependent isotype switching to IgE isotypes	RO:0002215	G2.19f batch 7: route doc group 9 (B cells switch to IgE in response to IL-4)	12496423
+CL:0000236	B cell	GO:0002564	alternate splicing of immunoglobulin genes	RO:0002215	G2.19f batch 7: route doc group 9 (B cells alternatively splice immunoglobulin transcripts (membrane vs secreted, IgM vs IgD))	9185563
+CL:0000844	germinal center B cell	GO:0002345	peripheral B cell receptor editing	RO:0002215	G2.19f batch 7: route doc group 9 (germinal center B cells edit their B cell receptors)	
+CL:0000817	precursor B cell	GO:0002330	pre-B cell receptor expression	RO:0002215	G2.19f batch 7: route doc group 9 (precursor B cells express the pre-B cell receptor)	15263090|22949502|9834086
+CL:0000817	precursor B cell	GO:0002570	somatic diversification of immunoglobulin genes by N region addition	RO:0002215	G2.19f batch 7: route doc group 9 (precursor B cells add N nucleotides at heavy chain junctions via TdT)	
+CL:0000893	thymocyte	GO:0002568	somatic diversification of T cell receptor genes	RO:0002215	G2.19f batch 7: route doc group 9 (thymocytes diversify their TCR genes)	
+CL:0000893	thymocyte	GO:0002571	somatic diversification of T cell receptor genes by N region addition	RO:0002215	G2.19f batch 7: route doc group 9 (thymocytes add N nucleotides at TCR junctions via TdT)	
+CL:0000084	T cell	GO:0023022	termination of T cell signal transduction	RO:0002215	G2.19f batch 7: route doc group 9 (T cells terminate TCR signalling)	
+CL:0000815	regulatory T cell	GO:0002464	peripheral tolerance induction to nonself antigen	RO:0002215	G2.19f batch 7: route doc group 9 (regulatory T cells induce peripheral tolerance to nonself antigens)	
+CL:0000625	CD8-positive, alpha-beta T cell	GO:0035697	CD8-positive, alpha-beta T cell extravasation	RO:0002215	G2.19f batch 7: route doc group 9 (CD8+ T cells extravasate into tissue)	
+CL:0000624	CD4-positive, alpha-beta T cell	GO:0002297	T-helper 2 cell lineage commitment	RO:0000056	G2.19f batch 7: route doc group 9 (CD4+ T cells commit to the Th2 lineage)	
+CL:0000818	transitional stage B cell	GO:0002332	transitional stage B cell differentiation	RO:0000056	G2.19f batch 7: route doc group 9 (transitional B cells differentiate into mature B cells)	
+CL:0000786	plasma cell	GO:0002426	immunoglobulin production in mucosal tissue	RO:0002215	G2.19f batch 7: route doc group 9 (plasma cells in mucosal tissue produce immunoglobulin (IgA))	
+CL:0000775	neutrophil	GO:0001802	type III hypersensitivity	RO:0002215	G2.19f batch 7: route doc group 9 (neutrophils mediate immune-complex (type III) hypersensitivity)	
