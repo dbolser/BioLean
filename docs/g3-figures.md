@@ -19,11 +19,11 @@ Headline: 0 of 10 large diseases at 90 percent or more, 5 of 100 small.
 - Asthma (`asthma`): lowest 27.4 percent, set by genes; symptoms 6 of 8 (75.0), genes 34 of 124 (27.4), treatments 17 of 35 (48.6), steps 10 of 10 (100.0).
 - Coronary artery disease (`coronary_artery_disease`): lowest 14.9 percent, set by genes; symptoms 9 of 13 (69.2), genes 23 of 154 (14.9), treatments 1 of 2 (50.0), steps 6 of 7 (85.7).
 - Tuberculosis (`tuberculosis`): lowest 0.0 percent, set by symptoms and treatments and steps (incomplete: a checklist is missing); symptoms 0 of 5 (0.0), genes no checklist, treatments 0 of 15 (0.0), steps 0 of 13 (0.0).
-- Colorectal cancer (`colorectal_cancer`): lowest 43.6 percent, set by genes; symptoms 24 of 54 (44.4), genes 24 of 55 (43.6), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).
+- Colorectal cancer (`colorectal_cancer`): lowest 43.6 percent, set by genes; symptoms 25 of 54 (46.3), genes 24 of 55 (43.6), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).
 
 ## Small diseases (21 of 100 have a checklist)
 
-- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 46.7 percent, set by symptoms; symptoms 28 of 60 (46.7), genes 6 of 6 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
+- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 48.3 percent, set by symptoms; symptoms 29 of 60 (48.3), genes 6 of 6 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - atypical hemolytic-uremic syndrome (`atypical_hemolytic_uremic_syndrome`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 7 of 7 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - Malaria (`malaria`): lowest 93.3 percent, set by symptoms, at 90 or more; symptoms 14 of 15 (93.3), genes 1 of 1 (100.0), treatments 18 of 18 (100.0), steps 14 of 14 (100.0).
 - Cystic fibrosis (`cystic_fibrosis`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 27 of 29 (93.1).

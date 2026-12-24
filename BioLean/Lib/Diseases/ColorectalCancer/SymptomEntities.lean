@@ -58,6 +58,9 @@ G3.26-i-a adds three Lynch-spectrum tumours off the hand step mismatch repair, a
 carcinoma in G3.26-h (sign negative: germline loss of mismatch repair predisposes to them): neoplasm of the stomach
 (HP:0006753), ovarian neoplasm (HP:0100615) and glioblastoma multiforme (HP:0012174, Turcot syndrome and
 constitutional mismatch repair deficiency).
+
+G3.31-a-b-a-b-a adds seizure (HP:0001250) off glioblastoma multiforme, a SemMedDB sign-to-sign pair: the tumour
+irritates the surrounding cortex and gives seizures.
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
@@ -90,5 +93,6 @@ def p_inflammationOfTheLargeIntestine : Entity .phenotype := ⟨"HP:0002037", "I
 def p_neoplasmOfTheStomach : Entity .phenotype := ⟨"HP:0006753", "Neoplasm of the stomach"⟩
 def p_ovarianNeoplasm : Entity .phenotype := ⟨"HP:0100615", "Ovarian neoplasm"⟩
 def p_glioblastomaMultiforme : Entity .phenotype := ⟨"HP:0012174", "Glioblastoma multiforme"⟩
+def p_seizure : Entity .phenotype := ⟨"HP:0001250", "Seizure"⟩
 
 end BioLean.Diseases.ColorectalCancer

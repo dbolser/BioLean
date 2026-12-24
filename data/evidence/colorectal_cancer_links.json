@@ -1,6 +1,6 @@
 {
  "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 28 hand links (`hand`), which DisMech lacks.",
- "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search. G3.26-b-a added the hand link mismatch repair (hand step H1, GO:0006298, `hand_steps.tsv`) -> adenoma-carcinoma sequence (step 1), seeded from a sentence search; the Lynch genes' join links chain through it (`render_joins.py`). G3.26-h added two hand links: colorectal polyposis off APC loss in intestinal stem cells (step 2) and hereditary nonpolyposis colorectal carcinoma off the hand step mismatch repair (lowers). G3.26-i added four hand links: neoplasm of the liver off liver tropism and hepatic colonisation (step 5), neoplasm of the lung and neoplasm of the skeletal system off EMT-linked invasive dissemination (step 6), and inflammation of the large intestine (obstructive colitis) off intestinal obstruction.",
+ "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search. G3.26-b-a added the hand link mismatch repair (hand step H1, GO:0006298, `hand_steps.tsv`) -> adenoma-carcinoma sequence (step 1), seeded from a sentence search; the Lynch genes' join links chain through it (`render_joins.py`). G3.26-h added two hand links: colorectal polyposis off APC loss in intestinal stem cells (step 2) and hereditary nonpolyposis colorectal carcinoma off the hand step mismatch repair (lowers). G3.26-i added four hand links: neoplasm of the liver off liver tropism and hepatic colonisation (step 5), neoplasm of the lung and neoplasm of the skeletal system off EMT-linked invasive dissemination (step 6), and inflammation of the large intestine (obstructive colitis) off intestinal obstruction. G3.31-a-b-a-b-a added one hand link from SemMedDB: seizure off glioblastoma multiforme (the Turcot and constitutional mismatch repair deficiency tumour joined in G3.26-i-a).",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -1102,6 +1102,40 @@
     "name": "st_intestinalObstruction_inflammationOfTheLargeIntestine",
     "text": "intestinal obstruction raises inflammation of the large intestine",
     "claim": ".effect p_intestinalObstruction .pos (.phenotype p_inflammationOfTheLargeIntestine)"
+   },
+   "need": 2
+  },
+  {
+   "id": "glioblastomaMultiforme__seizure",
+   "hand": true,
+   "agent": "Glioblastoma multiforme",
+   "effect": "raises",
+   "target": "Seizure",
+   "meaning": "In colon adenocarcinoma, glioblastoma multiforme (the brain tumour of Turcot syndrome and constitutional mismatch repair deficiency, which this model joins off the hand step mismatch repair) causes seizures. A symptom-to-symptom link (G3.31-a-b-a-b-a, after G3.10e): glioblastoma of any origin, since tumour-related seizures arise the same way (the tumour irritates or disrupts the surrounding cortex). The quote must name glioblastoma (glioblastoma multiforme, GBM, grade 4 astrocytoma) and seizures (seizure, seizures, epileptic seizures, or tumour-related epilepsy, the recurrent seizures a tumour gives) and say that the glioblastoma causes the seizures: it causes, leads to, produces or underlies them, or the seizures or epilepsy are due to, caused by or secondary to it. Seizures named only as a presenting symptom, a frequency, or a reason for imaging are not the link, nor a lower-grade glioma that later becomes a glioblastoma, nor a drug used for both. D5: the quote must name seizures (or epilepsy, HPO's related synonym) itself, not a broader neurological deficit.",
+   "seed_pmids": [
+    "25565956",
+    "39796773",
+    "31911779",
+    "34092568"
+   ],
+   "seed_sentences": {
+    "25565956": [
+     "In the clinical context, GBM can lead to tumor-derived seizures, which represent a challenge to patients and clinicians, since drugs used for its treatment must be able to cross the BBB."
+    ],
+    "39796773": [
+     "Seizures are a common symptom in glioblastoma, often occurring due to tumor-related cortical irritation [56]."
+    ],
+    "31911779": [
+     "Phenytoin Toxicity Treatment with Haemodialysis in Epilepsy due to Glioblastoma Multiforme: Case Report and Review of the Literature."
+    ],
+    "34092568": [
+     "For epilepsy secondary to glioblastoma, a novel class of antiepileptics such as levetiracetam and lacosamide is preferred given the lack of drug-drug interactions."
+    ]
+   },
+   "lean": {
+    "name": "st_glioblastomaMultiforme_seizure",
+    "text": "glioblastoma multiforme raises seizure",
+    "claim": ".effect p_glioblastomaMultiforme .pos (.phenotype p_seizure)"
    },
    "need": 2
   }

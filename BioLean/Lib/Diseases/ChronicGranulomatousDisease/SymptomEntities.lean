@@ -39,5 +39,6 @@ def p_axillaryLymphadenopathy : Entity .phenotype := ⟨"HP:0034752", "Axillary 
 def p_crohnSDisease : Entity .phenotype := ⟨"HP:0100280", "Crohn's disease"⟩
 def p_cellulitis : Entity .phenotype := ⟨"HP:0100658", "Cellulitis"⟩
 def p_mediastinalLymphadenopathy : Entity .phenotype := ⟨"HP:0100721", "Mediastinal lymphadenopathy"⟩
+def p_atelectasis : Entity .phenotype := ⟨"HP:0100750", "Atelectasis"⟩
 
 end BioLean.Diseases.ChronicGranulomatousDisease
