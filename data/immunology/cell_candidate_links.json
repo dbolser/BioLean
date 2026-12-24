@@ -7840,6 +7840,345 @@
      "curie": "GO:0001802"
     }
    }
+  },
+  {
+   "id": "CL_0000797-function",
+   "kind": "cell",
+   "agent": "alpha-beta intraepithelial T cell",
+   "effect": "function",
+   "targets": [
+    "alpha-beta intraepithelial T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A mature alpha-beta T cell of the columnar epithelium of the gastrointestinal tract. Intraepithelial T cells often have distinct developmental pathways and activation requirements. Also called: alpha-beta intraepithelial T lymphocyte; alpha-beta intraepithelial T-cell; alpha-beta intraepithelial T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000797",
+   "objects": {
+    "alpha-beta intraepithelial T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002299"
+    }
+   }
+  },
+  {
+   "id": "CL_0000793-function",
+   "kind": "cell",
+   "agent": "CD4-positive, alpha-beta intraepithelial T cell",
+   "effect": "function",
+   "targets": [
+    "CD4-positive, alpha-beta intraepithelial T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, alpha-beta T cell that is found in the columnar epithelium of the gastrointestinal tract. Also called: CD4-positive, alpha-beta intraepithelial T lymphocyte; CD4-positive, alpha-beta intraepithelial T-cell; CD4-positive, alpha-beta intraepithelial T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000793",
+   "objects": {
+    "CD4-positive, alpha-beta intraepithelial T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002301"
+    }
+   }
+  },
+  {
+   "id": "CL_0000795-function",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "CD8-positive, alpha-beta regulatory T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell that regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: CD8+ regulatory T cell; CD8+ T(reg); CD8+ Treg; CD8-positive T(reg); CD8-positive Treg; CD8-positive, alpha-beta regulatory T lymphocyte; CD8-positive, alpha-beta regulatory T-cell; CD8-positive, alpha-beta regulatory T-lymphocyte; CD8-positive, alpha-beta Treg.",
+   "seed_pmids": [],
+   "cell": "CL:0000795",
+   "objects": {
+    "CD8-positive, alpha-beta regulatory T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002307"
+    }
+   }
+  },
+  {
+   "id": "CL_0000794-function2",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta cytotoxic T cell",
+   "effect": "function",
+   "targets": [
+    "CD8-positive, alpha-beta cytotoxic T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell that is capable of killing target cells in an antigen specific manner with the phenotype perforin-positive and granzyme B-positive. Also called: CD8-positive, alpha-beta cytotoxic T lymphocyte; CD8-positive, alpha-beta cytotoxic T-cell; CD8-positive, alpha-beta cytotoxic T-lymphocyte.",
+   "seed_pmids": [
+    "30824527",
+    "31892341"
+   ],
+   "cell": "CL:0000794",
+   "objects": {
+    "CD8-positive, alpha-beta cytotoxic T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002308"
+    }
+   }
+  },
+  {
+   "id": "CL_0000821-function2",
+   "kind": "cell",
+   "agent": "B-1b B cell",
+   "effect": "function",
+   "targets": [
+    "B-1b B cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A B-1 B cell that has the phenotype CD5-negative, but having other phenotypic attributes of a B-1 B cell. Also called: B-1b B lymphocyte; B-1b B-cell; B-1b B-lymphocyte; B1b B cell; B1b B lymphocyte; B1b B-cell; B1b B-lymphocyte; B1b cell.",
+   "seed_pmids": [
+    "11861604"
+   ],
+   "cell": "CL:0000821",
+   "objects": {
+    "B-1b B cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002338"
+    }
+   }
+  },
+  {
+   "id": "CL_0000236-function8",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "function",
+   "targets": [
+    "immune response in Peyer's patch (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "proteolysis within endosome associated with antigen processing and presentation",
+    "antigen processing and presentation initiated by receptor mediated uptake of antigen",
+    "somatic diversification of immune receptors via alternate splicing"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte.",
+   "seed_pmids": [
+    "15771591",
+    "16166509",
+    "24890772",
+    "25827019",
+    "31892341",
+    "6364822",
+    "33324003"
+   ],
+   "cell": "CL:0000236",
+   "objects": {
+    "immune response in Peyer's patch (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002388"
+    },
+    "proteolysis within endosome associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002499"
+    },
+    "antigen processing and presentation initiated by receptor mediated uptake of antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002745"
+    },
+    "somatic diversification of immune receptors via alternate splicing": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002563"
+    }
+   }
+  },
+  {
+   "id": "CL_0000451-function4",
+   "kind": "cell",
+   "agent": "dendritic cell",
+   "effect": "function",
+   "targets": [
+    "tolerance induction in Peyer's patch",
+    "tolerance induction in nasopharyngeal-associated lymphoid tissue",
+    "lipid antigen assembly with MHC class Ib protein complex",
+    "lipid antigen transport",
+    "antigen processing and presentation following pinocytosis",
+    "antigen processing and presentation following receptor mediated endocytosis"
+   ],
+   "need": 1,
+   "meaning": "A cell of hematopoietic origin, typically resident in particular tissues, specialized in the uptake, processing, and transport of antigens to lymph nodes for the purpose of stimulating an immune response via T cell activation. These cells are lineage negative (CD3-negative, CD19-negative, CD34-negative, and CD56-negative).",
+   "seed_pmids": [
+    "15928678",
+    "15928680",
+    "11438475",
+    "29150219",
+    "11438461"
+   ],
+   "cell": "CL:0000451",
+   "objects": {
+    "tolerance induction in Peyer's patch": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002389"
+    },
+    "tolerance induction in nasopharyngeal-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002400"
+    },
+    "lipid antigen assembly with MHC class Ib protein complex": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002493"
+    },
+    "lipid antigen transport": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002494"
+    },
+    "antigen processing and presentation following pinocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002746"
+    },
+    "antigen processing and presentation following receptor mediated endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002751"
+    }
+   }
+  },
+  {
+   "id": "CL_0000145-function",
+   "kind": "cell",
+   "agent": "professional antigen presenting cell",
+   "effect": "function",
+   "targets": [
+    "proteolysis associated with antigen processing and presentation",
+    "proteasomal proteolysis associated with antigen processing and presentation",
+    "proteolysis within endoplasmic reticulum associated with antigen processing and presentation",
+    "proteolysis by cytosolic proteases associated with antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A cell capable of processing and presenting lipid and protein antigens to T cells in order to initiate an immune response.",
+   "seed_pmids": [
+    "15224092",
+    "15771591"
+   ],
+   "cell": "CL:0000145",
+   "objects": {
+    "proteolysis associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002496"
+    },
+    "proteasomal proteolysis associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002497"
+    },
+    "proteolysis within endoplasmic reticulum associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002498"
+    },
+    "proteolysis by cytosolic proteases associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002203"
+    }
+   }
+  },
+  {
+   "id": "CL_0000235-function7",
+   "kind": "cell",
+   "agent": "macrophage",
+   "effect": "function",
+   "targets": [
+    "proteolysis within lysosome associated with antigen processing and presentation",
+    "antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen"
+   ],
+   "need": 1,
+   "meaning": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: histiocyte.",
+   "seed_pmids": [
+    "15771591",
+    "16213494",
+    "1919437",
+    "11133773",
+    "15832085",
+    "18987360",
+    "28002629",
+    "29150219"
+   ],
+   "cell": "CL:0000235",
+   "objects": {
+    "proteolysis within lysosome associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002500"
+    },
+    "antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002748"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-function4",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "tolerance induction in mucosal-associated lymphoid tissue"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg.",
+   "seed_pmids": [
+    "23260195",
+    "26122357",
+    "31892341",
+    "29180490"
+   ],
+   "cell": "CL:0000815",
+   "objects": {
+    "tolerance induction in mucosal-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002401"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-function5",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "function",
+   "targets": [
+    "central tolerance induction to nonself antigen (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte.",
+   "seed_pmids": [
+    "12547504",
+    "12415312"
+   ],
+   "cell": "CL:0000893",
+   "objects": {
+    "central tolerance induction to nonself antigen (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002463"
+    }
+   }
+  },
+  {
+   "id": "CL_0000786-function2",
+   "kind": "cell",
+   "agent": "plasma cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin-mediated neutralization"
+   ],
+   "need": 1,
+   "meaning": "A terminally differentiated, post-mitotic, antibody secreting cell of the B cell lineage with the phenotype CD138-positive, surface immunonoglobulin-negative, and MHC Class II-negative. Plasma cells are oval or round with extensive rough endoplasmic reticulum, a well-developed Golgi apparatus, and a round nucleus having a characteristic cartwheel heterochromatin pattern and are devoted to producing large amounts of immunoglobulin. Also called: plasma B cell; plasma B-cell; plasmacyte; plasmocyte.",
+   "seed_pmids": [
+    "19447676",
+    "20081059",
+    "20839338",
+    "20951740",
+    "6364822",
+    "12193648",
+    "15714584",
+    "17067941",
+    "28459117",
+    "31892341",
+    "32079746"
+   ],
+   "cell": "CL:0000786",
+   "objects": {
+    "immunoglobulin-mediated neutralization": {
+     "rel": "RO:0002215",
+     "curie": "GO:0097282"
+    }
+   }
   }
  ]
 }
