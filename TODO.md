@@ -212,11 +212,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Decide (Dan, or a design read): may a quote naming genetically confirmed HD patients stand for the expansion, as a
   model carrying it does? If yes, re-read those two papers seeds-only. Also: gait ataxia has no HD sentence, only
   general and other-disease ones. `docs/g3-joins.md`, "G3.41-b-a".
-- **G3.41-b-b Huntington: abnormal involuntary eye movements** (tiny, study; from G3.41-b). Placed under medium spiny
-  neuron degeneration (is_a); the only seed (28649493) names anti-saccade errors, a neighbouring sign, so no sound
-  quote. Next step: a sentence search for saccadic intrusions, square-wave jerks or gaze impersistence with a cause
-  (caudate or frontal eye field loss; the cortical neuron degeneration node may be the better agent), seeds-only run.
-  `docs/g3-joins.md`, "G3.41-b".
 - **G3.41-b-c Chains through a shared step can join a context the quotes split** (tiny, design; from G3.41-b's Sol
   review). Huntington's rigidity quotes put it on late direct-pathway (D1) MSN loss; `skeleton_chains.py` still writes
   a chain from D2-MSN selective vulnerability through medium spiny neuron degeneration to rigidity, as it does for every
@@ -295,18 +290,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
   while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
-- **G3.43-d-c-a Smith-Magenis: the 61 signs still unplaced** (small, later; from G3.43-d-c). No craniofacial step:
-  Tahir 2014's Xenopus face defects are only "accompanied with" the neural crest defect, and no sentence takes a neural
-  crest node to a named sign. Rule 4 places none (is_a only via the dropped broad terms; other diseases' links sit on
-  storage, rickets, spasticity or MeCP2 steps). Leads: a Rai1 mouse or fish paper naming a facial sign (the mouse
-  papers say only "craniofacial abnormalities"; "shorter skulls, broader shorter snouts" in 12724422 would need reading
-  as brachycephaly or short nose); Df(11)17/+ hypertelorism (21124890, a figure legend; the deletion link asks for more
-  than RAI1 loss). Hand signs, voice, airway and pain signs: no lead. `docs/g3-joins.md`, "G3.43-d-c".
-  G3.21a-d-i-t-d-c-d (PR 593): no term mapping seeds these, but read by hand about 6 unplaced signs pair with a term
-  on the Rai1 or deletion mice: short snout and short nasal bone with short nose; broad snout and broad nasal bone with
-  wide nasal bridge or broad face; flattened snout with depressed nasal bridge; decreased cranium height with
-  brachycephaly; abnormal brain wave pattern with EEG abnormality; postnatal growth retardation with failure to thrive
-  in infancy (15746153, 12724422, 15459175, 17517686). The deletion mice add no sign beyond the Rai1 alleles.
+- **G3.43-d-c-a-a Smith-Magenis: spontaneous pneumothorax off FLCN, pain off Rai1, and the mouse face terms** (tiny,
+  later; from G3.43-d-c-a). Pneumothorax: 36513625 reports Birt-Hogg-Dubé features in SMS adults through the
+  deletion's FLCN, but its pneumothorax sentences are case counts and the first SMS case had an RAI1 point mutation;
+  look for a sentence that FLCN loss in the deletion causes it (Finucane 2021's survey, BHD reviews naming SMS) and
+  hang it off step 2 by hand. Pain: 41750646 says Rai1 dosage modulates pain sensitivity in mice, citing Girirajan
+  2008 (overexpression) and Elsea 2008 (review); read both for a Rai1+/- pain result. Face: G3.21a-d-i-t-d-c-d's
+  hand pairs of mouse terms with signs (short snout with short nose, broad snout with wide nasal bridge, flattened
+  snout with depressed nasal bridge, decreased cranium height with brachycephaly) still rest on reading a mouse shape
+  as a human sign, which no seeded sentence does; its EEG pair joined in G3.43-d-c-a. 58 signs unplaced.
+  `docs/g3-joins.md`, "G3.43-d-c-a".
 - **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
   Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
@@ -352,22 +345,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
   insulin receptor signalling, but IGF1R-deficient brown adipocytes and endothelial cells gain insulin sensitivity
   (`11872675`, `21677284`); only muscle dominant-negative MKR mice (`15231693`, `16507604`) lose it, and their kinase-dead
   receptor also blocks the insulin receptor through hybrids. Likely flip to lowers, then seed both and run seeds-only.
-- **G3.21a-d-i-t-b-a-a-c-c T2D: the five adipose-inflammation and PDE3A genes** (small; from G3.21a-d-i-t-b-a-a-c).
-  IL12B, LPL, PNPLA3, PTPN22 (step 1, adipose inflammation) and PDE3A (step 11) found no usable sentence in a
-  citation-sorted title search: IL12B one restating sentence (`37996702`); LPL papers are on atherosclerosis; PNPLA3-148MM
-  patients have *no* adipose inflammation (`23334462`, maybe the wrong sign or wrong step); PTPN22's TNF data are lupus
-  serum; islet papers name PDE3 by inhibitor, never PDE3A. Try a second step (insulin resistance for PNPLA3, LPL) or
-  drop. ACVR1C and MC4R joined in G3.21a-d-i-t-a-b (PR 570).
+- **G3.21a-d-i-t-b-a-a-c-c-note T2D: the second-step route is spent for IL12B, PNPLA3, PTPN22, PDE3A** (note; from
+  G3.21a-d-i-t-b-a-a-c-c, this PR). The other four of the five have no sound sentence on any step we model: PDE3A is
+  the wrong paralog (islet work is all PDE3B; PDE3A only detected), PTPN22 is type 1 / autoimmune diabetes only, PNPLA3
+  is genetic association or explicitly *normal* insulin sensitivity (`23334462`, `30227635`), IL12B is one-for-one-against
+  (`36065460` db/db for, `28837799` HFD against). Reopen only with a new route. LPL is the exception, now a Dan decision
+  (below). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-c-c". (ACVR1C and MC4R joined in G3.21a-d-i-t-a-b, PR 570.)
 - **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
   `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
   `--keep-earlier`; a smoke-model alpha4 study would be better still. `docs/g3-joins.md`, "G3.43-a-a-a".
-- **G3.43-a-b-a COPD: respiratory tract infection, recurrent lower respiratory tract infections, prednisolone**
-  (small; from G3.43-a-b, PR 536). Symptoms 13 of 19, treatments 18 of 19. Every mucus-to-infection sentence found
-  says susceptibility or risk, or names recurrent respiratory infections (the HPO child), which D5 turns down; try
-  sentences where airway colonisation or impaired clearance causes infection, or ask Dan whether "raises susceptibility
-  to" may stand for "raises" in the meaning. Prednisolone needs a COPD airway or smoke-model sentence (Brightling 2000
-  is paywalled: try `CITES:<pmid>_MED`). `docs/g3-joins.md`, "G3.43-a-b".
+- **G3.43-a-b-a-a COPD prednisolone: a COPD airway or cigarette-smoke sentence** (tiny, later, low yield; from
+  G3.43-a-b-a). Prednisolone did not join: the only positive found (39524042 woodsmoke sputum %PMN) is in healthy
+  volunteers, not COPD/airway-cells/cigarette-smoke-or-LPS (Opus and lead turned it down); the mangiferin paper names
+  prednisone only as a comparator. It is corticosteroid-resistant in COPD by nature (37919729: no effect on COPD TNF-alpha),
+  so expect little. Untried: Brightling 2000 (paywalled, try `CITES:<pmid>_MED`), ex-vivo COPD lung macrophage/sputum
+  prednisolone studies (as the budesonide link used), smoke-model mouse prednisolone-arm papers. Seed 39524042 kept in
+  `copd_join_links.json`. `changelog.d/2026-12-24-G3.43-a-b-a.md`.
 - **G3.43-a-b-b COPD: the 4 checklist signs outside the model** (tiny; from G3.43-a-b). Abnormal respiratory system
   physiology (a broad parent of step 1: decide whether a mapping row to airflow limitation is honest, no precedent),
   foam cells (smoke-induced foamy macrophages), recurrent Haemophilus influenzae infection, chest pain. Would take
@@ -384,11 +378,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
-- **G3.41-a-a-b-a Huntington: an HD sentence under hyperreflexia** (tiny, later; from G3.41-a-a-b). Hyperreflexia
-  joins off the cortical neuron degeneration node on 4 upper motor neuron sentences, all general or about ALS (2
-  general by the other-disease read). Look for an HD corticospinal sentence (motor cortex pyramidal loss, corticospinal
-  tract imaging in HD, juvenile HD pyramidal signs) and seed it, so the join does not rest on ALS alone. No figure
-  moves. `docs/g3-joins.md`, "G3.41-a-a-b".
 - **G3.21a-d-i-t-b-a-a-b T2D INHBB: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a). INHBB joins *lowers* insulin
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
@@ -398,10 +387,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43-c-b NF1: axillary freckling, macrocephaly, ADHD, pheochromocytoma** (small; from G3.43-c). In the skeleton
-  and on the checklist but DisMech links nothing to them. Freckling and ADHD were placed and searched in
-  G3.43-c-a and -c-a-a (no sound quote); pheochromocytoma and
-  macrocephaly may need a step of their own (or stay unplaced).
+- **G3.43-c-b-a NF1: a dopaminergic signalling node for ADHD** (small, decision; from G3.43-c-b). ADHD's placed agent
+  is the GABAergic Plasticity Defect, whose meaning needs GABAergic inhibition / impaired LTP as the cause; but NF1's
+  ADHD evidence is **dopaminergic** (40801272: Nf1-mutant mice have reduced striatal dopamine and attention defects
+  normalised by methylphenidate; 39407332: dopaminergic dysfunction in NF1 contributes to attentional deficits). Add a
+  dopaminergic deficit node (like Rett's `dopaminergic_deficit` HAND_NODE), reach it off step 1, and move ADHD (and
+  maybe hyperactivity) onto it; then 40801272 and 39407332 seed it. Moves NF1 symptoms 23 -> 24 of 76 (not the floor's
+  own chain, but counted). `changelog.d/2026-12-24-G3.43-c-b.md`.
 - **G3.43-c-c NF1: Lisch nodules and the optic glioma branch** (tiny; from G3.43-c). Lisch nodules found no causal
   sentence (only "melanocytic hamartomas"); glial progenitors -> optic glioma none sound (origin sentences about neural
   progenitors). Optic glioma, MPNST and tibial pseudarthrosis are off the filtered checklist, so steps 3, 8, 9, 10
@@ -1615,6 +1607,17 @@ Any time:
   epidermal change is secondary to the papillary vessel dilatation ("resultant secondary epidermal changes of
   hyperkeratosis", 25165655). If the checklist term means the angiokeratoma itself, the link is circular: drop the
   `HAND` entry and Fabry symptoms go back to 48 of 67. `docs/g3-joins.md`, "G3.31-a-a".
+- **G3.21a-d-i-t-b-a-a-c-c-lpl May T2D place LPL on insulin resistance by hand, off curated GO?** (small, design; from
+  G3.21a-d-i-t-b-a-a-c-c). LPL has strong evidence for step 4 (insulin resistance): tissue-specific overexpression
+  drives ectopic muscle/liver lipid that impairs insulin signalling (3 sound papers on Opus recheck, 2 independent
+  transgenics `11390966`, `11334409`; one sound against, `18952837`). But LPL's only curated-GO T2D step is step 1
+  (adipose inflammation), with no GO or MGI route to step 4, so a `gene_link_decisions.tsv` step override cannot reach
+  it. Placing it there is a hand link (as Alzheimer's does), which would be the **first** T2D gene link not reproducible
+  from curated GO and so needs a skip in `test_reproduces_the_g3_17a_type_2_diabetes_gene_links` plus a hand `basis`.
+  The guardrail was built to keep T2D gene placement GO-reproducible. **Decide:** allow the hand re-anchor (then a
+  follow-up adds the link, basis and test skip, reruns the documented pipeline; genes 33 -> 34, floor 13.6 -> 14.0), or
+  keep T2D pure and leave LPL unjoined. Same class as G3.21a-d-i-t-b-a-a-c-a (PGM1/ACSL1). Lead leans allow (evidence
+  sound, AD precedent). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-c-c".
 - **D5: does a sentence on intrauterine (fetal) hypotonia name achondroplasia's floppy infant?** (tiny; from G3.15z-d).
   The floppy infant (HP:0008947) is hypotonia in infancy; polyhydramnios comes before birth, so G3.15z-d's meaning
   counts the same hypotonia before birth ("Intrauterine hypotonia causes polyhydramnios", 29553044) as the agent, and

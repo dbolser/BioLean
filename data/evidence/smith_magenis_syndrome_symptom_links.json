@@ -1,6 +1,6 @@
 {
- "_about": "30 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
- "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed). G3.43-d-b (2026-12-22): 2 `HAND` links added off the deletion, hypotonia and motor delay (the genotype-phenotype papers find both commoner with the deletion than with RAI1 mutations); seeds cleared, meanings written by hand, seeded from a citing-paper search (CITES: Girirajan 2006, Edelman 2007). G3.43-d-c (2026-12-22): 1 `HAND` link off RAI1 haploinsufficiency, midface retrusion (Rai1 knockdown in Xenopus gives midface hypoplasia, Tahir 2014); no craniofacial step added (no sentence says the neural crest defect gives a named facial sign; only the broader craniofacial abnormalities, D5); seeds cleared, meaning written by hand, seeded from a free sentence search.",
+ "_about": "33 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed). G3.43-d-b (2026-12-22): 2 `HAND` links added off the deletion, hypotonia and motor delay (the genotype-phenotype papers find both commoner with the deletion than with RAI1 mutations); seeds cleared, meanings written by hand, seeded from a citing-paper search (CITES: Girirajan 2006, Edelman 2007). G3.43-d-c (2026-12-22): 1 `HAND` link off RAI1 haploinsufficiency, midface retrusion (Rai1 knockdown in Xenopus gives midface hypoplasia, Tahir 2014); no craniofacial step added (no sentence says the neural crest defect gives a named facial sign; only the broader craniofacial abnormalities, D5); seeds cleared, meaning written by hand, seeded from a free sentence search. G3.43-d-c-a (2026-12-24): 3 `HAND` links, EEG abnormality off RAI1 haploinsufficiency (Rai1+/- and Rai1-deficient mice have an abnormal EEG), abnormal renal morphology and ventriculomegaly off the deletion (29138588's genotype sentence; deletion-carrier cortical organoids, 40882620); seeds cleared, meanings written by hand, seeded from a free sentence search.",
  "context": "Smith-Magenis syndrome",
  "lean": {
   "imports": [
@@ -733,6 +733,100 @@
     "name": "st_rai1Haploinsufficiency_midfaceRetrusion",
     "text": "rai1 haploinsufficiency raises midface retrusion",
     "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_midfaceRetrusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__ventriculomegaly",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Ventriculomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0002119",
+   "placed_by": "hand (G3.12m): the deletion slows cortical progenitor proliferation and enlarges the ventricles",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to ventriculomegaly (or: enlarged or dilated cerebral ventricles, ventricular dilatation). The deletion counts as the cause in an experiment that sets neural cells or cortical organoids derived from deletion carriers' stem cells beside control cells, when the quote itself names the deletion; it need not be set apart from RAI1 loss. The quote must name ventriculomegaly or enlarged ventricles itself, not a broader, narrower or neighbouring sign (such as reduced cortical volume or smaller organoids), and say that the deletion causes, results in or gives it, or that deletion-carrier cells or organoids show it. A quote that patients or fetuses carrying the deletion have the sign, or listing it only as a sign of Smith-Magenis syndrome, without saying the deletion causes it, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "40882620"
+   ],
+   "seed_sentences": {
+    "40882620": [
+     "SMS cortical organoids displayed reduced growth, enlarged ventricles, impaired cell-cycle progression, and accelerated neuronal maturation.",
+     "At the cellular level, SMS organoids and NPCs showed reduced growth and had ventriculomegaly-like phenotypes that could be attributed to reduced progenitor proliferative capacity.",
+     "SMS organoids thus recapitulate mild ventriculomegaly-like features of individuals with SMS.9,11,12"
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_ventriculomegaly",
+    "text": "contiguous-gene deletion at 17p11.2 raises ventriculomegaly",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_ventriculomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__eegAbnormality",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "EEG abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0002353",
+   "placed_by": "hand (G3.12m): Rai1 loss makes neural circuits hyperexcitable and the EEG abnormal",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice) causes or contributes to EEG abnormality (or: abnormal EEG, abnormal electroencephalogram, EEG abnormalities, epileptiform EEG patterns). The quote must name an abnormal EEG itself, not only seizures or epilepsy (a neighbouring sign), and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, results in or gives it (in patients or in an animal model). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29138588",
+    "36256819",
+    "19949547"
+   ],
+   "seed_sentences": {
+    "29138588": [
+     "Transgenic Rai1+/− mice show abnormal electroencephalogram (EEG) with overt seizure and neurobehavioral abnormities, learning impairment, and motor dysfunction.",
+     "Mutations in RAI1 are, thus, considered to have a causal, leading, role in the pathogenesis of most of the neurobehavioral features typically observed in the SMS patients, including autistic trait, intellectual disability, self-injurious behavior, EEG abnormalities, and sleep disturbances."
+    ],
+    "36256819": [
+     "Consistent with clinical findings, Rai1+/− and Rai1−/− mice display abnormal EEG patterns, with the latter developing symptoms that show greater severity and earlier onset (18, 19).",
+     "Panneural Rai1 deletions increase seizure sensitivity and abnormal EEG activity.",
+     "We found that loss of Rai1 induced hippocampal circuit hyperexcitability, accompanied by increased seizure susceptibility associated with prolonged epileptiform EEG patterns upon chemoconvulsant challenge."
+    ],
+    "19949547": [
+     "Rai1+/- mutants also had an abnormal electroencephalogram with overt seizures observed in approximately 2% of the generated mice."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_eegAbnormality",
+    "text": "rai1 haploinsufficiency raises eeg abnormality",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_eegAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__abnormalRenalMorphology",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Abnormal renal morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0012210",
+   "placed_by": "hand (G3.12m): genes the deletion removes beside RAI1 disturb kidney development",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to abnormal renal morphology (or: abnormal kidney morphology, renal malformation, structural renal anomalies, renal defects or renal anomalies in the sense of structural kidney anomalies), beyond what RAI1 loss alone does. The quote must name a structural kidney anomaly, not a broader, narrower or neighbouring sign (such as a renal tumour or renal failure), and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A comparison of how often deletion and RAI1-mutation carriers have the sign, without saying the deletion or its genes explain it, is not this link; nor is a quote listing it only as a sign of Smith-Magenis syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29138588"
+   ],
+   "seed_sentences": {
+    "29138588": [
+     "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15 On the other hand, they are more likely to exhibit overgrowth phenotypes, and the behavioral characteristics of the syndrome – including polyembolokoilamania, skin picking, and self-hugging – and overeating issues with obesity tendency.4"
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_abnormalRenalMorphology",
+    "text": "contiguous-gene deletion at 17p11.2 raises abnormal renal morphology",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_abnormalRenalMorphology)"
    },
    "need": 1
   }
