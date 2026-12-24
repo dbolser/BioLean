@@ -565,4 +565,13 @@ def gene_TREM2_neuroinflammation : Statement where
     { pmid := 43190404, year := 2026, kind := .inVitro, polarity := .refutes, note := "Notably, silencing of TREM2 markedly reduced the protein expression of both PrPC and TNF‐α compared with the control group (Figure 6f,g), indicating that TREM2 may positively regulate PrPC expression and inflammatory responses in HMC3 cells." }
   ]
 
+def gene_USP6NL_amyloidPlaqueFormation : Statement where
+  id := "gene_USP6NL_amyloidPlaqueFormation"
+  text := "USP6NL lowers amyloid-beta formation"
+  claim := .effect g_usp6nl .neg (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 12515826, year := 2003, kind := .inVitro, polarity := .supports, note := "A beta generation was dependent on endocytosis and was reduced after expression of the dynamin mutant K44A and the Rab5 GTPase-activating protein, RN-tre." },
+    { pmid := 24373285, year := 2013, kind := .inVitro, polarity := .supports, note := "RN-TRE, a GAP that has previously been shown to affect amyloidogenic processing of APP (Ehehalt et al., 2003), reduced both Aβ and sAPPβ." }
+  ]
+
 end BioLean.Diseases.Alzheimers
