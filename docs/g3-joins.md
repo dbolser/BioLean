@@ -30860,3 +30860,64 @@ and the Kagami-Ogata papers they read named hypotonia, not the chest, as its cau
     uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/achondroplasia.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 7 reads
+
+## G3.41-b-b and G3.41-a-a-b-a: Huntington disease, involuntary eye movements and an HD hyperreflexia sentence (none found; symptoms stay 35 of 47)
+
+**No figure moves.** Free Europe PMC sentence searches only; nothing was seeded and no checker ran ($0).
+
+**Abnormal involuntary eye movements (HP:0012547).** The checklist row comes from Orphanet's juvenile HD (ORPHA:248111).
+HPO gives the term no synonyms; its children are nystagmus, opsoclonus, ocular flutter, chaotic rapid conjugate
+movements, paroxysmal and uncontrolled eye movements, and absent Bell phenomenon. The eye signs HD papers name are
+saccadic: anti-saccade errors, slowed or delayed saccades, square-wave jerks, saccadic intrusions, gaze impersistence.
+None is the sign or a child of it (square-wave jerks and intrusions sit under abnormal saccades), so under D5 none can
+join the link, as G3.41-b found for 28649493.
+
+| search | papers read | best sentence | why not seeded |
+|---|---:|---|---|
+| HD and "involuntary eye movement(s)", open access | 6 | 41277874 lists "involuntary eye movements" among symptoms | a list, no cause; the other 5 are about nystagmus, SCA or eye trackers |
+| "involuntary eye movements" with a striatal, cortical or loss word and a causal word, by citations | 70 | 24829603 ocular dipping "attributed to damage to the cerebral cortex and basal ganglia" | cerebral hypoxia, not HD, and ocular dipping, not the sign |
+| HD abstracts with "involuntary eye", "abnormal eye movement" or "abnormal involuntary" | 313 | 23427325 "abnormal eye movements were uncommon (4 patients)" | prevalence, the parent sign |
+| HD with involuntary, unwanted or intrusive saccades, square-wave jerks or gaze impersistence | 44 | 42876454 "square-wave jerk (SWJ) elevation ... linked to defined basal ganglia and brainstem circuit pathology" | a neighbouring sign, "linked", not HD-specific |
+| juvenile HD (or Westphal) with an eye word | 300 | none naming juvenile HD's eye movements with a cause | |
+
+No next step: the literature describes HD's eye signs as saccadic, and the phrase the checklist uses appears only in
+symptom lists. Only a change to D5 (letting a neighbouring saccadic sign stand for the Orphanet term) would join it,
+and that would not be a sound reading of the HPO term.
+
+**Hyperreflexia, an HD sentence (G3.41-a-a-b-a).** The join off the cortical neuron degeneration node still rests on
+general and ALS upper motor neuron sentences.
+
+| search | papers read | result |
+|---|---:|---|
+| HD with hyperreflexia, brisk reflexes, pyramidal signs or upper motor neuron, and a corticospinal or motor cortex word, open access | 164 | 81 sentences, none about HD: ALS, PLS, HSP, SCA, leukodystrophies |
+| "Huntington" in title or abstract with the same signs, open access, the sentence naming HD | 24 | none naming a reflex sign in HD |
+| HD abstracts with the same signs | 500 | 41916314 (2026, closed access): pyramidal signs in 44.8 percent of pre-HD and 63.3 percent of manifest HD, emerging about 13 years before motor onset "in a manner dependent on CAG repeat length"; 30090698: tract diffusion changes "may be reflecting pyramidal cell degeneration in HD" |
+
+Neither lead is seedable: 41916314 gives prevalence and timing, names pyramidal signs (broader than hyperreflexia,
+D5) and is closed to the pipeline; 30090698 ties imaging to pyramidal cell loss, not to a reflex sign. The join stays
+on its two general sentences. If 41916314's full text opens, look in its discussion for a sentence tying the signs to
+corticospinal or motor cortex loss in HD.
+
+    S=<scratch>; SS=scripts/evidence/sentence_search.py; HD='("Huntington'"'"'s disease" OR "Huntington disease" OR huntingtin)'
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc|give rise|account|reflect|secondary|consequen'
+    uv run python $SS search --n 300 --query "$HD AND \"involuntary eye movements\" AND OPEN_ACCESS:y" \
+        --query "$HD AND \"involuntary eye movement\" AND OPEN_ACCESS:y" \
+        --term 'involuntary eye movement|abnormal eye movement|involuntary ocular' --out $S/inv.tsv
+    uv run python $SS search --n 400 --sort 'CITED desc' --query '"involuntary eye movements" AND (striatum OR striatal OR caudate
+        OR "basal ganglia" OR "frontal eye field" OR "medium spiny") AND OPEN_ACCESS:y' --term 'involuntary eye movement|involuntary ocular|involuntary saccad' \
+        --term 'striat|caudate|putamen|basal ganglia|frontal eye field|medium spiny|cortic|neurodegenerat|degenerat|loss' --term "$C" --out $S/inv-g.tsv
+    uv run python $SS search --n 500 --no-full-text --query '("Huntington" OR huntingtin) AND ("involuntary eye" OR "eye movement abnormalit"
+        OR "abnormal eye movement" OR "abnormal involuntary")' --term 'eye|ocul|saccad|gaze' --out $S/inv-abs.tsv
+    uv run python $SS search --n 300 --query "$HD AND (\"involuntary saccades\" OR \"unwanted saccades\" OR \"intrusive saccades\" OR
+        \"saccadic intrusions\" OR \"square wave jerks\" OR \"gaze impersistence\") AND OPEN_ACCESS:y" --term 'involuntary|unwanted|intrusi|square[- ]wave|impersist' \
+        --term 'striat|caudate|putamen|basal ganglia|frontal eye field|medium spiny|cortic|neuron|degenerat|loss|atroph' --out $S/sacc.tsv
+    uv run python $SS search --n 300 --query "(\"juvenile Huntington\" OR \"Westphal\") AND (eye OR ocular OR saccad* OR nystagmus OR oculomotor)
+        AND OPEN_ACCESS:y" --term 'eye|ocul|saccad|nystagm|gaze' --term 'involuntary|abnormal' --out $S/juv.tsv
+    uv run python $SS search --n 300 --query "$HD AND (hyperreflexia OR \"brisk reflexes\" OR \"pyramidal signs\" OR \"upper motor neuron\") AND
+        (corticospinal OR \"motor cortex\" OR \"pyramidal tract\" OR \"Betz\") AND OPEN_ACCESS:y" --term 'hyperreflex|reflexes|pyramidal sign|upper motor neuron sign|spastic' \
+        --term 'corticospinal|motor cortex|pyramidal (tract|neuron|cell)|Betz|upper motor neuron|cortic' --out $S/hyper.tsv
+    uv run python $SS search --n 400 --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND (hyperreflexia OR "brisk reflexes" OR
+        "pyramidal signs" OR "corticospinal tract") AND OPEN_ACCESS:y' --term 'hyperreflex|brisk|reflexes|pyramidal sign|corticospinal|pyramidal tract|Babinski|spastic' \
+        --term 'Huntington|\bHD\b|huntingtin|CAG' --out $S/hyper2.tsv
+    uv run python $SS search --n 500 --no-full-text --query '("Huntington" OR huntingtin) AND (hyperreflexia OR "brisk reflexes" OR "pyramidal signs"
+        OR "pyramidal tract" OR corticospinal OR "upper motor neuron")' --term 'hyperreflex|brisk|reflex|pyramidal|corticospinal|upper motor|Babinski|spastic' --out $S/hyper3.tsv

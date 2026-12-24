@@ -206,11 +206,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Decide (Dan, or a design read): may a quote naming genetically confirmed HD patients stand for the expansion, as a
   model carrying it does? If yes, re-read those two papers seeds-only. Also: gait ataxia has no HD sentence, only
   general and other-disease ones. `docs/g3-joins.md`, "G3.41-b-a".
-- **G3.41-b-b Huntington: abnormal involuntary eye movements** (tiny, study; from G3.41-b). Placed under medium spiny
-  neuron degeneration (is_a); the only seed (28649493) names anti-saccade errors, a neighbouring sign, so no sound
-  quote. Next step: a sentence search for saccadic intrusions, square-wave jerks or gaze impersistence with a cause
-  (caudate or frontal eye field loss; the cortical neuron degeneration node may be the better agent), seeds-only run.
-  `docs/g3-joins.md`, "G3.41-b".
 - **G3.41-b-c Chains through a shared step can join a context the quotes split** (tiny, design; from G3.41-b's Sol
   review). Huntington's rigidity quotes put it on late direct-pathway (D1) MSN loss; `skeleton_chains.py` still writes
   a chain from D2-MSN selective vulnerability through medium spiny neuron degeneration to rigidity, as it does for every
@@ -379,11 +374,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
-- **G3.41-a-a-b-a Huntington: an HD sentence under hyperreflexia** (tiny, later; from G3.41-a-a-b). Hyperreflexia
-  joins off the cortical neuron degeneration node on 4 upper motor neuron sentences, all general or about ALS (2
-  general by the other-disease read). Look for an HD corticospinal sentence (motor cortex pyramidal loss, corticospinal
-  tract imaging in HD, juvenile HD pyramidal signs) and seed it, so the join does not rest on ALS alone. No figure
-  moves. `docs/g3-joins.md`, "G3.41-a-a-b".
 - **G3.21a-d-i-t-b-a-a-b T2D INHBB: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a). INHBB joins *lowers* insulin
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
