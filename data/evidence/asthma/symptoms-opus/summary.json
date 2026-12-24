@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/asthma/symptoms-opus/haiku-sound.tsv",
+ "quotes_from": "data/evidence/asthma/symptoms/marks.tsv",
  "links": [
   {
    "link": "S-wheezeBronchoconstriction",
@@ -44,7 +44,7 @@
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.092566,
-   "cost_per_sound_quote_usd": 0.023142
+   "cost_per_sound_quote_usd": 0.023141
   },
   {
    "link": "S-sleepNocturnal",
@@ -115,13 +115,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.022988,
    "cost_per_sound_quote_usd": 0.022988
+  },
+  {
+   "link": "S-sleepWheeze",
+   "statement": "Wheezing raises Sleep disturbance",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.230103,
+   "cost_per_sound_quote_usd": 0.028763
+  },
+  {
+   "link": "S-fatigueCough",
+   "statement": "Cough raises Fatigue",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 7,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.176074,
+   "cost_per_sound_quote_usd": 0.025153
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.508248,
+ "cost_checker_usd": 0.406177,
+ "links_not_run": 8,
  "links_waiting": 0,
- "sound_quotes": 18,
- "cost_total_usd": 0.508248,
- "cost_per_sound_quote_usd": 0.028236,
- "checker_cost_per_sound_quote_usd": 0.028236
+ "sound_quotes": 33,
+ "cost_total_usd": 0.406177,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

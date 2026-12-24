@@ -174,6 +174,91 @@
     "41220452"
    ],
    "need": 2
+  },
+  {
+   "id": "S-sleepWheeze",
+   "checklist": "symptoms",
+   "item_id": "HP:0002360",
+   "item_label": "Sleep disturbance",
+   "hand": true,
+   "agent": "Wheezing",
+   "effect": "raises",
+   "target": "Sleep disturbance",
+   "meaning": "Wheezing (wheeze) of any origin disturbs sleep: night-time wheeze wakes the patient, keeps them from falling asleep or lowers sleep quality (sleep disturbance, disturbed or disrupted sleep, night waking). A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a). The quote must name both ends (or a plain synonym) and say that the first causes, produces, disturbs or contributes to the second, in asthma, another disease or in general. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that names both, an association alone, a questionnaire item or case definition that only names the category (\"sleep disturbance due to wheeze\" as an ISAAC severity criterion), or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_sleepWheeze",
+    "text": "wheezing raises sleep disturbance",
+    "claim": ".effect p_wheezing .pos (.phenotype p_sleepDisturbance)",
+    "entity": "p_sleepDisturbance"
+   },
+   "seed_pmids": [
+    "41938651",
+    "42991390",
+    "41030172",
+    "42387609",
+    "3135048"
+   ],
+   "seed_sentences": {
+    "41938651": [
+     "Overall, the proportion of individuals who ever experienced sleep disruptions due to wheezing was higher in Singapore than in Malaysia (27.2% vs 13.6%, P < .001)."
+    ],
+    "42991390": [
+     "Nocturnal respiratory symptoms such as dyspnea, cough, wheeze, sputum production, and hypoxemia may contribute to sleep disruption.",
+     "In addition, symptoms such as cough, wheeze, sputum production, and shortness of breath can occur during the night and further disturb sleep (29, 30)."
+    ],
+    "41030172": [
+     "13 , 14 , 15 Persistent wheeze commonly disrupts sleep, hindering children's ability to fall asleep and causing frequent disruptions overnight."
+    ],
+    "42387609": [
+     "Coughing, wheezing, nasal congestion and other symptoms occur at night, leading to a decline in the sleep quality of children, which is consistent with the results of previous studies [24]."
+    ],
+    "3135048": [
+     "When interviewed an appreciable proportion of patients said that their asthma had been poorly controlled after their discharge from the hospital: 54 reported regular sleep disturbance due to wheeze, 78 tightness of the chest in the morning, and 77 wheeze after climbing one flight of stairs."
+    ]
+   },
+   "need": 2
+  },
+  {
+   "id": "S-fatigueCough",
+   "checklist": "symptoms",
+   "item_id": "HP:0012378",
+   "item_label": "Fatigue",
+   "hand": true,
+   "agent": "Cough",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "Cough (coughing) of any origin, above all persistent or chronic cough, causes fatigue (tiredness, lack of energy) through the effort of repeated coughing. A symptom-to-symptom link (G3.30a, after G3.10e; proposed by SemMedDB, G3.31-a). The quote must name both ends (or a plain synonym) and say that the first causes, produces, tires or contributes to the second, in asthma, another disease or in general. D5: it must name the symptom itself, not a broader or narrower sign. A list of asthma features that names both, an association alone, a questionnaire item or case definition that only names the category (\"sleep disturbance due to wheeze\" as an ISAAC severity criterion), or a drug's effect alone, is not the link.",
+   "lean": {
+    "name": "sy_fatigueCough",
+    "text": "cough raises fatigue",
+    "claim": ".effect p_coughing .pos (.phenotype p_fatigue)",
+    "entity": "p_fatigue"
+   },
+   "seed_pmids": [
+    "42081521",
+    "42676758",
+    "42331391",
+    "42259823",
+    "9845998"
+   ],
+   "seed_sentences": {
+    "42081521": [
+     "A cough can trigger dyspnoea; persistent coughing may lead to fatigue, while reduced oxygen saturation associated with dyspnoea can further deplete energy levels, illustrating a physiological interrelationship between these symptoms."
+    ],
+    "42676758": [
+     "Chronic coughing can lead to long-term discomfort, affecting daily life, work, sleep, and overall mental health, as well as causing fatigue, poor concentration, and strained social relationships (10)."
+    ],
+    "42331391": [
+     "Chronic cough is a common and burdensome symptom encountered in patients with various pulmonary conditions,1 including chronic obstructive pulmonary disease (COPD),25 asthma,68 idiopathic pulmonary fibrosis (IPF)913 and bronchiectasis.1416 In addition to the immediate physical discomfort it causes, chronic cough can significantly impair quality of life and contribute to pain, fatigue, sleep disturbance, emotional distress and social isolation.17 Owing to its multifactorial nature, accurate and practical assessment of cough severity and related burdens is essential in both clinical practice and research settings."
+    ],
+    "42259823": [
+     "Patients’ experience a high symptom burden with cough and sputum production contributing to fatigue and tiredness in addition to anxiety and depression with haemoptysis and weight loss occurring in some individuals5,6."
+    ],
+    "9845998": [
+     "Coughing is a defence mechanism to clear the airways but if it becomes ineffective, excessive or persistent it may cause fatigue and impair body function as well as create social problems for the patient."
+    ]
+   },
+   "need": 2
   }
  ]
 }

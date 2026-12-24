@@ -1,7 +1,8 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -147,14 +148,50 @@
    "seed_papers_read": 1,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
+  },
+  {
+   "link": "S-sleepWheeze",
+   "statement": "Wheezing raises Sleep disturbance",
+   "papers_read": 5,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 7,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.127972,
+   "cost_checker_usd": 0.011976,
+   "cost_per_sound_quote_usd": 0.019993,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 4,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "S-fatigueCough",
+   "statement": "Cough raises Fatigue",
+   "papers_read": 5,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 7,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.103222,
+   "cost_checker_usd": 0.009179,
+   "cost_per_sound_quote_usd": 0.016057,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 5,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.042945,
- "cost_checker_usd": 0.012473,
- "links_not_run": 6,
+ "cost_searcher_usd": 0.231195,
+ "cost_checker_usd": 0.021155,
+ "links_not_run": 8,
  "links_waiting": 0,
- "sound_quotes": 18,
- "cost_total_usd": 0.055418,
+ "sound_quotes": 32,
+ "cost_total_usd": 0.25235,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
