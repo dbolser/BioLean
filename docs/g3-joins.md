@@ -30705,3 +30705,82 @@ Cost $0.66 ($0.25 Opus search and Haiku check, $0.41 Opus recheck). Checks: `sta
     uv run python scripts/diseases/render_step_chains.py --steps ${D}_links.json $M/Statements.lean \
         --steps ${D}_hand_step_links.json $M/HandStepStatements.lean --symptoms $L $M/SymptomStatements.lean \
         --joins ${D}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+
+## G3.15z-d: achondroplasia, polyhydramnios and premature rupture of membranes join sign to sign (symptoms 49 -> 51 of 63)
+
+**Achondroplasia's lowest share goes from 77.8 to 81.0 percent, still set by symptoms: 51 of 63; 57 is 90.** Genes,
+treatments and steps stay 1 of 1, 1 of 1, 10 of 11. Under the G3.15s line (quotes about another named disease taken off)
+it is 49 of 63 (77.8), the same two phalanx losses as before: both new joins keep general quotes.
+
+**The G3.15z-c pass over the 14 unjoined signs.** A joined sign as the cause, general sentences, and HPO's exact
+synonyms in the search terms. Earlier rounds had searched polyhydramnios only off the small chest (G3.21a-d-i-t-d-c-d-a-a-a-a),
+and the Kagami-Ogata papers they read named hypotonia, not the chest, as its cause. The floppy infant is a joined sign
+(off foramen magnum stenosis), so polyhydramnios now hangs off it, and premature rupture of membranes off polyhydramnios.
+
+| link | placed | seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|---|
+| floppy infant -> polyhydramnios | `HAND`, sign to sign (second route) | 4 | 4 | 4 | 29553044, 33681108, 27099744, 26377239 |
+| polyhydramnios -> premature rupture of membranes | `HAND` (new term in the model) | 4 | 3 | 4 (1 turned down) | 42004520, 39902326, 39926690 |
+| hydrocephalus -> parietal bossing | hand link in `achondroplasia_links.json` | 1 | 0 | not run | none |
+
+- **Polyhydramnios.** "Intrauterine hypotonia causes polyhydramnios, malpresentation and reduced FMs" (29553044, and
+  33681108 in the same words; Prader-Willi papers, sentences read as general), "This early presentation of
+  polyhydramnios is most likely caused by hypotonia and diminished fetal movements" (27099744, an FBXL4 fetus, other)
+  and "muscular hypotonia that can cause polyhydramnios" (26377239, Kagami-Ogata siblings, other).
+- **Lead's D5 read, for Dan: the agent's time.** The floppy infant (HP:0008947) is hypotonia in infancy; polyhydramnios
+  comes before birth, so no sentence can name the infant sign as its cause. The meaning accepts the same hypotonia
+  before or at birth (fetal, intrauterine, congenital, neonatal or muscular hypotonia) as naming the agent; both
+  checkers read it so. If Dan rules that intrauterine hypotonia is a different sign from the floppy infant, both joins
+  go (49 of 63). Achondroplasia's own hypotonia is not shown to begin in utero, and its polyhydramnios has no settled
+  cause; these are general sentences, which the meaning allows.
+- **Premature rupture of membranes.** Three general sentences name polyhydramnios among PROM's causes or risk factors:
+  "Causes of PROM include infection, polyhydramnios, and incompetence of the internal orifice of the uterus" (39926690),
+  "several factors have been implicated, including ... polyhydramnios" (39902326) and "Several factors elevate the risk
+  of PROM; including ... uterine over-distension (e.g.; polyhydramnios or multiple pregnancy)" (42004520). Opus passed,
+  and the lead turned down (`symptoms-rejected.tsv`), 40893394's "After the diagnosis of severe hydramnios, as the risk
+  for premature rupture of membranes (PROM) was increased", a time order and a clinical decision (Haiku turned it down
+  too). Sentences naming only preterm PROM (PPROM, HP:0005101, a narrower child) were not seeded.
+- **Parietal bossing: turned down.** "macrocrania with frontal and parietal bossing—suggestive of long-standing
+  hydrocephalus" (42475747) infers the disease from the sign, Haiku said, and I agree; the hand link stays with no sound
+  quote. An abstract search (500 papers) gave no other sentence.
+- **Searched again, nothing kept.** Narrow greater sciatic notch with HPO's synonyms (narrow or small sacrosciatic notch,
+  300 open papers, 23 sentences): radiograph lists only. Polyhydramnios off hydrocephalus (300 papers, 27 sentences):
+  lists and tables. The rest were left as G3.21a-d-i-t-d-c-d-a-a-a's table gives them: radial and ulnar bowing, lumbar
+  kyphosis in infancy and severe platyspondyly spent; megalencephaly poor; knee, hip and generalized joint hypermobility
+  and abnormal midface morphology wait on Dan's D5 rulings; malar flattening needs a sentence with a cause.
+- **What is left.** 51 now; yes to the FGFR3 D5 question adds knee and hip hypermobility, and yes to D5 (b) abnormal
+  midface morphology: 54 at most. 57 stays out of reach on the present checklist.
+- **Checks.** `stamp_link_hash.py --only data/evidence/achondroplasia`: nothing stale. `paper_versions.py --check`:
+  clean. `check_marks_current.py`: every folder current (the CCR6 note from before). `other_disease_quotes.py --unread
+  --disease achondroplasia`: none unread (7 new read rows: 2 other, 5 general). Cost about $0.64 (Opus extraction on
+  seeds, Haiku and Opus checks).
+- **Cautions.** No person has checked the marks. Both joins rest on general sentences from other fields (Prader-Willi
+  neonatology, obstetric risk factors), and on the D5 read above.
+
+    D=data/evidence/achondroplasia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Achondroplasia; S=scripts/evidence
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|explain\w*|reflect\w*'
+    uv run python $S/sentence_search.py search --query 'polyhydramnios AND (hypotonia OR hypotonic OR "floppy infant") AND swallowing AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'polyhydramnios|hydramnios' --term 'hypoton\w*|floppy' --term "$C" --out poly_hypo.tsv   # 35 in 28 papers; rows 24, 25, 26, 32 kept
+    uv run python $S/sentence_search.py search --query 'polyhydramnios AND ("premature rupture of membranes" OR "premature rupture of the membranes" OR PROM OR PPROM) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'polyhydramnios|hydramnios' --term 'premature rupture of (the )?membranes|\bP?PROM\b' --term "$C|predispos\w*|risk" --out prom.tsv   # 185 in 105; rows 11, 56, 67, 68 kept
+    uv run python $S/sentence_search.py search --query '(hydrocephalus OR macrocephaly) AND ("parietal bossing" OR "biparietal bossing" OR "parietal bone" OR "parietal prominence") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'parietal (bossing|prominen\w*|bulg\w*|boss\w*)|(bossing|prominen\w*|bulg\w*) (of )?(the )?(bi)?parietal|biparietal bossing' --term 'hydroceph\w*|macroceph\w*|ventric\w*|intracranial pressure|brain growth|megalenceph\w*' --out par_hc.tsv   # 13 in 12; row 1 kept
+    # also: polyhydramnios AND hydrocephalus (27 in 26, none), the sacrosciatic-notch search (23 in 15, none), parietal bossing abstracts (500, none)
+    # HAND entries for HP:0001561 (second route) and HP:0001788; the hydrocephalus__parietalBossing hand link in ${D}_links.json; then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids floppyInfant__polyhydramnios,polyhydramnios__prematureRuptureOfMembranes   # meanings edited by hand
+    uv run python $S/sentence_search.py seed --links $L --id floppyInfant__polyhydramnios --from pick-poly.tsv
+    uv run python $S/sentence_search.py seed --links $L --id polyhydramnios__prematureRuptureOfMembranes --from pick-prom.tsv
+    uv run python $S/sentence_search.py seed --links ${D}_links.json --id hydrocephalus__parietalBossing --from pick-par.tsv
+    IDS=floppyInfant__polyhydramnios,polyhydramnios__prematureRuptureOfMembranes
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids hydrocephalus__parietalBossing --out $D/links --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 1 --workers 2 --recheck $D/opus
+    # the 40893394 row in $D/symptoms-rejected.tsv, then
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/achondroplasia.tsv ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 7 reads

@@ -858,4 +858,9 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     # other-disease case report). Malar flattening is placed off the craniofacial step, but its one quote is turned down.
     assert "HP:0010241 (Short proximal phalanx of finger)" in sym.covered_items
     assert "HP:0000272 (Malar flattening)" in sym.mapped_uncovered_items
-    assert (sym.covered, sym.total) == (49, 63)  # 48 before G3.21a-d-i-t-d-c-d-a-a-a; 47 before G3.21a-d-i-t-d-c-d-a-a; 45 before next-k; 40 before next-h, -i; 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a
+    # G3.15z-d: polyhydramnios off the floppy infant and premature rupture of membranes off polyhydramnios (sign-to-sign
+    # `HAND` entries on general sentences); parietal bossing's new hand link off hydrocephalus holds no sound quote.
+    assert "HP:0001561 (Polyhydramnios)" in sym.covered_items
+    assert "HP:0001788 (Premature rupture of membranes)" in sym.covered_items
+    assert "HP:0000242 (Parietal bossing)" in sym.mapped_uncovered_items
+    assert (sym.covered, sym.total) == (51, 63)  # 49 before G3.15z-d; 48 before G3.21a-d-i-t-d-c-d-a-a-a; 47 before G3.21a-d-i-t-d-c-d-a-a; 45 before next-k; 40 before next-h, -i; 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a

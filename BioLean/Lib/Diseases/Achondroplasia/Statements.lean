@@ -323,6 +323,8 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_frontalBossing : Stat
 
 -- st_impairedEndochondralOssificationAndChondrodysplasia_parietalBossing: no sound quote, no statement.
 
+-- st_hydrocephalus_parietalBossing: no sound quote, no statement.
+
 def st_impairedEndochondralOssificationAndChondrodysplasia_thoracolumbarKyphosis : Statement where
   id := "st_impairedEndochondralOssificationAndChondrodysplasia_thoracolumbarKyphosis"
   text := "impaired endochondral ossification and chondrodysplasia raises thoracolumbar kyphosis"

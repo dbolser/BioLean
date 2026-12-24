@@ -153,8 +153,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-c-d-a-a-a-b Achondroplasia: the rest wait on rulings or are spent** (note, no task). Knee and hip
   hypermobility wait on the FGFR3 D5 question (Blocked on Dan); abnormal midface morphology on D5 (b); generalized
   hypermobility doubtful even on yes. Radial and ulnar bowing, narrow sciatic notch, lumbar kyphosis in infancy,
-  parietal bossing, severe platyspondyly, megalencephaly, and (G3.21a-d-i-t-d-c-d-a-a-a-a) polyhydramnios, so
-  premature rupture of membranes too: searched and empty, stop. Malar flattening: placed, needs a
+  parietal bossing (off hydrocephalus too, G3.15z-d), severe platyspondyly, megalencephaly: searched and empty,
+  stop. Polyhydramnios and premature rupture of membranes joined in G3.15z-d (51 of 63), off the floppy infant. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
@@ -865,12 +865,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Left in, to weigh: anal canal tumours and pseudomyxoma under colorectal cancer, idiopathic bronchiectasis and diffuse
   panbronchiolitis under COPD, Felty syndrome under RA. MONDO alone cannot pick them: a second MONDO parent outside the
   disease finds 4 of Parkinson's 8 and flags Felty and rheumatoid vasculitis.
-- **G3.15z-d Achondroplasia: the in-general and sign-to-sign routes that took cystinosis over 90** (small; from
-  G3.15z-c). Achondroplasia is now the nearest small disease under the line (77.8 percent, symptoms 49 of 63; 57 is
-  90). G3.15z-c's four cystinosis joins came from placements, not new papers: a joined sign as the cause (rickets for
-  growth abnormality, proteinuria for tubulointerstitial abnormality) and general sentences, which every symptom
-  meaning allows, plus HPO's exact synonyms in the search terms. Run the same pass over achondroplasia's 14 unjoined
-  signs (`g3.py --disease achondroplasia --verbose`). `docs/g3-joins.md`, "G3.15z-c".
 - **G3.15z-e Cystinosis: a second paper for the four one-paper joins** (tiny, later; from G3.15z-c). Neurologic
   deterioration (11121245) and tubulointerstitial morphology (21525165) rest on one paper each, and the second is a
   general sentence about glomerular proteinuria, while cystinosis proteinuria is first tubular. Not needed for the
@@ -1619,6 +1613,11 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **D5: does a sentence on intrauterine (fetal) hypotonia name achondroplasia's floppy infant?** (tiny; from G3.15z-d).
+  The floppy infant (HP:0008947) is hypotonia in infancy; polyhydramnios comes before birth, so G3.15z-d's meaning
+  counts the same hypotonia before birth ("Intrauterine hypotonia causes polyhydramnios", 29553044) as the agent, and
+  both checkers read it so. If no, polyhydramnios and premature rupture of membranes go (51 to 49 of 63).
+  `docs/g3-joins.md`, "G3.15z-d".
 - **G3.32-n-b Malaria: does "brain injury" count as a morphological CNS abnormality?** (tiny, D5 call; from
   G3.32-n-a). Malaria is at 90 or more (symptoms 14 of 15, 93.3) only because G3.32-n read "brain injury" as the
   sign HP:0002011 (HPO: a structural abnormality of the CNS). Recommendation: keep it; it is the reading G3.32-l used

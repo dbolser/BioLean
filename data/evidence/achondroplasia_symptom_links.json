@@ -1,5 +1,5 @@
 {
- "_about": "38 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "40 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -1314,6 +1314,95 @@
     "name": "st_craniofacialAndUpperAirwayRestriction_malarFlattening",
     "text": "craniofacial and upper-airway restriction raises malar flattening",
     "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_malarFlattening)"
+   },
+   "need": 1
+  },
+  {
+   "id": "floppyInfant__polyhydramnios",
+   "agent": "Floppy infant",
+   "effect": "raises",
+   "target": "Polyhydramnios",
+   "checklist": "symptoms",
+   "item_id": "HP:0001561",
+   "placed_by": "hand (G3.12m): a hypotonic fetus swallows too little amniotic fluid, so it builds up",
+   "meaning": "In achondroplasia, a floppy infant (hypotonia in infancy) leads to polyhydramnios (or: Hydramnios): a hypotonic fetus swallows too little amniotic fluid, so it builds up. A symptom-to-symptom link (G3.15z-d, after G3.15z-c): the agent is a sign the model holds, reached from foramen magnum stenosis and cranial-base synchondrosis dysplasia. Polyhydramnios comes before birth, so the quote names the agent if it names the same hypotonia before or at birth (fetal, intrauterine, congenital, neonatal or muscular hypotonia), of any origin. The quote must name both ends and say that the first causes, leads to or contributes to the second, directly or through reduced fetal swallowing or fetal movement (in this disease or in general). A list of features that names both is not the link, nor is a sentence that names polyhydramnios only as a sign that points to hypotonia. The quote must name polyhydramnios itself (or an exact synonym), not only excess amniotic fluid as a measurement.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "28895939",
+     "35986266",
+     "43174307"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "42651392",
+    "28895939",
+    "35986266",
+    "43174307",
+    "29553044",
+    "27099744",
+    "33681108",
+    "26377239"
+   ],
+   "seed_sentences": {
+    "29553044": [
+     "Intrauterine hypotonia causes polyhydramnios, malpresentation and reduced FMs leading to an increased prevalence of operative delivery."
+    ],
+    "27099744": [
+     "This early presentation of polyhydramnios is most likely caused by hypotonia and diminished fetal movements."
+    ],
+    "33681108": [
+     "Intrauterine hypotonia causes polyhydramnios, malpresentation, and reduced fetal movements, leading to a higher probability of cesarean."
+    ],
+    "26377239": [
+     "For Deletion-6, polyhydramnios would be explained by body factors, because one of two siblings with Deletion-6 manifests feeding difficulty and both siblings have muscular hypotonia that can cause polyhydramnios.5, 48 In addition, placentomegaly is not described in the two siblings with Deletion-6, although no description of a particular phenotype does not necessarily indicate the lack of a corresponding phenotype."
+    ]
+   },
+   "lean": {
+    "name": "st_floppyInfant_polyhydramnios",
+    "text": "floppy infant raises polyhydramnios",
+    "claim": ".effect p_floppyInfant .pos (.phenotype p_polyhydramnios)"
+   },
+   "need": 1
+  },
+  {
+   "id": "polyhydramnios__prematureRuptureOfMembranes",
+   "agent": "Polyhydramnios",
+   "effect": "raises",
+   "target": "Premature rupture of membranes",
+   "checklist": "symptoms",
+   "item_id": "HP:0001788",
+   "placed_by": "hand (G3.12m): excess amniotic fluid overdistends the uterus and the membranes rupture early",
+   "meaning": "In achondroplasia, polyhydramnios (or: Hydramnios) leads to premature rupture of membranes (PROM): excess amniotic fluid overdistends the uterus and the membranes rupture early. A symptom-to-symptom link (G3.15z-d, after G3.15z-c): the agent is a sign the model holds. The quote must name both ends and say that the first causes, leads to or raises the risk of the second (in this disease or in general); a sentence that names polyhydramnios among the causes or risk factors of PROM names the link. A list of pregnancy complications that names both without a cause is not the link. The quote must name premature rupture of membranes itself (or PROM), not only preterm premature rupture of membranes (PPROM, a narrower sign) or preterm birth.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "16411219",
+    "42004520",
+    "40893394",
+    "39902326",
+    "39926690"
+   ],
+   "seed_sentences": {
+    "42004520": [
+     "Several factors elevate the risk of PROM; including a previous history of preterm delivery; genital tract infection; lower socioeconomic status; cigarette smoking; uterine over-distension (e.g.; polyhydramnios or multiple pregnancy); cervical procedures (e.g.; cerclage) or amniocentesis; cervical insufficiency; extremes of maternal age; multiparity; antepartum hemorrhage; and history of abortion(Addisu et al., 2020; Jena et al., 2022)."
+    ],
+    "40893394": [
+     "After the diagnosis of severe hydramnios, as the risk for premature rupture of membranes (PROM) was increased, a decision for corticosteroid admission was made and a decompressive amniocentesis of 1 L of amniotic fluid was performed."
+    ],
+    "39902326": [
+     "Although the causes of PROM remain unclear, several factors have been implicated, including age, previous preterm birth, smoking, polyhydramnios, urinary and sexually transmitted infections, previous PROM, caesarean section and cervical incompetence (ACOG Committee on Practice Bulletins-Obstetrics, 2007; Kaye, 2001; Kilpatrick et al., 2006; Puji Astuti, Ariyani & Mahayati, 2022)."
+    ],
+    "39926690": [
+     "Both insulin resistance and inflammatory responses may contribute to the decreased ability of alveolar cells to synthesize PS, thereby increasing the risk of NRDS.18-20 Causes of PROM include infection, polyhydramnios, and incompetence of the internal orifice of the uterus."
+    ]
+   },
+   "lean": {
+    "name": "st_polyhydramnios_prematureRuptureOfMembranes",
+    "text": "polyhydramnios raises premature rupture of membranes",
+    "claim": ".effect p_polyhydramnios .pos (.phenotype p_prematureRuptureOfMembranes)"
    },
    "need": 1
   }
