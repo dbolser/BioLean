@@ -371,4 +371,26 @@ def st_mitochondrialDysfunctionAndOxidativeStress_renalInsufficiency : Statement
     { pmid := 40507673, year := 2025, kind := .review, polarity := .supports, note := "Similarly, in CKD, oxidative stress causes kidney cell injury, exacerbates inflammation, and promotes interstitial fibrosis, driving the decline in renal function and progression to ESKD [90,91]." }
   ]
 
+def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_ischaemicOpticNeuropathy : Statement where
+  id := "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_ischaemicOpticNeuropathy"
+  text := "vascular endothelial glycosphingolipid storage and dysfunction raises ischaemic optic neuropathy"
+  claim := .effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_ischaemicOpticNeuropathy)
+  evidence := [
+    { pmid := 31246960, year := 2019, kind := .observational, polarity := .supports, note := "Alteration of vascular insufficiency may lead to the development of optic nerve ischemia. Enlargement of the blind spot, and central defects in visual field testing, is related to optic neuropathy probably second to this phenomenon[36]." },
+    { pmid := 37369321, year := 2023, kind := .review, polarity := .supports, note := "With respect to the vasculopathy theory, a set of prothrombotic effects originating from endothelial dysfunction due to direct involvement of vascular tissue, associated with a state of hypercoagulability, platelet activation and stasis, results in ischemic optic neuropathy which can consequently manifest as optic nerve atrophy." }
+  ]
+
+def st_ischaemicOpticNeuropathy_opticAtrophy : Statement where
+  id := "st_ischaemicOpticNeuropathy_opticAtrophy"
+  text := "ischaemic optic neuropathy raises optic atrophy"
+  claim := .effect p_ischaemicOpticNeuropathy .pos (.phenotype p_opticAtrophy)
+  evidence := [
+    { pmid := 23626457, year := 2013, kind := .observational, polarity := .supports, note := "In this study, we performed repeated optical coherence tomography scans in eyes with optic atrophy secondary to NAION and were able to demonstrate long-term stability in RNFL loss following the acute event." },
+    { pmid := 38983551, year := 2022, kind := .review, polarity := .supports, note := "In the acute phase, AAION classically presents with severe vision loss (no light perception in up to 19% (48), and a swollen and chalky-white optic disc ( Figure 1 ], progressing to optic atrophy within 6 to 8 weeks ( Figure 2 ] (50)." },
+    { pmid := 37238209, year := 2023, kind := .observational, polarity := .supports, note := "Both LHON and NA-AION lead to optic disc atrophy in the chronic stage." },
+    { pmid := 37369321, year := 2023, kind := .review, polarity := .supports, note := "With respect to the vasculopathy theory, a set of prothrombotic effects originating from endothelial dysfunction due to direct involvement of vascular tissue, associated with a state of hypercoagulability, platelet activation and stasis, results in ischemic optic neuropathy which can consequently manifest as optic nerve atrophy." },
+    { pmid := 37373893, year := 2023, kind := .review, polarity := .supports, note := "Less reported ocular manifestations are chronic uveitis [98], subfoveal choroidal neovascularization [93,99], disc edema, and optic atrophy caused by ischemic optic neuropathy with enlargement of the blind spot at the visual field [81]." },
+    { pmid := 38778943, year := 2024, kind := .observational, polarity := .supports, note := "Nonarteritic anterior ischemic optic neuropathy (NAAION), the most common form of ischemic optic neuropathy, is characterized by sudden painless loss of vision and visual field (VF) defects accompanied by optic disk edema, which leads to optic atrophy in several months [[1], [2], [3]]." }
+  ]
+
 end BioLean.Diseases.FabryDisease

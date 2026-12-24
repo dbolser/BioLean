@@ -56,8 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (Claude Sonnet 5.6, thread
-  t3/fabry-ischaemic-optic-neuropathy-sign, 2026-12-24).
 ## Ready
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
@@ -2018,7 +2016,7 @@ Any time:
   Catch: 8 of the 24 are broad "abnormality of" groupings (skeletal system, blood, cardiovascular system, movement,
   and so on) that any one narrow sign joins. A (b2) that skips such grouping terms would keep the other 16. G3.15p-gaucher-next-i, -g: (b) newly adds Gaucher abnormality of the eye (from slowed horizontal saccades; hypertonia and abnormality of movement were already reachable through spasticity and myoclonus), and a narrower-term quote such as akinesia's "forelimb akinesia" (30155513) would count; (b2) adds none of the groupings.
   G3.30a-fabry-next-c: (b) would also join Fabry abnormal renal tubule morphology (six papers say Gb3 storage causes
-  tubular atrophy, the child term; 48 to 49 of 67).
+  tubular atrophy, the child term; 49 to 50 of 67).
 
 - **The `claude` CLI login on this machine has expired** (found 2026-12-14 by G2.18a). Scripts that call models
   through the CLI fail ("this login reached its time limit"); agents fall back to answering the calls with subagents
