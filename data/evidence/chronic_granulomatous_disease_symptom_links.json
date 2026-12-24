@@ -1,5 +1,5 @@
 {
- "_about": "37 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "38 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "chronic granulomatous disease",
  "lean": {
   "imports": [
@@ -1216,6 +1216,38 @@
     "name": "st_lymphadenopathy_atelectasis",
     "text": "lymphadenopathy raises atelectasis",
     "claim": ".effect p_lymphadenopathy .pos (.phenotype p_atelectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "abscess__ascites",
+   "agent": "Abscess",
+   "effect": "raises",
+   "target": "Ascites",
+   "checklist": "symptoms",
+   "item_id": "HP:0001541",
+   "placed_by": "hand (G3.12m): a liver or splenic abscess gives ascites",
+   "meaning": "In chronic granulomatous disease, abscess leads to ascites (or: Peritoneal effusion). A symptom-to-symptom link (G3.31-a-b-a-b-a-a, after G3.10e): an abscess of any cause in or beside the peritoneal cavity (liver, spleen, subphrenic or other intra-abdominal abscess) gives ascites, by rupture into the peritoneum, by inflammation of the peritoneum beside it, or by portal or caval thrombosis it causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general): the abscess causes, leads to or results in the ascites, or the ascites is due to or secondary to it, directly or through a step the quote names. Free fluid, peritoneal fluid or an effusion in the abdomen names ascites. A list of complications or imaging findings that names both is not the link, nor an association, a predictor or a sign suggesting rupture, nor an abscess that forms in ascites already there, nor ascites or peritonitis from a perforated bowel with an abscess merely beside it. The quote must name ascites itself (or an exact synonym), not a broader, narrower or neighbouring sign such as peritonitis, pleural effusion or oedema alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "24991462",
+    "33145424",
+    "35855566"
+   ],
+   "seed_sentences": {
+    "33145424": [
+     "The most common complications of liver abscesses include intraabdominal or intrathoracic rupture, thrombosis of the portal vein or inferior vena cava (IVC), hepatopulmonary fistula, and refractory ascites secondary to venous thrombosis [26]."
+    ],
+    "35855566": [
+     "However, one patient experienced an ascites due to a splenic abscess."
+    ]
+   },
+   "lean": {
+    "name": "st_abscess_ascites",
+    "text": "abscess raises ascites",
+    "claim": ".effect p_abscess .pos (.phenotype p_ascites)"
    },
    "need": 1
   }

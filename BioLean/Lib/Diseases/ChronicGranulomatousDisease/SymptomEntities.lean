@@ -8,6 +8,7 @@ namespace BioLean.Diseases.ChronicGranulomatousDisease
 def p_alteredHaematopoiesis : Entity .phenotype := ⟨"BIOLEAN:chronic_granulomatous_disease.altered_haematopoiesis", "Altered haematopoiesis"⟩
 def p_sinusitis : Entity .phenotype := ⟨"HP:0000246", "Sinusitis"⟩
 def p_otitisMedia : Entity .phenotype := ⟨"HP:0000388", "Otitis media"⟩
+def p_ascites : Entity .phenotype := ⟨"HP:0001541", "Ascites"⟩
 def p_splenomegaly : Entity .phenotype := ⟨"HP:0001744", "Splenomegaly"⟩
 def p_fever : Entity .phenotype := ⟨"HP:0001945", "Fever"⟩
 def p_diarrhea : Entity .phenotype := ⟨"HP:0002014", "Diarrhea"⟩
