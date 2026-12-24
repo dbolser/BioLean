@@ -287,6 +287,7 @@ def st_corticalStructuralConnectivityDegeneration_longTractSign : Statement wher
   text := "cortical structural connectivity degeneration raises long-tract sign"
   claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_longTractSign)
   evidence := [
+    { pmid := 28503323, year := 2017, kind := .observational, polarity := .supports, note := "However, in rare cases the damage can spread to the white matter and present as long tract signs." },
     { pmid := 34449818, year := 2021, kind := .observational, polarity := .supports, note := "Objective findings include long tract signs [12,14], which are brought about by the failure of the white matter [12,15] of the spinal cord conduction pathway." }
   ]
 

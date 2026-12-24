@@ -838,20 +838,20 @@
   {
    "link": "corticalStructuralConnectivityDegeneration__longTractSign",
    "statement": "Cortical Structural Connectivity Degeneration raises Long-tract sign",
-   "papers_read": 5,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 1,
+   "papers_read": 6,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.099269,
-   "cost_checker_usd": 0.140729,
-   "cost_per_sound_quote_usd": 0.239998,
-   "seed_pmids": 5,
-   "seed_papers_read": 5,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": false
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.105352,
+   "cost_checker_usd": 0.169256,
+   "cost_per_sound_quote_usd": 0.137304,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "neurofibrillaryTangleFormation__languageImpairment",
@@ -1514,12 +1514,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.15935,
- "cost_checker_usd": 0.249533,
- "links_not_run": 84,
+ "cost_searcher_usd": 0.105352,
+ "cost_checker_usd": 0.169256,
+ "links_not_run": 85,
  "links_waiting": 0,
- "sound_quotes": 200,
- "cost_total_usd": 0.408883,
+ "sound_quotes": 201,
+ "cost_total_usd": 0.274608,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

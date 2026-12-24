@@ -1587,7 +1587,8 @@
     "42111493",
     "37745629",
     "34449818",
-    "38201646"
+    "38201646",
+    "28503323"
    ],
    "seed_sentences": {
     "42093930": [
@@ -1604,6 +1605,9 @@
     ],
     "38201646": [
      "DIPGs, owing to their proximity to pontine nuclei and descending corticospinal tracts, can present with a triad of long-tract signs (e.g., myelopathy), cerebellar symptoms (e.g., ataxia or dysmetria), and cranial neuropathies (often starting as diplopia on lateral gaze) (Figure 1C) [1]."
+    ],
+    "28503323": [
+     "However, in rare cases the damage can spread to the white matter and present as long tract signs."
     ]
    },
    "lean": {

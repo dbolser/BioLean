@@ -31890,6 +31890,71 @@ corticospinal or motor cortex loss in HD.
     uv run python $SS search --n 500 --no-full-text --query '("Huntington" OR huntingtin) AND (hyperreflexia OR "brisk reflexes" OR "pyramidal signs"
         OR "pyramidal tract" OR corticospinal OR "upper motor neuron")' --term 'hyperreflex|brisk|reflex|pyramidal|corticospinal|upper motor|Babinski|spastic' --out $S/hyper3.tsv
 
+## G3.21a-d-i-t-e-b-a-b-a: Alzheimer's long-tract sign joins; spongiform change and the tangle signs stay unjoined (symptoms 34 -> 35 of 43)
+
+**Alzheimer's symptoms 34 to 35 of 43 (79.1 to 81.4 percent). Genes (35 of 51, 68.6 percent) are still the lowest
+share, so the lowest share does not move.** Long-tract sign joins off step #4 (cortical structural connectivity
+degeneration) on 2 sound papers. Cortical spongiform change is not seeded. Hypertonia, dystonia and abnormal speech
+pattern off tangles found no sentence. 624 derivations (unchanged). Paid cost $0.27 (searcher $0.11, checker $0.17);
+the 6 sentence searches are free.
+
+**Method (as G3.21a-d-i-t-e-b-a-b).** Free Europe PMC sentence searches, one sentence seeded with `seed --from`, one
+seeds-only run (searcher, extractor and checker Opus), `review`, `skeleton_chains.py`.
+
+| sign | off step | searches | seeded | sound papers | result |
+|---|---|---|---|---|---|
+| long-tract sign | #4 | 3 (3, 3 and 1 sentences) | 1 new, 5 earlier | 2: 34449818, 28503323 | joins |
+| cerebral cortex with spongiform changes | #17 | 0 (judged on the earlier sentence) | 0 | none | not the sign |
+| hypertonia | #9 neurofibrillary tangle formation | 1 (8 sentences) | 0 | none | dropped |
+| dystonia | #9 | 1 (6 sentences) | 0 | none | dropped |
+| abnormal speech pattern | #9 | 1 (6 sentences) | 0 | none | dropped |
+
+- **Long-tract sign.** New sound sentence, from a Hirayama disease case report abstract: "However, in rare cases the
+  damage can spread to the white matter and present as long tract signs" (28503323). The meaning lets white matter
+  damage of any cause name the step, as it did for 34449818 ("brought about by the failure of the white matter of the
+  spinal cord conduction pathway"). The searches: cervical myelopathy with posterior column or corticospinal tract in
+  open-access full text (26 papers, only 34449818 again); the 8 papers citing 34449818 plus its refs 12, 14 and 15
+  (refs 12 and 15 are a balance test and a laminoplasty series; the citing papers give "possible long tract
+  involvement" and posterior column compression for bladder signs, neither the sign); 1,000 abstracts naming long-tract
+  signs (one hit, 28503323). Not sound: "slowly progressive myelopathy with corticospinal and long-tract involvement"
+  (37564735, involvement, not signs) and the copper sentence on dorsal column susceptibility (34373815, no sign).
+- **Spongiform change: status spongiosus is not the sign.** The one causal sentence, "Cerebral cortical sections were
+  remarkable for status spongiosis, rather than classical spongiform degeneration, secondary to advanced neuronal
+  degeneration" (39830037), sets status spongiosus apart from spongiform change. Status spongiosus is the coarse,
+  end-stage cavitation left by heavy neuronal loss and gliosis; spongiform change is the fine neuropil vacuolation of
+  prion disease. HP:0006790 has no definition or synonyms in HPO, and the link's meaning asks for the sign itself or an
+  exact synonym, so the sentence names a neighbouring sign. Not seeded.
+- **Hypertonia, dystonia, abnormal speech pattern (off tangles).** One open-access search each (tangles or tau
+  pathology, the sign, a causal word, case or autopsy). The nearest: "PSP is driven by 4R-tau pathology, causing ...
+  basal ganglia tau inclusions ..., leading to vertical gaze palsy, axial rigidity" (42698292; axial rigidity is
+  narrower than hypertonia, and the disease is PSP). The dystonia and speech hits are feature tables, calls for further
+  study, or counts of effortful speech in tau cases (39387948), never a tau lesion causing the sign. Dropped.
+- **Cautions.** No person has checked the marks. The join rests on two spinal cord papers (Hirayama disease and
+  cervical cord compression), read as the general claim, not on Alzheimer's.
+- **Checks.** `stamp_link_hash.py --only data/evidence/alzheimers`: stamped already. `paper_versions.py --check`
+  (exit 0, no Alzheimer's row stale) and `check_marks_current.py` clean. `lake.sh build
+  BioLean.Lib.Diseases.Alzheimers.Chains` clean. `uv run pytest` 857 passed, 6 skipped.
+
+**Ceiling.** 35 of 43 joined; 4 placed signs unjoined (spongiform change, hypertonia, dystonia, abnormal speech
+pattern), 4 with no step. Next lever for Alzheimer's is still genes.
+
+Rerun (cached; `S` a scratch folder):
+
+    D=data/evidence/alzheimers; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Alzheimers
+    SS="uv run python scripts/evidence/sentence_search.py"
+    $SS search --n 1000 --no-full-text --query '"long tract signs" OR "long-tract signs"' --term 'long[- ]tract signs?' \
+        --term 'corticospinal|pyramidal|spinothalamic|dorsal column|posterior column|lateral column|white matter' --out $S/ltr6.tsv
+    # likewise: myelopathy + posterior column or corticospinal tract, open access (ltr4.tsv); CITES:34449818_MED and its
+    # refs (ltr5.tsv); tangles or tau pathology + hypertonia or rigidity, dystonia, dysarthria or speech (hyp2, dys2, spe2)
+    $SS seed --links $L --id corticalStructuralConnectivityDegeneration__longTractSign --from $S/ltr_cut2.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids corticalStructuralConnectivityDegeneration__longTractSign \
+        --out $D/symptoms --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 \
+        --recheck $D/symptoms-opus-combined
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.21a-d-i-t-e-b-a-b: Alzheimer's spastic tetraparesis joins; the other 5 placed signs stay unjoined (symptoms 33 -> 34 of 43)
 
 **Alzheimer's symptoms 33 to 34 of 43 (76.7 to 79.1 percent). Genes (35 of 51, 68.6 percent) are still the lowest
