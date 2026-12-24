@@ -143,4 +143,33 @@ def st_contiguousGeneDeletionAt17p112_abnormalRenalMorphology : Statement where
     { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15 On the other hand, they are more likely to exhibit overgrowth phenotypes, and the behavioral characteristics of the syndrome – including polyembolokoilamania, skin picking, and self-hugging – and overeating issues with obesity tendency.4" }
   ]
 
+def st_sleepDisturbance_atypicalBehavior : Statement where
+  id := "st_sleepDisturbance_atypicalBehavior"
+  text := "sleep disturbance raises atypical behavior"
+  claim := .effect p_sleepDisturbance .pos (.phenotype p_atypicalBehavior)
+  evidence := [
+    { pmid := 19300564, year := 2007, kind := .review, polarity := .supports, note := "Poor sleep quality can exacerbate behavioral problems among patients and add to the burden experienced by caregivers." },
+    { pmid := 23129488, year := 2012, kind := .observational, polarity := .supports, note := "Children with neurological and developmental disorders have a higher prevalence of sleep disturbances than their unaffected peers.1 Sleeping difficulties are often chronic and can result in additional learning and behaviour problems,2 affect the whole family’s health and wellbeing, and impair ability to continue in employment or further education.3 Despite limited evidence of the effectiveness of exogenous melatonin and some concerns regarding safety, it is commonly prescribed to children with neurodevelopmental delay, with wide variations in dose,4 because of its sleep phase shifting and hypnotic properties5 6." },
+    { pmid := 28579842, year := 2017, kind := .review, polarity := .supports, note := "Short-term consequences of sleep disruption include increased stress responsivity; somatic problems; reduced quality of life (QoL); emotional distress; mood disorders and other mental health problems; cognition, memory, and performance deficits; and behavior problems in otherwise healthy individuals." },
+    { pmid := 28689312, year := 2018, kind := .observational, polarity := .supports, note := "Sleep disturbances in children can lead to emotional and behavioral problems, as well as to cognitive deterioration within the executive function domain, affecting functions such as mental flexibility, cognitive inhibition, and working memory [2]." },
+    { pmid := 29751511, year := 2018, kind := .review, polarity := .supports, note := "Sleep disturbances may also contribute to stress in families of children with ASD, and may also worsen problem behaviors in this clinical population [96]." },
+    { pmid := 33972922, year := 2021, kind := .review, polarity := .supports, note := "Poor sleep causes a higher percentage of behavioural problems (such as stereotypy and self-injurious behaviour) than observed with good sleep." },
+    { pmid := 35693977, year := 2022, kind := .review, polarity := .supports, note := "Sleep problems contribute to heightened daytime cognitive, adaptive and behavioral problems among children and adolescents (68)." },
+    { pmid := 36335370, year := 2022, kind := .observational, polarity := .supports, note := "The results suggest that deterioration in sleep quality, sleep difficulties, daytime arousal difficulties, and sleep disturbances may increase the risk of behavioral problems in adolescents." },
+    { pmid := 38147644, year := 2024, kind := .observational, polarity := .supports, note := "The model suggests that sensory sensitivity and sleep difficulties may contribute to behavioral issues among preschoolers." }
+  ]
+
+def st_hearingImpairment_hyperacusis : Statement where
+  id := "st_hearingImpairment_hyperacusis"
+  text := "hearing impairment raises hyperacusis"
+  claim := .effect p_hearingImpairment .pos (.phenotype p_hyperacusis)
+  evidence := [
+    { pmid := 22641191, year := 2013, kind := .other, polarity := .supports, note := "The present study uses a systems engineering approach to delineate the relationship between tinnitus and hyperacusis as a result of either hearing loss in the ear or an imbalanced state in the brain." },
+    { pmid := 25028612, year := 2014, kind := .mechanistic, polarity := .supports, note := "Furthermore, as hearing loss may be etiologically responsible for the development of a number of secondary diseases, like hyperacusis (for review see [5]), tinnitus [6, 7], or depression due to social isolation [8], the problem of NIHL should be of immensely growing importance." },
+    { pmid := 25386157, year := 2014, kind := .review, polarity := .supports, note := "Hearing loss often gives rise to subjective tinnitus, a phantom ringing, buzzing, or hissing sensation that occurs in the absence of an external sound, and hyperacusis, an auditory hypersensitivity disorder in which low- to moderate-intensity sounds are perceived as intolerably loud or even painful (2–4)." },
+    { pmid := 25679778, year := 2015, kind := .mechanistic, polarity := .supports, note := "While increased excitability might arise from early auditory regions, cochlear hearing loss has been shown to elicit central increases in gain, which may lead to hyperacusis [44, 45]." },
+    { pmid := 25962854, year := 2015, kind := .mechanistic, polarity := .supports, note := "Hearing loss often triggers an inescapable buzz (tinnitus) and causes everyday sounds to become intolerably loud (hyperacusis), but exactly where and how this occurs in the brain is unknown." },
+    { pmid := 31669363, year := 2019, kind := .mechanistic, polarity := .supports, note := "Noise-induced hearing loss generally induces loudness recruitment, but sometimes gives rise to hyperacusis, a debilitating condition in which moderate intensity sounds are perceived abnormally loud." }
+  ]
+
 end BioLean.Diseases.SmithMagenisSyndrome

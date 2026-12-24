@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/smith_magenis_syndrome/symptoms-all-quotes.tsv",
+ "quotes_from": "data/evidence/smith_magenis_syndrome/symptoms/marks.tsv",
  "links": [
   {
    "link": "contiguousGeneDeletionAt17p112__chronicOtitisMedia",
@@ -80,13 +80,13 @@
    "papers_read": null,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 4,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.105098,
-   "cost_per_sound_quote_usd": 0.026274
+   "cost_per_sound_quote_usd": 0.035033
   },
   {
    "link": "hypothalamicSatietyDysregulationAndHyperphagia__increasedBodyWeight",
@@ -150,13 +150,13 @@
    "papers_read": null,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
-   "sound_supports": 2,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.059123,
-   "cost_per_sound_quote_usd": 0.029562
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "rai1Haploinsufficiency__impulsivity",
@@ -171,14 +171,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.024706,
    "cost_per_sound_quote_usd": 0.024706
+  },
+  {
+   "link": "sleepDisturbance__atypicalBehavior",
+   "statement": "Sleep disturbance raises Atypical behavior",
+   "papers_read": null,
+   "quotes_proposed": 17,
+   "quotes_found_in_paper": 17,
+   "sound_supports": 16,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 9,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.470776,
+   "cost_per_sound_quote_usd": 0.029423
+  },
+  {
+   "link": "hearingImpairment__hyperacusis",
+   "statement": "Hearing impairment raises Hyperacusis",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 10,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.291579,
+   "cost_per_sound_quote_usd": 0.029158
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.645991,
- "links_not_run": 15,
+ "cost_checker_usd": 0.762355,
+ "links_not_run": 33,
  "links_waiting": 0,
- "sound_quotes": 12,
- "cost_total_usd": 0.645991,
+ "sound_quotes": 35,
+ "cost_total_usd": 0.762355,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

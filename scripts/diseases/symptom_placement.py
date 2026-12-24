@@ -291,6 +291,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                "kidney development")],
         "HP:0002119": [("Contiguous-Gene Deletion at 17p11.2", "the deletion slows cortical progenitor proliferation "
                                                                "and enlarges the ventricles")],
+        # G3.31-a-b-a-ctx: two sign-to-sign pairs SemMedDB proposed. Hearing loss raises central auditory gain and can
+        # give hyperacusis (31669363, which HPO cites for the term); sleep disturbance worsens behavioural problems
+        # (HPO's exact synonym for atypical behaviour). The direct claim, not the child-term placement DROPPED turns
+        # down for RAI1 haploinsufficiency and hyperphagia.
+        "HP:0010780": [("Hearing impairment", "hearing loss raises central auditory gain and gives hyperacusis")],
+        "HP:0000708": [("Sleep disturbance", "disturbed sleep worsens daytime behaviour")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.

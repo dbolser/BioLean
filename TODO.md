@@ -62,12 +62,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
   non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
   "G3.12w-g-a and G3.12w-g-b".
-- **G3.31-a-b-a SemMedDB proposals on unplaced signs: CTX, colorectal cancer, Smith-Magenis, CGD** (small; from
-  G3.31-a-b and G3.31-a-b-a-gaucher). `semmed.py propose --disease <slug>` reads `g3.py --json`'s `unplaced_items`.
-  Fabry, ALD (G3.31-a-b) and Gaucher (G3.31-a-b-a-gaucher: 11 of 141 causal, 4 joined) are read. Left: cerebrotendinous
-  xanthomatosis (26 rows, 6 signs), colorectal cancer (22, 8), Smith-Magenis (14, 7) and chronic granulomatous disease
-  (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a `HAND` entry, which places it. Commands in
-  `docs/g3-joins.md`, "G3.31-a-b" and "G3.31-a-b-a-gaucher".
+- **G3.31-a-b-a SemMedDB proposals on unplaced signs: colorectal cancer, CGD** (small; from G3.31-a-b,
+  G3.31-a-b-a-gaucher and G3.31-a-b-a-ctx). `semmed.py propose --disease <slug>` reads `g3.py --json`'s
+  `unplaced_items`. Read so far: Fabry (8 rows, all noise), ALD (40, 3 joined), Gaucher (141, 11 causal, 4 joined;
+  G3.31-a-b-a-gaucher), CTX (28, all noise) and Smith-Magenis (14, 2 joined; G3.31-a-b-a-ctx). Left: colorectal cancer
+  (22, 8) and chronic granulomatous disease (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a
+  `HAND` entry, which places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
+- **G3.31-a-b-a-ctx-a Cerebrotendinous xanthomatosis: place the unplaced signs its own steps name** (small; from
+  G3.31-a-b-a-ctx). CTX symptoms are 17 of 67, and SemMedDB gave nothing on its 23 unplaced signs. Several are named by
+  CTX's own DisMech steps: cataract (ocular cholestanol deposition and cataractogenesis), elevated circulating and
+  urinary bile alcohol and CSF cholestanol (cholestanol and bile alcohol accumulation), xanthomatosis, xanthelasma and
+  tuberous xanthoma (sterol deposition in tendons, or a skin deposition node), diarrhoea (chenodeoxycholic acid
+  deficiency), cerebellar and cerebral atrophy and periventricular white matter (CNS sterol deposition). First find why
+  cataract is unplaced although a step names it, then `HAND` entries and sentence searches; up to about 10 signs.
+  `docs/g3-joins.md`, "G3.31-a-b-a-ctx".
 - **G3.31-a-b-a-gaucher-a Gaucher growth delay off feeding difficulties or anaemia** (tiny; from G3.31-a-b-a-gaucher).
   SemMedDB has one causal sentence each ("Feeding problems ... have led to growth retardation", 7324572; "growth
   retardation due to anemia", thalassaemia, 24275591); not run. A free sentence search for each, then a `HAND` entry

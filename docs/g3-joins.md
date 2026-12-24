@@ -31324,6 +31324,78 @@ xanthomatosis (26 rows, 6 signs), colorectal cancer (22, 8), Smith-Magenis (14, 
     # skeleton_chains.py as in G3.31-a-a, the three rejected rows added before `review`, and
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 10 reads
 
+## G3.31-a-b-a-ctx: SemMedDB on CTX's and Smith-Magenis's unplaced signs (CTX none; Smith-Magenis symptoms 22 -> 24 of 109)
+
+**Cerebrotendinous xanthomatosis gains nothing; two Smith-Magenis signs join.** Smith-Magenis's lowest share goes from
+20.2 to 22.0 percent, still set by symptoms (it was below CTX's 25.4, which stays at 17 of 67). Hyperacusis joins off
+hearing impairment and atypical behaviour off sleep disturbance, both on general sentences. No other figure moves.
+Cost $1.70 (Opus extraction on seeds and Haiku check $0.93, Opus recheck $0.76).
+
+**CTX: all 28 rows on unplaced signs are noise.** They reach 6 signs (cataract, dementia, cerebellar atrophy, myocardial
+infarction, diarrhoea, cerebral atrophy) from causes such as seizure, osteoporosis and peripheral neuropathy: risk
+factors ("Risk factors for cataract in Oxfordshire"), drug side effects (glucocorticoids, phenytoin), case histories, an
+HPO parent and child (chronic diarrhoea -> diarrhoea, cognitive impairment -> dementia) and a null finding (7201589, "no
+evidence that either phenytoin or epilepsy caused cerebellar atrophy"). The one causal line, "Epilepsy is considered
+among the causes of acquired cerebellar degeneration" (9303595), is not CTX's route: CTX's cerebellar atrophy comes from
+sterol deposition. None was seeded.
+
+**Smith-Magenis: 14 rows, 2 pairs worth a run.** The rest are a syndrome's feature list, risk-factor lines, a mouse
+righting reflex read as areflexia, an intrathecal drug read as pain insensitivity and loudness recruitment read as
+hyperacusis (13715683, 8423259).
+
+| link | seeds (SemMedDB) | Opus sound | kept papers |
+|---|---|---|---|
+| hearing impairment -> hyperacusis | 6 (2), plus 2 earlier | 10 of 11 quotes, 6 papers | 22641191, 31669363, 25386157, 25962854, 25679778, 25028612 |
+| sleep disturbance -> atypical behavior | 9 (2), plus 6 earlier | 16 of 17 quotes, 9 papers | 36335370, 38147644, 28579842, 33972922, 19300564, 23129488, 35693977, 29751511, 28689312 |
+
+- **Hyperacusis.** "Noise-induced hearing loss generally induces loudness recruitment, but sometimes gives rise to
+  hyperacusis" (31669363, SemMedDB; HPO cites it for the term), "Hearing loss often gives rise to ... hyperacusis"
+  (25386157) and "cochlear hearing loss has been shown to elicit central increases in gain, which may lead to
+  hyperacusis" (25679778). Opus turned down 31669363's own caution that hearing loss "is not a necessary condition"
+  (irrelevant to whether it is a cause).
+- **Atypical behavior.** HPO's exact synonym is behavioural problems, so a sentence about behaviour problems in general
+  names the sign. "Sleep disturbances in children can lead to emotional and behavioral problems" (28689312), "Sleep
+  problems contribute to heightened daytime cognitive, adaptive and behavioral problems" (35693977) and "Sleeping
+  difficulties ... can result in additional learning and behaviour problems" (23129488). The one turned down is the
+  Smith-Magenis tasimelteon trial (34316024): sleep improvements "take additional time to engender behavioral
+  improvements" says treatment improves behaviour, not that bad sleep worsens it.
+- **For Dan: atypical behavior was dropped once.** G3.43-d dropped the two links that placed it only because RAI1
+  haploinsufficiency and hyperphagia link to its children (`DROPPED`). This link is a different claim: a direct
+  sentence naming behaviour problems. If the grouping term should stay out whatever the claim, add
+  `sleepDisturbance__atypicalBehavior` to `DROPPED` (24 -> 23 of 109).
+- **Other-disease reads (G3.15s).** 15 rows: 12 general, 3 other (Alzheimer's, autism twice). Each join keeps at least
+  6 general papers.
+- **Cautions.** No person has checked the marks. No kept quote is about Smith-Magenis. Smith-Magenis's hearing loss is
+  often conductive (otitis media) and its hyperacusis may not be a gain effect of it; the behaviour link runs both ways
+  in autism (29751511 calls it bi-directional). Both are general "of any origin" claims, one route each.
+- **Checks.** `stamp_link_hash.py --only data/evidence/smith_magenis_syndrome`: none stale. `paper_versions.py --check`
+  and `check_marks_current.py` clean; `scripts/dev/lake.sh build BioLean.Lib.Diseases.SmithMagenisSyndrome.Chains`
+  builds; `uv run pytest` 856 passed, 5 skipped.
+
+**Left.** Gaucher (141 rows, 22 signs), colorectal cancer (22, 8) and chronic granulomatous disease (9, 7) are not read.
+CTX needs another route: several of its unplaced signs are named by its own steps (cataract by ocular cholestanol
+deposition; bile alcohol and CSF cholestanol by cholestanol and bile alcohol accumulation; the xanthomas by tendon
+sterol deposition; diarrhoea by chenodeoxycholic acid deficiency), so `HAND` entries off those steps, not SemMedDB.
+
+    X=<scratch>; S=scripts/evidence; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*'
+    uv run python scripts/coverage/g3.py --json > $X/g3.json
+    uv run python $S/semmed.py propose --g3 $X/g3.json --disease cerebrotendinous_xanthomatosis --disease smith_magenis_syndrome --out $X/prop.tsv  # 94 rows; 28 and 14 with effect_placed no
+    uv run python $S/sentence_search.py semmed --cause HP:0000365 --effect HP:0010780 --out $X/hy.tsv   # 4; rows 3, 4 seeded
+    uv run python $S/sentence_search.py semmed --cause HP:0002360 --effect HP:0000708 --out $X/sb.tsv   # 3; rows 1, 2 seeded
+    uv run python $S/sentence_search.py search --query '("hearing loss" OR "hearing impairment" OR "cochlear damage") AND hyperacusis AND OPEN_ACCESS:y' \
+        --n 300 --sort 'CITED desc' --term 'hearing loss|hearing impairment|cochlear damage|cochlear injury|deafness|hearing damage' \
+        --term 'hyperacusis' --term "$C" --out $X/hy_s.tsv   # 111 in 68; rows 1, 9, 34, 85
+    uv run python $S/sentence_search.py search --query '("sleep disturbance" OR "sleep disturbances" OR "sleep problems" OR "poor sleep") AND
+        ("behavioral problems" OR "behaviour problems" OR "behavioural problems" OR "behavior problems") AND OPEN_ACCESS:y' --n 300 --sort 'CITED desc' \
+        --term 'sleep disturbance\w*|sleep problem\w*|poor sleep|sleep disruption|sleep deprivation|insufficient sleep' \
+        --term 'behavio\w*r(al)? problem\w*|behavio\w*r(al)? difficult\w*|problem behavio\w*r\w*|challenging behavio\w*r\w*|behavio\w*r(al)? disturbance\w*' \
+        --term "$C" --out $X/sb_s.tsv   # 33 in 27; rows 1, 10, 11, 14, 26, 27, 30
+    # HAND entries (HP:0010780, HP:0000708 smith_magenis_syndrome), then
+    uv run python scripts/diseases/symptom_placement.py links smith_magenis_syndrome --ids hearingImpairment__hyperacusis,sleepDisturbance__atypicalBehavior
+    # meanings edited by hand; `seed --links $L --id <link> --from pick-<x>.tsv` for each; then run (Opus extraction, Haiku
+    # check), check (Opus), review and skeleton_chains.py (no --mapping) as in G3.43-d-c-a, and
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 15 reads
+
 ## G3.31-a-b-a-gaucher: SemMedDB on Gaucher's unplaced signs (symptoms 71 -> 75 of 147)
 
 **Four Gaucher signs join off joined signs; respiratory distress does not.** Gaucher disease's lowest share goes from
