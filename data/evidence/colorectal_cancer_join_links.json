@@ -984,6 +984,52 @@
       "need": 2
     },
     {
+      "id": "G-EPCAM",
+      "checklist": "genes",
+      "item_id": "HGNC:11529",
+      "item_label": "EPCAM",
+      "dismech_step": "H1",
+      "agent": "EPCAM (Epithelial cell adhesion molecule)",
+      "effect": "raises",
+      "target": "DNA mismatch repair (the step Mismatch Repair)",
+      "meaning": "EPCAM (Epithelial cell adhesion molecule): its normal product raises DNA mismatch repair (the step Mismatch Repair): EPCAM lies immediately 5' of MSH2, and its intact 3' region keeps MSH2 transcribed; a germline 3'-end deletion of EPCAM drives allele-specific hypermethylation and transcriptional silencing of the MSH2 promoter, abolishing mismatch repair and causing Lynch syndrome, so EPCAM's normal locus sustains mismatch repair. A sentence saying that an EPCAM (3') deletion methylates or silences MSH2, inactivates MSH2 expression, or abolishes mismatch repair, or that an EPCAM deletion causes Lynch syndrome or mismatch-repair-deficient colorectal cancer by that route, counts; a bare listing of EPCAM among the Lynch genes with no MSH2-silencing or mismatch-repair mechanism, or genetic association alone, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "placed by hand (G3.26-j-a-a decision): EPCAM is not an MMR gene and has no curated GO row on step H1; a 3' EPCAM deletion silences MSH2, abolishing mismatch repair; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_EPCAM_mismatchRepair",
+        "text": "EPCAM raises DNA mismatch repair",
+        "claim": ".effect g_epcam .pos (.process s_mismatchRepair)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "42970717",
+        "35311082",
+        "36518767",
+        "37928863",
+        "37434947",
+        "37894428"
+      ],
+      "seed_sentences": {
+        "42970717": [
+          "Studies have shown that EPCAM 3' deletions induce MSH2 promoter methylation in an allele- and tissue-specific manner.8 Methylation occurs in cis with the EPCAM 3'-deleted allele and correlates with tissue-specific EPCAM expression, resulting in localized patterns of MSH2 inactivation."
+        ],
+        "35311082": [
+          "However, there are only a few reports of LS-associated endometrial cancer (LS-EC) induced by the inactivation of the MSH2 gene due to EPCAM deletions."
+        ],
+        "36518767": [
+          "The main cause of LS is a germline mutation in one of the four mismatch repair (MMR) genes (MLH1, MSH2, MSH6, and PMS2), and a large fragment deletion of the epithelial cell adhesion molecule (EPCAM) gene which leads to methylation of the promoter of MSH2 and results in gene silencing of MSH2 can also cause LS (3)."
+        ],
+        "37928863": [
+          "Moreover, by silencing MSH2 expression, EPCAM deletions can cause Lynch syndrome."
+        ],
+        "37434947": [
+          "Moreover, 3% of LS cases are related to variants of the 3′ end of EPCAM gene, which is immediately adjacent to MSH2, resulting in hypermethylation of the MSH2 promoter of partial deletion of MSH2 (Tiwari et al., 2016)."
+        ],
+        "37894428": [
+          "Moreover, germline deletions affecting the EPCAM gene and leading to transcriptional silencing of the MSH2 gene have also been identified in LS patients."
+        ]
+      }
+    },
+    {
       "id": "G-TP53",
       "checklist": "genes",
       "item_id": "HGNC:11998",

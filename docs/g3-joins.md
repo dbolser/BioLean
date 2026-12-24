@@ -12578,6 +12578,74 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the 
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-j-a-a: colorectal, EPCAM joins off the mismatch-repair step (a 3' deletion silences MSH2)
+
+**Colorectal genes 23 -> 24 of 55 (41.8 -> 43.6 percent). Genes stay colorectal's floor, so colorectal's lowest
+share rises 41.8 -> 43.6** (`g3.py --disease colorectal_cancer`; symptoms 44.4, treatments 43.8 and steps 53.8
+unchanged).
+
+The task (from G3.26-j-a) was to decide whether any of the remaining unplaced checklist genes (ATM, CHEK2, PALB2,
+BRCA2, EPCAM, KLF5, DMD, BRCA1, the 6 step-4 genes) has a real route to a step. EPCAM was the likeliest: it is not a
+mismatch-repair gene, but it lies immediately 5' of MSH2, and a germline 3'-end EPCAM deletion drives allele-specific
+hypermethylation and transcriptional silencing of the MSH2 promoter, abolishing mismatch repair and causing Lynch
+syndrome. So EPCAM's normal locus sustains mismatch repair: it is hand-placed on hand step H1 (Mismatch Repair,
+GO:0006298) with `effect: raises`, as the MutS/MutL genes are, via one `gene_link_decisions.tsv` row (as TP53 in
+G3.26-j and the three repair genes in G3.26-j-a). The sign convention reads loss of function the other way: a 3'
+deletion lowers mismatch repair, so the normal product raises it.
+
+**Rule 4 (import/ontology route):** no import places EPCAM on a colorectal step. EPCAM has no curated GO row on
+GO:0006298 (it is not part of the MMR complex); its colorectal role is the indirect MSH2-silencing mechanism, which
+no GO/Monarch/Reactome edge carries. HPOA would list EPCAM-related Lynch tumours, not the gene->step mechanism. A
+hand placement plus the literature was the honest route, as for the other hand-placed colorectal genes.
+
+One `sentence_search.py` run (Europe PMC open access, PMC full text, no model), cut by hand to six mechanism
+sentences from six distinct papers, then a seeds-only run (Opus extractor **and** Opus checker) and the lead's own D5
+read of every row.
+
+| gene | step (sign) | sound papers (distinct) | against | result |
+|---|---|---|---:|---|
+| EPCAM | H1 Mismatch Repair (raises) | 6: 42970717, 35311082, 36518767, 37928863, 37434947, 37894428 | 0 | **joins** |
+
+- **EPCAM loss silences MSH2 and abolishes mismatch repair.** Every kept quote names EPCAM and the MSH2-silencing /
+  MMR mechanism with a causal verb, not a bare Lynch-gene list: "by silencing MSH2 expression, EPCAM deletions can
+  cause Lynch syndrome" (`37928863`); "a large fragment deletion of the ... (EPCAM) gene which leads to methylation of
+  the promoter of MSH2 and results in gene silencing of MSH2 can also cause LS" (`36518767`); "LS-associated
+  endometrial cancer ... induced by the inactivation of the MSH2 gene due to EPCAM deletions" (`35311082`); "germline
+  deletions affecting the EPCAM gene and leading to transcriptional silencing of the MSH2 gene" (`37894428`); "variants
+  of the 3' end of EPCAM gene ... resulting in hypermethylation of the MSH2 promoter" (`37434947`); "EPCAM 3' deletions
+  induce MSH2 promoter methylation ... resulting in localized patterns of MSH2 inactivation" (`42970717`, a 2026 EPCAM
+  phenotype study). Six distinct papers, well above the large-disease 2-paper bar; none contested. All 10 sound quotes
+  are mechanism statements; even 36518767, which opens as a gene list, states the EPCAM->MSH2-silencing route in the
+  same sentence.
+- **Cautions.** No person has checked the marks beyond the lead's read. The quotes are germline-genetics reviews and a
+  cohort study, not a cell/mouse experiment restoring or removing MSH2 silencing; they count because the quote itself
+  names EPCAM, the MSH2 silencing and the loss of mismatch repair, which is the step. Model spend: seeds-only run
+  (Opus extractor + Opus checker, 6 papers) about $0.48; the sentence search uses no model. Well under the ~$5 budget.
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean (colorectal up to date); the ColorectalCancer.Joins module builds; `uv run pytest` green
+  (`test_gene_links` updated: G-EPCAM is now a sixth H1 link, hand-placed, and EPCAM stays absent from gene_steps.tsv).
+- **Left.** Of the remaining unplaced checklist genes, none now has a sound 2-paper route to a step: ATM, CHEK2,
+  PALB2 and BRCA2 are homologous-recombination predisposition genes with no clean causal adenoma-carcinoma sentence
+  (risk-locus level); KLF5 and DMD are mouse-ortholog seeds (G3.21a-d-i-t-a-f); BRCA1 (step 8) still waits on Dan's
+  sign call (G3.26-e-a-a); the 6 step-4 genes are blocked (G3.26-e). This is the end of the low-yield gene slice:
+  leave them unjoined, do not force a weak join.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the search TSV:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(EPCAM OR "EpCAM" OR TACSTD1) AND (MSH2 OR "mismatch repair" OR Lynch) AND (deletion OR methylation OR silencing OR epimutation) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bEPCAM\b|\bEpCAM\b|\bTACSTD1\b' --term '\bMSH2\b|mismatch.repair|\bMMR\b|Lynch' \
+        --term 'deletion|methylat|silenc|epimutat|inactivat|abrogat|caus|lead|result|predispos|underl|due to|drive|confer|loss' --out $S/epcam.tsv
+    # cut to the chosen sentences, add the gene_link_decisions.tsv row (EPCAM H1 raises) and the g_epcam entity, then:
+    #   sentence_search.py seed --links ${D}_join_links.json --id G-EPCAM --from $S/epcam.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-EPCAM \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 1 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+    uv run python scripts/diseases/cancer_gene_seeds.py measure colorectal_cancer  # drops EPCAM from the unjoined slice
+
 ## G3.26-i-a: colorectal, bone tumour joins on a second paper; stomach, ovarian and glioblastoma tumours join off mismatch repair
 
 **Colorectal symptoms 20 -> 24 of 54 (37.0 -> 44.4 percent). Genes (23 of 55, 41.8) set the floor again, so

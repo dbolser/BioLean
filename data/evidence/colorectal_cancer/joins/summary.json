@@ -598,6 +598,24 @@
    "settled_by_seeds": true
   },
   {
+   "link": "G-EPCAM",
+   "statement": "EPCAM (Epithelial cell adhesion molecule) raises DNA mismatch repair (the step Mismatch Repair)",
+   "papers_read": 6,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 10,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.171075,
+   "cost_checker_usd": 0.305786,
+   "cost_per_sound_quote_usd": 0.047686,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 6,
+   "settled_by_seeds": true
+  },
+  {
    "link": "G-TP53",
    "statement": "TP53 (Cellular tumor antigen p53) lowers the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence)",
    "papers_read": 9,
@@ -670,12 +688,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.879735,
- "cost_checker_usd": 1.019911,
- "links_not_run": 37,
+ "cost_searcher_usd": 0.171075,
+ "cost_checker_usd": 0.305786,
+ "links_not_run": 40,
  "links_waiting": 0,
- "sound_quotes": 166,
- "cost_total_usd": 1.899646,
+ "sound_quotes": 176,
+ "cost_total_usd": 0.476861,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
