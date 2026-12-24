@@ -392,10 +392,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43-c-b NF1: axillary freckling, macrocephaly, ADHD, pheochromocytoma** (small; from G3.43-c). In the skeleton
-  and on the checklist but DisMech links nothing to them. Freckling and ADHD were placed and searched in
-  G3.43-c-a and -c-a-a (no sound quote); pheochromocytoma and
-  macrocephaly may need a step of their own (or stay unplaced).
+- **G3.43-c-b-a NF1: a dopaminergic signalling node for ADHD** (small, decision; from G3.43-c-b). ADHD's placed agent
+  is the GABAergic Plasticity Defect, whose meaning needs GABAergic inhibition / impaired LTP as the cause; but NF1's
+  ADHD evidence is **dopaminergic** (40801272: Nf1-mutant mice have reduced striatal dopamine and attention defects
+  normalised by methylphenidate; 39407332: dopaminergic dysfunction in NF1 contributes to attentional deficits). Add a
+  dopaminergic deficit node (like Rett's `dopaminergic_deficit` HAND_NODE), reach it off step 1, and move ADHD (and
+  maybe hyperactivity) onto it; then 40801272 and 39407332 seed it. Moves NF1 symptoms 23 -> 24 of 76 (not the floor's
+  own chain, but counted). `changelog.d/2026-12-24-G3.43-c-b.md`.
 - **G3.43-c-c NF1: Lisch nodules and the optic glioma branch** (tiny; from G3.43-c). Lisch nodules found no causal
   sentence (only "melanocytic hamartomas"); glial progenitors -> optic glioma none sound (origin sentences about neural
   progenitors). Optic glioma, MPNST and tibial pseudarthrosis are off the filtered checklist, so steps 3, 8, 9, 10

@@ -30309,6 +30309,27 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
     # skeleton_chains.py, other_disease_quotes.py --write (10 rows read into other_disease_reads.tsv) and
     # g3.py --write-figures, as G3.43-c-a-d
 
+## G3.43-c-b: neurofibromatosis type 1, macrocephaly and pheochromocytoma join (symptoms 21 -> 23 of 76)
+
+**Neurofibromatosis type 1 symptoms 21 -> 23 of 76 (27.6 -> 30.3 percent), still its lowest share: macrocephaly and
+pheochromocytoma join;** axillary freckling and ADHD do not. Two of the four signs DisMech named but linked to
+nothing (G3.43-c). Full findings, seeds and rerun in `changelog.d/2026-12-24-G3.43-c-b.md`.
+
+- **Macrocephaly (HP:0000256) off Contiguous-Gene Deletion at 17q11.2**, joined on **34566848** (the NF1-REP deletion
+  co-deleting RNF135 "contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features
+  ... in NF1 patients"): the same sentence and the same "contribute to an overgrowth syndrome including [sign]" shape
+  that passed for tall stature in G3.43-c-a-d-b. Opus passed it; Haiku and 31652930 ("implicated in") did not, as for
+  tall stature.
+- **Pheochromocytoma (HP:0002666) off RAS-MAPK Pathway Hyperactivation (step 2)**, joined on **40741550** (three
+  two-hit sentences: biallelic NF1 loss in adrenal chromaffin cells -> unchecked Ras/MAPK -> proliferation -> tumour).
+  Placed off the signalling step the two-hit reaches, not a chromaffin-cell proliferation step the skeleton lacks; a
+  dedicated chromaffin step would be more faithful (next step, not done).
+- **Axillary freckling (HP:0000997): spent.** G3.43-c-a-a exhausted it; no NF1 freckling sentence gives the cause the
+  meaning needs. Not re-searched.
+- **ADHD (HP:0007018): unjoined, wrong node.** A fresh 459-sentence search found sound-looking causal sentences, but
+  all name a **dopaminergic** mechanism (40801272, 39407332), which the placed GABAergic node's meaning rejects (a
+  target/meaning mismatch). ADHD wants a dopaminergic deficit node off step 1 (G3.43-c-b-a).
+
 ## G3.17g-a-next-2-ms-treatments-b: multiple sclerosis, the 3 interferons join on their EAE / lesion primaries (treatments 19 -> 22 of 27)
 
 **Multiple sclerosis treatments 19 -> 22 of 27 (70.4 -> 81.5 percent); MS's lowest share is unchanged at 53.3 percent,

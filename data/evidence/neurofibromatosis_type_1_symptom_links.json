@@ -1,1211 +1,1296 @@
 {
- "_about": "40 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
- "context": "neurofibromatosis type 1",
- "lean": {
-  "imports": [
-   "BioLean",
-   "BioLean.Lib.Diseases.NeurofibromatosisType1.SymptomEntities"
-  ],
-  "namespace": "BioLean.Diseases.NeurofibromatosisType1"
- },
- "links": [
-  {
-   "id": "osteoblastOsteoclastRemodelingDefect__pectusExcavatum",
-   "agent": "Osteoblast-Osteoclast Remodeling Defect",
-   "effect": "raises",
-   "target": "Pectus excavatum",
-   "checklist": "symptoms",
-   "item_id": "HP:0000767",
-   "placed_by": "hand (G3.12m): abnormal growth of the ribs and sternum sinks the chest",
-   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to pectus excavatum. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name pectus excavatum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "40225171"
-   ],
-   "seed_sentences": {
-    "40225171": [
-     "These data therefore support the assumption that the pectus excavatum of this patient was a manifestation of NF1 and was driven by a copy neutral SDI in the pathological tissue.",
-     "In line with the limited previous studies, our findings suggest that SDI of NF1 is a relevant contributing factor in the pathogenesis of skeletal abnormalities in NF1, including anterior chest wall deformities."
-    ]
-   },
-   "lean": {
-    "name": "st_osteoblastOsteoclastRemodelingDefect_pectusExcavatum",
-    "text": "osteoblast-osteoclast remodeling defect raises pectus excavatum",
-    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_pectusExcavatum)"
-   },
-   "need": 1
+  "_about": "42 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "context": "neurofibromatosis type 1",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.NeurofibromatosisType1.SymptomEntities"
+    ],
+    "namespace": "BioLean.Diseases.NeurofibromatosisType1"
   },
-  {
-   "id": "melanocytePigmentationProgramActivation__cafeAuLaitSpot",
-   "agent": "Melanocyte Pigmentation Program Activation",
-   "effect": "raises",
-   "target": "Cafe-au-lait spot",
-   "checklist": "symptoms",
-   "item_id": "HP:0000957",
-   "placed_by": "is_a: HP:0007565 Multiple cafe-au-lait spots (child)",
-   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give cafe-au-lait spot (or: Cafe au lait spots, Cafe-au-lait macule, Cafe-au-lait macules). The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name cafe-au-lait spot itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "41133725",
-    "39355740",
-    "42088742"
-   ],
-   "seed_sentences": {
-    "41133725": [
-     "The extensive emergence of cNFs in our patient, despite the absence of systemic involvement, may indicate that the NF1 mutation selectively impacted Schwann cell precursors while preserving other cell types commonly associated with NF1 manifestations, such as melanocytes, which are responsible for café-au-lait spots and Lisch nodules."
-    ],
-    "39355740": [
-     "Conclusions Melanocyte proliferation and migration leading to CALMs in NF1 arises from biallelic NF1 loss, resulting in RAS/MAPK pathway activation, and reduced expression of the tumour suppressor PEDF."
-    ],
-    "42088742": [
-     "Both lentigines and CALMs are caused by increased melanin production and can occur as an isolated condition or as part of rare, multisystem genetic syndromes, including Peutz‐Jeghers syndrome (PJS), Leopard syndrome (LS), Carney complex (CNC), and Neurofibromatosis type 1 (NF1) [7, 8, 9, 10]."
-    ]
-   },
-   "lean": {
-    "name": "st_melanocytePigmentationProgramActivation_cafeAuLaitSpot",
-    "text": "melanocyte pigmentation program activation raises cafe-au-lait spot",
-    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_cafeAuLaitSpot)"
-   },
-   "need": 1
-  },
-  {
-   "id": "melanocytePigmentationProgramActivation__axillaryAndInguinalFreckling",
-   "agent": "Melanocyte Pigmentation Program Activation",
-   "effect": "raises",
-   "target": "Axillary freckling",
-   "checklist": "symptoms",
-   "item_id": "HP:0000997",
-   "placed_by": "hand (G3.12m): the same melanocyte activation as cafe-au-lait macules gives freckles in the armpit",
-   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give axillary freckling. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name axillary freckling itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "33872193",
-    "16961930",
-    "35267600",
-    "30187267"
-   ],
-   "seed_sentences": {
-    "33872193": [
-     "Café au lait macules and axillary freckling are features of Legius syndrome and NF1 that affect melanocytes."
-    ],
-    "16961930": [
-     "Increased macular pigmentations visible in café-au-lait-macules (CALMs) and in axillary freckling are among the first clinical signs of NF1 [10]."
-    ],
-    "35267600": [
-     "The NF1 gene protein is expressed primarily in neuronal, glial and melanocytic cells with mutations accounting for the typical widespread neurofibromas, and cutaneous manifestations including skin café-au-lait lesions, axillary and groin freckling, optic gliomas, Lisch nodules, skeletal deformities and learning disabilities [24]."
-    ],
-    "30187267": [
-     "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
-    ]
-   },
-   "lean": {
-    "name": "st_melanocytePigmentationProgramActivation_axillaryAndInguinalFreckling",
-    "text": "melanocyte pigmentation program activation raises axillary freckling",
-    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_axillaryAndInguinalFreckling)"
-   },
-   "need": 1
-  },
-  {
-   "id": "neurodevelopmentalGABAergicPlasticityDefect__intellectualDisability",
-   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-   "effect": "raises",
-   "target": "Intellectual disability",
-   "checklist": "symptoms",
-   "item_id": "HP:0001249",
-   "placed_by": "hand (G3.12m): raised GABA release in NF1 impairs synaptic plasticity and learning",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause intellectual disability (or: Nonprogressive intellectual disability, Nonprogressive mental retardation). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name intellectual disability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "28213670"
-   ],
-   "seed_sentences": {
-    "28213670": [
-     "Many studies have indicated that dysfunction of synapse formation, shape or density and synaptic plasticity cause intellectual disability and neuropsychiatric disorders (reviewed by Pittenger 2013; Srivastava and Schwartz 2014).",
-     "Synaptic plasticity and structural changes of the synapse have been suggested to cause cognitive and functional defects observed in intellectual disability, autism spectrum disorders and schizophrenia (Bernardinelli et al. 2014)."
-    ]
-   },
-   "lean": {
-    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_intellectualDisability",
-    "text": "neurodevelopmental gabaergic plasticity defect raises intellectual disability",
-    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_intellectualDisability)"
-   },
-   "need": 1
-  },
-  {
-   "id": "neurodevelopmentalGABAergicPlasticityDefect__hypotonia",
-   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-   "effect": "raises",
-   "target": "Hypotonia",
-   "checklist": "symptoms",
-   "item_id": "HP:0001252",
-   "placed_by": "hand (G3.12m): the neurodevelopmental defect lowers muscle tone",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause hypotonia (or: Muscle hypotonia, Muscular hypotonia). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name hypotonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_hypotonia",
-    "text": "neurodevelopmental gabaergic plasticity defect raises hypotonia",
-    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_hypotonia)"
-   },
-   "need": 1
-  },
-  {
-   "id": "neurodevelopmentalGABAergicPlasticityDefect__mildIntellectualDisability",
-   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-   "effect": "raises",
-   "target": "Mild intellectual disability",
-   "checklist": "symptoms",
-   "item_id": "HP:0001256",
-   "placed_by": "hand (G3.12m): raised GABA release in NF1 impairs synaptic plasticity and learning",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause mild intellectual disability. The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name mild intellectual disability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_mildIntellectualDisability",
-    "text": "neurodevelopmental gabaergic plasticity defect raises mild intellectual disability",
-    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_mildIntellectualDisability)"
-   },
-   "need": 1
-  },
-  {
-   "id": "neurodevelopmentalGABAergicPlasticityDefect__globalDevelopmentalDelay",
-   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-   "effect": "raises",
-   "target": "Global developmental delay",
-   "checklist": "symptoms",
-   "item_id": "HP:0001263",
-   "placed_by": "hand (G3.12m): the neurodevelopmental plasticity defect delays development",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause global developmental delay (or: Delayed cognitive development, Delayed development, Delayed developmental milestones, Delayed intellectual development, Delayed milestones, Delayed psychomotor development, Developmental delay, Developmental delay in early childhood, Developmental delay, global, Developmental retardation, GDD, Lack of psychomotor development, Motor and developmental delay, Motormental retardation, Psychomotor delay, Psychomotor development deficiency, Psychomotor development failure, Psychomotor developmental delay, Retarded development, Retarded mental development, Retarded psychomotor development). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name global developmental delay itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_globalDevelopmentalDelay",
-    "text": "neurodevelopmental gabaergic plasticity defect raises global developmental delay",
-    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_globalDevelopmentalDelay)"
-   },
-   "need": 1
-  },
-  {
-   "id": "melanocytePigmentationProgramActivation__freckling",
-   "agent": "Melanocyte Pigmentation Program Activation",
-   "effect": "raises",
-   "target": "Freckling",
-   "checklist": "symptoms",
-   "item_id": "HP:0001480",
-   "placed_by": "hand (G3.12m): NF1-deficient melanocytes overproduce pigment in small patches, seen as freckles",
-   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give freckling. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name freckling itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "38675481",
-    "41362125",
-    "29290338",
-    "30187267"
-   ],
-   "seed_sentences": {
-    "38675481": [
-     "Freckles are small, smooth, light or dark brown patches located around the exposed body—mainly on the face, limbs, and back—which are characterized by a localized increase in melanin pigment production."
-    ],
-    "41362125": [
-     "Freckles, also known as ephelides, are localized areas of hypermelanosis caused by a mosaic distribution of melanocytes with diverse melanocortin 1 receptor (MC1R) polymorphisms, resulting in varied skin responses to UV radiation."
-    ],
-    "29290338": [
-     "The factors contributing to the phenotypic variability include (1) age dependency of some of the NF1 features,29, 75, 76 (2) timing, cell of origin, and number of second hits in specific cells, resulting in presence and number of CALMs, freckling, tibial dysplasia, neurofibromas, and other tumors,77 (3) post-zygotic mosaicism for the first NF1 hit in mosaic individuals,77 (4) the enormous NF1 allelic heterogeneity,78 (5) occasional presence of two different NF1 pathogenic variants segregating within a family (see MAD-R9.232; Table S1 and Figure S5) or the occurrence of two independent mutations, one in NF1 and the other in a different gene, within an individual (see UAB-R624 with the NF1/PTPN11 mutations and UF-R1 with the NF1/KIT mutations; Table S1), (6) modifying genes,79 and (7) environmental factors (e.g., number of pregnancies).80 To date, two studies have identified potential modifying genes, unlinked to the NF1 locus, associated with the severity of NF1 presentation.81, 82 Pasmant et al. demonstrated that a high number of plexiform neurofibromas has been significantly associated with allele T of SNP rs2151280 of ANRIL (MIM: 613149).81 Pemov et al. reported a correlation of two common SNPs (rs4660761 and rs7161), located between DPH2 (MIM: 603456) and ATP6V0B (MIM: 603717), as well as of SNP rs1800934 in MSH6 (MIM: 600678) with the number of CALMs.82 Further studies are needed to confirm these findings."
-    ],
-    "30187267": [
-     "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
-    ]
-   },
-   "lean": {
-    "name": "st_melanocytePigmentationProgramActivation_freckling",
-    "text": "melanocyte pigmentation program activation raises freckling",
-    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_freckling)"
-   },
-   "need": 1
-  },
-  {
-   "id": "neurodevelopmentalGABAergicPlasticityDefect__memoryImpairment",
-   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-   "effect": "raises",
-   "target": "Memory impairment",
-   "checklist": "symptoms",
-   "item_id": "HP:0002354",
-   "placed_by": "hand (G3.12m): raised GABA release impairs hippocampal long-term potentiation and so memory",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause memory impairment. The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name memory impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "40127956",
-    "39340758",
-    "36037004"
-   ],
-   "seed_sentences": {
-    "40127956": [
-     "Another approach involves targeting GABAergic dysregulation, which underlies working memory impairments seen in people and mice with NF1 (Costa et al. 2002; Cui et al. 2008; Shilyansky et al. 2010; Violante et al. 2013) using transcranial noninvasive brain stimulation (Garg et al. 2022)."
-    ],
-    "39340758": [
-     "The preclinical results all converge onto the same neurophysiological mechanism that links learning and memory deficits in Nf1 mice with decreased plasticity that originates from an increased firing of inhibitory interneurons."
-    ],
-    "36037004": [
-     "Consistent with this idea, Nf1+/− mice showed increased GABA release in the hippocampus, which was restored following the pharmacological inhibition of ERK signaling (Fig. 3), and visuospatial learning and/or memory deficits were rescued by inhibition of the GABAA receptor (Cui et al., 2008)."
-    ]
-   },
-   "lean": {
-    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_memoryImpairment",
-    "text": "neurodevelopmental gabaergic plasticity defect raises memory impairment",
-    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_memoryImpairment)"
-   },
-   "need": 1
-  },
-  {
-   "id": "osteoblastOsteoclastRemodelingDefect__skeletalDysplasia",
-   "agent": "Osteoblast-Osteoclast Remodeling Defect",
-   "effect": "raises",
-   "target": "Skeletal dysplasia",
-   "checklist": "symptoms",
-   "item_id": "HP:0002652",
-   "placed_by": "hand (G3.12m): NF1-deficient osteoblasts and overactive osteoclasts malform bone",
-   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to skeletal dysplasia. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name skeletal dysplasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "24465906"
-   ],
-   "seed_sentences": {
-    "24465906": [
-     "Skeletal dysplasia in Nf1Prx1 mice is primarily caused by decreased proliferation and premature hypertrophy of the growth plate chondrocytes and secondly by increased osteoblast proliferation and impaired differentiation [11]."
-    ]
-   },
-   "lean": {
-    "name": "st_osteoblastOsteoclastRemodelingDefect_skeletalDysplasia",
-    "text": "osteoblast-osteoclast remodeling defect raises skeletal dysplasia",
-    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_skeletalDysplasia)"
-   },
-   "need": 1
-  },
-  {
-   "id": "osteoblastOsteoclastRemodelingDefect__recurrentFractures",
-   "agent": "Osteoblast-Osteoclast Remodeling Defect",
-   "effect": "raises",
-   "target": "Recurrent fractures",
-   "checklist": "symptoms",
-   "item_id": "HP:0002757",
-   "placed_by": "hand (G3.12m): poor bone formation and mineralisation lets bones break again and again",
-   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to recurrent fractures (or: Frequent fractures). The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name recurrent fractures itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "26822862",
-    "32326947",
-    "42635746"
-   ],
-   "seed_sentences": {
-    "26822862": [
-     "It is also known that a pathogenic Nf1 mutation results in increased osteoclastic activity32, leading to an imbalanced bone remodelling process and consequently to fracture reoccurrence."
-    ],
-    "32326947": [
-     "Over 50% of NF1 patients show reduced BMD starting from childhood, not allowing the achievement of correct peak bone mass and predisposing them to a high risk of fragility fractures in adulthood."
-    ],
-    "42635746": [
-     "Neurofibromatosis type 1 is associated with increased bone fragility and delayed fracture healing due to impaired osteoblastic differentiation, reduced mineralization capacity, and increased osteoclastic activity."
-    ]
-   },
-   "lean": {
-    "name": "st_osteoblastOsteoclastRemodelingDefect_recurrentFractures",
-    "text": "osteoblast-osteoclast remodeling defect raises recurrent fractures",
-    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_recurrentFractures)"
-   },
-   "need": 1
-  },
-  {
-   "id": "osteoblastOsteoclastRemodelingDefect__genuValgum",
-   "agent": "Osteoblast-Osteoclast Remodeling Defect",
-   "effect": "raises",
-   "target": "Genu valgum",
-   "checklist": "symptoms",
-   "item_id": "HP:0002857",
-   "placed_by": "hand (G3.12m): abnormal growth of the long bones bends the knees inward",
-   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to genu valgum (or: Genu valga, Genu valgus, Genua valga, Knee joint valgus deformity). The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name genu valgum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_osteoblastOsteoclastRemodelingDefect_genuValgum",
-    "text": "osteoblast-osteoclast remodeling defect raises genu valgum",
-    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_genuValgum)"
-   },
-   "need": 1
-  },
-  {
-   "id": "osteoblastOsteoclastRemodelingDefect__slenderLongBone",
-   "agent": "Osteoblast-Osteoclast Remodeling Defect",
-   "effect": "raises",
-   "target": "Slender long bone",
-   "checklist": "symptoms",
-   "item_id": "HP:0003100",
-   "placed_by": "hand (G3.12m): defective cortical bone formation leaves long bones thin and bowed",
-   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to slender long bone (or: Gracile long bones, Slender, gracile long tubular bones, Thin, gracile long bones). The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name slender long bone itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_osteoblastOsteoclastRemodelingDefect_slenderLongBone",
-    "text": "osteoblast-osteoclast remodeling defect raises slender long bone",
-    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_slenderLongBone)"
-   },
-   "need": 1
-  },
-  {
-   "id": "schwannCellNeurofibromaInitiation__symmetricSpinalNerveRootNeurofibromas",
-   "agent": "Schwann Cell Neurofibroma Initiation",
-   "effect": "raises",
-   "target": "Symmetric spinal nerve root neurofibromas",
-   "checklist": "symptoms",
-   "item_id": "HP:0006851",
-   "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
-   "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or their precursors) proliferate and form symmetric spinal nerve root neurofibromas (or: Spinal nerve root neurofibromas, symmetric, multiple). The quote must say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name symmetric spinal nerve root neurofibromas itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_schwannCellNeurofibromaInitiation_symmetricSpinalNerveRootNeurofibromas",
-    "text": "schwann cell neurofibroma initiation raises symmetric spinal nerve root neurofibromas",
-    "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_symmetricSpinalNerveRootNeurofibromas)"
-   },
-   "need": 1
-  },
-  {
-   "id": "mastCellRichNeurofibromaMicroenvironment__symmetricSpinalNerveRootNeurofibromas",
-   "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
-   "effect": "raises",
-   "target": "Symmetric spinal nerve root neurofibromas",
-   "checklist": "symptoms",
-   "item_id": "HP:0006851",
-   "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
-   "meaning": "In neurofibromatosis type 1, mast cells and the Nf1 haploinsufficient stroma of the tumour microenvironment promote the growth of symmetric spinal nerve root neurofibromas (or: Spinal nerve root neurofibromas, symmetric, multiple). The quote must name mast cells (or the haploinsufficient microenvironment, macrophages or stroma) and say that they promote, are needed for or raise its formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name symmetric spinal nerve root neurofibromas itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_mastCellRichNeurofibromaMicroenvironment_symmetricSpinalNerveRootNeurofibromas",
-    "text": "mast cell-rich neurofibroma microenvironment raises symmetric spinal nerve root neurofibromas",
-    "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_symmetricSpinalNerveRootNeurofibromas)"
-   },
-   "need": 1
-  },
-  {
-   "id": "neurodevelopmentalGABAergicPlasticityDefect__attentionDeficitHyperactivityDisorder",
-   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-   "effect": "raises",
-   "target": "Attention deficit hyperactivity disorder",
-   "checklist": "symptoms",
-   "item_id": "HP:0007018",
-   "placed_by": "hand (G3.12m): disturbed inhibitory and dopaminergic signalling in NF1 brains gives attention deficits",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause attention deficit hyperactivity disorder (or: ADHD). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name attention deficit hyperactivity disorder itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_attentionDeficitHyperactivityDisorder",
-    "text": "neurodevelopmental gabaergic plasticity defect raises attention deficit hyperactivity disorder",
-    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_attentionDeficitHyperactivityDisorder)"
-   },
-   "need": 1
-  },
-  {
-   "id": "melanocytePigmentationProgramActivation__fewCafeAuLaitSpots",
-   "agent": "Melanocyte Pigmentation Program Activation",
-   "effect": "raises",
-   "target": "Few cafe-au-lait spots",
-   "checklist": "symptoms",
-   "item_id": "HP:0007429",
-   "placed_by": "hand (G3.12m): NF1-deficient melanocytes give cafe-au-lait spots, here few of them",
-   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give few cafe-au-lait spots. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name few cafe-au-lait spots itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_melanocytePigmentationProgramActivation_fewCafeAuLaitSpots",
-    "text": "melanocyte pigmentation program activation raises few cafe-au-lait spots",
-    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_fewCafeAuLaitSpots)"
-   },
-   "need": 1
-  },
-  {
-   "id": "melanocytePigmentationProgramActivation__generalizedHyperpigmentation",
-   "agent": "Melanocyte Pigmentation Program Activation",
-   "effect": "raises",
-   "target": "Generalized hyperpigmentation",
-   "checklist": "symptoms",
-   "item_id": "HP:0007440",
-   "placed_by": "hand (G3.12m): melanocyte activation spread over the skin darkens it as a whole",
-   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give generalized hyperpigmentation (or: Generalised hyperpigmentation). The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name generalized hyperpigmentation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_melanocytePigmentationProgramActivation_generalizedHyperpigmentation",
-    "text": "melanocyte pigmentation program activation raises generalized hyperpigmentation",
-    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_generalizedHyperpigmentation)"
-   },
-   "need": 1
-  },
-  {
-   "id": "glialProgenitorHyperproliferation__astrocytoma",
-   "agent": "Glial Progenitor Hyperproliferation",
-   "effect": "raises",
-   "target": "Astrocytoma",
-   "checklist": "symptoms",
-   "item_id": "HP:0009592",
-   "placed_by": "hand (G3.12m): NF1-null glial progenitors overgrow and form astrocytomas",
-   "meaning": "In neurofibromatosis type 1, overgrowth of NF1-deficient glial (neuroglial) progenitor or stem cells gives rise to astrocytoma. The quote must say that NF1 loss in glial, neuroglial or neural progenitor or stem cells, or their overgrowth, causes or gives rise to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name astrocytoma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "23222849",
-    "17979879"
-   ],
-   "seed_sentences": {
-    "23222849": [
-     "Since the few brain tumors with presumed polyclonal origins were high-grade gliomas, we favor a model of low-grade pediatric astrocytoma development in which tumors arise from a single population of glial progenitors during fetal or early postnatal life.",
-     "Collectively, these studies have revealed that the unique pattern of low-grade astrocytoma development (predominantly in the optic pathway/brainstem of children) reflects the coupling of at least two requirements: (1) Nf1 loss in specific neuroglial progenitor cells (third ventricle or brainstem) during a defined temporal window (embryonic development) (Lee et al. 2010, 2012) and (2) a supportive local microenvironment composed of critical molecular signals (Warrington et al. 2007, 2010) and non-neoplastic cell types (Daginakatte and Gutmann 2007; Daginakatte et al. 2008)."
-    ],
-    "17979879": [
-     "Several recent lines of evidence support the concept that certain brain cancers including medulloblastomas, astrocytomas, GBMs, oligodendrogliomas and ependymomas could derive from the malignant transformation of neural stem cells (NSCs) or more restricted-neuronal and glial cell lineage precursors into brain cancer progenitor cells also designated as brain tumour stem cells (BTSCs) [15, 41, 52, 66, 67, 72, 73, 82, 180–182]."
-    ]
-   },
-   "lean": {
-    "name": "st_glialProgenitorHyperproliferation_astrocytoma",
-    "text": "glial progenitor hyperproliferation raises astrocytoma",
-    "claim": ".effect s_glialProgenitorHyperproliferation .pos (.phenotype p_astrocytoma)"
-   },
-   "need": 1
-  },
-  {
-   "id": "opticGliomaMTORDependentMaintenance__glioma",
-   "agent": "Optic Glioma mTOR-Dependent Maintenance",
-   "effect": "raises",
-   "target": "Glioma",
-   "checklist": "symptoms",
-   "item_id": "HP:0009733",
-   "placed_by": "is_a: HP:0009734 Optic nerve glioma (child)",
-   "meaning": "In neurofibromatosis type 1, mTOR-driven growth of NF1-deficient astrocytes produces glioma. The quote must say that mTOR activity (or its inhibition reducing it) or NF1-deficient astrocyte growth causes, drives or maintains it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name glioma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_opticGliomaMTORDependentMaintenance_glioma",
-    "text": "optic glioma mtor-dependent maintenance raises glioma",
-    "claim": ".effect s_opticGliomaMTORDependentMaintenance .pos (.phenotype p_glioma)"
-   },
-   "need": 1
-  },
-  {
-   "id": "glialProgenitorHyperproliferation__glioma",
-   "agent": "Glial Progenitor Hyperproliferation",
-   "effect": "raises",
-   "target": "Glioma",
-   "checklist": "symptoms",
-   "item_id": "HP:0009733",
-   "placed_by": "hand (G3.12m): NF1-null glial progenitors overgrow and form gliomas",
-   "meaning": "In neurofibromatosis type 1, overgrowth of NF1-deficient glial (neuroglial) progenitor or stem cells gives rise to glioma. The quote must say that NF1 loss in glial, neuroglial or neural progenitor or stem cells, or their overgrowth, causes or gives rise to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name glioma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "38308315",
-    "38816530",
-    "38804352"
-   ],
-   "seed_sentences": {
-    "38308315": [
-     "Nf1OPG mice harbor a germline Nf1 gene mutation (neomycin targeted disruption of exon 31) and Cre-mediated Nf1 loss in neuroglial progenitor cells at E16.5, which results in a well-defined temporal and spatial pattern of gliomagenesis [19, 55]."
-    ],
-    "38816530": [
-     "In another example of dysregulated oligodendroglial precursor proliferation leading to disease, OPCs can serve as a cell of origin for both low- and high-grade gliomas11–14."
-    ],
-    "38804352": [
-     "However, a recent report suggests that in Nf1-deficient neuroglial progenitor cells, CNS injury could be sufficient to induce glioma formation, indicating that independent injuries can promote tumor development in susceptible animals [192]."
-    ]
-   },
-   "lean": {
-    "name": "st_glialProgenitorHyperproliferation_glioma",
-    "text": "glial progenitor hyperproliferation raises glioma",
-    "claim": ".effect s_glialProgenitorHyperproliferation .pos (.phenotype p_glioma)"
-   },
-   "need": 1
-  },
-  {
-   "id": "schwannCellNeurofibromaInitiation__spinalNeurofibroma",
-   "agent": "Schwann Cell Neurofibroma Initiation",
-   "effect": "raises",
-   "target": "Spinal neurofibroma",
-   "checklist": "symptoms",
-   "item_id": "HP:0009735",
-   "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
-   "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or their precursors) proliferate and form spinal neurofibroma (or: Spinal neurofibromas). The quote must say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name spinal neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "41680443"
-   ],
-   "seed_sentences": {
-    "41680443": [
-     "Current models include mice with tissue-specific Nf1 ablation using Cre recombinase under a Schwann cell promoter (e.g., Krox-20, Dhh, Plp1, Hoxb7, Postn, Sox10), leading to para-spinal neurofibroma with high penetrance within 4–12 months3–8."
-    ]
-   },
-   "lean": {
-    "name": "st_schwannCellNeurofibromaInitiation_spinalNeurofibroma",
-    "text": "schwann cell neurofibroma initiation raises spinal neurofibroma",
-    "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_spinalNeurofibroma)"
-   },
-   "need": 1
-  },
-  {
-   "id": "mastCellRichNeurofibromaMicroenvironment__spinalNeurofibroma",
-   "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
-   "effect": "raises",
-   "target": "Spinal neurofibroma",
-   "checklist": "symptoms",
-   "item_id": "HP:0009735",
-   "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
-   "meaning": "In neurofibromatosis type 1, mast cells and the Nf1 haploinsufficient stroma of the tumour microenvironment promote the growth of spinal neurofibroma (or: Spinal neurofibromas). The quote must name mast cells (or the haploinsufficient microenvironment, macrophages or stroma) and say that they promote, are needed for or raise its formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name spinal neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_mastCellRichNeurofibromaMicroenvironment_spinalNeurofibroma",
-    "text": "mast cell-rich neurofibroma microenvironment raises spinal neurofibroma",
-    "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_spinalNeurofibroma)"
-   },
-   "need": 1
-  },
-  {
-   "id": "osteoblastOsteoclastRemodelingDefect__boneCyst",
-   "agent": "Osteoblast-Osteoclast Remodeling Defect",
-   "effect": "raises",
-   "target": "Bone cyst",
-   "checklist": "symptoms",
-   "item_id": "HP:0012062",
-   "placed_by": "hand (G3.12m): NF1-deficient bone forms cysts and non-ossifying fibromas",
-   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to bone cyst. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name bone cyst itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_osteoblastOsteoclastRemodelingDefect_boneCyst",
-    "text": "osteoblast-osteoclast remodeling defect raises bone cyst",
-    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_boneCyst)"
-   },
-   "need": 1
-  },
-  {
-   "id": "neurodevelopmentalGABAergicPlasticityDefect__neurodevelopmentalDelay",
-   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
-   "effect": "raises",
-   "target": "Neurodevelopmental delay",
-   "checklist": "symptoms",
-   "item_id": "HP:0012758",
-   "placed_by": "hand (G3.12m): the neurodevelopmental plasticity defect delays development",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause neurodevelopmental delay (or: NDD). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name neurodevelopmental delay itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_neurodevelopmentalDelay",
-    "text": "neurodevelopmental gabaergic plasticity defect raises neurodevelopmental delay",
-    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_neurodevelopmentalDelay)"
-   },
-   "need": 1
-  },
-  {
-   "id": "melanocytePigmentationProgramActivation__inguinalFreckling",
-   "agent": "Melanocyte Pigmentation Program Activation",
-   "effect": "raises",
-   "target": "Inguinal freckling",
-   "checklist": "symptoms",
-   "item_id": "HP:0030052",
-   "placed_by": "hand (G3.12m): the same melanocyte activation as cafe-au-lait macules gives freckles in the groin",
-   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give inguinal freckling. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name inguinal freckling itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "35267600",
-    "30187267"
-   ],
-   "seed_sentences": {
-    "35267600": [
-     "The NF1 gene protein is expressed primarily in neuronal, glial and melanocytic cells with mutations accounting for the typical widespread neurofibromas, and cutaneous manifestations including skin café-au-lait lesions, axillary and groin freckling, optic gliomas, Lisch nodules, skeletal deformities and learning disabilities [24]."
-    ],
-    "30187267": [
-     "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
-    ]
-   },
-   "lean": {
-    "name": "st_melanocytePigmentationProgramActivation_inguinalFreckling",
-    "text": "melanocyte pigmentation program activation raises inguinal freckling",
-    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_inguinalFreckling)"
-   },
-   "need": 1
-  },
-  {
-   "id": "schwannCellNeurofibromaInitiation__subcutaneousNeurofibroma",
-   "agent": "Schwann Cell Neurofibroma Initiation",
-   "effect": "raises",
-   "target": "Subcutaneous neurofibroma",
-   "checklist": "symptoms",
-   "item_id": "HP:0100698",
-   "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
-   "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or their precursors) proliferate and form subcutaneous neurofibroma. The quote must say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name subcutaneous neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "27482814"
-   ],
-   "seed_sentences": {
-    "27482814": [
-     "In this model system, Cre recombinase is expressed from desert hedgehog regulatory sequences at E12.5, with previous demonstration that inactivation of the Nf1 gene in Nf131&32F/31&32F; DhhCre mice (with exons 31 and 32 flanked by loxP sites) elicits the formation of plexiform and subcutaneous neurofibromas (Wu et al., 2008)."
-    ]
-   },
-   "lean": {
-    "name": "st_schwannCellNeurofibromaInitiation_subcutaneousNeurofibroma",
-    "text": "schwann cell neurofibroma initiation raises subcutaneous neurofibroma",
-    "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_subcutaneousNeurofibroma)"
-   },
-   "need": 1
-  },
-  {
-   "id": "mastCellRichNeurofibromaMicroenvironment__subcutaneousNeurofibroma",
-   "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
-   "effect": "raises",
-   "target": "Subcutaneous neurofibroma",
-   "checklist": "symptoms",
-   "item_id": "HP:0100698",
-   "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
-   "meaning": "In neurofibromatosis type 1, mast cells and the Nf1 haploinsufficient stroma of the tumour microenvironment promote the growth of subcutaneous neurofibroma. The quote must name mast cells (or the haploinsufficient microenvironment, macrophages or stroma) and say that they promote, are needed for or raise its formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name subcutaneous neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [],
-   "lean": {
-    "name": "st_mastCellRichNeurofibromaMicroenvironment_subcutaneousNeurofibroma",
-    "text": "mast cell-rich neurofibroma microenvironment raises subcutaneous neurofibroma",
-    "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_subcutaneousNeurofibroma)"
-   },
-   "need": 1
-  },
-  {
-   "id": "osteoblastOsteoclastRemodelingDefect__sphenoidWingDysplasia",
-   "agent": "Osteoblast-Osteoclast Remodeling Defect",
-   "effect": "raises",
-   "target": "Sphenoid wing dysplasia",
-   "checklist": "symptoms",
-   "item_id": "HP:6001124",
-   "placed_by": "hand (G3.12m): defective bone formation in the skull leaves the sphenoid wing dysplastic",
-   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to sphenoid wing dysplasia. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name sphenoid wing dysplasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "33921292"
-   ],
-   "seed_sentences": {
-    "33921292": [
-     "This assumption is all the more true given that the association of plexiform neurofibroma to sphenoid dysplasia can occur in more than half of all patients; in these cases, a plexiform tumor is thought to disrupt bone remodeling through complex mechanisms of vascular stealing and osteoclastic paracrine signaling [89]."
-    ]
-   },
-   "lean": {
-    "name": "st_osteoblastOsteoclastRemodelingDefect_sphenoidWingDysplasia",
-    "text": "osteoblast-osteoclast remodeling defect raises sphenoid wing dysplasia",
-    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_sphenoidWingDysplasia)"
-   },
-   "need": 1
-  },
-  {
-   "id": "opticPathwayGlioma__abnormalityOfVision",
-   "agent": "Optic Pathway Glioma",
-   "effect": "raises",
-   "target": "Abnormality of vision",
-   "checklist": "symptoms",
-   "item_id": "HP:0000504",
-   "placed_by": "hand (G3.12m): the glioma damages the optic nerve and so vision",
-   "meaning": "In neurofibromatosis type 1, optic pathway glioma (an optic nerve, chiasm or tract glioma) leads to abnormality of vision (or: abnormal vision, visual abnormalities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of vision itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "41971934",
-    "40331046",
-    "38804352",
-    "27923908"
-   ],
-   "seed_sentences": {
-    "41971934": [
-     "Annual clinical screening for common NF1-related conditions is recommended to prevent complications such as vision problems due to OPG or stroke from vascular abnormalities (3,5,7)."
-    ],
-    "40331046": [
-     "One of the most common brain tumors in NF1 patients is optic pathway gliomas, which are slow-growing pilocytic astrocytomas that can involve the optic nerves, chiasm, or tracts, often leading to vision problems [3, 18]."
-    ],
-    "38804352": [
-     "OPGs can occur anywhere along the optic pathway, from the optic nerve to the optic chiasm, and they can cause visual disturbances that can be either anatomical (strabismus-eye misalignment) or functional (by decreasing the visual field or visual acuity) [17]."
-    ],
-    "27923908": [
-     "In children with NF1, optical coherence tomography (OCT) is often used to monitor visual dysfunction secondary to OPG (Fisher et al., 2012)."
-    ]
-   },
-   "lean": {
-    "name": "st_opticPathwayGlioma_abnormalityOfVision",
-    "text": "optic nerve glioma raises abnormality of vision",
-    "claim": ".effect p_opticPathwayGlioma .pos (.phenotype p_abnormalityOfVision)"
-   },
-   "need": 1
-  },
-  {
-   "id": "opticPathwayGlioma__proptosis",
-   "agent": "Optic Pathway Glioma",
-   "effect": "raises",
-   "target": "Proptosis",
-   "checklist": "symptoms",
-   "item_id": "HP:0000520",
-   "placed_by": "hand (G3.12m): an intraorbital optic nerve glioma pushes the eye forward",
-   "meaning": "In neurofibromatosis type 1, optic pathway glioma (an optic nerve glioma, usually intraorbital) leads to proptosis (or: exophthalmos, ocular proptosis, anterior bulging of the globe). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proptosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "42006260",
-     "27257370",
-     "42491403",
-     "41341331",
-     "40274012"
-    ]
-   },
-   "seed_pmids": [
-    "42006260",
-    "27257370",
-    "42491403",
-    "41341331",
-    "40274012",
-    "41069021",
-    "37465080",
-    "34566848",
-    "34909339",
-    "35791167",
-    "32014052"
-   ],
-   "seed_sentences": {
-    "41069021": [
-     "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma."
-    ],
-    "37465080": [
-     "However, due to their location within the optic pathway, ~20-30% of those harboring NF1-OPGs will experience symptoms, including progressive vision loss, proptosis, diplopia, and precocious puberty."
-    ],
-    "34566848": [
-     "The majority of OPG patients suffer in childhood, younger than 7 years of age, and this lesion, localized within the optic pathway or brainstem, can result in unilateral proptosis, visual acuity loss, or field defects (100)."
-    ],
-    "40274012": [
-     "Symptomatically, optic pathway gliomas can cause proptosis and vision loss if located along the optic nerve."
-    ],
-    "34909339": [
-     "LGOPGs can be asymptomatic or unprogressive; over time, however, it can lead to eye proptosis, vision loss, and precocious puberty in about 50% of pediatric patients with females affected three to five times more than males [8]."
-    ],
-    "35791167": [
-     "Ocular manifestations include iris Lisch nodules (do not interfere with vision), and optic nerve gliomas (causing vision loss and proptosis).[1]"
-    ],
-    "32014052": [
-     "OPG can cause a rapid onset of proptosis associated with moderate-to-severe visual loss in the affected eye; or to abnormal ophthalmological examinations without any visual symptoms [123, 127, 129].."
-    ],
-    "27257370": [
-     "Optic nerve glioma may cause strabismus and proptosis, and palpebral neurofibroma may reach considerable size and occasionally show malignant transformation."
-    ]
-   },
-   "lean": {
-    "name": "st_opticPathwayGlioma_proptosis",
-    "text": "optic nerve glioma raises proptosis",
-    "claim": ".effect p_opticPathwayGlioma .pos (.phenotype p_proptosis)"
-   },
-   "need": 1
-  },
-  {
-   "id": "plexiformNeurofibromas__proptosis",
-   "agent": "Plexiform Neurofibromas",
-   "effect": "raises",
-   "target": "Proptosis",
-   "checklist": "symptoms",
-   "item_id": "HP:0000520",
-   "placed_by": "hand (G3.12m): an orbital plexiform neurofibroma pushes the eye forward",
-   "meaning": "In neurofibromatosis type 1, plexiform neurofibromas (here an orbital, periorbital or orbitotemporal plexiform neurofibroma) lead to proptosis (or: exophthalmos, ocular proptosis, anterior bulging of the globe). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proptosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "42006260",
-     "27257370",
-     "42491403",
-     "41341331",
-     "40274012"
-    ]
-   },
-   "seed_pmids": [
-    "42006260",
-    "27257370",
-    "42491403",
-    "41341331",
-    "40274012",
-    "41069021",
-    "41323161",
-    "40551856"
-   ],
-   "seed_sentences": {
-    "41069021": [
-     "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma."
-    ],
-    "42491403": [
-     "Upper eyelid plexiform neurofibromas are an important manifestation of NF1 and can lead to facial disfigurement, ptosis, visual obstruction, and even proptosis and compressive optic neuropathy in severe cases."
-    ],
-    "41323161": [
-     "It may also cause symptoms such as proptosis, pulsatile exophthalmos and strabismus, which are often associated with OPPNs [2]."
-    ],
-    "40551856": [
-     "PN represent a less common manifestation of NF1 and can cause ptosis, strabismus, proptosis, and decreased vision [6, 7].",
-     "Aside from the esthetic deformities, PNs can cause a variety of functional issues, such as ptosis, strabismus, proptosis, and decreased vision."
-    ]
-   },
-   "lean": {
-    "name": "st_plexiformNeurofibromas_proptosis",
-    "text": "plexiform neurofibroma raises proptosis",
-    "claim": ".effect p_plexiformNeurofibromas .pos (.phenotype p_proptosis)"
-   },
-   "need": 1
-  },
-  {
-   "id": "spinalNeurofibroma__paraparesis",
-   "agent": "Spinal neurofibroma",
-   "effect": "raises",
-   "target": "Paraparesis",
-   "checklist": "symptoms",
-   "item_id": "HP:0002385",
-   "placed_by": "hand (G3.12m): spinal neurofibromas compress the cord and weaken both legs",
-   "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord) leads to paraparesis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "9529361",
-    "42548028",
-    "23812910",
-    "22939192",
-    "15080963"
-   ],
-   "seed_sentences": {
-    "42548028": [
-     "In 1974, Witwicki et al [10] described the first reported case, involving a 22-year-old woman with heart disease, paraparesis due to neurofibroma, and coexisting MFS and NF1."
-    ],
-    "23812910": [
-     "The large burden of morbidity identified to date in this patient group is due to the effects of non-malignant spinal tumours, with high rates of pain, reduced mobility and paraparesis."
-    ],
-    "22939192": [
-     "Postpartum paraparesis from spinal neurofibroma.",
-     "To the best of our knowledge, rapid paraparesis caused by a spinal neurofibroma has never been reported in a peripartum setting."
-    ],
-    "15080963": [
-     "Paraparesis was due to an intraspinal neurofibroma causing cord compression at the cervicodorsal junction."
-    ]
-   },
-   "lean": {
-    "name": "st_spinalNeurofibroma_paraparesis",
-    "text": "spinal neurofibroma raises paraparesis",
-    "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_paraparesis)"
-   },
-   "need": 1
-  },
-  {
-   "id": "spinalNeurofibroma__paresthesia",
-   "agent": "Spinal neurofibroma",
-   "effect": "raises",
-   "target": "Paresthesia",
-   "checklist": "symptoms",
-   "item_id": "HP:0003401",
-   "placed_by": "hand (G3.12m): spinal neurofibromas compress nerve roots and give paresthesia",
-   "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord or nerve roots) leads to paresthesia (or: paresthesias). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paresthesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "42491403"
-    ]
-   },
-   "seed_pmids": [
-    "42491403",
-    "37217995",
-    "35251852",
-    "28867317"
-   ],
-   "seed_sentences": {
-    "37217995": [
-     "Vestibular schwannoma can present with hearing loss, dizziness, and tinnitus, while spinal tumor leads to debilitating pain, muscle weakness, or paresthesias."
-    ],
-    "35251852": [
-     "Many patients will suffer from nerve-related symptoms such as paresthesia or weakness, which may be due to local compression or infiltration by the tumor [3,4]."
-    ],
-    "28867317": [
-     "The majority of NF1-associated spine neurofibromas are asymptomatic; however, a minority of patients will experience neurologic symptoms that can range from mild paresthesia, radiculopathy, myelopathy, and focal weakness to quadriplegia in extreme cases."
-    ]
-   },
-   "lean": {
-    "name": "st_spinalNeurofibroma_paresthesia",
-    "text": "spinal neurofibroma raises paresthesia",
-    "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_paresthesia)"
-   },
-   "need": 1
-  },
-  {
-   "id": "spinalNeurofibroma__lowerLimbMuscleWeakness",
-   "agent": "Spinal neurofibroma",
-   "effect": "raises",
-   "target": "Lower limb muscle weakness",
-   "checklist": "symptoms",
-   "item_id": "HP:0007340",
-   "placed_by": "hand (G3.12m): spinal neurofibromas compress the cord and weaken the legs",
-   "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord or nerve roots) leads to lower limb muscle weakness (or: weakness of the legs). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lower limb muscle weakness itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "35140902",
-    "37217995"
-   ],
-   "seed_sentences": {
-    "35140902": [
-     "In addition to deformity affecting appearance and movement, symptoms such as pain, lower extremity numbness, lower extremity weakness, and urinary disturbance cauda equina compression are also the reasons why patients are seen, often because of a deformed spine or a paravertebral neurofibroma compressing the spinal canal and nerve roots inward [6]."
-    ],
-    "37217995": [
-     "Vestibular schwannoma can present with hearing loss, dizziness, and tinnitus, while spinal tumor leads to debilitating pain, muscle weakness, or paresthesias."
-    ]
-   },
-   "lean": {
-    "name": "st_spinalNeurofibroma_lowerLimbMuscleWeakness",
-    "text": "spinal neurofibroma raises lower limb muscle weakness",
-    "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_lowerLimbMuscleWeakness)"
-   },
-   "need": 1
-  },
-  {
-   "id": "contiguousGeneDeletionAt17q112__tallStature",
-   "agent": "Contiguous-Gene Deletion at 17q11.2",
-   "effect": "raises",
-   "target": "Tall stature",
-   "checklist": "symptoms",
-   "item_id": "HP:0000098",
-   "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted SUZ12 or RNF135 makes patients tall",
-   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to tall stature (or: tall-for-age stature, being taller than others, increased linear growth), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to tall stature itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists tall stature among the features of the deletion syndrome.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "20543202",
-    "28213670",
-    "17632510",
-    "34566848",
-    "31652930"
-   ],
-   "seed_sentences": {
-    "28213670": [
-     "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)."
-    ],
-    "17632510": [
-     "17q11 microdeletions that encompass NF1 cause 5%-10% of cases of neurofibromatosis type 1, and individuals with microdeletions are typically taller than individuals with intragenic NF1 mutations, suggesting that deletion of a neighboring gene might promote human growth."
-    ],
-    "34566848": [
-     "In addition, both loss-of-function mutations of ring finger protein 135 (RNF135) and microdeletion of NF1-REPa to REPb including RNF135 contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features, and variable additional features in NF1 patients (38)."
-    ],
-    "31652930": [
-     "RNF135 loss-of-function mutations, as well as an NF1-REPa to NF1-REPb deletion including this gene, have been implicated in an overgrowth syndrome which includes tall stature, macrocephaly, dysmorphic features, and variable additional features, including learning disability [39]."
-    ]
-   },
-   "lean": {
-    "name": "st_contiguousGeneDeletionAt17q112_tallStature",
-    "text": "contiguous-gene deletion at 17q11.2 raises tall stature",
-    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_tallStature)"
-   },
-   "need": 1
-  },
-  {
-   "id": "contiguousGeneDeletionAt17q112__largeHands",
-   "agent": "Contiguous-Gene Deletion at 17q11.2",
-   "effect": "raises",
-   "target": "Large hands",
-   "checklist": "symptoms",
-   "item_id": "HP:0001176",
-   "placed_by": "hand (G3.12m): SUZ12 haploinsufficiency gives large hands",
-   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to large hands (or: disproportionately large hands), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to large hands itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists large hands among the features of the deletion syndrome.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "20543202",
-    "38448973",
-    "35885913"
-   ],
-   "seed_sentences": {
-    "38448973": [
-     "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]."
-    ],
-    "35885913": [
-     "NF1 whole-gene deletion, affecting approximately 4% of NF1 patients, causes severe form of the disease, characterized by cutaneous neurofibromas earlier in life, development of larger number of tumors, including MPNSTs, more frequent and more severe cognitive abnormalities, somatic overgrowth, large hands and feet, and dysmorphic facial features [25,26,27,28]."
-    ]
-   },
-   "lean": {
-    "name": "st_contiguousGeneDeletionAt17q112_largeHands",
-    "text": "contiguous-gene deletion at 17q11.2 raises large hands",
-    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_largeHands)"
-   },
-   "need": 1
-  },
-  {
-   "id": "contiguousGeneDeletionAt17q112__jointHypermobility",
-   "agent": "Contiguous-Gene Deletion at 17q11.2",
-   "effect": "raises",
-   "target": "Joint hypermobility",
-   "checklist": "symptoms",
-   "item_id": "HP:0001382",
-   "placed_by": "hand (G3.12m): SUZ12 haploinsufficiency gives joint laxity",
-   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to joint hypermobility (or: joint laxity, joint hyperlaxity, hyperextensible joints), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to joint hypermobility itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists joint hypermobility among the features of the deletion syndrome.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "20543202",
-    "38448973"
-   ],
-   "seed_sentences": {
-    "38448973": [
-     "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]."
-    ]
-   },
-   "lean": {
-    "name": "st_contiguousGeneDeletionAt17q112_jointHypermobility",
-    "text": "contiguous-gene deletion at 17q11.2 raises joint hypermobility",
-    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_jointHypermobility)"
-   },
-   "need": 1
-  },
-  {
-   "id": "contiguousGeneDeletionAt17q112__overgrowth",
-   "agent": "Contiguous-Gene Deletion at 17q11.2",
-   "effect": "raises",
-   "target": "Overgrowth",
-   "checklist": "symptoms",
-   "item_id": "HP:0001548",
-   "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted SUZ12 or RNF135 gives overgrowth",
-   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to overgrowth (or: somatic overgrowth, childhood or postnatal overgrowth), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to overgrowth itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists overgrowth among the features of the deletion syndrome.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "34604833"
-    ]
-   },
-   "seed_pmids": [
-    "34604833",
-    "34535841",
-    "34681033",
-    "38448973",
-    "28213670",
-    "17632510"
-   ],
-   "seed_sentences": {
-    "34535841": [
-     "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene."
-    ],
-    "34681033": [
-     "Thus, it may be inferred that the heterozygous loss of SUZ12 resulting in SUZ12 haploinsufficiency is likely to contribute to the overgrowth phenotype observed in patients with type 1 NF1 microdeletions."
-    ],
-    "38448973": [
-     "Altogether, SUZ12 haploinsufficiency can more certainly be at least in part responsible for the learning disabilities and the overgrowth phenotype observed in some NF1-deleted patients."
-    ],
-    "28213670": [
-     "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)."
-    ],
-    "17632510": [
-     "These data identify RNF135 as causative of a new overgrowth syndrome and demonstrate that RNF135 haploinsufficiency contributes to the phenotype of NF1 microdeletion cases."
-    ]
-   },
-   "lean": {
-    "name": "st_contiguousGeneDeletionAt17q112_overgrowth",
-    "text": "contiguous-gene deletion at 17q11.2 raises overgrowth",
-    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_overgrowth)"
-   },
-   "need": 1
-  },
-  {
-   "id": "contiguousGeneDeletionAt17q112__abnormalFacialShape",
-   "agent": "Contiguous-Gene Deletion at 17q11.2",
-   "effect": "raises",
-   "target": "Abnormal facial shape",
-   "checklist": "symptoms",
-   "item_id": "HP:0001999",
-   "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted genes (SUZ12, RNF135) gives the facial dysmorphism",
-   "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to abnormal facial shape (or: facial dysmorphism, dysmorphic facial features, dysmorphic facies), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to abnormal facial shape itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists abnormal facial shape among the features of the deletion syndrome.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "42088742",
-     "41987183"
-    ]
-   },
-   "seed_pmids": [
-    "42088742",
-    "41987183",
-    "34535841",
-    "34681033",
-    "28213670",
-    "28981936"
-   ],
-   "seed_sentences": {
-    "34535841": [
-     "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene."
-    ],
-    "34681033": [
-     "Hemizygosity of SUZ12 is likely to contribute to the facial dysmorphic features of patients with type 1 NF1 deletions."
-    ],
-    "28213670": [
-     "A dysmorphic facial appearance is the most commonly observed feature in patients with NF1 microdeletions (Table 1) and is probably caused by haploinsufficiency for a gene or genes located within the deletion interval."
-    ],
-    "28981936": [
-     "Conclusion The de novo 17q11.2 microdeletion probably underlies the facial abnormalities and neurofibromatosis in the patient."
-    ]
-   },
-   "lean": {
-    "name": "st_contiguousGeneDeletionAt17q112_abnormalFacialShape",
-    "text": "contiguous-gene deletion at 17q11.2 raises abnormal facial shape",
-    "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_abnormalFacialShape)"
-   },
-   "need": 1
-  }
- ]
+  "links": [
+    {
+      "id": "osteoblastOsteoclastRemodelingDefect__pectusExcavatum",
+      "agent": "Osteoblast-Osteoclast Remodeling Defect",
+      "effect": "raises",
+      "target": "Pectus excavatum",
+      "checklist": "symptoms",
+      "item_id": "HP:0000767",
+      "placed_by": "hand (G3.12m): abnormal growth of the ribs and sternum sinks the chest",
+      "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to pectus excavatum. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name pectus excavatum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "40225171"
+      ],
+      "seed_sentences": {
+        "40225171": [
+          "These data therefore support the assumption that the pectus excavatum of this patient was a manifestation of NF1 and was driven by a copy neutral SDI in the pathological tissue.",
+          "In line with the limited previous studies, our findings suggest that SDI of NF1 is a relevant contributing factor in the pathogenesis of skeletal abnormalities in NF1, including anterior chest wall deformities."
+        ]
+      },
+      "lean": {
+        "name": "st_osteoblastOsteoclastRemodelingDefect_pectusExcavatum",
+        "text": "osteoblast-osteoclast remodeling defect raises pectus excavatum",
+        "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_pectusExcavatum)"
+      },
+      "need": 1
+    },
+    {
+      "id": "melanocytePigmentationProgramActivation__cafeAuLaitSpot",
+      "agent": "Melanocyte Pigmentation Program Activation",
+      "effect": "raises",
+      "target": "Cafe-au-lait spot",
+      "checklist": "symptoms",
+      "item_id": "HP:0000957",
+      "placed_by": "is_a: HP:0007565 Multiple cafe-au-lait spots (child)",
+      "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give cafe-au-lait spot (or: Cafe au lait spots, Cafe-au-lait macule, Cafe-au-lait macules). The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name cafe-au-lait spot itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "41133725",
+        "39355740",
+        "42088742"
+      ],
+      "seed_sentences": {
+        "41133725": [
+          "The extensive emergence of cNFs in our patient, despite the absence of systemic involvement, may indicate that the NF1 mutation selectively impacted Schwann cell precursors while preserving other cell types commonly associated with NF1 manifestations, such as melanocytes, which are responsible for café-au-lait spots and Lisch nodules."
+        ],
+        "39355740": [
+          "Conclusions Melanocyte proliferation and migration leading to CALMs in NF1 arises from biallelic NF1 loss, resulting in RAS/MAPK pathway activation, and reduced expression of the tumour suppressor PEDF."
+        ],
+        "42088742": [
+          "Both lentigines and CALMs are caused by increased melanin production and can occur as an isolated condition or as part of rare, multisystem genetic syndromes, including Peutz‐Jeghers syndrome (PJS), Leopard syndrome (LS), Carney complex (CNC), and Neurofibromatosis type 1 (NF1) [7, 8, 9, 10]."
+        ]
+      },
+      "lean": {
+        "name": "st_melanocytePigmentationProgramActivation_cafeAuLaitSpot",
+        "text": "melanocyte pigmentation program activation raises cafe-au-lait spot",
+        "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_cafeAuLaitSpot)"
+      },
+      "need": 1
+    },
+    {
+      "id": "melanocytePigmentationProgramActivation__axillaryAndInguinalFreckling",
+      "agent": "Melanocyte Pigmentation Program Activation",
+      "effect": "raises",
+      "target": "Axillary freckling",
+      "checklist": "symptoms",
+      "item_id": "HP:0000997",
+      "placed_by": "hand (G3.12m): the same melanocyte activation as cafe-au-lait macules gives freckles in the armpit",
+      "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give axillary freckling. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name axillary freckling itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "33872193",
+        "16961930",
+        "35267600",
+        "30187267"
+      ],
+      "seed_sentences": {
+        "33872193": [
+          "Café au lait macules and axillary freckling are features of Legius syndrome and NF1 that affect melanocytes."
+        ],
+        "16961930": [
+          "Increased macular pigmentations visible in café-au-lait-macules (CALMs) and in axillary freckling are among the first clinical signs of NF1 [10]."
+        ],
+        "35267600": [
+          "The NF1 gene protein is expressed primarily in neuronal, glial and melanocytic cells with mutations accounting for the typical widespread neurofibromas, and cutaneous manifestations including skin café-au-lait lesions, axillary and groin freckling, optic gliomas, Lisch nodules, skeletal deformities and learning disabilities [24]."
+        ],
+        "30187267": [
+          "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
+        ]
+      },
+      "lean": {
+        "name": "st_melanocytePigmentationProgramActivation_axillaryAndInguinalFreckling",
+        "text": "melanocyte pigmentation program activation raises axillary freckling",
+        "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_axillaryAndInguinalFreckling)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalGABAergicPlasticityDefect__intellectualDisability",
+      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+      "effect": "raises",
+      "target": "Intellectual disability",
+      "checklist": "symptoms",
+      "item_id": "HP:0001249",
+      "placed_by": "hand (G3.12m): raised GABA release in NF1 impairs synaptic plasticity and learning",
+      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause intellectual disability (or: Nonprogressive intellectual disability, Nonprogressive mental retardation). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name intellectual disability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "28213670"
+      ],
+      "seed_sentences": {
+        "28213670": [
+          "Many studies have indicated that dysfunction of synapse formation, shape or density and synaptic plasticity cause intellectual disability and neuropsychiatric disorders (reviewed by Pittenger 2013; Srivastava and Schwartz 2014).",
+          "Synaptic plasticity and structural changes of the synapse have been suggested to cause cognitive and functional defects observed in intellectual disability, autism spectrum disorders and schizophrenia (Bernardinelli et al. 2014)."
+        ]
+      },
+      "lean": {
+        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_intellectualDisability",
+        "text": "neurodevelopmental gabaergic plasticity defect raises intellectual disability",
+        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_intellectualDisability)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalGABAergicPlasticityDefect__hypotonia",
+      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+      "effect": "raises",
+      "target": "Hypotonia",
+      "checklist": "symptoms",
+      "item_id": "HP:0001252",
+      "placed_by": "hand (G3.12m): the neurodevelopmental defect lowers muscle tone",
+      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause hypotonia (or: Muscle hypotonia, Muscular hypotonia). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name hypotonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_hypotonia",
+        "text": "neurodevelopmental gabaergic plasticity defect raises hypotonia",
+        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_hypotonia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalGABAergicPlasticityDefect__mildIntellectualDisability",
+      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+      "effect": "raises",
+      "target": "Mild intellectual disability",
+      "checklist": "symptoms",
+      "item_id": "HP:0001256",
+      "placed_by": "hand (G3.12m): raised GABA release in NF1 impairs synaptic plasticity and learning",
+      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause mild intellectual disability. The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name mild intellectual disability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_mildIntellectualDisability",
+        "text": "neurodevelopmental gabaergic plasticity defect raises mild intellectual disability",
+        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_mildIntellectualDisability)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalGABAergicPlasticityDefect__globalDevelopmentalDelay",
+      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+      "effect": "raises",
+      "target": "Global developmental delay",
+      "checklist": "symptoms",
+      "item_id": "HP:0001263",
+      "placed_by": "hand (G3.12m): the neurodevelopmental plasticity defect delays development",
+      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause global developmental delay (or: Delayed cognitive development, Delayed development, Delayed developmental milestones, Delayed intellectual development, Delayed milestones, Delayed psychomotor development, Developmental delay, Developmental delay in early childhood, Developmental delay, global, Developmental retardation, GDD, Lack of psychomotor development, Motor and developmental delay, Motormental retardation, Psychomotor delay, Psychomotor development deficiency, Psychomotor development failure, Psychomotor developmental delay, Retarded development, Retarded mental development, Retarded psychomotor development). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name global developmental delay itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_globalDevelopmentalDelay",
+        "text": "neurodevelopmental gabaergic plasticity defect raises global developmental delay",
+        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_globalDevelopmentalDelay)"
+      },
+      "need": 1
+    },
+    {
+      "id": "melanocytePigmentationProgramActivation__freckling",
+      "agent": "Melanocyte Pigmentation Program Activation",
+      "effect": "raises",
+      "target": "Freckling",
+      "checklist": "symptoms",
+      "item_id": "HP:0001480",
+      "placed_by": "hand (G3.12m): NF1-deficient melanocytes overproduce pigment in small patches, seen as freckles",
+      "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give freckling. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name freckling itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "38675481",
+        "41362125",
+        "29290338",
+        "30187267"
+      ],
+      "seed_sentences": {
+        "38675481": [
+          "Freckles are small, smooth, light or dark brown patches located around the exposed body—mainly on the face, limbs, and back—which are characterized by a localized increase in melanin pigment production."
+        ],
+        "41362125": [
+          "Freckles, also known as ephelides, are localized areas of hypermelanosis caused by a mosaic distribution of melanocytes with diverse melanocortin 1 receptor (MC1R) polymorphisms, resulting in varied skin responses to UV radiation."
+        ],
+        "29290338": [
+          "The factors contributing to the phenotypic variability include (1) age dependency of some of the NF1 features,29, 75, 76 (2) timing, cell of origin, and number of second hits in specific cells, resulting in presence and number of CALMs, freckling, tibial dysplasia, neurofibromas, and other tumors,77 (3) post-zygotic mosaicism for the first NF1 hit in mosaic individuals,77 (4) the enormous NF1 allelic heterogeneity,78 (5) occasional presence of two different NF1 pathogenic variants segregating within a family (see MAD-R9.232; Table S1 and Figure S5) or the occurrence of two independent mutations, one in NF1 and the other in a different gene, within an individual (see UAB-R624 with the NF1/PTPN11 mutations and UF-R1 with the NF1/KIT mutations; Table S1), (6) modifying genes,79 and (7) environmental factors (e.g., number of pregnancies).80 To date, two studies have identified potential modifying genes, unlinked to the NF1 locus, associated with the severity of NF1 presentation.81, 82 Pasmant et al. demonstrated that a high number of plexiform neurofibromas has been significantly associated with allele T of SNP rs2151280 of ANRIL (MIM: 613149).81 Pemov et al. reported a correlation of two common SNPs (rs4660761 and rs7161), located between DPH2 (MIM: 603456) and ATP6V0B (MIM: 603717), as well as of SNP rs1800934 in MSH6 (MIM: 600678) with the number of CALMs.82 Further studies are needed to confirm these findings."
+        ],
+        "30187267": [
+          "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
+        ]
+      },
+      "lean": {
+        "name": "st_melanocytePigmentationProgramActivation_freckling",
+        "text": "melanocyte pigmentation program activation raises freckling",
+        "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_freckling)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalGABAergicPlasticityDefect__memoryImpairment",
+      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+      "effect": "raises",
+      "target": "Memory impairment",
+      "checklist": "symptoms",
+      "item_id": "HP:0002354",
+      "placed_by": "hand (G3.12m): raised GABA release impairs hippocampal long-term potentiation and so memory",
+      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause memory impairment. The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name memory impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "40127956",
+        "39340758",
+        "36037004"
+      ],
+      "seed_sentences": {
+        "40127956": [
+          "Another approach involves targeting GABAergic dysregulation, which underlies working memory impairments seen in people and mice with NF1 (Costa et al. 2002; Cui et al. 2008; Shilyansky et al. 2010; Violante et al. 2013) using transcranial noninvasive brain stimulation (Garg et al. 2022)."
+        ],
+        "39340758": [
+          "The preclinical results all converge onto the same neurophysiological mechanism that links learning and memory deficits in Nf1 mice with decreased plasticity that originates from an increased firing of inhibitory interneurons."
+        ],
+        "36037004": [
+          "Consistent with this idea, Nf1+/− mice showed increased GABA release in the hippocampus, which was restored following the pharmacological inhibition of ERK signaling (Fig. 3), and visuospatial learning and/or memory deficits were rescued by inhibition of the GABAA receptor (Cui et al., 2008)."
+        ]
+      },
+      "lean": {
+        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_memoryImpairment",
+        "text": "neurodevelopmental gabaergic plasticity defect raises memory impairment",
+        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_memoryImpairment)"
+      },
+      "need": 1
+    },
+    {
+      "id": "osteoblastOsteoclastRemodelingDefect__skeletalDysplasia",
+      "agent": "Osteoblast-Osteoclast Remodeling Defect",
+      "effect": "raises",
+      "target": "Skeletal dysplasia",
+      "checklist": "symptoms",
+      "item_id": "HP:0002652",
+      "placed_by": "hand (G3.12m): NF1-deficient osteoblasts and overactive osteoclasts malform bone",
+      "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to skeletal dysplasia. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name skeletal dysplasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "24465906"
+      ],
+      "seed_sentences": {
+        "24465906": [
+          "Skeletal dysplasia in Nf1Prx1 mice is primarily caused by decreased proliferation and premature hypertrophy of the growth plate chondrocytes and secondly by increased osteoblast proliferation and impaired differentiation [11]."
+        ]
+      },
+      "lean": {
+        "name": "st_osteoblastOsteoclastRemodelingDefect_skeletalDysplasia",
+        "text": "osteoblast-osteoclast remodeling defect raises skeletal dysplasia",
+        "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_skeletalDysplasia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "osteoblastOsteoclastRemodelingDefect__recurrentFractures",
+      "agent": "Osteoblast-Osteoclast Remodeling Defect",
+      "effect": "raises",
+      "target": "Recurrent fractures",
+      "checklist": "symptoms",
+      "item_id": "HP:0002757",
+      "placed_by": "hand (G3.12m): poor bone formation and mineralisation lets bones break again and again",
+      "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to recurrent fractures (or: Frequent fractures). The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name recurrent fractures itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "26822862",
+        "32326947",
+        "42635746"
+      ],
+      "seed_sentences": {
+        "26822862": [
+          "It is also known that a pathogenic Nf1 mutation results in increased osteoclastic activity32, leading to an imbalanced bone remodelling process and consequently to fracture reoccurrence."
+        ],
+        "32326947": [
+          "Over 50% of NF1 patients show reduced BMD starting from childhood, not allowing the achievement of correct peak bone mass and predisposing them to a high risk of fragility fractures in adulthood."
+        ],
+        "42635746": [
+          "Neurofibromatosis type 1 is associated with increased bone fragility and delayed fracture healing due to impaired osteoblastic differentiation, reduced mineralization capacity, and increased osteoclastic activity."
+        ]
+      },
+      "lean": {
+        "name": "st_osteoblastOsteoclastRemodelingDefect_recurrentFractures",
+        "text": "osteoblast-osteoclast remodeling defect raises recurrent fractures",
+        "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_recurrentFractures)"
+      },
+      "need": 1
+    },
+    {
+      "id": "osteoblastOsteoclastRemodelingDefect__genuValgum",
+      "agent": "Osteoblast-Osteoclast Remodeling Defect",
+      "effect": "raises",
+      "target": "Genu valgum",
+      "checklist": "symptoms",
+      "item_id": "HP:0002857",
+      "placed_by": "hand (G3.12m): abnormal growth of the long bones bends the knees inward",
+      "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to genu valgum (or: Genu valga, Genu valgus, Genua valga, Knee joint valgus deformity). The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name genu valgum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_osteoblastOsteoclastRemodelingDefect_genuValgum",
+        "text": "osteoblast-osteoclast remodeling defect raises genu valgum",
+        "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_genuValgum)"
+      },
+      "need": 1
+    },
+    {
+      "id": "osteoblastOsteoclastRemodelingDefect__slenderLongBone",
+      "agent": "Osteoblast-Osteoclast Remodeling Defect",
+      "effect": "raises",
+      "target": "Slender long bone",
+      "checklist": "symptoms",
+      "item_id": "HP:0003100",
+      "placed_by": "hand (G3.12m): defective cortical bone formation leaves long bones thin and bowed",
+      "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to slender long bone (or: Gracile long bones, Slender, gracile long tubular bones, Thin, gracile long bones). The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name slender long bone itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_osteoblastOsteoclastRemodelingDefect_slenderLongBone",
+        "text": "osteoblast-osteoclast remodeling defect raises slender long bone",
+        "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_slenderLongBone)"
+      },
+      "need": 1
+    },
+    {
+      "id": "schwannCellNeurofibromaInitiation__symmetricSpinalNerveRootNeurofibromas",
+      "agent": "Schwann Cell Neurofibroma Initiation",
+      "effect": "raises",
+      "target": "Symmetric spinal nerve root neurofibromas",
+      "checklist": "symptoms",
+      "item_id": "HP:0006851",
+      "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
+      "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or their precursors) proliferate and form symmetric spinal nerve root neurofibromas (or: Spinal nerve root neurofibromas, symmetric, multiple). The quote must say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name symmetric spinal nerve root neurofibromas itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_schwannCellNeurofibromaInitiation_symmetricSpinalNerveRootNeurofibromas",
+        "text": "schwann cell neurofibroma initiation raises symmetric spinal nerve root neurofibromas",
+        "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_symmetricSpinalNerveRootNeurofibromas)"
+      },
+      "need": 1
+    },
+    {
+      "id": "mastCellRichNeurofibromaMicroenvironment__symmetricSpinalNerveRootNeurofibromas",
+      "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
+      "effect": "raises",
+      "target": "Symmetric spinal nerve root neurofibromas",
+      "checklist": "symptoms",
+      "item_id": "HP:0006851",
+      "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
+      "meaning": "In neurofibromatosis type 1, mast cells and the Nf1 haploinsufficient stroma of the tumour microenvironment promote the growth of symmetric spinal nerve root neurofibromas (or: Spinal nerve root neurofibromas, symmetric, multiple). The quote must name mast cells (or the haploinsufficient microenvironment, macrophages or stroma) and say that they promote, are needed for or raise its formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name symmetric spinal nerve root neurofibromas itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_mastCellRichNeurofibromaMicroenvironment_symmetricSpinalNerveRootNeurofibromas",
+        "text": "mast cell-rich neurofibroma microenvironment raises symmetric spinal nerve root neurofibromas",
+        "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_symmetricSpinalNerveRootNeurofibromas)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalGABAergicPlasticityDefect__attentionDeficitHyperactivityDisorder",
+      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+      "effect": "raises",
+      "target": "Attention deficit hyperactivity disorder",
+      "checklist": "symptoms",
+      "item_id": "HP:0007018",
+      "placed_by": "hand (G3.12m): disturbed inhibitory and dopaminergic signalling in NF1 brains gives attention deficits",
+      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause attention deficit hyperactivity disorder (or: ADHD). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name attention deficit hyperactivity disorder itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_attentionDeficitHyperactivityDisorder",
+        "text": "neurodevelopmental gabaergic plasticity defect raises attention deficit hyperactivity disorder",
+        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_attentionDeficitHyperactivityDisorder)"
+      },
+      "need": 1
+    },
+    {
+      "id": "melanocytePigmentationProgramActivation__fewCafeAuLaitSpots",
+      "agent": "Melanocyte Pigmentation Program Activation",
+      "effect": "raises",
+      "target": "Few cafe-au-lait spots",
+      "checklist": "symptoms",
+      "item_id": "HP:0007429",
+      "placed_by": "hand (G3.12m): NF1-deficient melanocytes give cafe-au-lait spots, here few of them",
+      "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give few cafe-au-lait spots. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name few cafe-au-lait spots itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_melanocytePigmentationProgramActivation_fewCafeAuLaitSpots",
+        "text": "melanocyte pigmentation program activation raises few cafe-au-lait spots",
+        "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_fewCafeAuLaitSpots)"
+      },
+      "need": 1
+    },
+    {
+      "id": "melanocytePigmentationProgramActivation__generalizedHyperpigmentation",
+      "agent": "Melanocyte Pigmentation Program Activation",
+      "effect": "raises",
+      "target": "Generalized hyperpigmentation",
+      "checklist": "symptoms",
+      "item_id": "HP:0007440",
+      "placed_by": "hand (G3.12m): melanocyte activation spread over the skin darkens it as a whole",
+      "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give generalized hyperpigmentation (or: Generalised hyperpigmentation). The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name generalized hyperpigmentation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_melanocytePigmentationProgramActivation_generalizedHyperpigmentation",
+        "text": "melanocyte pigmentation program activation raises generalized hyperpigmentation",
+        "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_generalizedHyperpigmentation)"
+      },
+      "need": 1
+    },
+    {
+      "id": "glialProgenitorHyperproliferation__astrocytoma",
+      "agent": "Glial Progenitor Hyperproliferation",
+      "effect": "raises",
+      "target": "Astrocytoma",
+      "checklist": "symptoms",
+      "item_id": "HP:0009592",
+      "placed_by": "hand (G3.12m): NF1-null glial progenitors overgrow and form astrocytomas",
+      "meaning": "In neurofibromatosis type 1, overgrowth of NF1-deficient glial (neuroglial) progenitor or stem cells gives rise to astrocytoma. The quote must say that NF1 loss in glial, neuroglial or neural progenitor or stem cells, or their overgrowth, causes or gives rise to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name astrocytoma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "23222849",
+        "17979879"
+      ],
+      "seed_sentences": {
+        "23222849": [
+          "Since the few brain tumors with presumed polyclonal origins were high-grade gliomas, we favor a model of low-grade pediatric astrocytoma development in which tumors arise from a single population of glial progenitors during fetal or early postnatal life.",
+          "Collectively, these studies have revealed that the unique pattern of low-grade astrocytoma development (predominantly in the optic pathway/brainstem of children) reflects the coupling of at least two requirements: (1) Nf1 loss in specific neuroglial progenitor cells (third ventricle or brainstem) during a defined temporal window (embryonic development) (Lee et al. 2010, 2012) and (2) a supportive local microenvironment composed of critical molecular signals (Warrington et al. 2007, 2010) and non-neoplastic cell types (Daginakatte and Gutmann 2007; Daginakatte et al. 2008)."
+        ],
+        "17979879": [
+          "Several recent lines of evidence support the concept that certain brain cancers including medulloblastomas, astrocytomas, GBMs, oligodendrogliomas and ependymomas could derive from the malignant transformation of neural stem cells (NSCs) or more restricted-neuronal and glial cell lineage precursors into brain cancer progenitor cells also designated as brain tumour stem cells (BTSCs) [15, 41, 52, 66, 67, 72, 73, 82, 180–182]."
+        ]
+      },
+      "lean": {
+        "name": "st_glialProgenitorHyperproliferation_astrocytoma",
+        "text": "glial progenitor hyperproliferation raises astrocytoma",
+        "claim": ".effect s_glialProgenitorHyperproliferation .pos (.phenotype p_astrocytoma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "opticGliomaMTORDependentMaintenance__glioma",
+      "agent": "Optic Glioma mTOR-Dependent Maintenance",
+      "effect": "raises",
+      "target": "Glioma",
+      "checklist": "symptoms",
+      "item_id": "HP:0009733",
+      "placed_by": "is_a: HP:0009734 Optic nerve glioma (child)",
+      "meaning": "In neurofibromatosis type 1, mTOR-driven growth of NF1-deficient astrocytes produces glioma. The quote must say that mTOR activity (or its inhibition reducing it) or NF1-deficient astrocyte growth causes, drives or maintains it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name glioma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_opticGliomaMTORDependentMaintenance_glioma",
+        "text": "optic glioma mtor-dependent maintenance raises glioma",
+        "claim": ".effect s_opticGliomaMTORDependentMaintenance .pos (.phenotype p_glioma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "glialProgenitorHyperproliferation__glioma",
+      "agent": "Glial Progenitor Hyperproliferation",
+      "effect": "raises",
+      "target": "Glioma",
+      "checklist": "symptoms",
+      "item_id": "HP:0009733",
+      "placed_by": "hand (G3.12m): NF1-null glial progenitors overgrow and form gliomas",
+      "meaning": "In neurofibromatosis type 1, overgrowth of NF1-deficient glial (neuroglial) progenitor or stem cells gives rise to glioma. The quote must say that NF1 loss in glial, neuroglial or neural progenitor or stem cells, or their overgrowth, causes or gives rise to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name glioma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "38308315",
+        "38816530",
+        "38804352"
+      ],
+      "seed_sentences": {
+        "38308315": [
+          "Nf1OPG mice harbor a germline Nf1 gene mutation (neomycin targeted disruption of exon 31) and Cre-mediated Nf1 loss in neuroglial progenitor cells at E16.5, which results in a well-defined temporal and spatial pattern of gliomagenesis [19, 55]."
+        ],
+        "38816530": [
+          "In another example of dysregulated oligodendroglial precursor proliferation leading to disease, OPCs can serve as a cell of origin for both low- and high-grade gliomas11–14."
+        ],
+        "38804352": [
+          "However, a recent report suggests that in Nf1-deficient neuroglial progenitor cells, CNS injury could be sufficient to induce glioma formation, indicating that independent injuries can promote tumor development in susceptible animals [192]."
+        ]
+      },
+      "lean": {
+        "name": "st_glialProgenitorHyperproliferation_glioma",
+        "text": "glial progenitor hyperproliferation raises glioma",
+        "claim": ".effect s_glialProgenitorHyperproliferation .pos (.phenotype p_glioma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "schwannCellNeurofibromaInitiation__spinalNeurofibroma",
+      "agent": "Schwann Cell Neurofibroma Initiation",
+      "effect": "raises",
+      "target": "Spinal neurofibroma",
+      "checklist": "symptoms",
+      "item_id": "HP:0009735",
+      "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
+      "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or their precursors) proliferate and form spinal neurofibroma (or: Spinal neurofibromas). The quote must say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name spinal neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "41680443"
+      ],
+      "seed_sentences": {
+        "41680443": [
+          "Current models include mice with tissue-specific Nf1 ablation using Cre recombinase under a Schwann cell promoter (e.g., Krox-20, Dhh, Plp1, Hoxb7, Postn, Sox10), leading to para-spinal neurofibroma with high penetrance within 4–12 months3–8."
+        ]
+      },
+      "lean": {
+        "name": "st_schwannCellNeurofibromaInitiation_spinalNeurofibroma",
+        "text": "schwann cell neurofibroma initiation raises spinal neurofibroma",
+        "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_spinalNeurofibroma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "mastCellRichNeurofibromaMicroenvironment__spinalNeurofibroma",
+      "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
+      "effect": "raises",
+      "target": "Spinal neurofibroma",
+      "checklist": "symptoms",
+      "item_id": "HP:0009735",
+      "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
+      "meaning": "In neurofibromatosis type 1, mast cells and the Nf1 haploinsufficient stroma of the tumour microenvironment promote the growth of spinal neurofibroma (or: Spinal neurofibromas). The quote must name mast cells (or the haploinsufficient microenvironment, macrophages or stroma) and say that they promote, are needed for or raise its formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name spinal neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_mastCellRichNeurofibromaMicroenvironment_spinalNeurofibroma",
+        "text": "mast cell-rich neurofibroma microenvironment raises spinal neurofibroma",
+        "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_spinalNeurofibroma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "osteoblastOsteoclastRemodelingDefect__boneCyst",
+      "agent": "Osteoblast-Osteoclast Remodeling Defect",
+      "effect": "raises",
+      "target": "Bone cyst",
+      "checklist": "symptoms",
+      "item_id": "HP:0012062",
+      "placed_by": "hand (G3.12m): NF1-deficient bone forms cysts and non-ossifying fibromas",
+      "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to bone cyst. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name bone cyst itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_osteoblastOsteoclastRemodelingDefect_boneCyst",
+        "text": "osteoblast-osteoclast remodeling defect raises bone cyst",
+        "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_boneCyst)"
+      },
+      "need": 1
+    },
+    {
+      "id": "neurodevelopmentalGABAergicPlasticityDefect__neurodevelopmentalDelay",
+      "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+      "effect": "raises",
+      "target": "Neurodevelopmental delay",
+      "checklist": "symptoms",
+      "item_id": "HP:0012758",
+      "placed_by": "hand (G3.12m): the neurodevelopmental plasticity defect delays development",
+      "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause neurodevelopmental delay (or: NDD). The quote must say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them, as in Nf1 mice) causes or underlies it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name neurodevelopmental delay itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_neurodevelopmentalGABAergicPlasticityDefect_neurodevelopmentalDelay",
+        "text": "neurodevelopmental gabaergic plasticity defect raises neurodevelopmental delay",
+        "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_neurodevelopmentalDelay)"
+      },
+      "need": 1
+    },
+    {
+      "id": "melanocytePigmentationProgramActivation__inguinalFreckling",
+      "agent": "Melanocyte Pigmentation Program Activation",
+      "effect": "raises",
+      "target": "Inguinal freckling",
+      "checklist": "symptoms",
+      "item_id": "HP:0030052",
+      "placed_by": "hand (G3.12m): the same melanocyte activation as cafe-au-lait macules gives freckles in the groin",
+      "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) give inguinal freckling. The quote must say that NF1-deficient melanocytes (their NF1 loss, raised melanogenesis or melanin, or raised number or density) cause, make up or underlie it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name inguinal freckling itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "35267600",
+        "30187267"
+      ],
+      "seed_sentences": {
+        "35267600": [
+          "The NF1 gene protein is expressed primarily in neuronal, glial and melanocytic cells with mutations accounting for the typical widespread neurofibromas, and cutaneous manifestations including skin café-au-lait lesions, axillary and groin freckling, optic gliomas, Lisch nodules, skeletal deformities and learning disabilities [24]."
+        ],
+        "30187267": [
+          "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
+        ]
+      },
+      "lean": {
+        "name": "st_melanocytePigmentationProgramActivation_inguinalFreckling",
+        "text": "melanocyte pigmentation program activation raises inguinal freckling",
+        "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_inguinalFreckling)"
+      },
+      "need": 1
+    },
+    {
+      "id": "schwannCellNeurofibromaInitiation__subcutaneousNeurofibroma",
+      "agent": "Schwann Cell Neurofibroma Initiation",
+      "effect": "raises",
+      "target": "Subcutaneous neurofibroma",
+      "checklist": "symptoms",
+      "item_id": "HP:0100698",
+      "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
+      "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or their precursors) proliferate and form subcutaneous neurofibroma. The quote must say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name subcutaneous neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "27482814"
+      ],
+      "seed_sentences": {
+        "27482814": [
+          "In this model system, Cre recombinase is expressed from desert hedgehog regulatory sequences at E12.5, with previous demonstration that inactivation of the Nf1 gene in Nf131&32F/31&32F; DhhCre mice (with exons 31 and 32 flanked by loxP sites) elicits the formation of plexiform and subcutaneous neurofibromas (Wu et al., 2008)."
+        ]
+      },
+      "lean": {
+        "name": "st_schwannCellNeurofibromaInitiation_subcutaneousNeurofibroma",
+        "text": "schwann cell neurofibroma initiation raises subcutaneous neurofibroma",
+        "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_subcutaneousNeurofibroma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "mastCellRichNeurofibromaMicroenvironment__subcutaneousNeurofibroma",
+      "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
+      "effect": "raises",
+      "target": "Subcutaneous neurofibroma",
+      "checklist": "symptoms",
+      "item_id": "HP:0100698",
+      "placed_by": "is_a: HP:0001067 Neurofibroma (parent)",
+      "meaning": "In neurofibromatosis type 1, mast cells and the Nf1 haploinsufficient stroma of the tumour microenvironment promote the growth of subcutaneous neurofibroma. The quote must name mast cells (or the haploinsufficient microenvironment, macrophages or stroma) and say that they promote, are needed for or raise its formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name subcutaneous neurofibroma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [],
+      "lean": {
+        "name": "st_mastCellRichNeurofibromaMicroenvironment_subcutaneousNeurofibroma",
+        "text": "mast cell-rich neurofibroma microenvironment raises subcutaneous neurofibroma",
+        "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_subcutaneousNeurofibroma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "osteoblastOsteoclastRemodelingDefect__sphenoidWingDysplasia",
+      "agent": "Osteoblast-Osteoclast Remodeling Defect",
+      "effect": "raises",
+      "target": "Sphenoid wing dysplasia",
+      "checklist": "symptoms",
+      "item_id": "HP:6001124",
+      "placed_by": "hand (G3.12m): defective bone formation in the skull leaves the sphenoid wing dysplastic",
+      "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) causes or contributes to sphenoid wing dysplasia. The quote must say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link. The quote must name sphenoid wing dysplasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "33921292"
+      ],
+      "seed_sentences": {
+        "33921292": [
+          "This assumption is all the more true given that the association of plexiform neurofibroma to sphenoid dysplasia can occur in more than half of all patients; in these cases, a plexiform tumor is thought to disrupt bone remodeling through complex mechanisms of vascular stealing and osteoclastic paracrine signaling [89]."
+        ]
+      },
+      "lean": {
+        "name": "st_osteoblastOsteoclastRemodelingDefect_sphenoidWingDysplasia",
+        "text": "osteoblast-osteoclast remodeling defect raises sphenoid wing dysplasia",
+        "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_sphenoidWingDysplasia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "opticPathwayGlioma__abnormalityOfVision",
+      "agent": "Optic Pathway Glioma",
+      "effect": "raises",
+      "target": "Abnormality of vision",
+      "checklist": "symptoms",
+      "item_id": "HP:0000504",
+      "placed_by": "hand (G3.12m): the glioma damages the optic nerve and so vision",
+      "meaning": "In neurofibromatosis type 1, optic pathway glioma (an optic nerve, chiasm or tract glioma) leads to abnormality of vision (or: abnormal vision, visual abnormalities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of vision itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "41971934",
+        "40331046",
+        "38804352",
+        "27923908"
+      ],
+      "seed_sentences": {
+        "41971934": [
+          "Annual clinical screening for common NF1-related conditions is recommended to prevent complications such as vision problems due to OPG or stroke from vascular abnormalities (3,5,7)."
+        ],
+        "40331046": [
+          "One of the most common brain tumors in NF1 patients is optic pathway gliomas, which are slow-growing pilocytic astrocytomas that can involve the optic nerves, chiasm, or tracts, often leading to vision problems [3, 18]."
+        ],
+        "38804352": [
+          "OPGs can occur anywhere along the optic pathway, from the optic nerve to the optic chiasm, and they can cause visual disturbances that can be either anatomical (strabismus-eye misalignment) or functional (by decreasing the visual field or visual acuity) [17]."
+        ],
+        "27923908": [
+          "In children with NF1, optical coherence tomography (OCT) is often used to monitor visual dysfunction secondary to OPG (Fisher et al., 2012)."
+        ]
+      },
+      "lean": {
+        "name": "st_opticPathwayGlioma_abnormalityOfVision",
+        "text": "optic nerve glioma raises abnormality of vision",
+        "claim": ".effect p_opticPathwayGlioma .pos (.phenotype p_abnormalityOfVision)"
+      },
+      "need": 1
+    },
+    {
+      "id": "opticPathwayGlioma__proptosis",
+      "agent": "Optic Pathway Glioma",
+      "effect": "raises",
+      "target": "Proptosis",
+      "checklist": "symptoms",
+      "item_id": "HP:0000520",
+      "placed_by": "hand (G3.12m): an intraorbital optic nerve glioma pushes the eye forward",
+      "meaning": "In neurofibromatosis type 1, optic pathway glioma (an optic nerve glioma, usually intraorbital) leads to proptosis (or: exophthalmos, ocular proptosis, anterior bulging of the globe). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proptosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42006260",
+          "27257370",
+          "42491403",
+          "41341331",
+          "40274012"
+        ]
+      },
+      "seed_pmids": [
+        "42006260",
+        "27257370",
+        "42491403",
+        "41341331",
+        "40274012",
+        "41069021",
+        "37465080",
+        "34566848",
+        "34909339",
+        "35791167",
+        "32014052"
+      ],
+      "seed_sentences": {
+        "41069021": [
+          "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma."
+        ],
+        "37465080": [
+          "However, due to their location within the optic pathway, ~20-30% of those harboring NF1-OPGs will experience symptoms, including progressive vision loss, proptosis, diplopia, and precocious puberty."
+        ],
+        "34566848": [
+          "The majority of OPG patients suffer in childhood, younger than 7 years of age, and this lesion, localized within the optic pathway or brainstem, can result in unilateral proptosis, visual acuity loss, or field defects (100)."
+        ],
+        "40274012": [
+          "Symptomatically, optic pathway gliomas can cause proptosis and vision loss if located along the optic nerve."
+        ],
+        "34909339": [
+          "LGOPGs can be asymptomatic or unprogressive; over time, however, it can lead to eye proptosis, vision loss, and precocious puberty in about 50% of pediatric patients with females affected three to five times more than males [8]."
+        ],
+        "35791167": [
+          "Ocular manifestations include iris Lisch nodules (do not interfere with vision), and optic nerve gliomas (causing vision loss and proptosis).[1]"
+        ],
+        "32014052": [
+          "OPG can cause a rapid onset of proptosis associated with moderate-to-severe visual loss in the affected eye; or to abnormal ophthalmological examinations without any visual symptoms [123, 127, 129].."
+        ],
+        "27257370": [
+          "Optic nerve glioma may cause strabismus and proptosis, and palpebral neurofibroma may reach considerable size and occasionally show malignant transformation."
+        ]
+      },
+      "lean": {
+        "name": "st_opticPathwayGlioma_proptosis",
+        "text": "optic nerve glioma raises proptosis",
+        "claim": ".effect p_opticPathwayGlioma .pos (.phenotype p_proptosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "plexiformNeurofibromas__proptosis",
+      "agent": "Plexiform Neurofibromas",
+      "effect": "raises",
+      "target": "Proptosis",
+      "checklist": "symptoms",
+      "item_id": "HP:0000520",
+      "placed_by": "hand (G3.12m): an orbital plexiform neurofibroma pushes the eye forward",
+      "meaning": "In neurofibromatosis type 1, plexiform neurofibromas (here an orbital, periorbital or orbitotemporal plexiform neurofibroma) lead to proptosis (or: exophthalmos, ocular proptosis, anterior bulging of the globe). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proptosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42006260",
+          "27257370",
+          "42491403",
+          "41341331",
+          "40274012"
+        ]
+      },
+      "seed_pmids": [
+        "42006260",
+        "27257370",
+        "42491403",
+        "41341331",
+        "40274012",
+        "41069021",
+        "41323161",
+        "40551856"
+      ],
+      "seed_sentences": {
+        "41069021": [
+          "Exophthalmos is frequently caused by an intraorbital mass formed by plexiform neurofibroma or glioma."
+        ],
+        "42491403": [
+          "Upper eyelid plexiform neurofibromas are an important manifestation of NF1 and can lead to facial disfigurement, ptosis, visual obstruction, and even proptosis and compressive optic neuropathy in severe cases."
+        ],
+        "41323161": [
+          "It may also cause symptoms such as proptosis, pulsatile exophthalmos and strabismus, which are often associated with OPPNs [2]."
+        ],
+        "40551856": [
+          "PN represent a less common manifestation of NF1 and can cause ptosis, strabismus, proptosis, and decreased vision [6, 7].",
+          "Aside from the esthetic deformities, PNs can cause a variety of functional issues, such as ptosis, strabismus, proptosis, and decreased vision."
+        ]
+      },
+      "lean": {
+        "name": "st_plexiformNeurofibromas_proptosis",
+        "text": "plexiform neurofibroma raises proptosis",
+        "claim": ".effect p_plexiformNeurofibromas .pos (.phenotype p_proptosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "spinalNeurofibroma__paraparesis",
+      "agent": "Spinal neurofibroma",
+      "effect": "raises",
+      "target": "Paraparesis",
+      "checklist": "symptoms",
+      "item_id": "HP:0002385",
+      "placed_by": "hand (G3.12m): spinal neurofibromas compress the cord and weaken both legs",
+      "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord) leads to paraparesis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "9529361",
+        "42548028",
+        "23812910",
+        "22939192",
+        "15080963"
+      ],
+      "seed_sentences": {
+        "42548028": [
+          "In 1974, Witwicki et al [10] described the first reported case, involving a 22-year-old woman with heart disease, paraparesis due to neurofibroma, and coexisting MFS and NF1."
+        ],
+        "23812910": [
+          "The large burden of morbidity identified to date in this patient group is due to the effects of non-malignant spinal tumours, with high rates of pain, reduced mobility and paraparesis."
+        ],
+        "22939192": [
+          "Postpartum paraparesis from spinal neurofibroma.",
+          "To the best of our knowledge, rapid paraparesis caused by a spinal neurofibroma has never been reported in a peripartum setting."
+        ],
+        "15080963": [
+          "Paraparesis was due to an intraspinal neurofibroma causing cord compression at the cervicodorsal junction."
+        ]
+      },
+      "lean": {
+        "name": "st_spinalNeurofibroma_paraparesis",
+        "text": "spinal neurofibroma raises paraparesis",
+        "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_paraparesis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "spinalNeurofibroma__paresthesia",
+      "agent": "Spinal neurofibroma",
+      "effect": "raises",
+      "target": "Paresthesia",
+      "checklist": "symptoms",
+      "item_id": "HP:0003401",
+      "placed_by": "hand (G3.12m): spinal neurofibromas compress nerve roots and give paresthesia",
+      "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord or nerve roots) leads to paresthesia (or: paresthesias). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paresthesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42491403"
+        ]
+      },
+      "seed_pmids": [
+        "42491403",
+        "37217995",
+        "35251852",
+        "28867317"
+      ],
+      "seed_sentences": {
+        "37217995": [
+          "Vestibular schwannoma can present with hearing loss, dizziness, and tinnitus, while spinal tumor leads to debilitating pain, muscle weakness, or paresthesias."
+        ],
+        "35251852": [
+          "Many patients will suffer from nerve-related symptoms such as paresthesia or weakness, which may be due to local compression or infiltration by the tumor [3,4]."
+        ],
+        "28867317": [
+          "The majority of NF1-associated spine neurofibromas are asymptomatic; however, a minority of patients will experience neurologic symptoms that can range from mild paresthesia, radiculopathy, myelopathy, and focal weakness to quadriplegia in extreme cases."
+        ]
+      },
+      "lean": {
+        "name": "st_spinalNeurofibroma_paresthesia",
+        "text": "spinal neurofibroma raises paresthesia",
+        "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_paresthesia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "spinalNeurofibroma__lowerLimbMuscleWeakness",
+      "agent": "Spinal neurofibroma",
+      "effect": "raises",
+      "target": "Lower limb muscle weakness",
+      "checklist": "symptoms",
+      "item_id": "HP:0007340",
+      "placed_by": "hand (G3.12m): spinal neurofibromas compress the cord and weaken the legs",
+      "meaning": "In neurofibromatosis type 1, spinal neurofibroma (spinal or paraspinal neurofibromas, by compressing the spinal cord or nerve roots) leads to lower limb muscle weakness (or: weakness of the legs). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lower limb muscle weakness itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "35140902",
+        "37217995"
+      ],
+      "seed_sentences": {
+        "35140902": [
+          "In addition to deformity affecting appearance and movement, symptoms such as pain, lower extremity numbness, lower extremity weakness, and urinary disturbance cauda equina compression are also the reasons why patients are seen, often because of a deformed spine or a paravertebral neurofibroma compressing the spinal canal and nerve roots inward [6]."
+        ],
+        "37217995": [
+          "Vestibular schwannoma can present with hearing loss, dizziness, and tinnitus, while spinal tumor leads to debilitating pain, muscle weakness, or paresthesias."
+        ]
+      },
+      "lean": {
+        "name": "st_spinalNeurofibroma_lowerLimbMuscleWeakness",
+        "text": "spinal neurofibroma raises lower limb muscle weakness",
+        "claim": ".effect p_spinalNeurofibroma .pos (.phenotype p_lowerLimbMuscleWeakness)"
+      },
+      "need": 1
+    },
+    {
+      "id": "contiguousGeneDeletionAt17q112__tallStature",
+      "agent": "Contiguous-Gene Deletion at 17q11.2",
+      "effect": "raises",
+      "target": "Tall stature",
+      "checklist": "symptoms",
+      "item_id": "HP:0000098",
+      "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted SUZ12 or RNF135 makes patients tall",
+      "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to tall stature (or: tall-for-age stature, being taller than others, increased linear growth), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to tall stature itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists tall stature among the features of the deletion syndrome.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "20543202",
+        "28213670",
+        "17632510",
+        "34566848",
+        "31652930"
+      ],
+      "seed_sentences": {
+        "28213670": [
+          "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)."
+        ],
+        "17632510": [
+          "17q11 microdeletions that encompass NF1 cause 5%-10% of cases of neurofibromatosis type 1, and individuals with microdeletions are typically taller than individuals with intragenic NF1 mutations, suggesting that deletion of a neighboring gene might promote human growth."
+        ],
+        "34566848": [
+          "In addition, both loss-of-function mutations of ring finger protein 135 (RNF135) and microdeletion of NF1-REPa to REPb including RNF135 contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features, and variable additional features in NF1 patients (38)."
+        ],
+        "31652930": [
+          "RNF135 loss-of-function mutations, as well as an NF1-REPa to NF1-REPb deletion including this gene, have been implicated in an overgrowth syndrome which includes tall stature, macrocephaly, dysmorphic features, and variable additional features, including learning disability [39]."
+        ]
+      },
+      "lean": {
+        "name": "st_contiguousGeneDeletionAt17q112_tallStature",
+        "text": "contiguous-gene deletion at 17q11.2 raises tall stature",
+        "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_tallStature)"
+      },
+      "need": 1
+    },
+    {
+      "id": "contiguousGeneDeletionAt17q112__largeHands",
+      "agent": "Contiguous-Gene Deletion at 17q11.2",
+      "effect": "raises",
+      "target": "Large hands",
+      "checklist": "symptoms",
+      "item_id": "HP:0001176",
+      "placed_by": "hand (G3.12m): SUZ12 haploinsufficiency gives large hands",
+      "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to large hands (or: disproportionately large hands), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to large hands itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists large hands among the features of the deletion syndrome.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "20543202",
+        "38448973",
+        "35885913"
+      ],
+      "seed_sentences": {
+        "38448973": [
+          "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]."
+        ],
+        "35885913": [
+          "NF1 whole-gene deletion, affecting approximately 4% of NF1 patients, causes severe form of the disease, characterized by cutaneous neurofibromas earlier in life, development of larger number of tumors, including MPNSTs, more frequent and more severe cognitive abnormalities, somatic overgrowth, large hands and feet, and dysmorphic facial features [25,26,27,28]."
+        ]
+      },
+      "lean": {
+        "name": "st_contiguousGeneDeletionAt17q112_largeHands",
+        "text": "contiguous-gene deletion at 17q11.2 raises large hands",
+        "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_largeHands)"
+      },
+      "need": 1
+    },
+    {
+      "id": "contiguousGeneDeletionAt17q112__jointHypermobility",
+      "agent": "Contiguous-Gene Deletion at 17q11.2",
+      "effect": "raises",
+      "target": "Joint hypermobility",
+      "checklist": "symptoms",
+      "item_id": "HP:0001382",
+      "placed_by": "hand (G3.12m): SUZ12 haploinsufficiency gives joint laxity",
+      "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to joint hypermobility (or: joint laxity, joint hyperlaxity, hyperextensible joints), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to joint hypermobility itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists joint hypermobility among the features of the deletion syndrome.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "20543202",
+        "38448973"
+      ],
+      "seed_sentences": {
+        "38448973": [
+          "A recently published patient with a 1.4 Mb deletion encompassing SUZ12, but not NF1, confirms the consequences of SUZ12 haploinsufficiency: large hands and feet, hyperlaxity, intellectual disability, macrocephaly, dysmorphism, and postnatal overgrowth [30]."
+        ]
+      },
+      "lean": {
+        "name": "st_contiguousGeneDeletionAt17q112_jointHypermobility",
+        "text": "contiguous-gene deletion at 17q11.2 raises joint hypermobility",
+        "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_jointHypermobility)"
+      },
+      "need": 1
+    },
+    {
+      "id": "contiguousGeneDeletionAt17q112__overgrowth",
+      "agent": "Contiguous-Gene Deletion at 17q11.2",
+      "effect": "raises",
+      "target": "Overgrowth",
+      "checklist": "symptoms",
+      "item_id": "HP:0001548",
+      "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted SUZ12 or RNF135 gives overgrowth",
+      "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to overgrowth (or: somatic overgrowth, childhood or postnatal overgrowth), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to overgrowth itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists overgrowth among the features of the deletion syndrome.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "34604833"
+        ]
+      },
+      "seed_pmids": [
+        "34604833",
+        "34535841",
+        "34681033",
+        "38448973",
+        "28213670",
+        "17632510"
+      ],
+      "seed_sentences": {
+        "34535841": [
+          "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene."
+        ],
+        "34681033": [
+          "Thus, it may be inferred that the heterozygous loss of SUZ12 resulting in SUZ12 haploinsufficiency is likely to contribute to the overgrowth phenotype observed in patients with type 1 NF1 microdeletions."
+        ],
+        "38448973": [
+          "Altogether, SUZ12 haploinsufficiency can more certainly be at least in part responsible for the learning disabilities and the overgrowth phenotype observed in some NF1-deleted patients."
+        ],
+        "28213670": [
+          "Since intragenic NF1 mutations lead to shorter height, and total loss of the NF1 gene plus flanking genes often results in tall-for-age stature, it may be concluded that haploinsufficiency of a gene or genes co-deleted in patients with NF1 microdeletions causes this overgrowth phenotype (Mautner et al. 2010)."
+        ],
+        "17632510": [
+          "These data identify RNF135 as causative of a new overgrowth syndrome and demonstrate that RNF135 haploinsufficiency contributes to the phenotype of NF1 microdeletion cases."
+        ]
+      },
+      "lean": {
+        "name": "st_contiguousGeneDeletionAt17q112_overgrowth",
+        "text": "contiguous-gene deletion at 17q11.2 raises overgrowth",
+        "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_overgrowth)"
+      },
+      "need": 1
+    },
+    {
+      "id": "contiguousGeneDeletionAt17q112__abnormalFacialShape",
+      "agent": "Contiguous-Gene Deletion at 17q11.2",
+      "effect": "raises",
+      "target": "Abnormal facial shape",
+      "checklist": "symptoms",
+      "item_id": "HP:0001999",
+      "placed_by": "hand (G3.12m): haploinsufficiency of co-deleted genes (SUZ12, RNF135) gives the facial dysmorphism",
+      "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to abnormal facial shape (or: facial dysmorphism, dysmorphic facial features, dysmorphic facies), through the loss of one copy of the co-deleted genes (SUZ12 or RNF135 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to abnormal facial shape itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists abnormal facial shape among the features of the deletion syndrome.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42088742",
+          "41987183"
+        ]
+      },
+      "seed_pmids": [
+        "42088742",
+        "41987183",
+        "34535841",
+        "34681033",
+        "28213670",
+        "28981936"
+      ],
+      "seed_sentences": {
+        "34535841": [
+          "Thus, the loss of SUZ12 is likely to contribute significantly to the facial dysmorphic features, overgrowth, severe global developmental delay and the cognitive disabilities which are frequently noted in patients with type-1 NF1 deletions or other types of NF1 microdeletion that encompass the suppressor of zeste (SUZ12) gene."
+        ],
+        "34681033": [
+          "Hemizygosity of SUZ12 is likely to contribute to the facial dysmorphic features of patients with type 1 NF1 deletions."
+        ],
+        "28213670": [
+          "A dysmorphic facial appearance is the most commonly observed feature in patients with NF1 microdeletions (Table 1) and is probably caused by haploinsufficiency for a gene or genes located within the deletion interval."
+        ],
+        "28981936": [
+          "Conclusion The de novo 17q11.2 microdeletion probably underlies the facial abnormalities and neurofibromatosis in the patient."
+        ]
+      },
+      "lean": {
+        "name": "st_contiguousGeneDeletionAt17q112_abnormalFacialShape",
+        "text": "contiguous-gene deletion at 17q11.2 raises abnormal facial shape",
+        "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_abnormalFacialShape)"
+      },
+      "need": 1
+    },
+    {
+      "id": "contiguousGeneDeletionAt17q112__macrocephaly",
+      "agent": "Contiguous-Gene Deletion at 17q11.2",
+      "effect": "raises",
+      "target": "Macrocephaly",
+      "checklist": "symptoms",
+      "item_id": "HP:0000256",
+      "placed_by": "hand (G3.12m): the NF1-REP deletion co-deleting RNF135 contributes to an overgrowth syndrome including macrocephaly",
+      "meaning": "In neurofibromatosis type 1, the 17q11.2 contiguous-gene deletion (an NF1 microdeletion: type-1, type-2 or atypical, removing NF1 with neighbouring genes such as SUZ12 and RNF135) causes or contributes to macrocephaly (or: Increased size of cranium, Macrocephalus, Macrocrania, Megacephaly), through the loss of one copy of the co-deleted genes (RNF135 or SUZ12 haploinsufficiency). The quote must name the deletion, or the haploinsufficiency of a gene it removes as seen in carriers of a deletion that also removes NF1, and say that it causes or contributes to macrocephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign. A comparison of how often deletion carriers and patients with intragenic NF1 variants have the sign, without saying the deletion or its genes explain it, is not the link; nor is a quote that only lists macrocephaly among the features of the deletion syndrome.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "37446790",
+          "40098424",
+          "41987183",
+          "21909471"
+        ]
+      },
+      "seed_pmids": [
+        "31326214",
+        "20543202",
+        "37446790",
+        "40098424",
+        "41987183",
+        "21909471",
+        "34566848",
+        "31652930"
+      ],
+      "seed_sentences": {
+        "34566848": [
+          "In addition, both loss-of-function mutations of ring finger protein 135 (RNF135) and microdeletion of NF1-REPa to REPb including RNF135 contribute to an overgrowth syndrome including tall stature, macrocephaly, dysmorphic features, and variable additional features in NF1 patients (38)."
+        ],
+        "31652930": [
+          "RNF135 loss-of-function mutations, as well as an NF1-REPa to NF1-REPb deletion including this gene, have been implicated in an overgrowth syndrome which includes tall stature, macrocephaly, dysmorphic features, and variable additional features, including learning disability [39]."
+        ]
+      },
+      "lean": {
+        "name": "st_contiguousGeneDeletionAt17q112_macrocephaly",
+        "text": "contiguous-gene deletion at 17q11.2 raises macrocephaly",
+        "claim": ".effect v_contiguousGeneDeletionAt17q112 .pos (.phenotype p_macrocephaly)"
+      },
+      "need": 1
+    },
+    {
+      "id": "rasMAPKPathwayHyperactivation__pheochromocytoma",
+      "agent": "RAS-MAPK Pathway Hyperactivation",
+      "effect": "raises",
+      "target": "Pheochromocytoma",
+      "checklist": "symptoms",
+      "item_id": "HP:0002666",
+      "placed_by": "hand (G3.12m): biallelic NF1 loss in adrenal chromaffin cells hyperactivates RAS-MAPK, driving the pheochromocytoma",
+      "meaning": "In neurofibromatosis type 1, biallelic NF1 loss (the inherited mutation plus a somatic second hit) in adrenal-medullary chromaffin cells hyperactivates RAS/MAPK signalling, which drives the pheochromocytoma (or: Chromaffin tumors, Chromaffin tumours). The quote must say that NF1 loss, or the resulting RAS/MAPK hyperactivation, in chromaffin or adrenal medullary cells causes or drives it (a two-hit / biallelic-inactivation account counts). A quote listing it only as an NF1-associated tumour, without that cause, is not this link. The quote must name pheochromocytoma itself (or an exact synonym; paraganglioma is a neighbouring sign, not it), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "35053664",
+          "27257370",
+          "34604833",
+          "34359780",
+          "40274012"
+        ]
+      },
+      "seed_pmids": [
+        "25130111",
+        "35053664",
+        "27257370",
+        "34604833",
+        "34359780",
+        "40274012",
+        "40741550"
+      ],
+      "seed_sentences": {
+        "40741550": [
+          "In the context of pheochromocytoma, tumor development is believed to result from biallelic inactivation of the NF1 gene in chromaffin cells, leading to unchecked Ras/MAPK pathway activation and cellular proliferation.",
+          "Among the more uncommon yet clinically significant manifestations of NF1 is pheochromocytoma, a catecholamine-secreting neoplasm that arises from chromaffin cells within the adrenal medulla [7].",
+          "The reported prevalence of pheochromocytoma in NF1 is wide due to variability in screening methods and diagnostic awareness across studies.",
+          "However, diagnosis of pheochromocytoma in NF1 can be challenging due to symptom overlap with other NF1-related conditions, often resulting in delayed detection and management.",
+          "The pathogenesis of pheochromocytoma in NF1 involves a two-hit mechanism: the inherited NF1 mutation, followed by somatic loss of the second NF1 allele in chromaffin cells."
+        ]
+      },
+      "lean": {
+        "name": "st_rasMAPKPathwayHyperactivation_pheochromocytoma",
+        "text": "ras-mapk pathway hyperactivation raises pheochromocytoma",
+        "claim": ".effect s_rasMAPKPathwayHyperactivation .pos (.phenotype p_pheochromocytoma)"
+      },
+      "need": 1
+    }
+  ]
 }
