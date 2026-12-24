@@ -708,8 +708,18 @@ def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
                  "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
         assert item in g.covered_items
-    assert (g.covered, g.total) == (71, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b, 67 before -c,
-    # 70 before -e
+    assert (g.covered, g.total) == (75, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b, 67 before -c,
+    # 70 before -e, 71 before G3.31-a-b-a-gaucher
+
+
+def test_real_repo_gaucher_semmed_unplaced_signs_join() -> None:
+    # G3.31-a-b-a-gaucher: four unplaced signs SemMedDB proposed join off joined signs through HAND entries (dementia
+    # off cerebral atrophy, apnea off seizures, cough and anorexia off dysphagia); respiratory distress found only ARDS.
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    for item in ("HP:0000726 (Dementia)", "HP:0002104 (Apnea)", "HP:0012735 (Cough)", "HP:0002039 (Anorexia)"):
+        assert item in g.covered_items
+    assert "HP:0002098 (Respiratory distress)" not in g.covered_items
 
 
 def test_real_repo_gaucher_microcephaly_joins_esotropia_does_not() -> None:
