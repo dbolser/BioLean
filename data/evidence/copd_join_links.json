@@ -518,11 +518,16 @@
    "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
    "meaning": "Prednisolone (glucocorticoid receptor agonist (systemic corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name prednisolone (its phosphate is the salt; a quote naming prednisolone or prednisone counts) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
    "seed_pmids": [
-    "41244833"
+    "41244833",
+    "39524042"
    ],
    "seed_sentences": {
     "41244833": [
      "In a cigarette smoke-induced CB rat model, mangiferin administered at 200 mg/kg for 4 weeks showed efficacy comparable to prednisone (5 mg/kg), significantly reducing lung histopathological scores and serum inflammatory markers (C-reactive protein and TNF-α)."
+    ],
+    "39524042": [
+     "However, for the 8 of 11 subjects who were PMN responsive after placebo, prednisone reduced Δ%PMN significantly ( P = .05).",
+     "Conclusions Prednisone taken immediately after exposure to WS mitigated short-term increase in sputum %PMN among healthy volunteers selected for their underlying inflammatory responsiveness to WS."
     ]
    },
    "need": 1,

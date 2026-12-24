@@ -356,12 +356,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
   `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
   `--keep-earlier`; a smoke-model alpha4 study would be better still. `docs/g3-joins.md`, "G3.43-a-a-a".
-- **G3.43-a-b-a COPD: respiratory tract infection, recurrent lower respiratory tract infections, prednisolone**
-  (small; from G3.43-a-b, PR 536). Symptoms 13 of 19, treatments 18 of 19. Every mucus-to-infection sentence found
-  says susceptibility or risk, or names recurrent respiratory infections (the HPO child), which D5 turns down; try
-  sentences where airway colonisation or impaired clearance causes infection, or ask Dan whether "raises susceptibility
-  to" may stand for "raises" in the meaning. Prednisolone needs a COPD airway or smoke-model sentence (Brightling 2000
-  is paywalled: try `CITES:<pmid>_MED`). `docs/g3-joins.md`, "G3.43-a-b".
+- **G3.43-a-b-a-a COPD prednisolone: a COPD airway or cigarette-smoke sentence** (tiny, later, low yield; from
+  G3.43-a-b-a). Prednisolone did not join: the only positive found (39524042 woodsmoke sputum %PMN) is in healthy
+  volunteers, not COPD/airway-cells/cigarette-smoke-or-LPS (Opus and lead turned it down); the mangiferin paper names
+  prednisone only as a comparator. It is corticosteroid-resistant in COPD by nature (37919729: no effect on COPD TNF-alpha),
+  so expect little. Untried: Brightling 2000 (paywalled, try `CITES:<pmid>_MED`), ex-vivo COPD lung macrophage/sputum
+  prednisolone studies (as the budesonide link used), smoke-model mouse prednisolone-arm papers. Seed 39524042 kept in
+  `copd_join_links.json`. `changelog.d/2026-12-24-G3.43-a-b-a.md`.
 - **G3.43-a-b-b COPD: the 4 checklist signs outside the model** (tiny; from G3.43-a-b). Abnormal respiratory system
   physiology (a broad parent of step 1: decide whether a mapping row to airflow limitation is honest, no precedent),
   foam cells (smoke-induced foamy macrophages), recurrent Haemophilus influenzae infection, chest pain. Would take
