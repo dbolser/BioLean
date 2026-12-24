@@ -929,13 +929,34 @@
       "item_label": "IGF1R",
       "dismech_step": "4",
       "agent": "IGF1R (insulin-like growth factor 1 receptor)",
-      "effect": "raises",
+      "effect": "lowers",
       "target": "Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
       "meaning": "IGF1R forms hybrid receptors with the insulin receptor and signals through the same IRS, PI3K and AKT pathway. The quote must say that IGF1R itself (knockout, knockdown, inhibition, overexpression) changes insulin receptor signalling or insulin action (insulin sensitivity), not only IGF-1 signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
       "lean": {
         "name": "gene_IGF1R_insulinSignalling",
-        "text": "IGF1R raises insulin receptor signalling",
-        "claim": ".effect g_igf1r .pos (.process s_insulinResistance)"
+        "text": "IGF1R lowers insulin receptor signalling",
+        "claim": ".effect g_igf1r .neg (.process s_insulinResistance)"
+      },
+      "seed_pmids": [
+        "21677284",
+        "11872675"
+      ],
+      "seed_sentences": {
+        "21677284": [
+          "We hypothesized that by forming insulin-resistant heterodimers composed of one IGF-1Rαβ and one insulin receptor (IR), IRαβ complex in endothelial cells (ECs), IGF-1R reduces free IR, which reduces EC insulin sensitivity and generation of the antioxidant/anti-inflammatory signaling radical nitric oxide (NO).",
+          "Research design and methods Using a number of complementary gene-modified mice with reduced IGF-1R at a whole-body level and specifically in EC, and complementary studies in EC in vitro, we examined the effect of changing IGF-1R/IR stoichiometry on EC insulin sensitivity and NO bioavailability.",
+          "Complementary studies in human umbilical vein EC in which IGF-1R was reduced using siRNA confirmed that reducing IGF-1R has favorable effects on NO bioavailability and EC insulin sensitivity.",
+          "Using a range of complementary approaches we showed that despite whole-body glucose intolerance, haploinsufficiency of IGF-1R leads to the favorable vascular phenotype of reduced vascoconstriction to PE, increased basal NO production, and increased EC insulin sensitivity leading to augmented insulin-mediated NO generation.",
+          "In vitro studies of a range of cell types (42–45) have suggested that reduction of IGF-1R density enhances insulin sensitivity.",
+          "In cells from humans with polymorphisms that lead to a reduction in IGF-1R density, a similar pattern of enhanced insulin sensitivity has been demonstrated (46).",
+          "Deletion of IGF-1R leads to a potentially favorable increase in NO bioavailability and, in a well characterized model of human insulin resistance, rescues the adverse phenotype."
+        ],
+        "11872675": [
+          "Increased insulin sensitivity in IGF-I receptor--deficient brown adipocytes.",
+          "IGF-IR(-/-) brown adipocytes lacked IGF-IR protein expression; insulin receptor (IR) expression remained unchanged as compared with wild-type cells.",
+          "Upon insulin stimulation, tyrosine phosphorylation of (insulin receptor substrate-1) IRS-1 was much higher in IGF-IR(-/-) brown adipocytes, although IRS-1 protein content was reduced.",
+          "Data presented here provide strong evidence that IGF-IR--deficient brown adipocytes show an increased insulin sensitivity via IRS-1/Grb-2/MAPK, resulting in an increased mitogenesis in response to insulin."
+        ]
       }
     },
     {
