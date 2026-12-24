@@ -1,0 +1,44 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/neurofibromatosis_type_1/symptoms-opus-g3.43-c-b/all-quotes.tsv",
+ "links": [
+  {
+   "link": "contiguousGeneDeletionAt17q112__macrocephaly",
+   "statement": "Contiguous-Gene Deletion at 17q11.2 raises Macrocephaly",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.06784,
+   "cost_per_sound_quote_usd": 0.06784
+  },
+  {
+   "link": "rasMAPKPathwayHyperactivation__pheochromocytoma",
+   "statement": "RAS-MAPK Pathway Hyperactivation raises Pheochromocytoma",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.182874,
+   "cost_per_sound_quote_usd": 0.060958
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.250714,
+ "links_not_run": 40,
+ "links_waiting": 0,
+ "sound_quotes": 4,
+ "cost_total_usd": 0.250714,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}
