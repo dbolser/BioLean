@@ -147,3 +147,23 @@ def test_pmids_keep_the_shown_sentence_s_paper():
     ps = [{"pmid": 999}] + [{"pmid": n} for n in (104, 103, 102, 101, 100)]
     assert sm.pmids(ps) == "999,100,101,102,103"
     assert sm.pmids([{"pmid": 5}, {"pmid": 5}, {"pmid": 1}]) == "5,1" and sm.pmids([]) == ""
+
+
+def test_propose_reads_unplaced_unjoined_symptoms(tmp_path: Path, monkeypatch, capsys):
+    """G3.31-a-b: an unjoined symptom no model entity places is a candidate effect too, marked `effect_placed`."""
+    hpo = sm.hpo_terms(OBO)
+    semmed, _ = db(tmp_path)
+    monkeypatch.setattr(sm, "load_hpo", lambda: hpo)
+    monkeypatch.setattr(sm, "SemMedDB", lambda cache: semmed)
+    sym = {"covered_items": ["HP:0000389 (Chronic otitis media)"], "mapped_uncovered_items": [],
+           "unplaced_items": ["HP:0000365 (Hearing impairment)"]}
+    g3 = tmp_path / "g3.json"
+    g3.write_text(json.dumps({"large_diseases": [], "small_diseases": [
+        {"slug": "x", "has_model": True, "checklists": {"symptoms": sym}}]}), encoding="utf-8")
+    out = tmp_path / "p.tsv"
+    sm.main(["propose", "--g3", str(g3), "--out", str(out), "--cache", str(tmp_path / "cache")])
+    with out.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    assert [(r["cause_hpo"], r["effect_hpo"], r["effect_placed"]) for r in rows] == [
+        ("HP:0000389", "HP:0000365", "no")]
+    assert "1 unplaced" in capsys.readouterr().err

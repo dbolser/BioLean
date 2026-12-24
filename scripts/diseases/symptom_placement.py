@@ -463,6 +463,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                   "late-onset neurodegeneration")],
         "HP:0030177": [("ABCD1-mediated peroxisomal fatty acid transport defect", "Abcd1-null mice conduct slower "
                                                                                   "in the sciatic nerve")],
+        # G3.31-a-b: unplaced signs SemMedDB proposed off joined signs, whose first sentence is causal.
+        "HP:0100639": [("Hypogonadism", "too little testosterone gives erectile dysfunction")],
+        "HP:0002311": [("Peripheral neuropathy", "sensory and proprioceptive nerve loss makes movement uncoordinated")],
+        "HP:0001268": [("Neurodegeneration", "neuron loss in the brain gives cognitive decline")],
     },
     "gaucher_disease": {
         "HP:0001790": [("Visceral Reticuloendothelial Infiltration", "massive hepatosplenomegaly and liver failure "

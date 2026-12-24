@@ -17,8 +17,9 @@ than HPO's (failure to thrive: HPO C0231246, SemMedDB C0015544), so concepts who
 an exact synonym are added (`name_cuis`).
 
   pairs    count the predications for a TSV of pairs (`cause_hpo`, `effect_hpo`; other columns kept): the G3.31 test.
-  propose  from `scripts/coverage/g3.py --json`: for each disease, the unjoined checklist symptoms some joined
-           symptom causes according to SemMedDB. New pairs for G3.30a's list, not read against the papers.
+  propose  from `scripts/coverage/g3.py --json`: for each disease, the unjoined checklist symptoms (placed on a model
+           entity or not, `effect_placed`; the placed ones only before G3.31-a-b) some joined symptom causes
+           according to SemMedDB. New pairs for G3.30a's list, not read against the papers.
 
 `sentence_search.py semmed` writes one pair's sentences as a TSV that `sentence_search.py seed --from` takes.
 
@@ -219,7 +220,11 @@ def cmd_propose(a: argparse.Namespace) -> None:
     for d in g3["large_diseases"] + g3["small_diseases"]:
         s = d["checklists"].get("symptoms") or {}
         joined = [i for i in map(hpo_id, s.get("covered_items") or []) if i in hpo]
-        unjoined = [i for i in map(hpo_id, s.get("mapped_uncovered_items") or []) if i in hpo]
+        # placed (a model entity, no sound link yet) and unplaced (no entity yet, G3.31-a-b) unjoined symptoms
+        placed = {i for i in map(hpo_id, s.get("mapped_uncovered_items") or []) if i in hpo}
+        unplaced = {i for i in map(hpo_id, s.get("unplaced_items") or []) if i in hpo} - placed
+        unjoined = sorted(placed) + sorted(unplaced)
+        d = {**d, "unplaced": unplaced}
         if d.get("has_model") and joined and unjoined and (not a.disease or d["slug"] in a.disease):
             todo.append((d, joined, unjoined))
     # the name lookups are most of the queries: ask them a few at a time, then read the cache below
@@ -234,11 +239,14 @@ def cmd_propose(a: argparse.Namespace) -> None:
                 if cause != e:
                     ps = h.get("predication", [])
                     out.append({"disease": d["slug"], "cause_hpo": cause, "cause_label": hpo[cause].name,
-                                "effect_hpo": e, "effect_label": hpo[e].name, "predicate": h["predicate"],
+                                "effect_hpo": e, "effect_label": hpo[e].name,
+                                "effect_placed": "no" if e in d["unplaced"] else "yes", "predicate": h["predicate"],
                                 "papers": len({p["pmid"] for p in ps}), "pmids": pmids(ps),
                                 "sentence": " ".join(str(ps[0].get("sentence", "")).split()) if ps else ""})
-        print(f"{d['slug']}: {len(joined)} joined, {len(unjoined)} unjoined", file=sys.stderr)
-    write_tsv(a.out, ["disease", "cause_hpo", "cause_label", "effect_hpo", "effect_label", "predicate", "papers",
+        print(f"{d['slug']}: {len(joined)} joined, {len(unjoined)} unjoined ({len(d['unplaced'])} unplaced)",
+              file=sys.stderr)
+    write_tsv(a.out, ["disease", "cause_hpo", "cause_label", "effect_hpo", "effect_label", "effect_placed",
+                      "predicate", "papers",
                       "pmids", "sentence"], out)
     reached = {(r["disease"], r["effect_hpo"]) for r in out}
     print(f"{a.out}: {len(out)} proposed pairs reach {len(reached)} unjoined symptoms in "
