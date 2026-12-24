@@ -603,6 +603,23 @@ def test_g2_19f_batch_4_reviews_round_rereads_its_mouse_only_processes():
     assert all(k['seed_pmids'] == [] for k in links)
 
 
+def test_g2_19f_batch_5_reviews_round_rereads_its_misses():
+    """G2.19f batch 6: batch 5's reviews round rereads its 4 unconfirmed/mouse-only processes with GO definitions, and
+    `stale_rows` judges each review round against its own links file rather than `CANDIDATE_LINKS`."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    rnd, path = cq.block_round('G2.19f batch 5')
+    assert rnd == 'g2.19f5-reviews' and rnd in cq.ROUNDS and path == DATA / 'cell_g2.19f5_review_links.json'
+    assert cq.round_links(rnd) == path
+    links = json.loads(path.read_text(encoding='utf-8'))['links']
+    got = {(k['cell'], o['curie']) for k in links for o in k['objects'].values()}
+    assert got == {('CL:0000542', 'GO:0090715'), ('CL:0000623', 'GO:0035746'),
+                   ('CL:0000084', 'GO:0070238'), ('CL:0000815', 'GO:0002462')}
+    assert all(k['seed_pmids'] == [] for k in links)
+    for k in links:
+        assert all(f'What {o["curie"]}' not in k['meaning'] and 'What ' in k['meaning'] for o in k['objects'].values())
+
+
 def test_gate_links_pair_each_sample_cell_with_its_candidate_function():
     """G2.18g: every cell of the sample block has an is_a and a marker statement in the gate links and a function
     statement in the candidate links; no two kin cells of the block share a candidate GO process (D9)."""

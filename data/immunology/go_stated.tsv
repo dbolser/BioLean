@@ -163,7 +163,7 @@ processes	GO:0002411	T cell tolerance induction to tumor cell	0	0
 processes	GO:0002412	antigen transcytosis by M cells in mucosal-associated lymphoid tissue	0	0	
 processes	GO:0002413	tolerance induction to tumor cell	0	0	cells:quote
 processes	GO:0002415	immunoglobulin transcytosis in epithelial cells mediated by polymeric immunoglobulin receptor	1	3	
-processes	GO:0002417	B cell antigen processing and presentation mediated by B cell receptor uptake of antigen	0	0	
+processes	GO:0002417	B cell antigen processing and presentation mediated by B cell receptor uptake of antigen	0	0	cells:quote
 processes	GO:0002418	immune response to tumor cell	2	2	
 processes	GO:0002419	T cell mediated cytotoxicity directed against tumor cell target	3	4	
 processes	GO:0002420	natural killer cell mediated cytotoxicity directed against tumor cell target	0	0	cells:quote
@@ -295,11 +295,11 @@ processes	GO:0002745	antigen processing and presentation initiated by receptor m
 processes	GO:0002746	antigen processing and presentation following pinocytosis	0	0	
 processes	GO:0002747	antigen processing and presentation following phagocytosis	1	1	
 processes	GO:0002748	antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen	0	0	
-processes	GO:0002750	antigen processing and presentation following macropinocytosis	0	0	
+processes	GO:0002750	antigen processing and presentation following macropinocytosis	0	0	cells:quote
 processes	GO:0002751	antigen processing and presentation following receptor mediated endocytosis	0	0	
 processes	GO:0002752	cell surface pattern recognition receptor signaling pathway	14	6	cells:go
 processes	GO:0002753	cytoplasmic pattern recognition receptor signaling pathway	18	23	gocam:gocam reactome:pathway
-processes	GO:0002754	endosomal pattern recognition receptor signaling pathway	0	0	
+processes	GO:0002754	endosomal pattern recognition receptor signaling pathway	0	0	cells:quote
 processes	GO:0002755	MyD88-dependent toll-like receptor signaling pathway	9	7	reactome:pathway
 processes	GO:0002756	MyD88-independent toll-like receptor signaling pathway	1	1	reactome:pathway
 processes	GO:0002757	immune response-activating signaling pathway	1	1	
@@ -400,7 +400,7 @@ processes	GO:0035170	lymph gland crystal cell differentiation	0	0
 processes	GO:0035171	lamellocyte differentiation	0	0	
 processes	GO:0035172	hemocyte proliferation	0	0	
 processes	GO:0035660	MyD88-dependent toll-like receptor 4 signaling pathway	0	0	
-processes	GO:0035661	MyD88-dependent toll-like receptor 2 signaling pathway	0	0	
+processes	GO:0035661	MyD88-dependent toll-like receptor 2 signaling pathway	0	0	cells:quote
 processes	GO:0035664	TIRAP-dependent toll-like receptor signaling pathway	0	0	
 processes	GO:0035665	TIRAP-dependent toll-like receptor 4 signaling pathway	1	1	
 processes	GO:0035666	TRIF-dependent toll-like receptor signaling pathway	4	3	reactome:pathway
@@ -419,7 +419,7 @@ processes	GO:0035697	CD8-positive, alpha-beta T cell extravasation	0	0
 processes	GO:0035698	CD8-positive, alpha-beta cytotoxic T cell extravasation	0	0	cells:quote
 processes	GO:0035699	T-helper 17 cell extravasation	0	0	
 processes	GO:0035702	monocyte homeostasis	1	1	cells:logdef
-processes	GO:0035703	monocyte migration into blood stream	0	0	
+processes	GO:0035703	monocyte migration into blood stream	0	0	cells:quote
 processes	GO:0035704	helper T cell chemotaxis	0	0	cells:quote
 processes	GO:0035705	T-helper 17 cell chemotaxis	0	0	cells:quote
 processes	GO:0035706	T-helper 1 cell chemotaxis	0	0	cells:quote
@@ -436,7 +436,7 @@ processes	GO:0035742	activated CD8-positive, alpha-beta T cell proliferation	0	0
 processes	GO:0035743	CD4-positive, alpha-beta T cell cytokine production	0	0	cells:quote
 processes	GO:0035744	T-helper 1 cell cytokine production	0	0	cells:quote
 processes	GO:0035745	T-helper 2 cell cytokine production	0	0	cells:quote
-processes	GO:0035746	granzyme A production	0	0	
+processes	GO:0035746	granzyme A production	0	0	cells:quote
 processes	GO:0035747	natural killer cell chemotaxis	2	2	cells:logdef
 processes	GO:0035754	B cell chemotaxis	3	3	cells:logdef
 processes	GO:0035769	B cell chemotaxis across high endothelial venule	0	0	
@@ -474,7 +474,7 @@ processes	GO:0042387	plasmatocyte differentiation	0	0
 processes	GO:0042492	gamma-delta T cell differentiation	0	0	
 processes	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	3	4	cells:cl gocam:gocam
 processes	GO:0042688	crystal cell differentiation	0	0	
-processes	GO:0042722	alpha-beta T cell activation by superantigen	0	0	
+processes	GO:0042722	alpha-beta T cell activation by superantigen	0	0	cells:quote
 processes	GO:0043011	myeloid dendritic cell differentiation	5	4	
 processes	GO:0043029	T cell homeostasis	6	6	cells:logdef
 processes	GO:0043131	erythrocyte enucleation	0	0	
@@ -559,7 +559,7 @@ processes	GO:0050853	B cell receptor signaling pathway	36	18	cells:logdef
 processes	GO:0050900	leukocyte migration	8	5	cells:logdef cells:search reactome:pathway
 processes	GO:0050901	leukocyte tethering or rolling	16	10	gocam:gocam
 processes	GO:0050902	leukocyte adhesive activation	1	1	
-processes	GO:0050903	leukocyte activation-dependent arrest	0	0	
+processes	GO:0050903	leukocyte activation-dependent arrest	0	0	cells:quote
 processes	GO:0050904	diapedesis	1	1	
 processes	GO:0051132	NK T cell activation	8	5	cells:cl cells:logdef gocam:gocam
 processes	GO:0051214	RNAi-mediated antiviral immunity against RNA virus	0	0	
@@ -609,8 +609,8 @@ processes	GO:0072676	lymphocyte migration	2	1	cells:logdef cells:quote
 processes	GO:0072677	eosinophil migration	0	0	cells:quote
 processes	GO:0072678	T cell migration	6	5	cells:logdef gocam:gocam
 processes	GO:0072679	thymocyte migration	0	0	cells:quote
-processes	GO:0072680	extracellular matrix-dependent thymocyte migration	0	0	
-processes	GO:0072681	fibronectin-dependent thymocyte migration	0	0	
+processes	GO:0072680	extracellular matrix-dependent thymocyte migration	0	0	cells:quote
+processes	GO:0072681	fibronectin-dependent thymocyte migration	0	0	cells:quote
 processes	GO:0072682	eosinophil extravasation	0	0	cells:quote
 processes	GO:0072683	T cell extravasation	0	0	cells:quote
 processes	GO:0090634	microglial cell mediated cytotoxicity	0	0	cells:quote

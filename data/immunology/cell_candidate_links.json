@@ -7178,6 +7178,325 @@
      "curie": "GO:0090714"
     }
    }
+  },
+  {
+   "id": "CL_0000236-function6",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "function",
+   "targets": [
+    "B cell positive selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "peripheral B cell anergy (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "peripheral B cell deletion (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "B cell antigen processing and presentation mediated by B cell receptor uptake of antigen"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte.",
+   "seed_pmids": [
+    "15771591",
+    "24890772",
+    "25827019",
+    "31892341",
+    "6364822",
+    "33324003"
+   ],
+   "cell": "CL:0000236",
+   "objects": {
+    "B cell positive selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002346"
+    },
+    "peripheral B cell anergy (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002453"
+    },
+    "peripheral B cell deletion (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002454"
+    },
+    "B cell antigen processing and presentation mediated by B cell receptor uptake of antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002417"
+    }
+   }
+  },
+  {
+   "id": "CL_0000738-function3",
+   "kind": "cell",
+   "agent": "leukocyte",
+   "effect": "function",
+   "targets": [
+    "leukocyte activation-dependent arrest"
+   ],
+   "need": 1,
+   "meaning": "An achromatic cell of the myeloid or lymphoid lineages capable of ameboid movement, found in blood or other tissue. Also called: leucocyte; WBC; white blood cell.",
+   "seed_pmids": [
+    "14680625",
+    "14708592",
+    "7507411",
+    "8600538",
+    "9415041",
+    "17944899",
+    "31892341"
+   ],
+   "cell": "CL:0000738",
+   "objects": {
+    "leukocyte activation-dependent arrest": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050903"
+    }
+   }
+  },
+  {
+   "id": "CL_0000789-function2",
+   "kind": "cell",
+   "agent": "alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "alpha-beta T cell activation by superantigen (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A T cell that expresses an alpha-beta T cell receptor complex. Also called: alpha-beta T lymphocyte; alpha-beta T-cell; alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000789",
+   "objects": {
+    "alpha-beta T cell activation by superantigen (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0042722"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-function3",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "function",
+   "targets": [
+    "extracellular matrix-dependent thymocyte migration",
+    "fibronectin-dependent thymocyte migration"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte.",
+   "seed_pmids": [
+    "20856819",
+    "12415312"
+   ],
+   "cell": "CL:0000893",
+   "objects": {
+    "extracellular matrix-dependent thymocyte migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072680"
+    },
+    "fibronectin-dependent thymocyte migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0072681"
+    }
+   }
+  },
+  {
+   "id": "CL_0000084-function5",
+   "kind": "cell",
+   "agent": "T cell",
+   "effect": "function",
+   "targets": [
+    "positive extrathymic T cell selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "negative extrathymic T cell selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "somatic recombination of T cell receptor gene segments"
+   ],
+   "need": 1,
+   "meaning": "A type of lymphocyte whose defining characteristic is the expression of a T cell receptor complex. Also called: T lymphocyte; T-cell; T-lymphocyte.",
+   "seed_pmids": [
+    "7880383"
+   ],
+   "cell": "CL:0000084",
+   "objects": {
+    "positive extrathymic T cell selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0045067"
+    },
+    "negative extrathymic T cell selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0045068"
+    },
+    "somatic recombination of T cell receptor gene segments": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002681"
+    }
+   }
+  },
+  {
+   "id": "CL_0000542-function5",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "function",
+   "targets": [
+    "mucosal lymphocyte homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "adaptive immune effector response"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin.",
+   "seed_pmids": [
+    "15609020",
+    "18025161"
+   ],
+   "cell": "CL:0000542",
+   "objects": {
+    "mucosal lymphocyte homeostasis (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002261"
+    },
+    "adaptive immune effector response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0090718"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-function2",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "mucosal tolerance induction",
+    "peripheral tolerance induction to self antigen"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg.",
+   "seed_pmids": [
+    "23260195",
+    "26122357",
+    "31892341",
+    "29180490"
+   ],
+   "cell": "CL:0000815",
+   "objects": {
+    "mucosal tolerance induction": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002427"
+    },
+    "peripheral tolerance induction to self antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002466"
+    }
+   }
+  },
+  {
+   "id": "CL_0000235-function6",
+   "kind": "cell",
+   "agent": "macrophage",
+   "effect": "function",
+   "targets": [
+    "toll-like receptor 1 signaling pathway",
+    "MyD88-dependent toll-like receptor 2 signaling pathway"
+   ],
+   "need": 1,
+   "meaning": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: histiocyte.",
+   "seed_pmids": [
+    "16551253",
+    "17328678",
+    "20385024",
+    "16213494",
+    "1919437",
+    "11133773",
+    "15832085",
+    "18987360",
+    "28002629",
+    "29150219"
+   ],
+   "cell": "CL:0000235",
+   "objects": {
+    "toll-like receptor 1 signaling pathway": {
+     "rel": "RO:0002215",
+     "curie": "GO:0034130"
+    },
+    "MyD88-dependent toll-like receptor 2 signaling pathway": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035661"
+    }
+   }
+  },
+  {
+   "id": "CL_0000451-function3",
+   "kind": "cell",
+   "agent": "dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen sampling in mucosal-associated lymphoid tissue",
+    "antigen processing and presentation following macropinocytosis",
+    "endosomal pattern recognition receptor signaling pathway"
+   ],
+   "need": 1,
+   "meaning": "A cell of hematopoietic origin, typically resident in particular tissues, specialized in the uptake, processing, and transport of antigens to lymph nodes for the purpose of stimulating an immune response via T cell activation. These cells are lineage negative (CD3-negative, CD19-negative, CD34-negative, and CD56-negative).",
+   "seed_pmids": [
+    "11896763",
+    "12843411",
+    "15681746",
+    "16556257",
+    "15199967",
+    "11438475",
+    "29150219",
+    "11438461"
+   ],
+   "cell": "CL:0000451",
+   "objects": {
+    "antigen sampling in mucosal-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002404"
+    },
+    "antigen processing and presentation following macropinocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002750"
+    },
+    "endosomal pattern recognition receptor signaling pathway": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002754"
+    }
+   }
+  },
+  {
+   "id": "CL_0000576-function3",
+   "kind": "cell",
+   "agent": "monocyte",
+   "effect": "function",
+   "targets": [
+    "monocyte migration into blood stream"
+   ],
+   "need": 1,
+   "meaning": "Myeloid mononuclear recirculating leukocyte that can act as a precursor of tissue macrophages, osteoclasts and some populations of tissue dendritic cells.",
+   "seed_pmids": [
+    "32079746"
+   ],
+   "cell": "CL:0000576",
+   "objects": {
+    "monocyte migration into blood stream": {
+     "rel": "RO:0002215",
+     "curie": "GO:0035703"
+    }
+   }
+  },
+  {
+   "id": "CL_0000775-function2",
+   "kind": "cell",
+   "agent": "neutrophil",
+   "effect": "function",
+   "targets": [
+    "neutrophil dispersal"
+   ],
+   "need": 1,
+   "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has a nucleus with three to five lobes connected by slender threads of chromatin, and cytoplasm containing fine inconspicuous granules and stainable by neutral dyes. Also called: neutrocyte; neutrophil leucocyte; neutrophil leukocyte; neutrophilic leucocyte; neutrophilic leukocyte.",
+   "seed_pmids": [
+    "31727891",
+    "22197976",
+    "24562309",
+    "25827019"
+   ],
+   "cell": "CL:0000775",
+   "objects": {
+    "neutrophil dispersal": {
+     "rel": "RO:0002215",
+     "curie": "GO:0140635"
+    }
+   }
   }
  ]
 }

@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-481 statements on 215 cells. No person has checked these marks. -/
+496 statements on 215 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -215,6 +215,8 @@ def quoted_CL_0000235 : List Statement × List Statement × List Statement :=
     [quote 11095740 2000 "We report here that two members of the TLR family, TLR2 and TLR6, together coordinate macrophage activation by Gram-positive bacteria and the yeast cell-wall particle, zymosan." "not stated"],
    qMouseCapableOfProcess CL_0000235 GO_0034150
     [quote 19543380 2009 "Analyses of the cytokine production profile of macrophages isolated from knockout mice deficient in Toll-like receptors (TLRs) or in the adapter molecules MyD88 and TRIF revealed a critical role for TLR2, TLR6 and MyD88 in the production of IFNbeta-independent chemokines." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000235 GO_0035661
+    [quote 43151621 2026 "Schematic representation of plasma membrane-localized TLR signaling in macrophages. TIRAP serves as a critical sorting adaptor that facilitates MyD88 recruitment downstream of TLR4 and TLR2 heterodimers (TLR1/2 and TLR2/6), promoting the activation of NF-κB and MAPK pathways and the production of pro-inflammatory mediators." "not stated"],
    qCapableOfProcess CL_0000235 GO_1905517
     [quote 42895703 2026 "Macrophage migration is vital in cancer therapy, as it contributes to the elimination of cancer cells and enables targeted drug delivery." "not stated",
      quote 42979023 2026 "OS-cell MIF knockout and recombinant-MIF rescue changed macrophage polarization and migration in coculture; combined MIF inhibition and PD-1 blockade improved tumor control in a subcutaneous K7M2 model (32)." "not stated",
@@ -245,6 +247,8 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
    qMouseParticipatesInProcess CL_0000236 GO_0002358
     [quote 25172502 2014 "Loss of CD4(+) T cells or CD40-CD40L interaction leads to reduced B cell homeostatic proliferation and hindered B cell reconstitution posttransplantation." "mouse" (some Taxa.mouse),
      quote 39911392 2025 "During homeostatic proliferation, B cells undergo antigen-independent clonal expansion and differentiation into antibody-producing plasma cells (PCs)." "mouse" (some Taxa.mouse)],
+   qMouseParticipatesInProcess CL_0000236 GO_0002454
+    [quote 37040412 2023 "B cells that bind soluble autoantigens receive chronic signaling via the B cell receptor (signal-1) in the absence of strong costimulatory signals (signal-2), and this leads to their elimination in peripheral tissues." "mouse" (some Taxa.mouse)],
    qParticipatesInProcess CL_0000236 GO_0002510
     [quote 15156139 2004 "Self-reactive B cells specific for ubiquitous membrane-bound autoantigens are eliminated in the bone marrow by two mechanisms of tolerance: receptor editing and clonal deletion." "not stated",
      quote 26694971 2016 "By following the fate of self-reactive human κ(+) B cells relative to nonautoreactive λ(+) cells, we show that tolerance of human B cells occurs at the first site of self-Ag encounter, the bone marrow, via a combination of receptor editing and clonal deletion." "human"],
@@ -253,6 +257,8 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0000236 GO_0002368
     [quote 33324003 2021 "Beyond their function in TLT formation, B cells produce numerous soluble cytokines." "not stated",
      quote 33324003 2021 "For example, B cells can be an important source of IL-2 (refs50,51), TNF and CCL3 (ref.52) in parasite infections." "not stated"],
+   qCapableOfProcess CL_0000236 GO_0002417
+    [quote 36159874 2022 "Antigen presentation through B cells can be through antigen-specific (B cell receptor (BCR) dependent) or antigen non-specific (BCR independent) mechanisms and can be modulated by a variety of intrinsic and external factors." "not stated"],
    qCapableOfProcess CL_0000236 GO_0002421
     [quote 29940407 2018 "While B cells can process and present non-cognate (e.g., self-) antigens internalized via fluid-phase (F-P) endocytosis (likely involved in T cell tolerance, see below and [1, 2]), it is BCR-mediated processing and presentation of cognate foreign antigen that is central to the recruitment of T cell help, which supports the induction and control of an antigen-specific humoral immune response." "not stated"],
    qCapableOfProcess CL_0000236 GO_0002511
@@ -297,7 +303,12 @@ def quoted_CL_0000451 : List Statement × List Statement × List Statement :=
      quote 15681746 2004 "Dendritic cells (DCs) sample enteric antigens in the lamina propria and Peyer's patches, and transport them within the patch or to mesenteric nodes where they are presented to lymphocytes." "not stated"],
    qMouseCapableOfProcess CL_0000451 GO_0002405
     [quote 18268033 2008 "Intestinal dendritic cells (DCs) are believed to sample and present commensal bacteria to the gut-associated immune system to maintain immune homeostasis." "mouse" (some Taxa.mouse),
-     quote 22155637 2012 "We describe an antigen sampling mechanism that occurs in PPs and involves cooperation between M cells of the follicle-associated epithelium and DCs of the subepithelial dome." "mouse" (some Taxa.mouse)]])
+     quote 22155637 2012 "We describe an antigen sampling mechanism that occurs in PPs and involves cooperation between M cells of the follicle-associated epithelium and DCs of the subepithelial dome." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000451 GO_0002750
+    [quote 16556257 2006 "In this review we discuss the evidence that dendritic cells macropinocytose exogenous solute and subsequently present antigenic peptides derived from internalized material to T cells." "not stated"],
+   qCapableOfProcess CL_0000451 GO_0002754
+    [quote 19703986 2009 "Dendritic cells (DCs) sense viral infections through a subset of nucleic acid–recognizing Toll-like receptors (TLRs) expressed in endosomal compartments (Akira et al., 2006)." "not stated",
+     quote 42106368 2026 "Biologically, CpG motifs must engage TLR9 located strictly within the endosomes of dendritic cells (DCs) to trigger a MyD88-dependent pathway20." "not stated"]])
 
 /-- Langerhans cell: lineage, markers, functions -/
 def quoted_CL_0000453 : List Statement × List Statement × List Statement :=
@@ -435,6 +446,8 @@ def quoted_CL_0000576 : List Statement × List Statement × List Statement :=
      quote 30581439 2018 "Monocytes' protective roles include phagocytosis, cytokine production and antigen presentation." "not stated",
      quote 35615351 2022 "These DCs have been focused on as key regulators of T cell responses (4); however, recent evidence indicates that other types of cells in the lung, such as MACs, monocytes, and epithelial cells, also have antigen presentation capacity to both CD4+ and CD8+ T cells." "not stated",
      quote 36719372 2023 "Initiation of the processing of TAAs to subsequently present to T cells via their MHC depends on the ability of macrophages and monocytes to engulf tumor cells." "not stated"],
+   qCapableOfProcess CL_0000576 GO_0035703
+    [quote 42189398 2026 "This process is initiated with elevated levels of pro-inflammatory signals (cytokines, MMPs, etc.) attracting bone marrow-derived monocytes into the circulation." "not stated"],
    qCapableOfProcess CL_0000576 GO_0090714
     [quote 22901542 2012 "In the present study, we demonstrate that monocytes can be trained to exhibit an enhanced and lasting response to microbial components after pre-exposure to C. albicans or β-glucans." "not stated",
      quote 25258083 2014 "Although our observation of the trained immunity was demonstrated in monocytes, the concept should not be exclusively restricted to the monocyte lineage." "human",
@@ -494,6 +507,8 @@ def quoted_CL_0000623 : List Statement × List Statement × List Statement :=
    qMouseCapableOfProcess CL_0000623 GO_0002423
     [quote 26884601 2016 "Suppression of TGF-β signaling in NK cells did not affect either NK cell development or homeostasis; however, it enhanced the ability of NK cells to limit metastases in two different tumor models in mice." "mouse" (some Taxa.mouse),
      quote 39106452 2024 "These results indicate that NK cells are primarily responsible for the metastatic dormancy phenotype in the D2.0R model." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000623 GO_0035746
+    [quote 43214260 2026 "Once activated, NK cells establish an immunological synapse with the target cell and release cytotoxic granules containing perforin together with granzymes A and B." "not stated"],
    qCapableOfProcess CL_0000623 GO_0071613
     [quote 15958569 2005 "NK cells preincubated with Hsp70 surface-positive exosomes initiated apoptosis in tumors through granzyme B release." "human",
      quote 18628480 2008 "Enhanced NK cell ADCC was associated with enhanced granzyme B and Fas ligand expression and could be inhibited by a granzyme B inhibitor and partially inhibited by antibody to FasL." "human",
@@ -553,7 +568,13 @@ def quoted_CL_0000738 : List Statement × List Statement × List Statement :=
      quote 23459929 2013 "Cytokines are small, short-lived proteins produced by blood leukocytes and glial cells." "not stated"],
    qCapableOfProcess CL_0000738 GO_0002443
     [quote 43090398 2026 "This review integrates mechanistic evidence on how these lifestyle factors shape leukocyte-mediated immunity in cardiovascular health and disease." "not stated",
-     quote 43114637 2026 "Influenza virus infection elicits a complex and highly coordinated immune response in the respiratory tract, driven by the dynamic interplay of diverse leukocyte populations." "not stated"]])
+     quote 43114637 2026 "Influenza virus infection elicits a complex and highly coordinated immune response in the respiratory tract, driven by the dynamic interplay of diverse leukocyte populations." "not stated"],
+   qCapableOfProcess CL_0000738 GO_0050903
+    [quote 19594631 2009 "Activated integrins subsequently interact with endothelium-expressed ligands such as immunoglobulin superfamily members ICAM-1 or VCAM-1, which leads to a reduction in leukocyte rolling velocity and eventually to firm leukocyte arrest on the endothelium." "not stated",
+     quote 36231001 2022 "When activated by inside-out signaling, fully activated β2 integrins mediate rapid leukocyte arrest and adhesion." "not stated"],
+   qMouseCapableOfProcess CL_0000738 GO_0050903
+    [quote 17543554 2007 "Treatment with tumor necrosis factor-alpha lowered rolling velocity further and induced CXC chemokine ligand-1 (CXCL1) and CXC chemokine receptor-2 (CXCR2)-dependent leukocyte arrest on E-selectin and ICAM-1." "mouse" (some Taxa.mouse),
+     quote 21516086 2011 "Intravital microscopy in vivo in Gdf15-deficient mice showed that Gdf-15 is required to prevent excessive chemokine-activated leukocyte arrest on the endothelium." "mouse" (some Taxa.mouse)]])
 
 /-- myeloid leukocyte: lineage, markers, functions -/
 def quoted_CL_0000766 : List Statement × List Statement × List Statement :=
@@ -675,7 +696,9 @@ def quoted_CL_0000775 : List Statement × List Statement × List Statement :=
      quote 42782764 2026 "Contrary to expectations, acidity significantly enhanced both IgG- and IgA-mediated tumor cell killing by neutrophils, while IgG-mediated antibody-dependent cellular cytotoxicity (ADCC) by PBMCs had a varying impact." "not stated"],
    qMouseCapableOfProcess CL_0000775 GO_0070942
     [quote 30833751 2019 "Furthermore, interference with QPCTL expression leads to a major increase in neutrophil-mediated killing of tumor cells in vivo." "mouse" (some Taxa.mouse),
-     quote 42207963 2026 "In contrast, cancer cells with mesenchymal-like phenotypes were vulnerable to neutrophil-mediated cytotoxicity due to decreased cell adhesion and elastase resistance." "mouse" (some Taxa.mouse)]])
+     quote 42207963 2026 "In contrast, cancer cells with mesenchymal-like phenotypes were vulnerable to neutrophil-mediated cytotoxicity due to decreased cell adhesion and elastase resistance." "mouse" (some Taxa.mouse)],
+   qMouseCapableOfProcess CL_0000775 GO_0140635
+    [quote 37115585 2023 "As inflammation progresses, neutrophils disperse across the whole synovium and form swarms in synovial sublining during resolution." "mouse" (some Taxa.mouse)]])
 
 /-- mononuclear osteoclast: lineage, markers, functions -/
 def quoted_CL_0000778 : List Statement × List Statement × List Statement :=
@@ -787,7 +810,9 @@ def quoted_CL_0000789 : List Statement × List Statement × List Statement :=
      quote 41144034 2025 "There are two classes of T-cells depending on the structure of the T-cell receptor (TCR), alpha-beta T-cells (αβ T-cells) and gamma delta T-cells (γδ T-cells) [1]." "not stated"]],
    [qMousePmPartComponent CL_0000789 GO_0042105
     [quote 8381716 1993 "Disruption of the mouse TCR C delta gene segment by a gene targeting method caused the complete loss of T cells bearing TCR gamma delta chains, but had little or no effect on the development of T cells bearing TCR alpha beta chains." "mouse" (some Taxa.mouse)]],
-   [qParticipatesInProcess CL_0000789 GO_0046633
+   [qParticipatesInProcess CL_0000789 GO_0042722
+    [quote 40983319 2025 "S. aureus encodes at least 26 distinct superantigens that activate αβ T cells by crosslinking the αβ TCR with MHC class II molecules on antigen‐presenting cells (APCs), resulting in upregulation of activation markers, excessive cytokine release and polyclonal T‐cell proliferation." "human"],
+   qParticipatesInProcess CL_0000789 GO_0046633
     [quote 9531300 1998 "Resting alpha beta T cells from these individuals proliferated in response to PBMC infected with T. gondii or pulsed with T. gondii lysate Ags." "human"]])
 
 /-- immature alpha-beta T cell: lineage, markers, functions -/
@@ -884,6 +909,8 @@ def quoted_CL_0000815 : List Statement × List Statement × List Statement :=
    [],
    [qCapableOfProcess CL_0000815 GO_0002413
     [quote 24217608 2014 "Treg cells play also a central role in tumor progression; different reports have proposed that tumor microenvironment can induce the recruitment of Treg cells which can promote tumor tolerance and angiogenesis through expression of suppressive molecules, cytokines and angiogenic factors (i.e. vascular endothelial growth factor, leptin)." "not stated"],
+   qMouseCapableOfProcess CL_0000815 GO_0002427
+    [quote 43175066 2026 "Studies in children with eczema link skin barrier dysfunction to food sensitization, while studies in mouse models have helped clarify how antigen-presenting cells and regulatory T cells contribute to oral tolerance." "mouse" (some Taxa.mouse)],
    qMouseCapableOfProcess CL_0000815 GO_0002462
     [quote 15905542 2005 "These data suggest that alloantigen-specific Foxp3(+)CD4(+)CD25(+) Treg develop and are required within the LNs during tolerization, and provide compelling evidence that distinct lymphoid compartments play critical roles in transplantation tolerance." "mouse" (some Taxa.mouse)]])
 
@@ -1106,7 +1133,16 @@ def quoted_CL_0000893 : List Statement × List Statement × List Statement :=
     [quote 39483979 2024 "Functionally, NOD thymocyte migratory response towards galectin-3 was impaired and a similar decrease was seen in transendothelial thymocyte migration." "mouse" (some Taxa.mouse),
      quote 39904071 2025 "Additionally, the thymic medulla exhibited higher quantities of CXCL12, and thymocytes displayed elevated levels of CXCR4, making them more adept at migrating in response to this chemotactic stimulus." "mouse" (some Taxa.mouse),
      quote 41420491 2025 "During T cell development in the thymus, thymocytes migrate from the cortex to the medulla to sequentially acquire non-self-reactivity and self-tolerance." "mouse" (some Taxa.mouse),
-     quote 42681457 2026 "In the thymus, thymocytes undergo various stages of differentiation, selection, and maturation as they migrate through the thymic cortex and medulla." "mouse" (some Taxa.mouse)]])
+     quote 42681457 2026 "In the thymus, thymocytes undergo various stages of differentiation, selection, and maturation as they migrate through the thymic cortex and medulla." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000893 GO_0072680
+    [quote 12072370 2002 "Chemokines and extracellular matrix proteins per se induce thymocyte migration, and recent data suggest a combinatorial role for these molecules in this event." "not stated",
+     quote 15020651 2004 "It is important that although chemokines and ECM proteins can drive thymocyte migration per se, a combined role of these molecules likely concurs for the resulting migration patterns of thymocytes in their various differentiation stages." "not stated",
+     quote 42397764 2026 "It is very clear today that ECM is not a passive scaffold but a dynamic structure that presents critical signals for thymocyte migration, proliferation, and selection." "not stated"],
+   qCapableOfProcess CL_0000893 GO_0072681
+    [quote 12072370 2002 "For example, thymocyte migration induced by fibronectin plus CXCL12/SDF1-alpha (stromal cell-derived factor1-alpha) is higher than that elicited by the chemokine alone." "not stated"],
+   qMouseCapableOfProcess CL_0000893 GO_0072681
+    [quote 20856819 2010 "The fact that ECM proteins such as fibronectin [41] and collagen I (Bartsch, personal communication) are proteolytically released by ADAM8 together with our finding that ADAM8−/− thymocytes migrated less efficient through a fibronectin matrix suggests that direct modulation of matrix components by ADAM8 might be important for thymocyte migration." "mouse" (some Taxa.mouse),
+     quote 39483979 2024 "This defect was further correlated to an abnormally diminished thymocyte migration driven by fibronectin, which could explain the retention of mature T cells in giant PVS (37)." "mouse" (some Taxa.mouse)]])
 
 /-- activated CD4-positive, alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000896 : List Statement × List Statement × List Statement :=
