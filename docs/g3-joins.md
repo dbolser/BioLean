@@ -22942,6 +22942,71 @@ Rerun (cached), `D`, `M`, `L` as in G3.12w-f; `IDS` the six link ids above:
     # study type to review on the 11 supporting background rows in both marks.tsv files, then review,
     # skeleton_chains.py, other_disease_quotes.py --write and g3.py --write-figures, as in G3.12w-f
 
+## G3.12w-g-a and G3.12w-g-b: cerebrotendinous xanthomatosis, dystonia also off cerebellar dysfunction; no CTX sentence for axonopathy -> spasticity
+
+**No figure moves.** Cerebrotendinous xanthomatosis stays at 17 of 67 symptoms (25.4 percent), its lowest share;
+dystonia was already joined, so a second route to it adds no symptom.
+
+**G3.12w-g-a: dystonia keeps its step-9 link and gains a step-8 hand link.** The step-9 link (extrapyramidal and
+neuropsychiatric involvement -> dystonia) is kept: its meaning accepts brain damage from sterol deposition as the cause,
+and 38476584's deposition sentence says that, so the quote is sound under it; the two sound-against findings of the same
+paper (no basal ganglia lesion in its three dystonic patients) argue against the basal ganglia reading only, and stay on
+the statement. Re-hanging dystonia off step 8 alone would drop DisMech's own link for a three-patient MRI finding. But
+the same paper gives the cerebellar reading in CTX, so one hand link (`"hand": true`) now runs from step 8 (cerebellar,
+corticospinal, and bulbar pathway dysfunction) to dystonia, `s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos
+(.phenotype p_dystonia)`. Its meaning: cerebellar dysfunction (cerebellar or dentate damage, abnormal cerebellar outflow
+or signalling, Purkinje cell abnormality) causes or plays a part in dystonia, in CTX or in general (animal models count),
+hedged wording allowed; a list, a gene as the cause or a bare "role of the cerebellum" is not this link.
+
+| quote | Haiku | Opus | after the lead's read |
+|---|---|---|---|
+| 38476584: "abnormal cerebellar outflow due to dentate abnormality ... could play a role in the pathogenesis of dystonia in CTX" | sound | sound | sound (hedged, a discussion's reading of its own cases) |
+| 28515949: Raike et al. "observed that the abnormalities restricted to Purkinje cells cause dystonia" (mice, in a review) | sound | sound | sound |
+| 28515949: "a more limited cerebellar dysfunction causes dystonia in an isolated body part" | sound | sound | sound |
+| 25374766: "Lehéricy et al. proposed that dystonia may be caused by dysfunction of the cerebellum" | sound | sound | sound |
+| 28515949: torsinA knockdown in the cerebellum induces irregular cerebellar output "and ... dystonia" | no | sound | rejected (D5): a gene as cause, output and dystonia joint effects |
+| 25374766: "the cerebellum has been shown to contribute to the pathophysiology of dystonia" | sound | sound | rejected (D5): names the organ, not its dysfunction |
+
+Three sound papers (one CTX, two on dystonia in general, read `general` in `other_disease_reads.tsv`). All four
+supporting quotes are background or discussion sentences; study type set to review in both `marks.tsv` files.
+
+**G3.12w-g-b: no sound CTX sentence; nothing seeded.** Two free sentence searches (PMC full text): (cerebrotendinous OR
+cholestanol OR CYP27A1) with spasticity, spastic paraparesis, spinal xanthomatosis or pyramidal, and axon, spinal cord,
+corticospinal or diffusion tensor, a causal word required (300 papers, 89 sentences); and (cerebrotendinous OR "spinal
+xanthomatosis") with spasticity, pyramidal or myelopathy, a CTX word and a degeneration or tract word required (400
+papers, 50 sentences). Every sentence tying axon or corticospinal degeneration to spasticity is about hereditary
+spastic paraplegia, adrenomyeloneuropathy or other leukodystrophies; the CTX sentences list pyramidal signs beside
+cholestanol deposition (38476584, 38065900) and name no axon degeneration. 40847535's iPSC sentence (CYP7B1
+deficiency gives axonal degeneration) is SPG5 and names spastic paraparesis only as untreated by CDCA. Step 10's link
+out still rests on the two hereditary spastic paraplegia sentences. Untried: non-open-access spinal cord autopsy
+reports of CTX.
+
+**Cost $0.32:** seeds-only run $0.16 (Opus extraction $0.15, Haiku $0.01), Opus recheck $0.16. Searches free. No
+person has checked the marks.
+
+Rerun (cached), `D`, `M`, `L` as in G3.12w-f, `ID=cerebellarCorticospinalAndBulbarPathwayDysfunction__dystonia`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND dystonia AND (cerebell* OR dentate)' --n 300 \
+        --term 'dyston' --term 'cerebell|dentate' --out dyst.tsv
+    # the link and its 4 seed sentences (3 papers) added to $L by hand, then
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $ID --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 \
+        --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    # append the 6 new rows of $D/links/marks.tsv to $D/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/links/marks.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    # two rows into rejected.tsv, study type to review on -01 to -04 in both marks.tsv files, then review,
+    # skeleton_chains.py, other_disease_quotes.py --write and g3.py --write-figures, as in G3.12w-f
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol OR CYP27A1) AND (spasticity OR "spastic paraparesis" OR "spinal xanthomatosis" OR pyramidal) AND (axon* OR "spinal cord" OR corticospinal OR "diffusion tensor")' \
+        --n 300 --term 'spastic|pyramidal' --term 'axon|corticospinal|pyramidal tract|spinal cord|white matter|tract' \
+        --term 'caus|lead|result|due to|underl|respons|produc|give|manifest|attribut|explain|account' --out sp.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR "spinal xanthomatosis") AND (spastic* OR pyramidal OR myelopathy)' --n 400 \
+        --term 'spastic|pyramidal' --term 'axon|degenerat|myelopath|tract|spinal cord' \
+        --term 'CTX|cerebrotendinous|cholestanol|xanthomatosis|sterol' --out sp2.tsv
+
 ## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
 
 **Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
@@ -30404,8 +30469,8 @@ the 42 new quotes $1.18). Findings, quotes and cautions: `changelog.d/2026-12-24
 | NF1 Tumor Suppressor Loss -> NF1 vasculopathy | 21 of 22 | 22 of 22 | 15 |
 | NF1 vasculopathy -> hypertension | 20 of 20 | 19 of 20 | 11 |
 
-Not done: brain imaging abnormality (T2 hyperintensities) and the headache / aqueductal stenosis / ataxia search off
-the gliomas; neither searched (TODO.md, G3.43-c-a-d-c-a, -b).
+Not done here: brain imaging abnormality (T2 hyperintensities; searched in G3.43-c-a-d-c-b, dry) and the headache /
+aqueductal stenosis / ataxia search off the gliomas (joined in G3.43-c-a-d-c-b).
 
 Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_vasc.tsv`, `seed_htn.tsv`):
 
@@ -30433,6 +30498,54 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_vasc.tsv`, 
         --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
     # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
     # other_disease_quotes.py --write (2 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
+
+## G3.43-c-a-d-c-b: neurofibromatosis type 1, headache, aqueductal stenosis and ataxia off the gliomas (symptoms 25 -> 28 of 76)
+
+**Neurofibromatosis type 1 symptoms 25 to 28 of 76 (32.9 to 36.8 percent), still its lowest share: headache joins off
+Optic Pathway Glioma, aqueductal stenosis and ataxia off Glioma**, as signs a glioma gives by where it grows (`HAND`
+rows, the tumour as agent, as G3.43-c-a-d). Each joins on 2 papers both checkers or Opus passed. Brain imaging
+abnormality (G3.43-c-a-d-c-a) was searched once and stopped: no sentence says NF1 loss causes the T2 hyperintensities.
+Paid cost $0.76 (seeds-only run $0.52, Opus recheck $0.24). Quotes and cautions:
+`changelog.d/2026-12-24-G3.43-c-a-d-c-b.md`.
+
+| link | sound (Haiku) | sound (Opus) | papers joined |
+|---|---:|---:|---:|
+| Optic Pathway Glioma -> headache | 2 of 3 | 2 of 3 | 2 |
+| Glioma -> aqueductal stenosis | 2 of 2 | 2 of 2 | 2 |
+| Glioma -> ataxia | 1 of 4 | 3 of 4 | 2 |
+
+Searches (`sentence_search.py search`, open access, 300 hits each, NF1 in title or abstract; do not repeat): headache
+with a glioma or tumour word and a causal word (29 sentences in 26 of 300 papers); aqueductal stenosis (16 in 12 of 25);
+ataxia with a glioma, tumour, brainstem or cerebellar word (22 in 18 of 112; the rest NF2 schwannomas, SCA19, A-T);
+T2 hyperintensities / UBO / FASI / myelin vacuolation (493 in 97 of 125; descriptive, none causal).
+
+Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_head.tsv`, `seed_aq.tsv`, `seed_atax.tsv`):
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; O=$D/symptoms-opus-g3.43-c-a-d-c-b
+    NF='(TITLE:"neurofibromatosis" OR ABSTRACT:"neurofibromatosis type 1" OR TITLE:NF1 OR TITLE:neurofibromin)'
+    CAUS='caus|lead|result|driv|induc|produc|due to|because|underl|contribut|compress|resulting|secondary to|attribut|respons|consequen|obstruct'
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (headache OR headaches) AND (glioma OR astrocytoma OR tumor OR tumour) AND OPEN_ACCESS:y" \
+        --n 300 --term 'headache' --term 'glioma|astrocytoma|OPG|tumou?r|hydroceph' --term "$CAUS" --out $S/head.tsv
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (\"aqueductal stenosis\" OR \"aqueduct stenosis\" OR \"aqueductal obstruction\") AND OPEN_ACCESS:y" \
+        --n 300 --term 'aqueduct' --term 'glioma|astrocytoma|tectal|tumou?r|mass|lesion' --term "$CAUS" --out $S/aq.tsv
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (ataxia OR ataxic) AND (glioma OR astrocytoma OR tumor OR tumour OR brainstem OR cerebellar) AND OPEN_ACCESS:y" \
+        --n 300 --term 'ataxi' --term 'glioma|astrocytoma|tumou?r|brainstem|brain stem|cerebell|lesion' --term "$CAUS" --out $S/atax.tsv
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (\"unidentified bright objects\" OR \"T2 hyperintensities\" OR \"focal abnormal signal intensity\" OR \"myelin vacuolation\" OR UBO OR UBOs) AND OPEN_ACCESS:y" \
+        --n 300 --term 'UBO|unidentified bright|hyperintens|FASI|vacuol|signal intensit|bright object' --term "$CAUS|myelin|neurofibromin|NF1 loss|Nf1" --out $S/ubo.tsv
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1   # the 3 HAND entries
+    # the 3 new meanings rewritten by hand (where the glioma grows; a by-place symptom list counts); then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id opticPathwayGlioma__headache --from $S/seed_head.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id glioma__aqueductalStenosis --from $S/seed_aq.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id glioma__ataxia --from $S/seed_atax.tsv
+    IDS=opticPathwayGlioma__headache,glioma__aqueductalStenosis,glioma__ataxia
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 3
+    # the 9 new rows of $D/symptoms/marks.tsv into $O/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
+    # other_disease_quotes.py --write (5 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
 
 ## G3.43-c-b: neurofibromatosis type 1, macrocephaly and pheochromocytoma join (symptoms 21 -> 23 of 76)
 

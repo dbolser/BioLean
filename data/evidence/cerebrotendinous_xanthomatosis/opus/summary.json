@@ -941,14 +941,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.154019,
    "cost_per_sound_quote_usd": 0.02567
+  },
+  {
+   "link": "cerebellarCorticospinalAndBulbarPathwayDysfunction__dystonia",
+   "statement": "Cerebellar, corticospinal, and bulbar pathway dysfunction raises Dystonia",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.159646,
+   "cost_per_sound_quote_usd": 0.026608
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.971701,
- "links_not_run": 61,
+ "cost_checker_usd": 0.159646,
+ "links_not_run": 67,
  "links_waiting": 0,
- "sound_quotes": 59,
- "cost_total_usd": 0.971701,
+ "sound_quotes": 65,
+ "cost_total_usd": 0.159646,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -57,6 +57,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12w-g-b-a Cerebrotendinous xanthomatosis: a CTX spinal cord autopsy sentence for axonopathy -> spasticity** (tiny,
+  later; from G3.12w-g-b). Two open-access full-text searches found no CTX sentence tying axon or corticospinal
+  degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
+  non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
+  "G3.12w-g-a and G3.12w-g-b".
 - **G3.31-a-b-a SemMedDB proposals on unplaced signs, beyond Fabry and ALD** (small; from G3.31-a-b). `semmed.py
   propose` now reads `g3.py --json`'s `unplaced_items`: 378 rows reach 93 unplaced signs. G3.31-a-b read only Fabry's
   (8, all noise) and ALD's (40, 3 joined). Read the first sentences for Gaucher (141 rows, 22 signs; symptoms 71 of
@@ -72,27 +77,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   whether status spongiosus is the sign before seeding. Hypertonia, dystonia and abnormal speech pattern off tangles: no
   lead in one search each, drop unless a tau-lesion case sentence turns up. Moves no figure while genes are the floor.
   `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-b".
-- **G3.43-c-a-d-c-a NF1: brain imaging abnormality off a T2-hyperintensity node** (small; from G3.43-c-a-d-c). The
-  checklist's brain imaging abnormality (HP:0410263) wants a node for NF1's T2 hyperintensities ("unidentified bright
-  objects", focal areas of myelin vacuolation), as G3.43-c-a-d-c built the vasculopathy node (`HAND_NODE` off step 1 or
-  step 2, then the sign off it). No search run; expect causal sentences to be thin (the lesions' cause is debated), so
-  check the first search before paying for a run. `docs/g3-joins.md`, "G3.43-c-a-d-c".
-- **G3.43-c-a-d-c-b NF1: headache, aqueductal stenosis and ataxia off the gliomas** (small; from G3.43-c-a-d-c).
-  Search NF1 sentences hanging each off Glioma, Optic Pathway Glioma or a tectal / brainstem glioma (`HAND` rows with
-  the tumour as agent, as G3.43-c-a-d hung the vision signs). No search run. `docs/g3-joins.md`, "G3.43-c-a-d".
+- **G3.43-c-a-d-c-a-a NF1: brain imaging abnormality has no causal sentence; one route left** (note, tiny, later; from
+  G3.43-c-a-d-c-a). One NF1 T2-hyperintensity search (493 sentences in 97 papers) says what the lesions are
+  (intramyelinic vacuolation or oedema) and that their cause is unclear, never that NF1 loss makes them, so no
+  `HAND_NODE` was built. The one untried route is animal-model sentences (Nf1 mouse or NF1+/ex42del minipig, 32193437,
+  "mimics ... unidentified bright objects") for step 1 -> T2 hyperintensities; the node -> sign link would still be a
+  naming, not a cause. Drop unless a model paper says the mutation produces the lesions.
+  `changelog.d/2026-12-24-G3.43-c-a-d-c-b.md`.
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
   cornea, valve, cartilage, keloid and tumour, never the arterial wall; it does not join. LIPA was already covered by
   its hypercholesterolemia link, so its (correct) foam-cell join moved no figure. The mouse-ortholog candidate table in
   G3.21a-d-i-t-a listing LIPA/FOXC1 for CAD is now worked out. `docs/g3-joins.md`, "G3.21a-d-i-t-a-e".
-- **G3.12w-g-a Cerebrotendinous xanthomatosis: does dystonia belong off step 8?** (tiny, read; from G3.12w-g). Dystonia
-  joins off step 9 (extrapyramidal involvement) on 38476584's deposition sentence, but the same paper's own cases had
-  dystonia with cerebellar, not basal ganglia, lesions (Opus: sound against), and it suggests cerebellar outflow. Decide
-  whether to keep it, or add a hand link from step 8 (cerebellar pathway dysfunction) to dystonia. `docs/g3-joins.md`, "G3.12w-g".
-- **G3.12w-g-b Cerebrotendinous xanthomatosis: a CTX sentence for axonopathy -> spasticity** (tiny; from G3.12w-g). The
-  hand link out of step 10 rests on two hereditary spastic paraplegia sentences (other-disease line) and the link in on one
-  hedged sentence (20602799). Look for a CTX sentence tying cortical or corticospinal axon degeneration to spasticity
-  (spinal cord pathology, DTI or iPSC papers) and seed it. No figure moves. `docs/g3-joins.md`, "G3.12w-g".
 - **G3.43-c-a-d-a-a NF1: lower limb muscle weakness and paresthesia, a second paper** (tiny, later; from
   G3.43-c-a-d-a). Both join on one paper (35140902, 28867317). Four searches found no other sentence naming a spinal
   neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory
@@ -105,7 +101,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `symptom_seed_papers.py` reads for 5 diseases: add `neurofibromatosis_type_1` to its `SLUGS`, run `measure`, seed the
   NF1 GeneReviews chapter (20301288, open access, never quoted) on the linked signs and do a seeds-only run. Expect 1 or
   2 joins (5 of 48 such pairs were sound elsewhere); stop if the first 10 links give no sound quote. It cannot reach the
-  35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c-a, G3.43-c-a-d-c-b).
+  35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c-a-a).
   `changelog.d/2026-12-24-C-step-out-hpoa.md`.
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its

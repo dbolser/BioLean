@@ -1,0 +1,58 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/neurofibromatosis_type_1/symptoms-opus-g3.43-c-a-d-c-b/all-quotes.tsv",
+ "links": [
+  {
+   "link": "glioma__ataxia",
+   "statement": "Glioma raises Ataxia",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.115511,
+   "cost_per_sound_quote_usd": 0.038504
+  },
+  {
+   "link": "opticPathwayGlioma__headache",
+   "statement": "Optic Pathway Glioma raises Headache",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.079849,
+   "cost_per_sound_quote_usd": 0.039925
+  },
+  {
+   "link": "glioma__aqueductalStenosis",
+   "statement": "Glioma raises Aqueductal stenosis",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.04856,
+   "cost_per_sound_quote_usd": 0.02428
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.24392,
+ "links_not_run": 45,
+ "links_waiting": 0,
+ "sound_quotes": 7,
+ "cost_total_usd": 0.24392,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}
