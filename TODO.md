@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **C-step-out-hpoa-a-a NF1: GeneReviews chapters are read as abstracts only** (note, tiny, optional; from
+  C-step-out-hpoa-a). Orphanet's NF1 GeneReviews seed (20301288) gave 0 quotes on 10 links because the chapter is on
+  NCBI Bookshelf (NBK1109), not PMC, so `link_evidence.py` reads its abstract (a feature list). A Bookshelf full-text
+  reader would let every GeneReviews seed be read whole (they are most of Orphanet's sources); worth it only if a
+  chapter's body is known to hold causal sentences. Do not seed NF1's other Orphanet papers: cohorts and case reports,
+  5 of 7 abstract-only. `changelog.d/2026-12-24-C-step-out-hpoa-a.md`.
 - **G3.31-a-b-a-ctx-a-a-a CTX: the 32 signs the model names but no sound quote covers** (small; from
   G3.31-a-b-a-ctx-a-a). CTX is 27 of 67, but 59 of 67 signs are in the model: 32 sit on skeleton or placed links with
   no sound quote (dysarthria, nystagmus, gait disturbance, visual impairment, optic disc pallor, intellectual disability,
@@ -96,15 +102,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory
   deficit" wordings, and the selumetinib spinal neurofibroma trial reports (37328781 cites one). `docs/g3-joins.md`,
   "G3.43-c-a-d-a".
-- **C-step-out-hpoa-a NF1: Orphanet's per-disorder papers as seeds for the 20 linked, unjoined signs** (tiny, later,
-  low yield; from C-step-out-hpoa). Rule 4 answer, measured: importing more of `phenotype.hpoa` helps nothing (the
-  build already keeps every reference; 0 of NF1's 31 signs with no link and no paper gain one; HPO's cited papers gave
-  3 sound quotes on 289 seeded pairs across 31 diseases). The one source untried on NF1 is Orphanet product 4, which
-  `symptom_seed_papers.py` reads for 5 diseases: add `neurofibromatosis_type_1` to its `SLUGS`, run `measure`, seed the
-  NF1 GeneReviews chapter (20301288, open access, never quoted) on the linked signs and do a seeds-only run. Expect 1 or
-  2 joins (5 of 48 such pairs were sound elsewhere); stop if the first 10 links give no sound quote. It cannot reach the
-  35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c-a-a).
-  `changelog.d/2026-12-24-C-step-out-hpoa.md`.
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its
   S1PR1 quote says "low levels", a comparison; needs a plain positive sentence, e.g. CD45 or S1PR1 without a contrast), short lived plasma cell (CD19 barred by D9, plasma cell's HuBMAP marker; HLA-DR rejected, plasma cell is MHC
