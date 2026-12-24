@@ -416,13 +416,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
   `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
   would harden them. Moves no figure.
-- **G3.26-j-a-a Colorectal: remaining genes are low-yield** (small, study; from G3.26-j-a). Genes are the floor again
-  (23 of 55, 41.8) since G3.26-i-a lifted symptoms to 24 of 54 (44.4). The remaining unplaced checklist genes are
-  risk-locus or blocked: ATM, CHEK2, PALB2, BRCA2 (homologous-recombination predisposition, no clean causal
-  adenoma-carcinoma sentence), EPCAM (joins only through MSH2 silencing), KLF5 and DMD (mouse-ortholog seeds,
-  G3.21a-d-i-t-a-f), BRCA1 (waits on Dan, G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Decide whether
-  any risk-locus gene has a route (EPCAM through the mismatch-repair step, as the Lynch tumours in G3.26-i-a, is the
-  likeliest). `docs/g3-joins.md`, "G3.26-j-a".
 - **G3.41-c Huntington: read the 9 joining quotes for the other-disease line** (tiny; from G3.41). Seizure rests on
   stroke and organophosphate sentences, smell on an Alzheimer's review; add rows to `other_disease_reads.tsv` (C28).
   By the lead's read, 5 of 47 under the line.

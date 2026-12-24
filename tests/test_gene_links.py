@@ -210,16 +210,18 @@ def test_hand_step_takes_genes_and_sorts_after_checklist_steps() -> None:
 
 
 def test_colorectal_mismatch_repair_gene_links_are_on_the_hand_step() -> None:
-    """G3.26-b: GO:0006298 places the four Lynch genes with seed papers; MUTYH and PMS1 are excluded, EPCAM is not placed."""
+    """G3.26-b: GO:0006298 places the four Lynch genes with seed papers; MUTYH and PMS1 are excluded; EPCAM is hand-placed (G3.26-j-a-a)."""
     links = {k["id"]: k for k in json.loads(
         (gl.ts.ROOT / "data/evidence/colorectal_cancer_join_links.json").read_text(encoding="utf-8"))["links"]}
     on = {i for i, k in links.items() if k.get("dismech_step") == "H1"}
-    assert on == {"G-MLH1", "G-MLH3", "G-MSH2", "G-MSH6", "G-PMS2"}  # PMS1 excluded, G3.26-b-b
+    assert on == {"G-MLH1", "G-MLH3", "G-MSH2", "G-MSH6", "G-PMS2", "G-EPCAM"}  # PMS1 excluded, G3.26-b-b; EPCAM hand-placed, G3.26-j-a-a
     assert all(links[f"G-{g}"].get("seed_pmids") for g in ("MLH1", "MSH2", "MSH6", "PMS2"))
     assert all(links[i]["lean"]["claim"].endswith(".pos (.process s_mismatchRepair)") for i in on)
     # MUTYH is not on H1 (base excision repair, not the MutS/MutL pathway); G3.26-j-a places it by hand on step 1.
     assert "G-MUTYH" not in on and links["G-MUTYH"]["dismech_step"] == "1"
-    assert "G-EPCAM" not in links and "G-PMS1" not in links
+    assert "G-PMS1" not in links
+    # EPCAM is not an MMR gene and has no gene_steps row; G3.26-j-a-a hand-places it on H1 (a 3' EPCAM deletion silences MSH2).
+    assert links["G-EPCAM"]["effect"] == "raises" and links["G-EPCAM"].get("seed_pmids")
     h1 = {r["gene"] for r in gl.ts.read_tsv(gl.ts.JOINS / "gene_steps.tsv")
           if r["slug"] == "colorectal_cancer" and r["step_index"] == "H1"}
     assert "MUTYH" in h1 and "EPCAM" not in h1

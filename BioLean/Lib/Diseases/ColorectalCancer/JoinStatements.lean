@@ -341,6 +341,19 @@ def gene_PMS2_mismatchRepair : Statement where
     { pmid := 23709753, year := 2013, kind := .observational, polarity := .supports, note := "Overall 25 different PMS2 DNA variants were detected. Fourteen were classified as polymorphisms. Nine variants were classified as pathogenic: seven alterations based on their molecular nature and two after demonstrating a functional defect (c.538-3C>G affected mRNA processing and c.137G>T impaired MMR activity)." }
   ]
 
+def gene_EPCAM_mismatchRepair : Statement where
+  id := "gene_EPCAM_mismatchRepair"
+  text := "EPCAM raises DNA mismatch repair"
+  claim := .effect g_epcam .pos (.process s_mismatchRepair)
+  evidence := [
+    { pmid := 35311082, year := 2022, kind := .observational, polarity := .supports, note := "However, there are only a few reports of LS-associated endometrial cancer (LS-EC) induced by the inactivation of the MSH2 gene due to EPCAM deletions." },
+    { pmid := 36518767, year := 2022, kind := .observational, polarity := .supports, note := "The main cause of LS is a germline mutation in one of the four mismatch repair (MMR) genes (MLH1, MSH2, MSH6, and PMS2), and a large fragment deletion of the epithelial cell adhesion molecule (EPCAM) gene which leads to methylation of the promoter of MSH2 and results in gene silencing of MSH2 can also cause LS (3)." },
+    { pmid := 37434947, year := 2023, kind := .observational, polarity := .supports, note := "Moreover, 3% of LS cases are related to variants of the 3′ end of EPCAM gene, which is immediately adjacent to MSH2, resulting in hypermethylation of the MSH2 promoter of partial deletion of MSH2 (Tiwari et al., 2016)." },
+    { pmid := 37894428, year := 2023, kind := .observational, polarity := .supports, note := "Moreover, germline deletions affecting the EPCAM gene and leading to transcriptional silencing of the MSH2 gene have also been identified in LS patients." },
+    { pmid := 37928863, year := 2023, kind := .observational, polarity := .supports, note := "Moreover, by silencing MSH2 expression, EPCAM deletions can cause Lynch syndrome." },
+    { pmid := 42970717, year := 2026, kind := .observational, polarity := .supports, note := "Studies have shown that EPCAM 3' deletions induce MSH2 promoter methylation in an allele- and tissue-specific manner.8 Methylation occurs in cis with the EPCAM 3'-deleted allele and correlates with tissue-specific EPCAM expression, resulting in localized patterns of MSH2 inactivation." }
+  ]
+
 def gene_TP53_adenomaCarcinomaSequence : Statement where
   id := "gene_TP53_adenomaCarcinomaSequence"
   text := "TP53 lowers the adenoma-carcinoma sequence"

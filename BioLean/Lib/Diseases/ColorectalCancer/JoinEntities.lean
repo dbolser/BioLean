@@ -55,4 +55,7 @@ def g_mutyh : Entity .gene := ⟨"HGNC:7527", "MUTYH"⟩
 def g_pole : Entity .gene := ⟨"HGNC:9177", "POLE"⟩
 def g_pold1 : Entity .gene := ⟨"HGNC:9175", "POLD1"⟩
 
+-- EPCAM placed by hand on hand step H1 (Mismatch Repair): a 3' EPCAM deletion silences MSH2 (G3.26-j-a-a).
+def g_epcam : Entity .gene := ⟨"HGNC:11529", "EPCAM"⟩
+
 end BioLean.Diseases.ColorectalCancer
