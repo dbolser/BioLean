@@ -30627,7 +30627,6 @@ run on the two links (`--max-papers 0 --keep-earlier --full-text pmc`), the lead
 - **Cautions.** No person has checked the marks. No sentence says Gb3 storage itself causes ischaemic optic neuropathy:
   the link rests on endothelial or vascular dysfunction in general and one hedged Fabry sentence.
 
-
 ## G3.31-a: SemMedDB's proposed sign-to-sign pairs, checked (asthma symptoms 4 -> 6 of 8)
 
 **Asthma symptoms 4 to 6 of 8 (50.0 to 75.0 percent): sleep disturbance joins off wheezing and fatigue off cough, two
