@@ -637,4 +637,40 @@ def st_feedingDifficulties_decreasedBodyWeight : Statement where
     { pmid := 41577671, year := 2026, kind := .observational, polarity := .supports, note := "Eight patients suffered from feeding difficulties, with the need for a gastrointestinal tube during infancy for six of them, resulting in growth delay or low weight." }
   ]
 
+def st_cerebralAtrophy_dementia : Statement where
+  id := "st_cerebralAtrophy_dementia"
+  text := "cerebral atrophy raises dementia"
+  claim := .effect p_cerebralAtrophy .pos (.phenotype p_dementia)
+  evidence := [
+    { pmid := 21816039, year := 2011, kind := .review, polarity := .supports, note := "As in AD, mixed forms of dementia due to cortical atrophy and vascular lesions frequently occur in neurospirochetoses [29,63], further strengthening the coherence of the association." },
+    { pmid := 31074810, year := 2019, kind := .observational, polarity := .supports, note := "Brain atrophy and vascular lesions contribute to dementia and mild cognitive impairment (MCI) in clinical referral populations." },
+    { pmid := 38694926, year := 2024, kind := .observational, polarity := .supports, note := "Cerebral atrophy, likely a consequence of neuron loss, contributes to dementia (Chiara et al., 2023)." }
+  ]
+
+def st_dysphagia_anorexia : Statement where
+  id := "st_dysphagia_anorexia"
+  text := "dysphagia raises anorexia"
+  claim := .effect p_dysphagia .pos (.phenotype p_anorexia)
+  evidence := [
+    { pmid := 27681828, year := 1996, kind := .review, polarity := .supports, note := "Dysphagia may result in anorexia, weight loss, protein-energy malnutrition, and vitamin and mineral deficiencies." },
+    { pmid := 39082045, year := 2024, kind := .observational, polarity := .supports, note := "His mother was subsequently found to have ptosis, dry eyes, and anorexia due to dysphagia, thus suggesting a probable family history." }
+  ]
+
+def st_seizures_apnea : Statement where
+  id := "st_seizures_apnea"
+  text := "seizure raises apnea"
+  claim := .effect p_seizures .pos (.phenotype p_apnea)
+  evidence := [
+    { pmid := 37535709, year := 2023, kind := .mechanistic, polarity := .supports, note := "Initial severe seizures led to ictal and postictal apneas and transient decreases in breathing frequency, ventilatory drive, breath-to-breath variability, and brief hypoventilation." },
+    { pmid := 37788112, year := 2023, kind := .observational, polarity := .supports, note := "Our results indicate that amygdala seizures can cause postictal apnea." }
+  ]
+
+def st_dysphagia_cough : Statement where
+  id := "st_dysphagia_cough"
+  text := "dysphagia raises cough"
+  claim := .effect p_dysphagia .pos (.phenotype p_cough)
+  evidence := [
+    { pmid := 16967713, year := 2006, kind := .review, polarity := .supports, note := "A slowed ability to eat a meal, loss of salivary control with drooling, episodic coughing, and choking and nasal regurgitation occurred due to the dysphagia." }
+  ]
+
 end BioLean.Diseases.GaucherDisease

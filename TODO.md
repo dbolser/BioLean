@@ -62,12 +62,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
   non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
   "G3.12w-g-a and G3.12w-g-b".
-- **G3.31-a-b-a SemMedDB proposals on unplaced signs, beyond Fabry and ALD** (small; from G3.31-a-b). `semmed.py
-  propose` now reads `g3.py --json`'s `unplaced_items`: 378 rows reach 93 unplaced signs. G3.31-a-b read only Fabry's
-  (8, all noise) and ALD's (40, 3 joined). Read the first sentences for Gaucher (141 rows, 22 signs; symptoms 71 of
-  147), then cerebrotendinous xanthomatosis (26, 6), colorectal cancer (22, 8), Smith-Magenis (14, 7) and chronic
-  granulomatous disease (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a `HAND` entry, which
-  places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
+- **G3.31-a-b-a SemMedDB proposals on unplaced signs: CTX, colorectal cancer, Smith-Magenis, CGD** (small; from
+  G3.31-a-b and G3.31-a-b-a-gaucher). `semmed.py propose --disease <slug>` reads `g3.py --json`'s `unplaced_items`.
+  Fabry, ALD (G3.31-a-b) and Gaucher (G3.31-a-b-a-gaucher: 11 of 141 causal, 4 joined) are read. Left: cerebrotendinous
+  xanthomatosis (26 rows, 6 signs), colorectal cancer (22, 8), Smith-Magenis (14, 7) and chronic granulomatous disease
+  (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a `HAND` entry, which places it. Commands in
+  `docs/g3-joins.md`, "G3.31-a-b" and "G3.31-a-b-a-gaucher".
+- **G3.31-a-b-a-gaucher-a Gaucher growth delay off feeding difficulties or anaemia** (tiny; from G3.31-a-b-a-gaucher).
+  SemMedDB has one causal sentence each ("Feeding problems ... have led to growth retardation", 7324572; "growth
+  retardation due to anemia", thalassaemia, 24275591); not run. A free sentence search for each, then a `HAND` entry
+  for growth delay (HP:0001510); failure to thrive -> growth delay is circular (FTT is growth failure), skip it.
+  `docs/g3-joins.md`, "G3.31-a-b-a-gaucher".
 - **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
   from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
   matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
