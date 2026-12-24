@@ -32218,6 +32218,78 @@ only).
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cerebrotendinous_xanthomatosis_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
+## G3.31-a-b-a-ctx-a-a-a: CTX's mapped but uncovered signs off seeded sentences (symptoms 27 -> 33 of 67)
+
+**Six cerebrotendinous xanthomatosis signs join.** CTX's lowest share goes from 40.3 to 49.3 percent, still set by
+symptoms. Dysarthria, nystagmus and gait disturbance join on the skeleton links out of "Cerebellar, corticospinal, and
+bulbar pathway dysfunction"; pes cavus, distal amyotrophy and gait disturbance (again) on the links out of "Peripheral
+nerve involvement"; atypical behaviour on the link out of "Extrapyramidal and neuropsychiatric involvement". 39
+derivations (32 before). Under the G3.15s line (Blocked on Dan) CTX is 31 of 67: pes cavus and distal amyotrophy rest
+only on sentences about other diseases. Cost $3.06 (Opus extraction and Haiku check $1.02, Opus recheck $2.04).
+
+**Meanings.** The six cerebellar and peripheral links said "in CTX causes it", which shut out sentences on cerebellar
+or nerve damage in general. They now say "(in CTX or in general)", as the symptom links do; a quote naming only a
+disease as the cause is still turned away.
+
+**Seeds.** Six free Europe PMC sentence searches (below; 400 papers each), cut by hand to 26 sentences in 20 papers and
+spliced in with `seed --from`, then a seeds-only run on 9 links (Opus extracting, Haiku checking), an Opus recheck of
+every quote, and the lead's read. Opus agreed with every Haiku-sound quote except two it turned down (a flocculus-only
+nystagmus sentence, a midbrain-only dysarthria sentence).
+
+| link | sound papers (after the lead's read) | example |
+|---|---|---|
+| cerebellar pathway dysfunction -> dysarthria | 42371281, 23251840, 28701995, 35364683, 35158895, 32526057 | "Gait ataxia, dysarthria, intention tremor, gaze-evoked nystagmus, dysmetria and adiadochokinesia can all result from cerebellar dysfunction" (23251840) |
+| cerebellar pathway dysfunction -> nystagmus | 23251840, 28701995, 35158895, 34581223, 21188152 | "Lesions of the lower brainstem and cerebellum commonly cause true vertigo and conjugate horizontal/rotatory nystagmus" (34581223) |
+| cerebellar pathway dysfunction -> gait disturbance | 33967188, 36676973, 42371281 | "Pyramidal and/or cerebellar signs typically emerge in the third or fourth decade and lead to gait disturbance in CTX patients" (33967188) |
+| peripheral nerve involvement -> gait disturbance | 34768982, 35205380, 24041033 | "gait abnormalities are caused by motor neuropathy resulting from the loss of myelinated fibers" (34768982) |
+| peripheral nerve involvement -> pes cavus | 34768982, 35205380 | "foot deformity (Charcot arthropathy, claw foot, pes cavus, hallux valgus) ... are caused by motor neuropathy" (34768982) |
+| peripheral nerve involvement -> distal amyotrophy | 36983025, 30018047 | "Axonal motor neuropathy causing distal amyotrophia and areflexia with pes cavus can be present." (36983025) |
+| extrapyramidal and neuropsychiatric involvement -> atypical behaviour | 24002088 | "Psychiatric manifestations and dementia in CTX are primarily the result of diffuse white matter pathology ... White matter pathology is caused by ... cholestanol incorporation into the glial cellular membranes" (24002088) |
+
+- **Turned down.** Developmental delay: "accumulation of cholesterol metabolites in neuronal and muscular tissue,
+  resulting in cognitive and motor developmental disorders in early childhood" (37239101) was sound on both checkers;
+  the lead turned it down on D5 ("developmental disorders" is a class, as "progressive neurological disorders" was for
+  progressive psychomotor deterioration in G3.12w; `rejected.tsv`). Intellectual disability: "CTX manifests as ...
+  intellectual disability" (36959818) puts it on cholestanol accumulation as a feature of the disease; both checkers
+  turned it down.
+- **Not tried again.** Optic disc pallor, optic neuropathy, visual impairment: the CTX search (73 papers) gave only the
+  two sentences turned down in G3.12w (7alpha-C4 deposition, a myelin defect) and general retinal cholesterol papers.
+  Evoked potentials, orofacial dyskinesia, globus pallidus, learning disability: no causal CTX sentence.
+- **Other-disease reads (G3.15s).** 20 rows read by the lead: 10 general (cerebellar or brainstem damage in general,
+  hereditary ataxias as a class), 10 other (CMT and CMT1A, diabetic neuropathy, Smith-Magenis syndrome, CoPAN, ALS,
+  cytarabine toxicity). Pes cavus and distal amyotrophy keep no CTX or general paper, so they drop under that line.
+- **Cautions.** No person has checked the marks. Every cerebellar and peripheral join but 33967188 rests on general
+  neurology, not CTX; atypical behaviour rests on one CTX review sentence whose target is "psychiatric manifestations",
+  read as the behavioural or psychiatric problems the meaning names. 35205380's and 35158895's quotes are hedged ("may").
+- **Checks.** `stamp_link_hash.py --only data/evidence/cerebrotendinous_xanthomatosis`: 0 stale. `paper_versions.py
+  --check` and `check_marks_current.py` clean. `lake.sh build BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.Chains`
+  clean. `uv run pytest` 857 passed, 6 skipped.
+
+    D=data/evidence/cerebrotendinous_xanthomatosis; M=BioLean/Lib/Diseases/CerebrotendinousXanthomatosis; SS=scripts/evidence/sentence_search.py
+    CTX='(cerebrotendinous OR "sterol 27-hydroxylase" OR CYP27A1)'
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*|underl\w*|reflect\w*|manifest\w*'
+    uv run python $SS search --n 400 --query "$CTX AND (dysarthria OR nystagmus OR \"gait disturbance\" OR \"gait\") AND OPEN_ACCESS:y" \
+        --term 'dysarthri\w*|nystagm\w*|gait|slurred' --term 'cerebell\w*|dentate|brainstem|brain stem|pyramidal|corticospinal|bulbar|white matter|lesion\w*|xanthom\w*' --term "$C" --out cer.tsv
+    uv run python $SS search --n 400 --sort 'CITED desc' --query '("cerebellar lesion" OR "cerebellar lesions" OR "cerebellar damage" OR "cerebellar dysfunction") AND (dysarthria OR nystagmus) AND OPEN_ACCESS:y' \
+        --term 'dysarthri\w*|nystagm\w*|gait' --term 'cerebell\w*' --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|secondary|produc\w*|give\w*' --out cergen.tsv
+    uv run python $SS search --n 400 --query "$CTX AND (\"pes cavus\" OR \"distal\" OR amyotroph* OR \"muscle atrophy\" OR \"muscle wasting\") AND OPEN_ACCESS:y" \
+        --term 'pes cavus|cavus|amyotroph\w*|(muscle|muscular) (atrophy|wasting)|wasting|gait' --term 'neuropath\w*|polyneuropath\w*|nerve|axon\w*|denervat\w*' --term "$C" --out pn.tsv
+    uv run python $SS search --n 400 --sort 'CITED desc' --query '"pes cavus" AND (neuropathy OR polyneuropathy) AND OPEN_ACCESS:y' \
+        --term 'pes cavus|cavus foot|cavovarus' --term 'neuropath\w*|denervat\w*|muscle imbalance|weakness' --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|secondary|produc\w*' --out pesgen.tsv
+    uv run python $SS search --n 400 --query "$CTX AND (\"optic\" OR \"visual\" OR retina* OR \"evoked potential\") AND OPEN_ACCESS:y" \
+        --term 'optic (disc|disk|nerve|atroph|neuropath)\w*|visual (impair|loss|acuity|evoked)\w*|retin\w*|VEP' --term 'cholestanol|sterol|cholesterol|7.?alpha|7α|C4|deposit\w*|demyelin\w*|lipid' --term "$C" --out opt.tsv
+    uv run python $SS search --n 400 --query "$CTX AND (\"intellectual disability\" OR \"mental retardation\" OR \"learning disabilit*\" OR \"developmental delay\" OR behavio* OR psychiatric OR dyskinesia OR \"globus pallidus\" OR extrapyramidal) AND OPEN_ACCESS:y" \
+        --term 'intellectual|mental retard\w*|learning|developmental|behavio\w*|psychiatr\w*|dyskines\w*|pallid\w*|extrapyramid\w*|psychomotor' --term 'cholestanol|sterol|cholesterol|deposit\w*|lesion\w*|white matter|basal ganglia|neuronal|brain' --term "$C" --out np.tsv
+    # also a CTX evoked-potential search (no causal sentence); cut each TSV to the table's sentences, then per link
+    uv run python $SS seed --links ${D}_links.json --id <link> --from cut-<link>.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids <9 links> --keep-earlier --out $D/links --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 --paragraphs 20 \
+        --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids <9 links> --quotes $D/links/marks.tsv --out $D/opus \
+        --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 20 reads
 ## G3.31-a-b-a-b-a-a: chronic granulomatous disease, ascites off abscess (symptoms 29 -> 30 of 60)
 
 **One join.** CGD's lowest share goes from 48.3 to 50.0 percent, still set by symptoms: ascites (HP:0001541) joins off

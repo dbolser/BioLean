@@ -200,11 +200,40 @@ def st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract : Stateme
 
 -- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_ataxia: no sound quote, no statement.
 
--- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_nystagmus: no sound quote, no statement.
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_nystagmus : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_nystagmus"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises nystagmus"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_nystagmus)
+  evidence := [
+    { pmid := 21188152, year := 2010, kind := .review, polarity := .supports, note := "Dysfunction of gaze-holding mechanisms in the brainstem and cerebellum may lead to the drifting of the eyes away from a target followed by involuntary corrective saccades, defined as nystagmus." },
+    { pmid := 23251840, year := 2012, kind := .review, polarity := .supports, note := "Gait ataxia, dysarthria, intention tremor, gaze-evoked nystagmus, dysmetria and adiadochokinesia can all result from cerebellar dysfunction [13]." },
+    { pmid := 28701995, year := 2017, kind := .review, polarity := .supports, note := "Cerebellar pathology may lead to limb, gait, and truncal ataxia, dependent on precise lesional site, as well as other cerebellar features such as gaze-evoked nystagmus, dysarthria, and tremor." },
+    { pmid := 34581223, year := 2022, kind := .review, polarity := .supports, note := "Central vestibular symptoms and signs such as nausea, vertigo, conjugate nystagmus in any direction, gait and hemi-ataxia are also characteristic of brainstem and cerebellar strokes.2,3 Lesions of the lower brainstem and cerebellum commonly cause true vertigo and conjugate horizontal/rotatory nystagmus, whereas strokes of the upper brainstem and cerebellum cause unsteadiness and gait ataxia." },
+    { pmid := 35158895, year := 2022, kind := .review, polarity := .supports, note := "The most concerning toxicity caused by cytarabine is cerebellar dysfunction, or pancerebellar syndrome, which causes nystagmus, dysarthria, and ataxia." }
+  ]
 
--- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_gaitDisturbance: no sound quote, no statement.
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_gaitDisturbance : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_gaitDisturbance"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises gait disturbance"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_gaitDisturbance)
+  evidence := [
+    { pmid := 33967188, year := 2021, kind := .review, polarity := .supports, note := "Pyramidal and/or cerebellar signs typically emerge in the third or fourth decade and lead to gait disturbance in CTX patients 2 , 4 , 9) ." },
+    { pmid := 36676973, year := 2022, kind := .review, polarity := .supports, note := "Dysfunction of the cerebellar vermis manifests as trunk imbalance, nystagmus, and head waddling, while impairment of the cerebellar hemispheres results in a gait that veers toward the affected side, with asymmetry of the ipsilateral extremities and a high-stepping gait [1,8,11]." },
+    { pmid := 42371281, year := 2026, kind := .observational, polarity := .supports, note := "Hereditary ataxias (HAs) comprise a phenotypically and genetically heterogeneous set of progressive neurodegenerative disorders in which cerebellar and brainstem dysfunction leads to gait and limb incoordination, dysarthria, and abnormal eye movements [1, 2]." }
+  ]
 
--- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dysarthria: no sound quote, no statement.
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dysarthria : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dysarthria"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises dysarthria"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_dysarthria)
+  evidence := [
+    { pmid := 23251840, year := 2012, kind := .review, polarity := .supports, note := "Gait ataxia, dysarthria, intention tremor, gaze-evoked nystagmus, dysmetria and adiadochokinesia can all result from cerebellar dysfunction [13]." },
+    { pmid := 28701995, year := 2017, kind := .review, polarity := .supports, note := "Cerebellar pathology may lead to limb, gait, and truncal ataxia, dependent on precise lesional site, as well as other cerebellar features such as gaze-evoked nystagmus, dysarthria, and tremor." },
+    { pmid := 32526057, year := 2020, kind := .review, polarity := .supports, note := "Bulbar UMN dysfunction results in spastic dysarthria, which is characterized by slow, laboured and distorted speech." },
+    { pmid := 35158895, year := 2022, kind := .review, polarity := .supports, note := "The most concerning toxicity caused by cytarabine is cerebellar dysfunction, or pancerebellar syndrome, which causes nystagmus, dysarthria, and ataxia." },
+    { pmid := 35364683, year := 2022, kind := .observational, polarity := .supports, note := "Cerebellar disease results in well-known motor problems, including disordered limb coordination, dysarthria, impaired balance, and oculomotor dysfunction." },
+    { pmid := 42371281, year := 2026, kind := .observational, polarity := .supports, note := "Hereditary ataxias (HAs) comprise a phenotypically and genetically heterogeneous set of progressive neurodegenerative disorders in which cerebellar and brainstem dysfunction leads to gait and limb incoordination, dysarthria, and abnormal eye movements [1, 2]." }
+  ]
 
 def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_spasticity : Statement where
   id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_spasticity"
@@ -277,7 +306,13 @@ def st_extrapyramidalAndNeuropsychiatricInvolvement_parkinsonism : Statement whe
 
 -- st_extrapyramidalAndNeuropsychiatricInvolvement_orofacialDyskinesia: no sound quote, no statement.
 
--- st_extrapyramidalAndNeuropsychiatricInvolvement_atypicalBehavior: no sound quote, no statement.
+def st_extrapyramidalAndNeuropsychiatricInvolvement_atypicalBehavior : Statement where
+  id := "st_extrapyramidalAndNeuropsychiatricInvolvement_atypicalBehavior"
+  text := "extrapyramidal and neuropsychiatric involvement raises atypical behavior"
+  claim := .effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_atypicalBehavior)
+  evidence := [
+    { pmid := 24002088, year := 2013, kind := .review, polarity := .supports, note := "Thus, both demyelination and inevitable neuronal loss ultimately lead to the neurologic and complex psychiatric manifestations of CTX." }
+  ]
 
 -- st_extrapyramidalAndNeuropsychiatricInvolvement_depression: no sound quote, no statement.
 
@@ -301,11 +336,33 @@ def st_peripheralNerveInvolvement_decreasedNerveConductionVelocity : Statement w
     { pmid := 39595922, year := 2024, kind := .review, polarity := .supports, note := "Studies suggest that CTX patients often exhibit features of demyelination, possibly related to the toxic effects of cholestanol on Schwann cells, which maintain and produce the myelin sheath. This can be reflected in the slowing of nerve conduction velocities seen in electrodiagnostic studies, a hallmark of demyelinating polyneuropathy [26]." }
   ]
 
--- st_peripheralNerveInvolvement_distalAmyotrophy: no sound quote, no statement.
+def st_peripheralNerveInvolvement_distalAmyotrophy : Statement where
+  id := "st_peripheralNerveInvolvement_distalAmyotrophy"
+  text := "transmission of nerve impulse lowers distal amyotrophy"
+  claim := .effect s_peripheralNerveInvolvement .neg (.phenotype p_distalAmyotrophy)
+  evidence := [
+    { pmid := 30018047, year := 2019, kind := .review, polarity := .supports, note := "Patients typically exhibit a slowly progressive and length-dependent degeneration of their peripheral nerves resulting in muscle weakness, atrophy in the feet and legs which extend later to the hands, causing reduced tendon reflexes and slight to moderate distal sensory impairment.4 Foot deformities like pes cavus (high-arched foot deformity) is among the frequently reported manifestations of CMT, with patients sometimes also exhibiting hearing loss and hip dysplasia.5 6 These and other additional symptoms that mark the different CMT subtypes may cause a significant decrease in the quality of life of affected individuals.7 8" },
+    { pmid := 36983025, year := 2023, kind := .review, polarity := .supports, note := "Axonal motor neuropathy causing distal amyotrophia and areflexia with pes cavus can be present." }
+  ]
 
--- st_peripheralNerveInvolvement_pesCavus: no sound quote, no statement.
+def st_peripheralNerveInvolvement_pesCavus : Statement where
+  id := "st_peripheralNerveInvolvement_pesCavus"
+  text := "transmission of nerve impulse lowers pes cavus"
+  claim := .effect s_peripheralNerveInvolvement .neg (.phenotype p_pesCavus)
+  evidence := [
+    { pmid := 34768982, year := 2021, kind := .review, polarity := .supports, note := "Muscle atrophy, foot deformity (Charcot arthropathy, claw foot, pes cavus, hallux valgus), and gait abnormalities are caused by motor neuropathy resulting from the loss of myelinated fibers [18]." },
+    { pmid := 35205380, year := 2022, kind := .review, polarity := .supports, note := "The occurrence of peripheral neuropathy, once reported in about 75% of patients [9] and more recently estimated at 38% [25], may produce reduced deep tendon reflexes, a peculiar profile of lower limbs (i.e., the inverted champagne bottle appearance), abnormal gait (flapping feet, toe walking), pes cavus or pes planus [9,15]; moreover, the decreased sensitivity to temperature and pain may worsen the consequences of self-injurious behaviors and polyembolokoilamania [19]." }
+  ]
 
--- st_peripheralNerveInvolvement_gaitDisturbance: no sound quote, no statement.
+def st_peripheralNerveInvolvement_gaitDisturbance : Statement where
+  id := "st_peripheralNerveInvolvement_gaitDisturbance"
+  text := "transmission of nerve impulse lowers gait disturbance"
+  claim := .effect s_peripheralNerveInvolvement .neg (.phenotype p_gaitDisturbance)
+  evidence := [
+    { pmid := 24041033, year := 2013, kind := .observational, polarity := .supports, note := "Our patient showed typical symptoms of this generalized, primarily demyelinating neuropathy with reduced nerve conduction velocities, distal hypoesthesia and distal muscle atrophy leading to steppage gait and foot deformities like pes cavus und claw toes [1]." },
+    { pmid := 34768982, year := 2021, kind := .review, polarity := .supports, note := "Muscle atrophy, foot deformity (Charcot arthropathy, claw foot, pes cavus, hallux valgus), and gait abnormalities are caused by motor neuropathy resulting from the loss of myelinated fibers [18]." },
+    { pmid := 35205380, year := 2022, kind := .review, polarity := .supports, note := "The occurrence of peripheral neuropathy, once reported in about 75% of patients [9] and more recently estimated at 38% [25], may produce reduced deep tendon reflexes, a peculiar profile of lower limbs (i.e., the inverted champagne bottle appearance), abnormal gait (flapping feet, toe walking), pes cavus or pes planus [9,15]; moreover, the decreased sensitivity to temperature and pain may worsen the consequences of self-injurious behaviors and polyembolokoilamania [19]." }
+  ]
 
 def st_cholestanolAndBileAlcoholAccumulation_peripheralNeuropathy : Statement where
   id := "st_cholestanolAndBileAlcoholAccumulation_peripheralNeuropathy"
