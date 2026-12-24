@@ -30568,6 +30568,25 @@ nothing (G3.43-c). Full findings, seeds and rerun in `changelog.d/2026-12-24-G3.
   all name a **dopaminergic** mechanism (40801272, 39407332), which the placed GABAergic node's meaning rejects (a
   target/meaning mismatch). ADHD wants a dopaminergic deficit node off step 1 (G3.43-c-b-a).
 
+## G3.43-c-b-a: neurofibromatosis type 1, ADHD off a dopaminergic deficit node (symptoms 28 -> 29 of 76)
+
+**Neurofibromatosis type 1 symptoms 28 to 29 of 76 (36.8 to 38.2 percent), still its lowest share: ADHD joins**
+through a hand node, "Dopaminergic deficit" (`HAND_NODE`, `BIOLEAN:neurofibromatosis_type_1.dopaminergic_deficit`,
+as Rett's), placed off step 1 (NF1 Tumor Suppressor Loss): neurofibromin loss lowers striatal dopamine and dopamine
+signalling, and the deficit gives the attention deficits that methylphenidate or L-dopa reverse in Nf1 mice. ADHD
+moved off the GABAergic Plasticity Defect (its old link, unseeded and unquoted, is gone). Paid cost about $2.32
+(seeds-only run $1.41, Opus recheck of the 29 new quotes $0.91). Quotes, cautions and rerun:
+`changelog.d/2026-12-24-G3.43-c-b-a.md`.
+
+| link | sound (Haiku) | sound (Opus) | papers (Opus) |
+|---|---:|---:|---:|
+| NF1 Tumor Suppressor Loss -> Dopaminergic deficit | 12 of 15 | 13 of 15 | 6 |
+| Dopaminergic deficit -> ADHD | 10 of 14 | 11 of 14 | 8 |
+
+The ADHD meaning counts "attention deficit(s)" as ADHD (HPO's exact, layperson-marked synonyms), and nearly every
+sound quote is about Nf1 mutant mice; see the changelog's cautions. Searches (do not repeat): NF1 and dopamine with a
+causal word (148 sentences in 51 of 120 papers); NF1, dopamine and ADHD or attention (63 in 34 of 76).
+
 ## G3.43-c-a-d-b-a: neurofibromatosis type 1, hearing impairment joins off plexiform neurofibromas; the other 9 microdeletion signs stay dry (symptoms 23 -> 24 of 76)
 
 **Neurofibromatosis type 1 symptoms 23 -> 24 of 76 (30.3 -> 31.6 percent), still its lowest share: hearing impairment
