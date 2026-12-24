@@ -276,4 +276,31 @@ def st_nf1Vasculopathy_hypertension : Statement where
     { pmid := 41975758, year := 2026, kind := .observational, polarity := .supports, note := "NF1 is a recognized cause of hypertension due to renal artery stenosis [1]." }
   ]
 
+def st_glioma_ataxia : Statement where
+  id := "st_glioma_ataxia"
+  text := "glioma raises ataxia"
+  claim := .effect p_glioma .pos (.phenotype p_ataxia)
+  evidence := [
+    { pmid := 38385109, year := 2024, kind := .review, polarity := .supports, note := "In detail, cerebellar PAs are generally characterised by symptoms due to loss of balance and coordination such as ataxia, dizziness and gait instability (7)." },
+    { pmid := 41943761, year := 2026, kind := .observational, polarity := .supports, note := "The absence of a prior NF1 diagnosis and the predominance of symptoms attributable to the tumor's anatomical location (e.g., nausea, vomiting, ataxia, diplopia) may contribute to delayed recognition [1,4]. Importantly, the presence of glioma-related symptoms at diagnosis is recognized as an adverse prognostic factor associated with increased mortality [4]." }
+  ]
+
+def st_opticPathwayGlioma_headache : Statement where
+  id := "st_opticPathwayGlioma_headache"
+  text := "optic nerve glioma raises headache"
+  claim := .effect p_opticPathwayGlioma .pos (.phenotype p_headache)
+  evidence := [
+    { pmid := 35545829, year := 2022, kind := .review, polarity := .supports, note := "Depending on their location, OPGs can result in a variety of symptoms and signs, including decreased visual acuity (VA), proptosis, strabismus, nystagmus, headaches, seizures, and precocious puberty." },
+    { pmid := 39857730, year := 2025, kind := .observational, polarity := .supports, note := "OPGs are primarily low-grade pilocytic astrocytomas that can arise anywhere along the optic pathway, and lead to a range of clinical manifestations depending on the location of the tumor. Symptoms may include unilateral proptosis, decreased visual acuity, visual field defects, and, in rare cases, obstructive hydrocephalus with headache, nausea, and vomiting [37]." }
+  ]
+
+def st_glioma_aqueductalStenosis : Statement where
+  id := "st_glioma_aqueductalStenosis"
+  text := "glioma raises aqueductal stenosis"
+  claim := .effect p_glioma .pos (.phenotype p_aqueductalStenosis)
+  evidence := [
+    { pmid := 31655505, year := 2019, kind := .observational, polarity := .supports, note := "3D-SPACE (T2W with variant FA mode) (A, B) and contrast-material enhanced MPRAGE (C–F) images of an NF-1 patient with optic pathway glioma (arrows) and aqueduct stenosis due to tectal glioma (dashed arrow)." },
+    { pmid := 41703635, year := 2026, kind := .review, polarity := .supports, note := "Most are asymptomatic, however tectal gliomas may obstruct the aqueduct of Sylvius, leading to hydrocephalus [5, 27]." }
+  ]
+
 end BioLean.Diseases.NeurofibromatosisType1
