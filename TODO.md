@@ -703,40 +703,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   takes 7 to 37 min, so plan two or three sessions. Any module over 6 GiB: `theorem_peaks.py` its theorems in groups of
   6, then `decide_each` (now splits `filter` and `filterMap`) on the heavy ones (`changelog.d/2026-12-18-C16-d.md`).
 
-- **G3.17g-a-next-2 MS and T1D: the checklists holding the 0.0 percent floor, and a full-text rerun** (small; from
-  G3.17g-a-next). **T1D half done (G3.17h-a-next-2, PR 301): lowest 0.0 -> 6.5 percent, set by genes** — treatments
-  (4 of 6: insulin glargine, insulin icodec, teplizumab, sotagliflozin), the 25 DisMech step links (steps 4 of 13:
-  autoimmune destruction #6 -> insulin deficiency #7 -> hyperglycemia #8 -> polyuria, lit) and symptoms (polyuria,
-  1 of 8) searched, off 0. Commands in `docs/g3-joins.md`, "G3.17h-a-next-2" (T1D route), "G3.17g-a-next-2 (MS half)",
-  "G3.17g-a-next-2-ms-steps" and "G3.17g-a-next". A full-text rerun (`--full-text pmc`, PR 302) may still move MS's
-  three one-short genes (CBLB, GATA3, TNFSF14) and T1D's three no-quote genes (CTSH, IL10, PTPN2): genes now set
-  both diseases' lowest share.
-  **MS done (treatments PR 298, steps + symptoms G3.17g-a-next-2-ms-steps, PR 304): lowest 0.0 -> 6.7 percent, now set
-  by genes (1 of 15).** Treatments 13 of 27, symptoms 3 of 22, steps 1 of 13. The 37 DisMech step links are signed and
-  searched (`multiple_sclerosis_links.json`); only demyelination (#1) is lit. **MS next levers (do not move the share,
-  genes do):** (a) an axonal-damage -> symptom link so the sound mtDNA chain lights steps #2, #12, #13; (b) the four
-  MS treatments one short — alemtuzumab, monomethyl fumarate, ponesimod, prednisone — a full-text rerun may reach the
-  bar; (c) MS's one-short/no-quote genes are the actual floor (see the full-text rerun above). See `docs/g3-joins.md`,
-  "G3.17g-a-next-2-ms-steps".
-  **Lever (c) done (G3.17g-a-next-2-ms-genes): MS genes 1 -> 5 of 15; lowest 6.7 -> 7.7 percent, now set by steps.**
-  CBLB, CD5, CD40 and TAGAP join on step 4 (Th1/Th17-Mediated Neuroinflammation); the per-gene table and what is left
-  are in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes", and the -a, -b, -c tasks above.
-  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, -c-steps, and -c-steps-a): MS steps 1 -> 10 of 13, symptoms
-  3 -> 6 of 22.** Hand links continue DisMech's dead ends (step 4, inflammatory lesions and EBNA1-GlialCAM mimicry ->
-  demyelination; axonal damage -> three symptoms). Steps are no longer MS's floor (genes, 53.3 percent, are); steps
-  5, 6 and 11 stay dark (G3.17g-a-next-2-ms-genes-c-steps-a-a: step 5 lit then dropped on the Carbon review as
-  disease-as-a-whole).
-  **Gene full-text rerun done (G3.17g-a-next-2 genes, PR 307): no lift.** MS CBLB/GATA3/TNFSF14 and T1D CTSH/IL10/PTPN2
-  reread with PMC full text (`--full-text pmc`, 24 papers, Opus recheck); each still one sound support (PTPN2 0), none
-  reaching the 2-paper bar, so MS genes stay 1 of 15 and T1D genes 2 of 31 (both lowest shares unchanged). The
-  whole-file Opus recheck lifted **T1D treatments 4 -> 6 of 6** (detemir, dasiglucagon), so T1D treatments are no longer
-  a near-floor; genes remain T1D's lowest.
-  **T1D next steps (from G3.17h-a-next-2):** (a) done by PR 307 (no lift; the three genes stay below the bar even with
-  full text — the abstract floor was not the ceiling). (b) insulin detemir done by PR 307's Opus recheck; **hyperglycemia
-  -> polydipsia still one distinct paper short** at 24 papers — a 48-paper rerun may close it. T1D's live levers are now
-  genes (abstracts and PMC full text exhausted; a new gene list or hand seeds would be needed) and the untouched step
-  and symptom links.
-
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
   the same few lines of `TODO.md`; if they keep colliding, move them to `claims.d/<task>.md` the same way. Watch first.
 - **C19-b Point old "see CHANGELOG <date>" references at fragments** (tiny, optional; from C19). Docs and Lean comments
