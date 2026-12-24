@@ -80,15 +80,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
   non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
   "G3.12w-g-a and G3.12w-g-b".
-- **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
-  from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
-  matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
-  myelopathy, not a tract. Untried: cervical myelopathy reviews that name "posterior column" or "corticospinal tract"
-  damage with long-tract signs (`CITES:34449818_MED`, and its refs 12 and 15). Cortical spongiform change has one
-  causal sentence (39830037), which calls it status spongiosis "rather than classical spongiform degeneration"; decide
-  whether status spongiosus is the sign before seeding. Hypertonia, dystonia and abnormal speech pattern off tangles: no
-  lead in one search each, drop unless a tau-lesion case sentence turns up. Moves no figure while genes are the floor.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-b".
 - **G3.43-c-a-d-c-a-a NF1: brain imaging abnormality has no causal sentence; one route left** (note, tiny, later; from
   G3.43-c-a-d-c-a). One NF1 T2-hyperintensity search (493 sentences in 97 papers) says what the lesions are
   (intramyelinic vacuolation or oedema) and that their cause is unclear, never that NF1 loss makes them, so no
