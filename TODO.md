@@ -56,6 +56,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G2.19f batch 8** (Opus 5.5, branch t3/g2-19f-batch-8-quotes, 2026-12-24): checked quotes for ~20 clean human group-9
+  processes + `g2.19f7-reviews`.
 ## Ready
 - **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
   local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
@@ -63,17 +65,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `data/evidence/cystic_fibrosis/rejected.tsv` for `neutrophilElastaseMediatedTissueInjury__airwayRemodeling`, rerun
   `link_evidence.py review` (no model call) and `skeleton_chains.py`; 42397467 alone keeps the link at the bar, so CF
   steps should not move (check with `g3.py`). Recipe in `docs/g3-joins.md`, "G3.12r-g".
-- **G2.19f batch 8: Checked quotes for ~20 of the last ~35 clean human group-9 processes + g2.19f7-reviews**
-  (bulk, ~1 hour; from G2.19f batch 7). Unpinned human group-9 processes: antigen processing and presentation variants
-  (MHC class Ib, proteolysis within ER / endosome / lysosome, proteasomal, pinocytosis, receptor-mediated uptake,
-  non-professional APC), Peyer's patch / NALT / MALT / urogenital tolerance, `immune response in Peyer's patch`,
-  intraepithelial and CD8 regulatory / cytotoxic T cell differentiation, `pro-T cell lineage commitment`, `B-1b B cell
-  differentiation`, `type IIb hypersensitivity`, `immunoglobulin-mediated neutralization`, `adaptive immune effector
-  response involving T cells and B lineage cells`, `central tolerance induction to nonself antigen`, `lipid antigen
-  transport`; list them with `import_go.py --gaps` group 9 less the pinned rows (skip DSCAM, FREP, jawless-fish, LRR,
-  TLR11/12/15/21, head kidney, antifungal and RNAi terms: not human; M cell is not a G2 cell). Plus `g2.19f7-reviews`
-  (`block-reviews --block "G2.19f batch 7"`; add the block to `REVIEW_BLOCKS` and the round to `ROUNDS`) for batch 7's
-  8 misses and 2 mouse-only processes. `changelog.d/2026-12-24-G2.19f-batch-7.md`.
 - **G2.19f-seeds: phrase-search seeds for the 5 processes two rounds missed** (small, later; from G2.19f batch 7).
   `positive`/`negative extrathymic T cell selection`, `mucosal lymphocyte homeostasis`, `adaptive immune effector
   response`, `toll-like receptor 1 signaling pathway` have no sound quote after batch 6 and `g2.19f6-reviews`; seed each
