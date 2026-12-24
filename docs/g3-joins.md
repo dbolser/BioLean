@@ -30281,6 +30281,57 @@ Rerun (cached):
         --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
         --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
 
+## G3.43-b-a-b-b: chronic granulomatous disease, absent cytochrome b(-245) is step 1 (symptoms 27 -> 28 of 60)
+
+**Chronic granulomatous disease symptoms 27 to 28 of 60 (45.0 to 46.7 percent): Deficiency or absence of cytochrome
+b(-245) (HP:0003514) joins through a mapping row to step 1, "NADPH oxidase (NOX2) complex assembly failure".** Also
+tried here, nothing seeded: the 13 placed signs and 2 step 8 signs with no sound quote (G3.43-b-a-b-c), and brain
+abscess, perianal abscess and septic arthritis (G3.43-b-b-a). No paid run; the searches are free.
+
+**The decision: a mapping row, not a placed link.** Cytochrome b-245 (b558) is gp91phox with p22phox, the membrane half
+of the oxidase. A placed link "step 1 raises absent cytochrome b-245" needs a sentence saying the assembly failure
+causes the absence. A search for one (CGD papers naming cytochrome b558, b-245 or flavocytochrome b, 150 by citations,
+with a CYBB, CYBA, gp91 or p22 word and a causal word: 27 sentences in 23 papers) found that every paper puts it the
+other way round. The absence *is* the lesion: "Cytochrome b-245 is the only clearly defined component of this oxidase
+system and its absence provides the molecular basis of X-linked chronic granulomatous disease" (3821877); "The
+molecular defect in the X-linked subgroup of CGD is the absence of this cytochrome b-245" (4033752). So the sign is a
+form of step 1, as "Decreased activity of NADPH oxidase" (HP:0003206) already is, and a placed link would be the wrong
+way round. The closest causal sentence, 22423966's "In virtually all CGD patients with cytochrome b558 mutations,
+neutrophils lack both gp91phox and p22phox", names the subunits, not the cytochrome, and makes a gene the cause.
+
+**The caveat.** HPO gives the sign to the CYBB and CYBA forms only (OMIM 306400, 233690); the cytochrome b-positive
+NCF1 and NCF2 forms do not have it. The mapping row counts it when a sound link reaches step 1, and step 1 is reached by
+any of the six joined genes. The count is right because CYBB and CYBA both join soundly; it would be wrong for a disease
+record that only NCF1 joined. The row's note says so.
+
+**G3.43-b-a-b-c, the 15 placed signs with no sound quote.** Fever is not one of them: it already joins on two sound
+papers (41939915, 32281309; 37764077 was turned down). New searches (`sentence_search.py search`, CGD papers, the sign
+and a causal word): pleural effusion or empyema (200 papers, 84 sentences), cervical, axillary or mediastinal
+lymphadenopathy (200, 21), otitis media, sinusitis or tonsillitis with a CGD or phagocyte word (200, 13), aphthous
+stomatitis (200, 24), short stature (200, 26) and rectal abscess or anoperineal fistula (43, 4). None passes:
+- Pleural effusion: case reports listing it with pneumonia or aspergillosis, and 31612120's hedged "may be complicated
+  by" (turned down in G3.43-b-a-b).
+- Lymph nodes: lists, other diseases (tuberculosis, BCG, EBV), never the killing defect.
+- Ear, sinus and tonsil: fungal species named as the agent of fungal sinusitis in CGD, not the phagocyte defect.
+- Aphthous stomatitis: X-linked carriers with skewed X inactivation (43170707, 21477322), not patients; 24646511 (GSD1b)
+  "neutropenia and/or neutrophil dysfunction ... cause increased susceptibility to ... aphthous stomatitis" names
+  "Aphthous stomatitis", a RELATED (not exact) synonym of Recurrent aphthous stomatitis, and missing cells beside the
+  dysfunction.
+- Short stature, rectal abscess, anoperineal fistula: other diseases or broader signs (perianal fistulas,
+  perirectal abscesses).
+
+**G3.43-b-b-a, brain abscess, perianal abscess and septic arthritis.** One more search: CGD, NADPH oxidase, gp91phox,
+Cybb or Nox2-deficient papers naming brain or cerebral abscess, CNS aspergillosis, septic arthritis or perianal abscess
+(300 by citations, 139 sentences in 96 papers). The CGD sentences name Aspergillus as the organism and give frequencies
+(19381301: "Thirty-one patients (7%; 34 episodes) developed a brain abscess, mostly caused by Aspergillus spp.";
+29376932, 26181896) or say perianal abscess is more frequent in X-linked CGD (35140711); none names the killing defect as
+the cause. No review found says why CGD patients get these abscesses. Left; none is on the filtered checklist, so no
+figure waits on them.
+
+Rerun (free):
+
+    uv run python scripts/coverage/g3.py --write-figures   # after the mapping row
+
 ## G3.17g-a-next-2-ms-genes-c-steps-a: multiple sclerosis, step 3 lights; 5, 6 and 11 stay dark (steps 9 -> 10 of 13)
 
 **Multiple sclerosis steps 9 -> 10 of 13 (69.2 -> 76.9 percent). MS's floor is unchanged at 53.3 percent (genes, 8 of
