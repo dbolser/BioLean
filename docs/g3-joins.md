@@ -31620,6 +31620,83 @@ chronic granulomatous disease (9, 7) are not read.
     # G3.30a-gaucher-next-e, the two rejected rows added before `review`, and
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 8 reads
 
+## G3.31-a-b-a-gaucher-a: Gaucher growth delay off feeding difficulties and anaemia (symptoms 73 -> 74 of 147)
+
+**Growth delay (HP:0001510) joins on two routes.** Gaucher disease's lowest share goes from 49.7 to 50.3 percent, still
+set by symptoms (steps 19 of 21). A `HAND` entry places growth delay off two joined signs: feeding difficulties ("an
+infant who feeds poorly takes in too little to grow") and anaemia ("chronic anaemia starves growing tissue of oxygen and
+slows growth"). Failure to thrive -> growth delay was not run: failure to thrive is growth failure, so the link is
+circular. 165 derivations (160 before). Under the G3.15s line (Blocked on Dan) Gaucher stays 64 of 147: all 12 kept
+papers are about another disease or a general setting named for one. Cost $1.09 (Opus extraction and Haiku check $0.65,
+Opus recheck $0.44).
+
+| link | seeds (SemMedDB) | Opus sound | kept papers |
+|---|---|---|---|
+| feeding difficulties -> growth delay | 9 (1) | 11 of 11 quotes | 7324572, 19812589, 24942262, 26512256, 32674427, 33805950, 40452674, 41577671 (lead turned down 32606703) |
+| anaemia -> growth delay | 4 (2) | 5 of 5 | 10025873, 24275591, 27478602, 35928543 (lead turned down one 35928543 quote) |
+
+- **Feeding difficulties.** "Feeding problems due to recurrent fistulae have led to growth retardation" (7324572,
+  SemMedDB), "Inadequate feeding capabilities in premature infants often lead to poor nutritional status and growth
+  failure" (19812589), "postnatal growth retardation because of feeding problems" (26512256, Kabuki syndrome) and
+  "feeding difficulties ... resulting in growth delay or low weight" (41577671, an SF3B1 cohort, a sentence already
+  seeded for the decreased body weight link), with four more. A free search (50 sentences in 44 papers, of 300) gave
+  six of the seeds; most rows were syndrome feature lists naming both. The meaning keeps growth delay to HPO's exact
+  synonyms (growth retardation, failure, poor growth) and turns away fetal growth restriction, short stature, stunting,
+  failure to thrive and low weight. The lead turned down 32606703 (Opus sound on both quotes, Haiku not): feeding
+  difficulties "increase the risk of growth failure" in cerebral palsy is a risk attribution, as G3.31-a-b-a-gaucher
+  read 16283097. Haiku had also turned down 24942262 ("may contribute"), 33805950 and 26512256 (Kabuki, not Gaucher),
+  and 40452674 (feeding problems one of three joint causes); the meaning allows a general claim in another disease, and
+  Opus kept all four.
+- **Anaemia.** "growth retardation due to anemia" (24275591, SemMedDB, thalassaemia background in a mouse embryo
+  paper), "body growth suppression, presumed to be due to anemia and/or intussusception" (10025873, SemMedDB, Apc(Min)
+  mice), "risk factors that contribute to impaired growth include ... anaemia" (27478602, children with chronic kidney
+  disease) and "The pathogenesis of growth failure is multifactorial. Key contributing factors to stunted growth in
+  patients with TM include chronic anemia" (35928543, thalassaemia guideline). The meaning lets anaemia be one named
+  contributing factor among others. The lead turned down 35928543's shorter quote, which names stunted growth alone
+  (the meaning reads stunting as short stature); the paper stays on the quote that names growth failure. A free search
+  (49 sentences in 40 papers, of 300) found mostly nutrition-survey lists (anaemia and stunting side by side), malaria
+  and hookworm giving maternal anaemia and intrauterine growth restriction (fetal growth restriction, another sign), and
+  hypersplenism or osteopetrosis named as causing both; SemMedDB's 23399783 (osteopetrosis, growth failure after
+  anaemia, extramedullary haematopoiesis and nerve compression) was not seeded.
+- **Other-disease reads (G3.15s).** 12 rows, all other (Kabuki 2, thalassaemia 2, prematurity, Rett, food allergy,
+  A-T, SF3B1, colon interposition, CKD, Apc(Min) mice).
+- **Cautions.** No person has checked the marks. No kept quote is about Gaucher disease: both routes are general claims,
+  and neither names Gaucher's other likely causes of poor growth (such as a raised metabolic rate).
+- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py` clean. `lake.sh build` of the Gaucher statements and chains: clean. `uv run pytest` 858
+  passed, 5 skipped.
+
+**Left.** Nothing on this pair. Gaucher's other unplaced signs from G3.31-a-b-a-gaucher (rigidity -> abnormal speech,
+cerebral atrophy -> ataxia, hepatomegaly -> respiratory distress) stay declined for the reasons given there.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    W=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*'
+    G='growth (retardation|failure|delay|faltering|impairment|suppression|stunting)|retarded growth|delayed growth|impaired growth|poor growth|stunt\w*|short stature'
+    uv run python $S/sentence_search.py semmed --cause HP:0011968 --effect HP:0001510 --out $W/fd.tsv   # 1 (7324572)
+    uv run python $S/sentence_search.py semmed --cause HP:0001903 --effect HP:0001510 --out $W/an.tsv   # 3 (24275591, 10025873 seeded)
+    uv run python $S/sentence_search.py search --query '("feeding difficulties" OR "feeding problems" OR "poor feeding" OR "feeding difficulty") AND ("growth retardation" OR "growth failure" OR "growth delay" OR "poor growth") AND OPEN_ACCESS:y' \
+        --n 300 --sort 'CITED desc' --term 'feeding (difficult\w*|problem\w*|disorder\w*|dysfunction)|poor feeding|difficult\w* (in |with )?feeding' \
+        --term "$G" --term "$C" --out $W/fd_s.tsv   # 50 in 44; 32606703, 19812589, 24942262, 32674427, 33805950, 26512256
+    uv run python $S/sentence_search.py search --query '(anemia OR anaemia) AND ("growth retardation" OR "growth failure" OR "growth delay" OR "poor growth" OR "impaired growth") AND OPEN_ACCESS:y' \
+        --n 300 --sort 'CITED desc' --term 'an(a)?emi\w*' --term "$G" --term "$C" --out $W/an_s.tsv   # 49 in 40; 35928543, 27478602
+    # HAND entry HP:0001510 (two placements), then
+    IDS=feedingDifficulties__growthDelay,anemia__growthDelay
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS   # meanings by hand
+    # pick-fd.tsv: the chosen fd_s.tsv and fd.tsv rows plus 41577671 and 40452674 (feedingDifficulties__decreasedBodyWeight's seed sentences)
+    uv run python $S/sentence_search.py seed --links $L --id feedingDifficulties__growthDelay --from $W/pick-fd.tsv
+    uv run python $S/sentence_search.py seed --links $L --id anemia__growthDelay --from $W/pick-an.tsv
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    # 2 rows into symptoms-rejected.tsv (32606703 whole; 35928543's stunted-growth quote), then
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/gaucher_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 12 reads
+
 ## G3.31-a-b-a-b-a: SemMedDB on colorectal cancer's and CGD's unplaced signs (CGD symptoms 28 -> 29 of 60; colorectal 24 -> 25 of 54)
 
 **One join in each disease.** Chronic granulomatous disease's lowest share goes from 46.7 to 48.3 percent, still set

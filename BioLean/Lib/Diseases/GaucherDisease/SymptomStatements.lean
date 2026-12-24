@@ -673,4 +673,30 @@ def st_dysphagia_cough : Statement where
     { pmid := 16967713, year := 2006, kind := .review, polarity := .supports, note := "A slowed ability to eat a meal, loss of salivary control with drooling, episodic coughing, and choking and nasal regurgitation occurred due to the dysphagia." }
   ]
 
+def st_feedingDifficulties_growthDelay : Statement where
+  id := "st_feedingDifficulties_growthDelay"
+  text := "feeding difficulties raises growth delay"
+  claim := .effect p_feedingDifficulties .pos (.phenotype p_growthDelay)
+  evidence := [
+    { pmid := 7324572, year := 1981, kind := .observational, polarity := .supports, note := "Feeding problems due to recurrent fistulae have led to growth retardation in another patient, while a third patient has regurgitation symptoms." },
+    { pmid := 19812589, year := 2010, kind := .observational, polarity := .supports, note := "Advances in neonatal intensive care have increased survival along with the consequences of airway and digestive morbidities as well as increased resource usage to improve quality of life.1, 2, 3 Inadequate feeding capabilities in premature infants often lead to poor nutritional status and growth failure with their consequences on the subsequent stages of growth and neurodevelopmental milestones.4 Although the prevalence of feeding difficulties in premature infants is well recognized, the nature of feeding milestones including the timeline for acquisition of independent swallowing abilities as well as the impact of co-morbidity factors influencing these skills among premature neonates has not been well described." },
+    { pmid := 24942262, year := 2014, kind := .observational, polarity := .supports, note := "Similarly, gastrointestinal issues such as constipation, reflux, and feeding difficulties remained prevalent [7,8] and may contribute to poor growth [11]." },
+    { pmid := 26512256, year := 2015, kind := .review, polarity := .supports, note := "KS patients are typically born with normal growth parameters, but fail to thrive during infancy and show postnatal growth retardation because of feeding problems caused by poorly coordinated sucking and swallowing, as well as gastroesophageal reflux in some patients5)." },
+    { pmid := 32674427, year := 2020, kind := .review, polarity := .supports, note := "Children with non-IgE-GI-FA can experience poor growth, which may be attributed to increased losses due to intestinal malabsorption and/or to limited food intake due to feeding difficulties, which are found in up to 30% of these patients [64,168]." },
+    { pmid := 33805950, year := 2021, kind := .review, polarity := .supports, note := "Kabuki syndrome patients frequently present with poor feeding and nutrition, which leads to poor growth." },
+    { pmid := 40452674, year := 2025, kind := .review, polarity := .supports, note := "Other clinical features reported in A-T include oral feeding problems, hypothyroidism, and gonadal failure, which cause low body weight with myopenia, altered body composition, and general growth failure [5]." },
+    { pmid := 41577671, year := 2026, kind := .observational, polarity := .supports, note := "Eight patients suffered from feeding difficulties, with the need for a gastrointestinal tube during infancy for six of them, resulting in growth delay or low weight." }
+  ]
+
+def st_anemia_growthDelay : Statement where
+  id := "st_anemia_growthDelay"
+  text := "anemia raises growth delay"
+  claim := .effect p_anemia .pos (.phenotype p_growthDelay)
+  evidence := [
+    { pmid := 10025873, year := 1998, kind := .mechanistic, polarity := .supports, note := "In addition, body growth suppression, presumed to be due to anemia and/or intussusception as a consequence of numerous polyps in the intestine, was alleviated." },
+    { pmid := 24275591, year := 2013, kind := .mechanistic, polarity := .supports, note := "A major clinical feature of patients with thalassemia is growth retardation due to anemia, therefore, the hematological parameters, weanling weight and post-weanling weight of pups obtained from vitrified warmed embryo transfers were studied for the first time in this report." },
+    { pmid := 27478602, year := 2016, kind := .review, polarity := .supports, note := "In children with CKD the risk factors that contribute to impaired growth include: malnutrition, metabolic acidosis, mineral and bone disorders, anaemia, and fluid and electrolyte abnormalities [48–51]." },
+    { pmid := 35928543, year := 2022, kind := .review, polarity := .supports, note := "The pathogenesis of growth failure is multifactorial. Key contributing factors to stunted growth in patients with TM include chronic anemia, transfusion-related iron overload, and chelation toxicity." }
+  ]
+
 end BioLean.Diseases.GaucherDisease

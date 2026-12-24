@@ -28,6 +28,7 @@ def p_hypertonia : Entity .phenotype := ⟨"HP:0001276", "Hypertonia"⟩
 def p_gaitDisturbance : Entity .phenotype := ⟨"HP:0001288", "Gait disturbance"⟩
 def p_flexionContracture : Entity .phenotype := ⟨"HP:0001371", "Flexion contracture"⟩
 def p_hepatosplenomegaly : Entity .phenotype := ⟨"HP:0001433", "Hepatosplenomegaly"⟩
+def p_growthDelay : Entity .phenotype := ⟨"HP:0001510", "Growth delay"⟩
 def p_fetalGrowthRestriction : Entity .phenotype := ⟨"HP:0001511", "Fetal growth restriction"⟩
 def p_protuberantAbdomen : Entity .phenotype := ⟨"HP:0001538", "Protuberant abdomen"⟩
 def p_decreasedFetalMovement : Entity .phenotype := ⟨"HP:0001558", "Decreased fetal movement"⟩
