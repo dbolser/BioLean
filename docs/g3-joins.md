@@ -31662,7 +31662,8 @@ Opus recheck $0.44).
   A-T, SF3B1, colon interposition, CKD, Apc(Min) mice).
 - **Cautions.** No person has checked the marks. No kept quote is about Gaucher disease: both routes are general claims,
   and neither names Gaucher's other likely causes of poor growth (such as a raised metabolic rate).
-- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale. `paper_versions.py --check` and
+- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale in `symptoms` and `symptoms-opus`
+  (1 in `opus`, from G3.17g-a-next-2-ms-genes-c-next-b-a's moved meaning, already rechecked in its own folder). `paper_versions.py --check` and
   `check_marks_current.py` clean. `lake.sh build` of the Gaucher statements and chains: clean. `uv run pytest` 858
   passed, 5 skipped.
 
