@@ -53,9 +53,10 @@ CL_QUALIFIERS = _qualifiers((
     ("microglial", "microglia microgliocyte hortega"),  # brain-resident macrophages include border macrophages
 ))
 
-# a marker the label names by CD number and a synonym may name otherwise: CD103 is integrin alpha-E, and CL defines
-# its CD56-bright NK cells as the CD16-negative ones and its CD56-dim as the CD16-positive
-MARKER_NAMES = {"cd103": ("integrin alpha e",), "cd16": ("cd56-bright", "cd56-dim")}
+# a marker the label names by CD number (with its state, if a name stands for one state only) and a synonym may name
+# otherwise: CD103 is integrin alpha-E, and CL defines its CD56-bright NK cells as the CD16-negative ones and its
+# CD56-dim as the CD16-positive
+MARKER_NAMES = {"cd103": ("integrin alpha e",), "cd16-negative": ("cd56-bright",), "cd16-positive": ("cd56-dim",)}
 
 
 def words(name: str) -> set[str]:
@@ -80,6 +81,12 @@ def widens(label: str, synonym: str, broader: set[str], qualifiers: Qualifiers =
     return any(want & q and not have & ok for q, ok in qualifiers) or folded(synonym) in broader
 
 
+def _other_names(marker: str, label: str) -> tuple[str, ...]:
+    """The names other than its CD number that stand for `marker` in the state `label` gives it."""
+    states = re.findall(rf"\b{marker}-(positive|negative)\b", label.lower())
+    return MARKER_NAMES.get(marker, ()) + tuple(n for st in states for n in MARKER_NAMES.get(f"{marker}-{st}", ()))
+
+
 def cell_widens(label: str, synonym: str, broader: set[str]) -> bool:
     """`widens` for a Cell Ontology cell type (C22), with two changes. A one-word synonym is a code or abbreviation
     ("nTreg", "MDS.Gr1hi", ImmGen's "NK.49D+.Sp") and needs no qualifier; it still may not name a term above. A
@@ -90,5 +97,5 @@ def cell_widens(label: str, synonym: str, broader: set[str]) -> bool:
     if " " not in synonym.strip():
         return False
     gave = cd_markers(synonym)
-    lacks = {m for m in cd_markers(label) - gave if not any(n in synonym.lower() for n in MARKER_NAMES.get(m, ()))}
+    lacks = {m for m in cd_markers(label) - gave if not any(n in synonym.lower() for n in _other_names(m, label))}
     return widens(label, synonym, set(), CL_QUALIFIERS) or bool(gave and lacks)
