@@ -34,6 +34,7 @@ Rerun (cached):
     D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1
     uv run python scripts/diseases/symptom_seed_papers.py measure
     uv run python scripts/diseases/symptom_seed_papers.py seed neurofibromatosis_type_1 --pmids 20301288
+    IDS=melanocytePigmentationProgramActivation__axillaryAndInguinalFreckling,neurodevelopmentalGABAergicPlasticityDefect__mildIntellectualDisability,neurodevelopmentalGABAergicPlasticityDefect__globalDevelopmentalDelay,melanocytePigmentationProgramActivation__freckling,osteoblastOsteoclastRemodelingDefect__genuValgum,osteoblastOsteoclastRemodelingDefect__slenderLongBone,melanocytePigmentationProgramActivation__generalizedHyperpigmentation,melanocytePigmentationProgramActivation__inguinalFreckling,contiguousGeneDeletionAt17q112__largeHands
     uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
         --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
         --max-papers 0 --keep-earlier --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
@@ -44,4 +45,3 @@ Rerun (cached):
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
         --rejected $D/rejected.tsv --lean $M/Statements.lean
-    # IDS: the 9 placed links above, as `seed` printed them
