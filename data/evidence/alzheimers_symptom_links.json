@@ -787,11 +787,30 @@
    "checklist": "symptoms",
    "item_id": "HP:0001285",
    "placed_by": "hand (G3.12m): corticospinal tract degeneration gives spastic weakness",
-   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to spastic tetraparesis (or: Spastic quadriparesis). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic tetraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to spastic tetraparesis (or: Spastic quadriparesis). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic tetraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign. Damage to the corticospinal (pyramidal) tract names the step whatever its cause (degeneration, a lesion, compression); \"upper motor neuron\" dysfunction alone, without the tract, does not. A quote that corticospinal tract damage gives the sign in another disease (for example hereditary spastic paraplegia) or in general counts as the general claim. The sign named in a list after a causal verb counts; a sign that \"indicates\" or is \"consistent with\" tract involvement says only that it marks it. Spastic quadriparesis or tetraparesis named as one of two options (\"spastic quadriparesis (or hemiparesis)\") counts.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40546635",
+    "40606583",
+    "25834750",
+    "27610136"
+   ],
+   "seed_sentences": {
+    "40546635": [
+     "FMM may present with a progressive spastic quadriparesis (or hemiparesis) because of the compression of the pyramidal tracts at the cervico-medullary junction, where the lower extremities are usually affected before the arms because of the somatotopic organization of the corticospinal tract."
+    ],
+    "40606583": [
+     "When the pons is affected, the clinical presentation includes dysarthria, dysphagia due to the involvement of the corticobulbar tracts, progressive spastic quadriparesis secondary to the damage of the corticospinal tract, pseudobulbar palsy, and ataxia."
+    ],
+    "25834750": [
+     "The ensuing lesions of the pyramidal tracts (anterior and posterior limbs of the internal capsule to the brain stem) resulted in spastic quadriparesis and swallowing disorders."
+    ],
+    "27610136": [
+     "Involvement of the corticospinal tracts in the pons and midbrain, resulting in spastic quadriparesis and pseudobulbar palsy, is a characteristic neurological finding and renders this condition its name [2]."
+    ]
+   },
    "lean": {
     "name": "st_corticalStructuralConnectivityDegeneration_spasticTetraparesis",
     "text": "cortical structural connectivity degeneration raises spastic tetraparesis",
@@ -1566,7 +1585,9 @@
    "seed_pmids": [
     "42093930",
     "42111493",
-    "37745629"
+    "37745629",
+    "34449818",
+    "38201646"
    ],
    "seed_sentences": {
     "42093930": [
@@ -1577,6 +1598,12 @@
     ],
     "37745629": [
      "The bilateral blood supply of the basilar artery to the posterior fossa and brain stem fiber tract crossing leads to highly specific crossed syndromes and bilateral long tract signs."
+    ],
+    "34449818": [
+     "Objective findings include long tract signs [12,14], which are brought about by the failure of the white matter [12,15] of the spinal cord conduction pathway."
+    ],
+    "38201646": [
+     "DIPGs, owing to their proximity to pontine nuclei and descending corticospinal tracts, can present with a triad of long-tract signs (e.g., myelopathy), cerebellar symptoms (e.g., ataxia or dysmetria), and cranial neuropathies (often starting as diplopia on lateral gaze) (Figure 1C) [1]."
     ]
    },
    "lean": {

@@ -31070,3 +31070,75 @@ corticospinal or motor cortex loss in HD.
         --term 'Huntington|\bHD\b|huntingtin|CAG' --out $S/hyper2.tsv
     uv run python $SS search --n 500 --no-full-text --query '("Huntington" OR huntingtin) AND (hyperreflexia OR "brisk reflexes" OR "pyramidal signs"
         OR "pyramidal tract" OR corticospinal OR "upper motor neuron")' --term 'hyperreflex|brisk|reflex|pyramidal|corticospinal|upper motor|Babinski|spastic' --out $S/hyper3.tsv
+
+## G3.21a-d-i-t-e-b-a-b: Alzheimer's spastic tetraparesis joins; the other 5 placed signs stay unjoined (symptoms 33 -> 34 of 43)
+
+**Alzheimer's symptoms 33 to 34 of 43 (76.7 to 79.1 percent). Genes (35 of 51, 68.6 percent) are still the lowest
+share, so the lowest share does not move.** Spastic tetraparesis joins off step #4 (cortical structural connectivity
+degeneration), on 4 sound papers. Long-tract sign is one paper short (1 sound). Hypertonia, dystonia, abnormal speech
+pattern and cortical spongiform change found no causal sentence worth a paid run. 624 derivations (622 before).
+Paid cost $0.41 (searcher $0.16, checker $0.25); the 11 sentence searches are free.
+
+**Method (as G3.21a-d-i-t-e-b-a).** Free Europe PMC sentence searches (`sentence_search.py search`, 500 hits each, or
+1,000 abstracts with `--no-full-text`), chosen sentences seeded with `seed --from`, one seeds-only run (searcher,
+extractor and checker Opus, `--max-papers 0 --keep-earlier --full-text pmc`), `review`, `skeleton_chains.py`. The
+spastic tetraparesis link's meaning gains the corticospinal rules the lower limb hyperreflexia link already has
+(corticospinal tract damage of any cause names the step; another disease counts as the general claim; "indicates"
+marks, it does not cause).
+
+| sign | off step | searches | seeded | sound papers | result |
+|---|---|---|---|---|---|
+| spastic tetraparesis | #4 | 1 (16 sentences) | 4 | 4: 40546635, 40606583, 25834750, 27610136 | joins |
+| long-tract sign | #4 | 3 (52, 13 and 30 sentences) | 2 new, 3 earlier | 1: 34449818 | one paper short |
+| hypertonia | #9 neurofibrillary tangle formation | 1 (6 sentences, none on tone) | 0 | none | no lead |
+| dystonia | #9 | 1 (16 sentences) | 0 | none | no lead |
+| abnormal speech pattern | #9 | 1 (54 sentences) | 0 | none | no lead |
+| cerebral cortex with spongiform changes | #17 cortical and entorhinal neuronal loss | 3 (about 130 sentences outside prion disease) | 0 | none | one lead |
+
+- **Spastic tetraparesis.** "FMM may present with a progressive spastic quadriparesis (or hemiparesis) because of the
+  compression of the pyramidal tracts at the cervico-medullary junction" (40546635, foramen magnum meningioma);
+  "progressive spastic quadriparesis secondary to the damage of the corticospinal tract" (40606583, osmotic
+  demyelination); "The ensuing lesions of the pyramidal tracts ... resulted in spastic quadriparesis" (25834750, carbon
+  monoxide poisoning); "Involvement of the corticospinal tracts in the pons and midbrain, resulting in spastic
+  quadriparesis" (27610136, central pontine myelinolysis). All four are other diseases, read as the general claim, as
+  for the Babinski and hyperreflexia joins.
+- **Long-tract sign.** Sound: "long tract signs ..., which are brought about by the failure of the white matter of the
+  spinal cord conduction pathway" (34449818). Not sound: "DIPGs, owing to their proximity to ... descending
+  corticospinal tracts, can present with ... long-tract signs" (38201646; proximity, not tract damage). The other
+  causal sentences found name cord compression, a tumour, myelopathy or upper motor neuron injury, never a named tract
+  (for example 42598199, "long-tract signs secondary to chronic neural compression"; 3485355, "concentric compression of
+  the cord ... produce long tract signs"), which the meaning does not read as the step.
+- **Hypertonia, dystonia, abnormal speech pattern (off tangles).** Tau sentences give these signs only as features of
+  corticobasal degeneration or PSP, or as predictors of a tauopathy ("apraxia of speech ... might be due to an
+  underlying tauopathy", 30013506: apraxia of speech is narrower than the sign); none says tangles or tau pathology in a
+  region cause the sign.
+- **Spongiform change.** One causal sentence: "Cerebral cortical sections were remarkable for status spongiosis,
+  rather than classical spongiform degeneration, secondary to advanced neuronal degeneration" (39830037). It sets status
+  spongiosis apart from spongiform change, so it may not name the sign, and a second paper is missing; FTLD papers list
+  laminar spongiosis beside neuronal loss, never as its result. Not run.
+- **Cautions.** No person has checked the marks. The join rests on general neurology in four other diseases, not on
+  Alzheimer's, where spastic tetraparesis belongs to PSEN1 variants.
+
+**Ceiling.** 34 of 43 joined; 5 placed signs unjoined, 4 with no step. Next lever for Alzheimer's is still genes.
+
+Rerun (cached; `S` a scratch folder):
+
+    D=data/evidence/alzheimers; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Alzheimers
+    SS="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|because|consequen|attribut|driv|promot|trigger|mediat|underl|basis|origin|generat'
+    $SS search --n 500 --query '("spastic tetraparesis" OR "spastic quadriparesis") AND (corticospinal OR pyramidal) AND OPEN_ACCESS:y' \
+        --term 'spastic (tetrapar|quadripar)' --term 'corticospinal|pyramidal' --term "$C" --out $S/spa.tsv
+    $SS search --n 500 --query '"long tract" AND (corticospinal OR "pyramidal tract" OR "white matter") AND OPEN_ACCESS:y' \
+        --term 'long[- ]tract sign' --term 'corticospinal|pyramidal|spinothalamic|dorsal column|posterior column|white matter' --out $S/ltr2.tsv
+    # likewise: long-tract signs + cord compression (ltr.tsv); long-tract signs in 1,000 abstracts (ltr3.tsv);
+    # dystonia + tau + basal ganglia (dys.tsv); hypertonia + tau (hyp.tsv); speech abnormality + tau (spe.tsv);
+    # spongiform, spongiosis or microvacuolation + neuronal loss (spg.tsv, spg2.tsv, spg3.tsv abstracts)
+    $SS seed --links $L --id corticalStructuralConnectivityDegeneration__spasticTetraparesis --from $S/spa_cut.tsv
+    $SS seed --links $L --id corticalStructuralConnectivityDegeneration__longTractSign --from $S/ltr_cut.tsv
+    IDS=corticalStructuralConnectivityDegeneration__spasticTetraparesis,corticalStructuralConnectivityDegeneration__longTractSign
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus-combined
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean

@@ -63,6 +63,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   too, rerun `semmed.py propose` on them (it saw only the 322 placed ones), read each pair's first sentence and run
   the causal ones as `docs/g3-joins.md`, "G3.31-a-a". Fabry (49 of 67, 57 is 90) and ALD (26 of 92) are the nearest
   users; check first that the yield on unplaced signs is not mostly list sentences.
+- **G3.21a-d-i-t-e-b-a-b-a Alzheimer's: long-tract sign, one paper short; spongiform change, one lead** (tiny, later;
+  from G3.21a-d-i-t-e-b-a-b). Long-tract sign has 1 sound paper (34449818, "brought about by the failure of the white
+  matter of the spinal cord conduction pathway"); the other causal sentences name cord compression, a tumour or
+  myelopathy, not a tract. Untried: cervical myelopathy reviews that name "posterior column" or "corticospinal tract"
+  damage with long-tract signs (`CITES:34449818_MED`, and its refs 12 and 15). Cortical spongiform change has one
+  causal sentence (39830037), which calls it status spongiosis "rather than classical spongiform degeneration"; decide
+  whether status spongiosus is the sign before seeding. Hypertonia, dystonia and abnormal speech pattern off tangles: no
+  lead in one search each, drop unless a tau-lesion case sentence turns up. Moves no figure while genes are the floor.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-b".
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
   cornea, valve, cartilage, keloid and tumour, never the arterial wall; it does not join. LIPA was already covered by
@@ -286,10 +295,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
   mark them sound against. Moves no figure.
-- **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
-  (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
-  magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
-  while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
 - **G3.43-d-c-a-a Smith-Magenis: spontaneous pneumothorax off FLCN, pain off Rai1, and the mouse face terms** (tiny,
   later; from G3.43-d-c-a). Pneumothorax: 36513625 reports Birt-Hogg-Dubé features in SMS adults through the
   deletion's FLCN, but its pneumothorax sentences are case counts and the first SMS case had an RAI1 point mutation;
