@@ -270,17 +270,17 @@
   },
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__stereotypicalHandMovements",
-   "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Stereotypical Hand Movements",
+   "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Stereotypical hand wringing (HP:0012171)",
    "papers_read": 24,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.633725,
    "cost_checker_usd": 0.002472,
-   "cost_per_sound_quote_usd": 0.636197
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__developmentalRegression",
@@ -298,17 +298,17 @@
   },
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__lossOfSpokenLanguage",
-   "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Loss of Spoken Language",
+   "statement": "Altered Neuronal Calcium Signaling and Electrophysiology raises Absent speech (HP:0001344)",
    "papers_read": 0,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.001495,
-   "cost_per_sound_quote_usd": 0.001495
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "alteredNeuronalCalciumSignalingAndElectrophysiology__bruxism",
@@ -431,7 +431,7 @@
  "cost_checker_usd": 0.008085,
  "links_not_run": 28,
  "links_waiting": 0,
- "sound_quotes": 92,
+ "sound_quotes": 90,
  "cost_total_usd": 0.323663,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

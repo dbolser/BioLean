@@ -635,8 +635,8 @@
    "id": "myocardialFibrosis__cardiomyopathy",
    "agent": "Myocardial Fibrosis",
    "effect": "raises",
-   "target": "Cardiomyopathy",
-   "meaning": "Myocardial fibrosis in Duchenne muscular dystrophy leads to dilated cardiomyopathy (a dilated, poorly contracting left ventricle and heart failure). The quote must name cardiomyopathy (dilated cardiomyopathy, left ventricular dysfunction, heart failure) itself and say that myocardial fibrosis causes, precedes, predicts or leads to it. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "target": "Dilated cardiomyopathy (HP:0001644)",
+   "meaning": "Myocardial fibrosis in Duchenne muscular dystrophy leads to dilated cardiomyopathy (HP:0001644: left ventricular dilatation with systolic dysfunction). DisMech names the step Cardiomyopathy; the Lean entity is the narrower HPO term. The quote must name dilated cardiomyopathy itself (DCM, or ventricular dilatation together with systolic dysfunction) and say that myocardial fibrosis causes, precedes, predicts or leads to it. Cardiomyopathy of unnamed kind, left ventricular dysfunction or a falling ejection fraction alone, and heart failure do not name it. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_myocardialFibrosis_cardiomyopathy",

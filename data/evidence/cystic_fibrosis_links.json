@@ -225,8 +225,8 @@
       "id": "cftrDysfunction__reducedFemaleFertility",
       "agent": "CFTR Dysfunction",
       "effect": "raises",
-      "target": "Reduced Female Fertility",
-      "meaning": "Loss of CFTR thickens cervical mucus and disturbs the female reproductive tract, reducing fertility. The quote must name reduced female fertility (subfertility in women) itself and say that CFTR dysfunction causes it in cystic fibrosis.",
+      "target": "Female infertility (HP:0008222)",
+      "meaning": "Loss of CFTR thickens cervical mucus and disturbs the female reproductive tract. DisMech names the step Reduced Female Fertility; the Lean entity is the narrower HPO term. The quote must name female infertility (HP:0008222: inability of a woman to conceive) itself and say that CFTR dysfunction causes it in cystic fibrosis. Reduced fertility, subfertility, lower pregnancy rates or delayed conception in women, which are not infertility, do not name it.",
       "seed_pmids": [],
       "lean": {
         "name": "st_cftrDysfunction_reducedFemaleFertility",

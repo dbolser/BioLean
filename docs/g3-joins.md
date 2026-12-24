@@ -28326,6 +28326,79 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next-b-a: 13 more skeleton symptom links ask for their HPO term (Gaucher symptoms 75 -> 73 of 147, Rett 27 -> 25 of 46)
+
+**Two figures fall.** Gaucher disease symptoms 75 -> 73 of 147 (51.0 -> 49.7 percent; gait disturbance and flexion
+contracture hung off progressive spasticity); Rett syndrome symptoms 27 -> 25 of 46 (58.7 -> 54.3 percent; stereotypical
+hand wringing and absent speech). Both are still set by symptoms. No other figure moves.
+
+**The list.** `data/diseases/skeleton_target_vs_term.tsv` lists every skeleton symptom link (a link in a
+`skeleton_links.py` file whose Lean claim ends on a phenotype; hand links left out) whose DisMech `target` differs from
+the label at the end of `lean.text`: 132 of 892. (The 79 of 1,067 in G3.17g-a-next-2-ms-genes-c-next-b came from a
+count whose rule is not recorded; this one is case-blind and exact.) 106 are synonyms or ask for a narrower sign
+(Hemarthrosis, joint hemorrhage; "Infantile form cataract", cataract), which the checker can only make stricter. 15 ask
+for a broader sign: MS's two fixed in G3.17g-a-next-2-ms-genes-c-next-b and 13 fixed here. 6 look broader but are not
+(asthma's "Rapid breathing" and Smith-Magenis's "Developmental delay" are HPO exact synonyms of the term; CTX's
+"Abnormal enzyme/coenzyme activity" is HP:0012379's old label; café-au-lait macules, Erlenmeyer flask deformity and optic
+pathway glioma are near synonyms in their disease). 5 name a different thing, not a broader one (hostility for anger,
+acute chest syndrome for respiratory distress, splenic sequestration for splenomegaly, Fabry's renal Gb3 inclusions for a
+Gb3 measurement, twice): next step in `TODO.md`.
+
+**The 13.** Each `target` is now "Label (HP:id)" and each `meaning` names the term, says DisMech's step name is broader,
+and says what names the term and what does not (as MS's hypoesthesia). A rerun of `skeleton_links.py` keeps both.
+
+| disease | DisMech target -> HPO term | sound papers before -> after |
+|---|---|---|
+| achondroplasia | Disproportionate short stature -> disproportionate short-limb short stature (HP:0008873) | 1 -> 0 |
+| adrenoleukodystrophy | Bladder and Bowel Dysfunction (AMN) -> urinary incontinence (HP:0000020) | 0 -> 0 |
+| chronic granulomatous disease | Gastric outlet obstruction -> pyloric stenosis (HP:0002021) | 1 -> 1 |
+| cystic fibrosis | Reduced Female Fertility -> female infertility (HP:0008222) | 0 -> 0 |
+| Duchenne muscular dystrophy | Cardiomyopathy -> dilated cardiomyopathy (HP:0001644) | 3 -> 2 |
+| Gaucher disease | Spasticity -> progressive spasticity (HP:0002191) | 1 -> 0 |
+| Huntington disease | Developmental Regression and Delay -> developmental regression (HP:0002376) | 6 -> 0 |
+| multiple sclerosis | Gait and Balance Issues -> gait disturbance (HP:0001288) | 2 -> 2 |
+| neurofibromatosis type 1 | Learning Difficulties -> specific learning disability (HP:0001328) | 3 -> 1 |
+| phenylketonuria | Hypopigmentation -> hypopigmentation of the skin (HP:0001010) | 1 -> 1 |
+| Rett syndrome | Stereotypical Hand Movements -> stereotypical hand wringing (HP:0012171) | 1 -> 0 |
+| Rett syndrome | Loss of Spoken Language -> absent speech (HP:0001344) | 1 -> 0 |
+| sickle cell disease | Stroke -> ischemic stroke (HP:0002140) | 3 -> 2 |
+
+**Recheck.** The links' 29 sound quotes (in 10 diseases) were rechecked by Opus under the new link text
+(`<disease>/opus-g3.17g-a-next-2-ms-genes-c-next-b-a`, MS `steps-opus-...`; $1.78), then `review`ed into each disease's
+marks. What fell, and why: Huntington's 6 GLUT1-deficiency papers all say developmental delay, which is a lag, not a
+loss; Gaucher's one quote says "weakness and spasticity" with no progression; Rett's two say "stereotypic hand
+movements" (no wringing) and "loss of speech" (not said to be complete); NF1 keeps 36351971 ("Like NF1 patients ...
+deficits in learning") and loses a mouse spatial-learning quote not tied to patients (34576341) and an association
+("related to", 41755573); Duchenne loses 42851489 (falling ejection fraction, no dilatation) and one quote naming
+cardiomyopathy of unnamed kind; sickle cell loses 42164002 ("stroke" of unnamed kind). Achondroplasia's one quote
+(42028063, "rhizomelic shortening of the limbs, leading to disproportionate short stature") names the term, but Opus
+now says it does not name the agent (reduced growth of endochondral bones); that is not the narrowing, and the verdict
+stands as the checker gave it (as 41918765 in G3.17g-a-next-2-ms-genes-c-next-b). Its earlier `opus` row had no link
+hash, so `check_marks_current.py` saw two rechecks disagree; the row now carries the hash of the link it was judged
+under (201cd46aee), and the folder is current.
+
+**What it shows.** Two of the falls are the skeleton's grounding, not the evidence: DisMech names Spasticity and Loss
+of Spoken Language, and the Gaucher and Rett checklists hold spasticity (HP:0001257) and loss of acquired spoken
+language (HP:6001483) themselves (both covered by other links), but the skeleton grounds the steps at narrower terms. Regrounding
+them is the next step in `TODO.md`; it needs a person's call, as `data/diseases/step_terms.tsv` did (G3.4b).
+
+**Cautions.** No person has checked the marks. A rerun of `skeleton_links.py` is not byte for byte on four files
+(achondroplasia, cystic fibrosis, Huntington, phenylketonuria: the `_about` and the place of hand links move); that is
+so on main too, and the 13 edits survive it.
+
+Rerun (cached). `T=g3.17g-a-next-2-ms-genes-c-next-b-a`; per disease `L=data/evidence/<slug>`, `M` its Lean folder:
+
+    # $L/opus-$T/sound.tsv: the link's sound rows of $L/links/marks.tsv (MS: $L/steps, folder steps-opus-$T)
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/opus-$T/sound.tsv \
+        --out $L/opus-$T --checker-model opus --full-text pmc --ids <the disease's links>
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/links --recheck $L/opus-$T \
+        --rejected $L/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${L}_links.json $M/Statements.lean $M/Chains.lean \
+        ${L}_symptom_links.json $M/SymptomStatements.lean [--mapping data/diseases/mappings/<slug>.tsv]
+    scripts/dev/lake.sh build Diseases
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes-c-next-b: multiple sclerosis, two demyelination links now ask for their HPO term (no figure moves)
 
 **No figure moves: MS symptoms stay 21 of 22.** `demyelination__sensoryDisturbances` and
@@ -31546,6 +31619,84 @@ chronic granulomatous disease (9, 7) are not read.
     # 38694926's sentence from the cerebral atrophy link's marks); then run, check, review and skeleton_chains.py as in
     # G3.30a-gaucher-next-e, the two rejected rows added before `review`, and
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 8 reads
+
+## G3.31-a-b-a-gaucher-a: Gaucher growth delay off feeding difficulties and anaemia (symptoms 73 -> 74 of 147)
+
+**Growth delay (HP:0001510) joins on two routes.** Gaucher disease's lowest share goes from 49.7 to 50.3 percent, still
+set by symptoms (steps 19 of 21). A `HAND` entry places growth delay off two joined signs: feeding difficulties ("an
+infant who feeds poorly takes in too little to grow") and anaemia ("chronic anaemia starves growing tissue of oxygen and
+slows growth"). Failure to thrive -> growth delay was not run: failure to thrive is growth failure, so the link is
+circular. 165 derivations (160 before). Under the G3.15s line (Blocked on Dan) Gaucher stays 64 of 147: all 12 kept
+papers are about another disease or a general setting named for one. Cost $1.09 (Opus extraction and Haiku check $0.65,
+Opus recheck $0.44).
+
+| link | seeds (SemMedDB) | Opus sound | kept papers |
+|---|---|---|---|
+| feeding difficulties -> growth delay | 9 (1) | 11 of 11 quotes | 7324572, 19812589, 24942262, 26512256, 32674427, 33805950, 40452674, 41577671 (lead turned down 32606703) |
+| anaemia -> growth delay | 4 (2) | 5 of 5 | 10025873, 24275591, 27478602, 35928543 (lead turned down one 35928543 quote) |
+
+- **Feeding difficulties.** "Feeding problems due to recurrent fistulae have led to growth retardation" (7324572,
+  SemMedDB), "Inadequate feeding capabilities in premature infants often lead to poor nutritional status and growth
+  failure" (19812589), "postnatal growth retardation because of feeding problems" (26512256, Kabuki syndrome) and
+  "feeding difficulties ... resulting in growth delay or low weight" (41577671, an SF3B1 cohort, a sentence already
+  seeded for the decreased body weight link), with four more. A free search (50 sentences in 44 papers, of 300) gave
+  six of the seeds; most rows were syndrome feature lists naming both. The meaning keeps growth delay to HPO's exact
+  synonyms (growth retardation, failure, poor growth) and turns away fetal growth restriction, short stature, stunting,
+  failure to thrive and low weight. The lead turned down 32606703 (Opus sound on both quotes, Haiku not): feeding
+  difficulties "increase the risk of growth failure" in cerebral palsy is a risk attribution, as G3.31-a-b-a-gaucher
+  read 16283097. Haiku had also turned down 24942262 ("may contribute"), 33805950 and 26512256 (Kabuki, not Gaucher),
+  and 40452674 (feeding problems one of three joint causes); the meaning allows a general claim in another disease, and
+  Opus kept all four.
+- **Anaemia.** "growth retardation due to anemia" (24275591, SemMedDB, thalassaemia background in a mouse embryo
+  paper), "body growth suppression, presumed to be due to anemia and/or intussusception" (10025873, SemMedDB, Apc(Min)
+  mice), "risk factors that contribute to impaired growth include ... anaemia" (27478602, children with chronic kidney
+  disease) and "The pathogenesis of growth failure is multifactorial. Key contributing factors to stunted growth in
+  patients with TM include chronic anemia" (35928543, thalassaemia guideline). The meaning lets anaemia be one named
+  contributing factor among others. The lead turned down 35928543's shorter quote, which names stunted growth alone
+  (the meaning reads stunting as short stature); the paper stays on the quote that names growth failure. A free search
+  (49 sentences in 40 papers, of 300) found mostly nutrition-survey lists (anaemia and stunting side by side), malaria
+  and hookworm giving maternal anaemia and intrauterine growth restriction (fetal growth restriction, another sign), and
+  hypersplenism or osteopetrosis named as causing both; SemMedDB's 23399783 (osteopetrosis, growth failure after
+  anaemia, extramedullary haematopoiesis and nerve compression) was not seeded.
+- **Other-disease reads (G3.15s).** 12 rows, all other (Kabuki 2, thalassaemia 2, prematurity, Rett, food allergy,
+  A-T, SF3B1, colon interposition, CKD, Apc(Min) mice).
+- **Cautions.** No person has checked the marks. No kept quote is about Gaucher disease: both routes are general claims,
+  and neither names Gaucher's other likely causes of poor growth (such as a raised metabolic rate).
+- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale in `symptoms` and `symptoms-opus`
+  (1 in `opus`, from G3.17g-a-next-2-ms-genes-c-next-b-a's moved meaning, already rechecked in its own folder). `paper_versions.py --check` and
+  `check_marks_current.py` clean. `lake.sh build` of the Gaucher statements and chains: clean. `uv run pytest` 858
+  passed, 5 skipped.
+
+**Left.** Nothing on this pair. Gaucher's other unplaced signs from G3.31-a-b-a-gaucher (rigidity -> abnormal speech,
+cerebral atrophy -> ataxia, hepatomegaly -> respiratory distress) stay declined for the reasons given there.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    W=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*'
+    G='growth (retardation|failure|delay|faltering|impairment|suppression|stunting)|retarded growth|delayed growth|impaired growth|poor growth|stunt\w*|short stature'
+    uv run python $S/sentence_search.py semmed --cause HP:0011968 --effect HP:0001510 --out $W/fd.tsv   # 1 (7324572)
+    uv run python $S/sentence_search.py semmed --cause HP:0001903 --effect HP:0001510 --out $W/an.tsv   # 3 (24275591, 10025873 seeded)
+    uv run python $S/sentence_search.py search --query '("feeding difficulties" OR "feeding problems" OR "poor feeding" OR "feeding difficulty") AND ("growth retardation" OR "growth failure" OR "growth delay" OR "poor growth") AND OPEN_ACCESS:y' \
+        --n 300 --sort 'CITED desc' --term 'feeding (difficult\w*|problem\w*|disorder\w*|dysfunction)|poor feeding|difficult\w* (in |with )?feeding' \
+        --term "$G" --term "$C" --out $W/fd_s.tsv   # 50 in 44; 32606703, 19812589, 24942262, 32674427, 33805950, 26512256
+    uv run python $S/sentence_search.py search --query '(anemia OR anaemia) AND ("growth retardation" OR "growth failure" OR "growth delay" OR "poor growth" OR "impaired growth") AND OPEN_ACCESS:y' \
+        --n 300 --sort 'CITED desc' --term 'an(a)?emi\w*' --term "$G" --term "$C" --out $W/an_s.tsv   # 49 in 40; 35928543, 27478602
+    # HAND entry HP:0001510 (two placements), then
+    IDS=feedingDifficulties__growthDelay,anemia__growthDelay
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS   # meanings by hand
+    # pick-fd.tsv: the chosen fd_s.tsv and fd.tsv rows plus 41577671 and 40452674 (feedingDifficulties__decreasedBodyWeight's seed sentences)
+    uv run python $S/sentence_search.py seed --links $L --id feedingDifficulties__growthDelay --from $W/pick-fd.tsv
+    uv run python $S/sentence_search.py seed --links $L --id anemia__growthDelay --from $W/pick-an.tsv
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    # 2 rows into symptoms-rejected.tsv (32606703 whole; 35928543's stunted-growth quote), then
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/gaucher_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the 12 reads
 
 ## G3.31-a-b-a-b-a: SemMedDB on colorectal cancer's and CGD's unplaced signs (CGD symptoms 28 -> 29 of 60; colorectal 24 -> 25 of 54)
 

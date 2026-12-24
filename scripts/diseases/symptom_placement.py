@@ -632,6 +632,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                     "and postictal apnoea)")],
         "HP:0012735": [("Dysphagia", "food and liquid entering the airway through a failing swallow give cough")],
         "HP:0002039": [("Dysphagia", "painful, difficult swallowing puts the patient off food")],
+        # G3.31-a-b-a-gaucher-a: growth delay off feeding difficulties and anaemia, the two causal SemMedDB rows
+        # G3.31-a-b-a-gaucher left (7324572, 24275591). Not off failure to thrive: that is growth failure itself.
+        "HP:0001510": [("Feeding difficulties", "an infant who feeds poorly takes in too little to grow"),
+                       ("Anemia", "chronic anaemia starves growing tissue of oxygen and slows growth")],
     },
     # G3.30a (Fabry): sign-to-sign links off joined signs, from the G3.30 candidate list. None dropped. Lipiduria also
     # gets Fabry's own route, the renal storage step (Gb3-laden cells shed into the urine, "Maltese crosses").

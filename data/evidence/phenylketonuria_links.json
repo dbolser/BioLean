@@ -977,8 +977,8 @@
    "id": "impairedMelaninBiosynthesis__hypopigmentation",
    "agent": "Impaired Melanin Biosynthesis",
    "effect": "raises",
-   "target": "Hypopigmentation",
-   "meaning": "Too little tyrosine, and phenylalanine inhibiting tyrosinase, lowers melanin. The quote must name hypopigmentation (fair skin, light or blond hair, blue eyes) itself and say that reduced melanin synthesis, low tyrosine or tyrosinase inhibition causes it. A quote naming only PKU as the cause is not this link.",
+   "target": "Hypopigmentation of the skin (HP:0001010)",
+   "meaning": "Too little tyrosine, and phenylalanine inhibiting tyrosinase, lowers melanin, so the skin is hypopigmented (HP:0001010: reduced skin colour from less melanin). DisMech names the step Hypopigmentation; the Lean entity is the HPO term for the skin. The quote must name hypopigmentation of the skin (fair, light or pale skin, or hypopigmentation the quote places in the skin) itself and say that reduced melanin synthesis, low tyrosine or tyrosinase inhibition causes it. Light or blond hair, blue eyes, or hypopigmentation of unnamed site do not name it. A quote naming only PKU as the cause is not this link.",
    "seed_pmids": [
     "35854334"
    ],

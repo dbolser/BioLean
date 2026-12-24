@@ -133,7 +133,6 @@ def st_vasoOcclusion_stroke : Statement where
   claim := .effect s_vasoOcclusion .pos (.phenotype p_stroke)
   evidence := [
     { pmid := 42116864, year := 2026, kind := .review, polarity := .supports, note := "Sickle cell disease is a recognized cause of intracranial vasculopathy and ischemic stroke, particularly in children. Progressive intracranial arterial stenosis, most commonly involving the internal carotid and middle cerebral arteries, contributes substantially to stroke risk in this population." },
-    { pmid := 42164002, year := 2026, kind := .observational, polarity := .supports, note := "SCD results from a point mutation in the beta‐globin gene that causes haemoglobin polymerization under low oxygen tension, leading to red cell sickling, haemolysis and microvascular obstruction [1]. These processes contribute to end‐organ injury, including cerebrovascular disease and stroke, one of the most severe complications in children with sickle cell anaemia (SCA) [3, 4]." },
     { pmid := 42562797, year := 2026, kind := .observational, polarity := .supports, note := "Cerebral sickle cell vasculopathy is a very severe and frequent complication in patients with sickle cell anaemia (SCA), leading to ischaemic stroke." }
   ]
 

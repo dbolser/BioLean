@@ -161,13 +161,7 @@ def st_alteredNeuronalCalciumSignalingAndElectrophysiology_seizures : Statement 
 
 -- st_alteredNeuronalCalciumSignalingAndElectrophysiology_gaitAbnormalities: no sound quote, no statement.
 
-def st_alteredNeuronalCalciumSignalingAndElectrophysiology_stereotypicalHandMovements : Statement where
-  id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_stereotypicalHandMovements"
-  text := "altered neuronal calcium signaling and electrophysiology raises stereotypical hand wringing"
-  claim := .effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_stereotypicalHandMovements)
-  evidence := [
-    { pmid := 35250460, year := 2022, kind := .review, polarity := .supports, note := "E/I imbalance is recognized as the leading cellular and synaptic hallmark that is fundamental to diverse RTT neurological symptoms, including stereotypic hand movements, impaired motor coordination, breathing irregularities, seizures, and learning/memory dysfunctions." }
-  ]
+-- st_alteredNeuronalCalciumSignalingAndElectrophysiology_stereotypicalHandMovements: no sound quote, no statement.
 
 def st_alteredNeuronalCalciumSignalingAndElectrophysiology_developmentalRegression : Statement where
   id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_developmentalRegression"
@@ -177,13 +171,7 @@ def st_alteredNeuronalCalciumSignalingAndElectrophysiology_developmentalRegressi
     { pmid := 15362175, year := 2004, kind := .review, polarity := .supports, note := "Studies have observed that MECP influences the expression of brain-derived neurotrophic factor and thus may influence synaptic plasticity. Abnormalities in synapse maintenance and modulation may contribute to regression in RTT and autism." }
   ]
 
-def st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage : Statement where
-  id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage"
-  text := "altered neuronal calcium signaling and electrophysiology raises absent speech"
-  claim := .effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_lossOfSpokenLanguage)
-  evidence := [
-    { pmid := 24605086, year := 2014, kind := .mechanistic, polarity := .supports, note := "In RS, an initially normal development for the first 6–18 months of life is followed by motor dysfunction, cognitive impairment, loss of speech, epilepsy, and severe breathing disturbances with intermittent systemic hypoxia (Hagberg et al., 1983; Julu et al., 2001; Steffenburg et al., 2001; Percy, 2002; Chahrour and Zoghbi, 2007; Stettner et al., 2008; Katz et al., 2009). These symptoms result from an impaired synaptic maturation and plasticity as well as a general dysfunction of MeCP2-deficient neuronal networks." }
-  ]
+-- st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage: no sound quote, no statement.
 
 def st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism : Statement where
   id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism"

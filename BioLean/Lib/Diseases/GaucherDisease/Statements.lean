@@ -269,13 +269,7 @@ def st_neuronalDysfunctionAndLoss_dysphagia : Statement where
     { pmid := 42278317, year := 2026, kind := .review, polarity := .supports, note := "Dysphagia, i.e., impaired coordination of sucking/bolus preparation, swallowing, and breathing, reflects dysfunction of bulbar/brainstem and suprabulbar pathways and is a common, clinically consequential manifestation of GD2, with aspiration and feeding failure as major drivers of morbidity; it is also reported in GD3." }
   ]
 
-def st_neuronalDysfunctionAndLoss_spasticity : Statement where
-  id := "st_neuronalDysfunctionAndLoss_spasticity"
-  text := "neuronal dysfunction and loss raises progressive spasticity"
-  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_spasticity)
-  evidence := [
-    { pmid := 22647656, year := 2012, kind := .review, polarity := .supports, note := "These diseases predominantly occur in the pediatric population, and the resulting neurodegeneration produces psychomotor retardation and myoclonus due to diffuse and progressive involvement of neurons, or weakness and spasticity due to involvement of white matter tracts." }
-  ]
+-- st_neuronalDysfunctionAndLoss_spasticity: no sound quote, no statement.
 
 def st_neuronalDysfunctionAndLoss_globalDevelopmentalDelay : Statement where
   id := "st_neuronalDysfunctionAndLoss_globalDevelopmentalDelay"

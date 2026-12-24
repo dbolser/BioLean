@@ -636,8 +636,8 @@
    "id": "neurodevelopmentalGABAergicPlasticityDefect__learningDifficulties",
    "agent": "Neurodevelopmental GABAergic Plasticity Defect",
    "effect": "raises",
-   "target": "Learning Difficulties",
-   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause learning deficits (Costa et al. 2002; lovastatin rescued them in Nf1 mice). The quote must name learning deficits, learning disability or cognitive impairment itself and say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them) causes or underlies them. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "target": "Specific learning disability (HP:0001328)",
+   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause the disease's learning disabilities (Costa et al. 2002; lovastatin rescued learning in Nf1 mice). DisMech names the step Learning Difficulties; the Lean entity is the HPO term specific learning disability (HP:0001328: impaired learning skills not explained by low intelligence). The quote must name learning disabilities or learning difficulties in NF1 (or a named specific one, such as a reading or mathematics disability), or learning deficits in Nf1-mutant animals that it presents as those of NF1 patients, and say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them) causes or underlies them. Learning or memory deficits in mice that the quote does not tie to NF1 patients, cognitive impairment or intellectual disability in general, and attention, working memory or executive deficits do not name it.",
    "seed_pmids": [
     "34576341",
     "36351971",

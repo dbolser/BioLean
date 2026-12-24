@@ -708,8 +708,9 @@ def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
                  "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
         assert item in g.covered_items
-    assert (g.covered, g.total) == (75, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b, 67 before -c,
-    # 70 before -e, 71 before G3.31-a-b-a-gaucher
+    assert (g.covered, g.total) == (74, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b, 67 before -c,
+    # 70 before -e, 71 before G3.31-a-b-a-gaucher, 75 before G3.17g-a-next-2-ms-genes-c-next-b-a (progressive spasticity
+    # lost its one quote, and with it gait disturbance and flexion contracture), 73 before G3.31-a-b-a-gaucher-a
 
 
 def test_real_repo_gaucher_semmed_unplaced_signs_join() -> None:
@@ -720,6 +721,14 @@ def test_real_repo_gaucher_semmed_unplaced_signs_join() -> None:
     for item in ("HP:0000726 (Dementia)", "HP:0002104 (Apnea)", "HP:0012735 (Cough)", "HP:0002039 (Anorexia)"):
         assert item in g.covered_items
     assert "HP:0002098 (Respiratory distress)" not in g.covered_items
+
+
+def test_real_repo_gaucher_growth_delay_joins() -> None:
+    # G3.31-a-b-a-gaucher-a: growth delay joins off feeding difficulties and anaemia (HAND), both on sentence-search
+    # and SemMedDB seeds; every kept quote is about another disease (G3.15s).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    assert "HP:0001510 (Growth delay)" in g.covered_items
 
 
 def test_real_repo_gaucher_microcephaly_joins_esotropia_does_not() -> None:
@@ -736,9 +745,12 @@ def test_real_repo_gaucher_short_sign_links_join() -> None:
     # the skeleton links file whose agent, feeding difficulties, is a placed checklist term (SymptomEntities import).
     report = compute_g3_report(repo_root=REPO_ROOT)
     g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    # Flexion contracture's spasticity link left with G3.17g-a-next-2-ms-genes-c-next-b-a: the spasticity it hangs off
+    # is progressive spasticity, whose one quote names no progression.
     for item in ("HP:0001640 (Cardiomegaly)", "HP:0002205 (Recurrent respiratory infections)",
-                 "HP:0001371 (Flexion contracture)", "HP:0001508 (Failure to thrive)"):
+                 "HP:0001508 (Failure to thrive)"):
         assert item in g.covered_items
+    assert "HP:0001371 (Flexion contracture)" not in g.covered_items
 
 
 def test_real_repo_gaucher_hepatosplenomegaly_and_body_weight_join() -> None:

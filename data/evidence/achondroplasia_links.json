@@ -270,8 +270,8 @@
    "id": "reducedLongitudinalGrowthOfEndochondralBones__disproportionateShortStature",
    "agent": "Reduced longitudinal growth of endochondral bones",
    "effect": "raises",
-   "target": "Disproportionate short stature",
-   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to disproportionate (short-limbed) short stature. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "target": "Disproportionate short-limb short stature (HP:0008873)",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to disproportionate short-limb short stature (HP:0008873: short stature in which the limbs are disproportionately short). DisMech names the step Disproportionate short stature; the Lean entity is the narrower HPO term. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). Short-limb or short-limbed dwarfism or short stature, or short stature with rhizomelic or short limbs, names it; short stature or disproportionate short stature that the quote does not tie to short limbs, and short-trunk short stature, do not.",
    "seed_pmids": [
     "32803853"
    ],
