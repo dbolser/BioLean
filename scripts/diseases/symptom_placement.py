@@ -210,6 +210,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                           "proliferation that narrows arteries")],
         "HP:0000822": [("NF1 vasculopathy", "renal artery stenosis or aortic narrowing from the vasculopathy gives "
                                             "renovascular hypertension")],
+        # G3.43-c-a-d-c-b: signs a brain glioma gives by where it grows, off the tumour (as the vision signs): an optic
+        # pathway glioma blocks CSF flow and raises intracranial pressure (headache); a tectal glioma narrows the
+        # aqueduct of Sylvius; a cerebellar or brainstem glioma (often a pilocytic astrocytoma) gives ataxia.
+        "HP:0002315": [("Optic Pathway Glioma", "the glioma raises intracranial pressure and gives headache")],
+        "HP:0002410": [("Glioma", "a tectal glioma obstructs the aqueduct of Sylvius")],
+        "HP:0001251": [("Glioma", "a cerebellar or brainstem glioma disturbs coordination and gives ataxia")],
     },
     # G3.42-a: Duchenne muscular dystrophy's checklist signs the skeleton lacks hang off the step clinical papers blame:
     # the motor and orthopaedic signs off progressive muscle degeneration, the breathing ones off respiratory muscle

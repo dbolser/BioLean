@@ -1,5 +1,5 @@
 {
-  "_about": "45 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "48 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "neurofibromatosis type 1",
   "lean": {
     "imports": [
@@ -1504,6 +1504,119 @@
         "name": "st_nf1Vasculopathy_hypertension",
         "text": "nf1 vasculopathy raises hypertension",
         "claim": ".effect p_nf1Vasculopathy .pos (.phenotype p_hypertension)"
+      },
+      "need": 1
+    },
+    {
+      "id": "glioma__ataxia",
+      "agent": "Glioma",
+      "effect": "raises",
+      "target": "Ataxia",
+      "checklist": "symptoms",
+      "item_id": "HP:0001251",
+      "placed_by": "hand (G3.12m): a cerebellar or brainstem glioma disturbs coordination and gives ataxia",
+      "meaning": "In neurofibromatosis type 1, glioma (a cerebellar, posterior fossa or brainstem glioma, or a pilocytic astrocytoma there) leads to ataxia (or: cerebellar ataxia), by where it grows. The quote must name both ends and say that the glioma causes, results in or presents with ataxia (in this disease or in general); naming ataxia among the symptoms the glioma gives by its place counts. Ataxia from a vestibular schwannoma (NF2), an MPNST, a vascular lesion or a spinal tumour, ataxia from another disease, or a sentence that says only that both occur, is not the link. The quote must name ataxia itself, not dizziness, gait disturbance or clumsiness alone.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41036607",
+          "42764387",
+          "39355740",
+          "42491403",
+          "41755573"
+        ]
+      },
+      "seed_pmids": [
+        "41036607",
+        "42764387",
+        "39355740",
+        "42491403",
+        "41755573",
+        "41943761",
+        "38385109"
+      ],
+      "seed_sentences": {
+        "41943761": [
+          "The absence of a prior NF1 diagnosis and the predominance of symptoms attributable to the tumor's anatomical location (e.g., nausea, vomiting, ataxia, diplopia) may contribute to delayed recognition [1,4]."
+        ],
+        "38385109": [
+          "In detail, cerebellar PAs are generally characterised by symptoms due to loss of balance and coordination such as ataxia, dizziness and gait instability (7)."
+        ]
+      },
+      "lean": {
+        "name": "st_glioma_ataxia",
+        "text": "glioma raises ataxia",
+        "claim": ".effect p_glioma .pos (.phenotype p_ataxia)"
+      },
+      "need": 1
+    },
+    {
+      "id": "opticPathwayGlioma__headache",
+      "agent": "Optic Pathway Glioma",
+      "effect": "raises",
+      "target": "Headache",
+      "checklist": "symptoms",
+      "item_id": "HP:0002315",
+      "placed_by": "hand (G3.12m): the glioma raises intracranial pressure and gives headache",
+      "meaning": "In neurofibromatosis type 1, optic pathway glioma (an optic nerve, chiasm, tract or hypothalamic-chiasmatic glioma) leads to headache, by where it grows: a large tumour blocks the flow of cerebrospinal fluid, gives obstructive hydrocephalus and raises intracranial pressure. The quote must name both ends and say that the glioma causes, results in or presents with headache (in this disease or in general); naming headache among the symptoms the glioma gives counts, and so does headache from the hydrocephalus the glioma causes. Headache from migraine, from a pheochromocytoma or from some other tumour, or a sentence that says only that both occur in NF1, is not the link.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "35053664",
+          "40274012",
+          "41163739",
+          "40725763"
+        ]
+      },
+      "seed_pmids": [
+        "35053664",
+        "40274012",
+        "41163739",
+        "40725763",
+        "39857730",
+        "35545829"
+      ],
+      "seed_sentences": {
+        "39857730": [
+          "Symptoms may include unilateral proptosis, decreased visual acuity, visual field defects, and, in rare cases, obstructive hydrocephalus with headache, nausea, and vomiting [37]."
+        ],
+        "35545829": [
+          "Depending on their location, OPGs can result in a variety of symptoms and signs, including decreased visual acuity (VA), proptosis, strabismus, nystagmus, headaches, seizures, and precocious puberty."
+        ]
+      },
+      "lean": {
+        "name": "st_opticPathwayGlioma_headache",
+        "text": "optic nerve glioma raises headache",
+        "claim": ".effect p_opticPathwayGlioma .pos (.phenotype p_headache)"
+      },
+      "need": 1
+    },
+    {
+      "id": "glioma__aqueductalStenosis",
+      "agent": "Glioma",
+      "effect": "raises",
+      "target": "Aqueductal stenosis",
+      "checklist": "symptoms",
+      "item_id": "HP:0002410",
+      "placed_by": "hand (G3.12m): a tectal glioma obstructs the aqueduct of Sylvius",
+      "meaning": "In neurofibromatosis type 1, glioma (a tectal, midbrain, periaqueductal or brainstem glioma, or a pilocytic astrocytoma there) leads to aqueductal stenosis (or: aqueduct of Sylvius stenosis, aqueduct stenosis, narrowing of aqueduct of Sylvius), by where it grows: the tumour narrows or blocks the aqueduct. The quote must name both ends and say that the glioma causes, obstructs, narrows or compresses the aqueduct (in this disease or in general); a glioma that obstructs the aqueduct of Sylvius counts as aqueductal stenosis. Hydrocephalus alone, without the aqueduct named, aqueductal stenosis from a non-tumour cause (a web, a membrane, gliosis) or from a non-glial tumour or metastasis, or a sentence that says only that both occur, is not the link.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": []
+      },
+      "seed_pmids": [
+        "41703635",
+        "31655505"
+      ],
+      "seed_sentences": {
+        "41703635": [
+          "Most are asymptomatic, however tectal gliomas may obstruct the aqueduct of Sylvius, leading to hydrocephalus [5, 27]."
+        ],
+        "31655505": [
+          "3D-SPACE (T2W with variant FA mode) (A, B) and contrast-material enhanced MPRAGE (C–F) images of an NF-1 patient with optic pathway glioma (arrows) and aqueduct stenosis due to tectal glioma (dashed arrow)."
+        ]
+      },
+      "lean": {
+        "name": "st_glioma_aqueductalStenosis",
+        "text": "glioma raises aqueductal stenosis",
+        "claim": ".effect p_glioma .pos (.phenotype p_aqueductalStenosis)"
       },
       "need": 1
     }

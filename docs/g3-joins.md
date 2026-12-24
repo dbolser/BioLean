@@ -30469,8 +30469,8 @@ the 42 new quotes $1.18). Findings, quotes and cautions: `changelog.d/2026-12-24
 | NF1 Tumor Suppressor Loss -> NF1 vasculopathy | 21 of 22 | 22 of 22 | 15 |
 | NF1 vasculopathy -> hypertension | 20 of 20 | 19 of 20 | 11 |
 
-Not done: brain imaging abnormality (T2 hyperintensities) and the headache / aqueductal stenosis / ataxia search off
-the gliomas; neither searched (TODO.md, G3.43-c-a-d-c-a, -b).
+Not done here: brain imaging abnormality (T2 hyperintensities; searched in G3.43-c-a-d-c-b, dry) and the headache /
+aqueductal stenosis / ataxia search off the gliomas (joined in G3.43-c-a-d-c-b).
 
 Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_vasc.tsv`, `seed_htn.tsv`):
 
@@ -30498,6 +30498,54 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_vasc.tsv`, 
         --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
     # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
     # other_disease_quotes.py --write (2 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
+
+## G3.43-c-a-d-c-b: neurofibromatosis type 1, headache, aqueductal stenosis and ataxia off the gliomas (symptoms 25 -> 28 of 76)
+
+**Neurofibromatosis type 1 symptoms 25 to 28 of 76 (32.9 to 36.8 percent), still its lowest share: headache joins off
+Optic Pathway Glioma, aqueductal stenosis and ataxia off Glioma**, as signs a glioma gives by where it grows (`HAND`
+rows, the tumour as agent, as G3.43-c-a-d). Each joins on 2 papers both checkers or Opus passed. Brain imaging
+abnormality (G3.43-c-a-d-c-a) was searched once and stopped: no sentence says NF1 loss causes the T2 hyperintensities.
+Paid cost $0.76 (seeds-only run $0.52, Opus recheck $0.24). Quotes and cautions:
+`changelog.d/2026-12-24-G3.43-c-a-d-c-b.md`.
+
+| link | sound (Haiku) | sound (Opus) | papers joined |
+|---|---:|---:|---:|
+| Optic Pathway Glioma -> headache | 2 of 3 | 2 of 3 | 2 |
+| Glioma -> aqueductal stenosis | 2 of 2 | 2 of 2 | 2 |
+| Glioma -> ataxia | 1 of 4 | 3 of 4 | 2 |
+
+Searches (`sentence_search.py search`, open access, 300 hits each, NF1 in title or abstract; do not repeat): headache
+with a glioma or tumour word and a causal word (29 sentences in 26 of 300 papers); aqueductal stenosis (16 in 12 of 25);
+ataxia with a glioma, tumour, brainstem or cerebellar word (22 in 18 of 112; the rest NF2 schwannomas, SCA19, A-T);
+T2 hyperintensities / UBO / FASI / myelin vacuolation (493 in 97 of 125; descriptive, none causal).
+
+Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_head.tsv`, `seed_aq.tsv`, `seed_atax.tsv`):
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; O=$D/symptoms-opus-g3.43-c-a-d-c-b
+    NF='(TITLE:"neurofibromatosis" OR ABSTRACT:"neurofibromatosis type 1" OR TITLE:NF1 OR TITLE:neurofibromin)'
+    CAUS='caus|lead|result|driv|induc|produc|due to|because|underl|contribut|compress|resulting|secondary to|attribut|respons|consequen|obstruct'
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (headache OR headaches) AND (glioma OR astrocytoma OR tumor OR tumour) AND OPEN_ACCESS:y" \
+        --n 300 --term 'headache' --term 'glioma|astrocytoma|OPG|tumou?r|hydroceph' --term "$CAUS" --out $S/head.tsv
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (\"aqueductal stenosis\" OR \"aqueduct stenosis\" OR \"aqueductal obstruction\") AND OPEN_ACCESS:y" \
+        --n 300 --term 'aqueduct' --term 'glioma|astrocytoma|tectal|tumou?r|mass|lesion' --term "$CAUS" --out $S/aq.tsv
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (ataxia OR ataxic) AND (glioma OR astrocytoma OR tumor OR tumour OR brainstem OR cerebellar) AND OPEN_ACCESS:y" \
+        --n 300 --term 'ataxi' --term 'glioma|astrocytoma|tumou?r|brainstem|brain stem|cerebell|lesion' --term "$CAUS" --out $S/atax.tsv
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (\"unidentified bright objects\" OR \"T2 hyperintensities\" OR \"focal abnormal signal intensity\" OR \"myelin vacuolation\" OR UBO OR UBOs) AND OPEN_ACCESS:y" \
+        --n 300 --term 'UBO|unidentified bright|hyperintens|FASI|vacuol|signal intensit|bright object' --term "$CAUS|myelin|neurofibromin|NF1 loss|Nf1" --out $S/ubo.tsv
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1   # the 3 HAND entries
+    # the 3 new meanings rewritten by hand (where the glioma grows; a by-place symptom list counts); then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id opticPathwayGlioma__headache --from $S/seed_head.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id glioma__aqueductalStenosis --from $S/seed_aq.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id glioma__ataxia --from $S/seed_atax.tsv
+    IDS=opticPathwayGlioma__headache,glioma__aqueductalStenosis,glioma__ataxia
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 3
+    # the 9 new rows of $D/symptoms/marks.tsv into $O/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
+    # other_disease_quotes.py --write (5 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
 
 ## G3.43-c-b: neurofibromatosis type 1, macrocephaly and pheochromocytoma join (symptoms 21 -> 23 of 76)
 
