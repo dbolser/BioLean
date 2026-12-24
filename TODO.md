@@ -56,6 +56,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
+  link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
+  One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
+  cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
+  Claimed: Sonnet 5.6, branch t3/colorectal-anorexia-human-quote, 2026-12-24.
 ## Ready
 - **G3.21a-d-i-t-a-e-note CAD FOXC1 is a dead end; LIPA is already covered** (note; from G3.21a-d-i-t-a-e). FOXC1's only
   GO route to a CAD plaque step is collagen/ECM organization, and a 394-paper search found FOXC1 ECM results only in
@@ -516,10 +521,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is, but no sentence names the checklist term; it joins only if G3.15x lets a narrower sign count for a broader
   checklist term. If it does, give it a hand link and one sentence search. (Neoplasm of the liver joined in G3.26-i
   on sentences that name the liver tumour.) `docs/g3-joins.md`, "G3.26-h".
-- **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
-  link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
-  One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
-  cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
 - **G3.21a-d-i-s Alzheimer's: does the "correlation does not count" rule also turn down refuting quotes?** (tiny;
   from CodeRabbit on PR 464). PMID 42256560 (null link between medial temporal atrophy and personality scores) is
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
