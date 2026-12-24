@@ -279,4 +279,25 @@ def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortNasa
 
 -- st_craniofacialAndUpperAirwayRestriction_malarFlattening: no sound quote, no statement.
 
+def st_floppyInfant_polyhydramnios : Statement where
+  id := "st_floppyInfant_polyhydramnios"
+  text := "floppy infant raises polyhydramnios"
+  claim := .effect p_floppyInfant .pos (.phenotype p_polyhydramnios)
+  evidence := [
+    { pmid := 26377239, year := 2016, kind := .review, polarity := .supports, note := "For Deletion-6, polyhydramnios would be explained by body factors, because one of two siblings with Deletion-6 manifests feeding difficulty and both siblings have muscular hypotonia that can cause polyhydramnios.5, 48 In addition, placentomegaly is not described in the two siblings with Deletion-6, although no description of a particular phenotype does not necessarily indicate the lack of a corresponding phenotype." },
+    { pmid := 27099744, year := 2016, kind := .observational, polarity := .supports, note := "This early presentation of polyhydramnios is most likely caused by hypotonia and diminished fetal movements." },
+    { pmid := 29553044, year := 2018, kind := .observational, polarity := .supports, note := "Intrauterine hypotonia causes polyhydramnios, malpresentation and reduced FMs leading to an increased prevalence of operative delivery." },
+    { pmid := 33681108, year := 2021, kind := .observational, polarity := .supports, note := "Intrauterine hypotonia causes polyhydramnios, malpresentation, and reduced fetal movements, leading to a higher probability of cesarean." }
+  ]
+
+def st_polyhydramnios_prematureRuptureOfMembranes : Statement where
+  id := "st_polyhydramnios_prematureRuptureOfMembranes"
+  text := "polyhydramnios raises premature rupture of membranes"
+  claim := .effect p_polyhydramnios .pos (.phenotype p_prematureRuptureOfMembranes)
+  evidence := [
+    { pmid := 39902326, year := 2025, kind := .observational, polarity := .supports, note := "Although the causes of PROM remain unclear, several factors have been implicated, including age, previous preterm birth, smoking, polyhydramnios, urinary and sexually transmitted infections, previous PROM, caesarean section and cervical incompetence (ACOG Committee on Practice Bulletins-Obstetrics, 2007; Kaye, 2001; Kilpatrick et al., 2006; Puji Astuti, Ariyani & Mahayati, 2022)." },
+    { pmid := 39926690, year := 2025, kind := .observational, polarity := .supports, note := "Both insulin resistance and inflammatory responses may contribute to the decreased ability of alveolar cells to synthesize PS, thereby increasing the risk of NRDS.18-20 Causes of PROM include infection, polyhydramnios, and incompetence of the internal orifice of the uterus." },
+    { pmid := 42004520, year := 2026, kind := .observational, polarity := .supports, note := "Several factors elevate the risk of PROM; including a previous history of preterm delivery; genital tract infection; lower socioeconomic status; cigarette smoking; uterine over-distension (e.g.; polyhydramnios or multiple pregnancy); cervical procedures (e.g.; cerclage) or amniocentesis; cervical insufficiency; extremes of maternal age; multiparity; antepartum hemorrhage; and history of abortion(Addisu et al., 2020; Jena et al., 2022)." }
+  ]
+
 end BioLean.Diseases.Achondroplasia

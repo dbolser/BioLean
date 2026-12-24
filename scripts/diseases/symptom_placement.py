@@ -906,7 +906,17 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002808": [("Floppy infant", "a hypotonic infant cannot hold the trunk upright, so it sits in a kyphosis"),
                        ("Impaired endochondral ossification and chondrodysplasia", "dysplastic, wedged vertebral "
                                                                                    "bodies curve the spine forward")],
-        "HP:0001561": [("Thoracic hypoplasia", "a small chest impairs fetal swallowing, so amniotic fluid builds up")],
+        # G3.15z-d: polyhydramnios also off the joined floppy infant ("Intrauterine hypotonia causes polyhydramnios",
+        # 29553044, general), and premature rupture of membranes off polyhydramnios ("Causes of PROM include infection,
+        # polyhydramnios, ...", 39926690), both from sentence searches (G3.28), as G3.15z-c's sign-to-sign links.
+        "HP:0001561": [("Thoracic hypoplasia", "a small chest impairs fetal swallowing, so amniotic fluid builds up"),
+                       ("Floppy infant", "a hypotonic fetus swallows too little amniotic fluid, so it builds up")],
+        "HP:0001788": [("Polyhydramnios", "excess amniotic fluid overdistends the uterus and the membranes rupture "
+                                          "early")],
+        # G3.15z-d: parietal bossing off the joined hydrocephalus ("macrocrania with frontal and parietal bossing—
+        # suggestive of long-standing hydrocephalus", 42475747, a sentence search).
+        "HP:0000242": [("Hydrocephalus", "a long-standing hydrocephalus enlarges the vault and bulges the parietal "
+                                         "bones")],
         # G3.15p-achondroplasia-next-f: severe platyspondyly off the ossification step, from a sentence search (G3.28):
         # "severe platyspondyly and dumbbell-shaped deformity of tubular bones suggest dysregulated endochondral
         # ossification" (31463371, metatropic dysplasia).

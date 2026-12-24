@@ -13,6 +13,7 @@ def p_choanalStenosis : Entity .phenotype := ⟨"HP:0000452", "Choanal stenosis"
 def p_shortRibs : Entity .phenotype := ⟨"HP:0000773", "Short ribs"⟩
 def p_motorDelay : Entity .phenotype := ⟨"HP:0001270", "Motor delay"⟩
 def p_polyhydramnios : Entity .phenotype := ⟨"HP:0001561", "Polyhydramnios"⟩
+def p_prematureRuptureOfMembranes : Entity .phenotype := ⟨"HP:0001788", "Premature rupture of membranes"⟩
 def p_pulmonaryHypoplasia : Entity .phenotype := ⟨"HP:0002089", "Pulmonary hypoplasia"⟩
 def p_respiratoryDistress : Entity .phenotype := ⟨"HP:0002098", "Respiratory distress"⟩
 def p_brainStemCompression : Entity .phenotype := ⟨"HP:0002512", "Brain stem compression"⟩

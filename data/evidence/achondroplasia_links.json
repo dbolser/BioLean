@@ -826,6 +826,28 @@
    "need": 1
   },
   {
+   "id": "hydrocephalus__parietalBossing",
+   "hand": true,
+   "agent": "Hydrocephalus",
+   "effect": "raises",
+   "target": "Parietal bossing",
+   "meaning": "In achondroplasia, hydrocephalus (enlarged cerebral ventricles with raised CSF volume or pressure) leads to parietal bossing (or: Biparietal bossing, Bossing of parietal bone): a long-standing hydrocephalus enlarges the skull vault and bulges the parietal bones. A symptom-to-symptom link (G3.15z-d, after G3.15z-c): the agent is a skeleton symptom the model holds, reached from jugular-foramen venous outflow impairment. The quote must name both ends and say that the first causes, leads to or gives rise to the second, or that the bossing is the mark a long-standing hydrocephalus left on the skull (in this disease or in general). A list of features that names both is not the link. The quote must name parietal bossing itself (or an exact synonym), not only frontal bossing or macrocephaly.",
+   "seed_pmids": [
+    "42475747"
+   ],
+   "seed_sentences": {
+    "42475747": [
+     "Additional clinical considerations included the patient’s cranial morphology—namely macrocrania with frontal and parietal bossing—suggestive of long-standing hydrocephalus and an increased risk of subdural hematoma following shunt placement."
+    ]
+   },
+   "lean": {
+    "name": "st_hydrocephalus_parietalBossing",
+    "text": "hydrocephalus raises parietal bossing",
+    "claim": ".effect p_hydrocephalus .pos (.phenotype p_parietalBossing)"
+   },
+   "need": 1
+  },
+  {
    "id": "impairedEndochondralOssificationAndChondrodysplasia__thoracolumbarKyphosis",
    "hand": true,
    "agent": "Impaired endochondral ossification and chondrodysplasia",
