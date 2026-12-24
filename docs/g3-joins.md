@@ -4552,6 +4552,77 @@ Rerun (cached, so free), `S=gaucher_disease`, `M=GaucherDisease`, `IDS=T-imigluc
         BioLean/Lib/Diseases/$M/Joins.lean
     uv run python scripts/coverage/g3.py --disease $S
 
+## G3.15l: Gaucher disease, taliglucerase alfa joins (treatments 4 -> 5 of 5)
+
+**Gaucher treatments 4 to 5 of 5 (80 to 100 percent): taliglucerase alfa joins on 2 papers (bar 1).** Gaucher's lowest
+share stays 48.3 percent, set by symptoms (71 of 147); gene 1 of 1 and steps 19 of 21 are unchanged.
+
+**The decision: route (b), with one naming rule.** G3.15g left two routes: (a) let a quote name the drug by its code
+prGCD, or (b) seed the papers with lyso-Gb1 results and find a sentence that names both the drug and the marker.
+
+- *Route (a) gives nothing on its own.* The 2009 preclinical and phase I paper (19277123) never says "taliglucerase"
+  (the name came later), so its prGCD fails the condition "the paper says prGCD is taliglucerase". Its one prGCD
+  uptake sentence is a comparison with Cerezyme that cites another paper. The other prGCD sentences found (22059985,
+  and Shaaltiel 2007 as cited) are in-vitro product comparisons, which G3.15g's one rule already turns down.
+- *Route (b) finds the sentence, but by the paper's short name.* A PMC full-text sentence search (233 papers, 204 with
+  full text; drug or alias, a substrate or uptake word, a change verb) gave 36 sentences in 20 papers. The best is from
+  the Albanian children's series (38464899, 10 patients), whose introduction defines TGa ("Taliglucerase alfa (TGa)"): "After the
+  restart of TGa treatment, the reduction in lyso-Gb1 levels continued, ... resulting in a decrease from a mean of
+  131.27 ng/ml to 102.7 ng/ml". It names the marker, which G3.15g's turned-down "41%" sentence from the same paper does
+  not.
+- *So the meaning now says what counts as naming the drug:* Taliglucerase alfa, Elelyso, or "a short name or code the
+  paper itself defines as taliglucerase alfa, such as TGa or TAL; a code such as prGCD counts only where the paper says
+  it is taliglucerase alfa". A name the paper defines is the paper naming the drug; a code linked to the drug only by
+  other papers is not. One rule covers both routes.
+
+**Seeds and checks.** Three sentences seeded with `sentence_search.py seed` (38464899, 28430167, 39529843). A seeds-only
+run (Opus extractor, Haiku checker) reread the 8 seeds and kept the earlier quotes: 12 quotes. The meaning change moved
+the link's hash, so every earlier quote was checked again. Opus then rechecked all 12 (its marks win, as G3.15g).
+
+| pmid | quote (abridged) | Haiku | Opus | kept |
+|---|---|---|---|---|
+| 38464899 | "After the restart of TGa treatment, the reduction in lyso-Gb1 levels continued ... a decrease from a mean of 131.27 ng/ml to 102.7 ng/ml" | no (time order, not cause) | sound | **yes** |
+| 28430167 | ERT "(imiglucerase, velaglucerase alfa, or taliglucerase alfa)": "the recombinant enzyme is taken up by macrophages through mannose receptor mediated endocytosis, eventually reaching the lysosome" | no (one of three in a class list) | sound | **yes** |
+| 38464899 | "a reduction of 41% after 22 months of taliglucerase alfa therapy" (lyso-Gb1 named only for the rise in the break) | sound | sound | no, hand rejected |
+| 39529843 | "a recombinant active form of ... beta-glucocerebrosidase that catalyzes the hydrolysis of ... glucocerebroside" | no | no (defines the product) | no |
+
+- **One rule, so the "41%" quote stays out** (`joins/rejected.tsv`). G3.15g turned down imiglucerase 27441734 and
+  velaglucerase 39881421 because the quote never names what fell; Opus turned this quote down then and keeps it now.
+  The same paper's restart sentence names lyso-Gb1, so the paper still counts.
+- **Why the restart sentence is sound though Haiku refused it.** It is an on-treatment fall of the substrate marker in
+  patients, after a rise during an involuntary three-month break. Velaglucerase joined in G3.15g on the same kind of
+  sentence (41181181, 34299318). Haiku's "time order" reason would turn those down too.
+- **Why the class sentence counts.** It names taliglucerase alfa among the infused enzymes and says the enzyme is taken
+  up by macrophages and reaches the lysosome, which the meaning accepts. It is an introduction's textbook sentence, as
+  imiglucerase's 42244925 (G3.15g) and GLA's in G3.15h.
+- **No quote against.** Every product-comparison quote (22654679, 29471850) stays turned down under G3.15g's rule.
+- **Cautions.** No person has checked the marks. The 2 papers are a 10-patient series with a treatment break and a
+  review's general sentence; neither measures enzyme activity directly. Cost about $0.88 (Opus extractor $0.46, Haiku
+  $0.02, Opus checker $0.40); the sentence search uses no model.
+
+Rerun (cached, so free), `S=gaucher_disease`, `M=GaucherDisease`:
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(taliglucerase OR prGCD OR Elelyso OR "plant cell expressed glucocerebrosidase") AND (lyso-Gb1 OR glucosylsphingosine OR "lyso-GL1" OR glucocerebroside OR glucosylceramide OR "Gaucher cells")' \
+        --n 300 --term 'taliglucerase|prGCD|elelyso|\bTGa\b|\bTAL\b|\bTALI\b' \
+        --term 'lyso-?G[bL]-?1|glucosylsphingosine|glucocerebroside|glucosylceramide|Gaucher cell|storage|lysosom|macrophage' \
+        --term 'decreas|reduc|declin|fell|drop|lower|clear|degrad|hydroly|uptake|taken up|deliver|restor|increas' --out $X/tali.tsv
+    # cut to the 3 sentences above (39529843's trimmed to its first sentence), then
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id T-taliglucerase --from $X/seed_tali.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids T-taliglucerase --out $D --searcher-model opus \
+        --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --paragraphs 20 --full-text pmc \
+        --rejected $D/rejected.tsv
+    # the 12 T-taliglucerase rows of $D/marks.tsv into $X/opus-tali/quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids T-taliglucerase \
+        --quotes $X/opus-tali/quotes.tsv --out $X/opus-tali --checker-model opus --workers 4 --full-text pmc
+    # its rows replace T-taliglucerase's in $D-opus/marks.tsv and quotes.tsv; one row into $D/rejected.tsv; then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17q: Parkinson's, the 4 GO-placed genes still short after 48 papers
 
 **Genes 16 to 18 of 39 (41.0 to 46.2 percent): GPNMB and RAB29 join; HIP1R dropped; GAK still short.** Parkinson's
