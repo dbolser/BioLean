@@ -4842,6 +4842,46 @@ Rerun (cached, so free):
     scripts/dev/lake.sh build BioLean.Stress.Parkinsons.Joins
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.44-pd-a: Parkinson's, BST1 on intestinal inflammation — searched, does not join
+
+**No figure moves.** Genes stay 28 of 39 (71.8 percent); Parkinson's lowest share stays symptoms, 41 of 58
+(70.7 percent). BST1 is kept as a placed-but-unjoined link (as GAK, `G-GAK`), so the empty search is recorded.
+
+BST1 (CD157, HGNC:1118) was the second gene `step_similarity.py parkinsons -v` flagged with a clear new step
+(BST1 -> step 17 Intestinal Inflammation and Barrier Dysfunction; the first was PACRG, G3.44-pd). G3.17f dropped
+BST1 on its only GO placement (a TAS on reactive-oxygen/superoxide metabolism, no direction), and its Parkinson's
+tie was genetic association — but the gut angle was never searched. BST1/CD157 is a GPI-anchored ectoenzyme on
+myeloid cells, neutrophils and intestinal epithelium that promotes leukocyte adhesion and recruitment, and
+Parkinson's has an enteric arm (step 17), so a CD157/BST1 manipulation changing intestinal inflammation was the one
+untried route.
+
+Placed by hand on step 17 (`gene_link_decisions.tsv`, effect **raises**; entity `g_bst1`, link `G-BST1`), meaning
+scoped to a BST1/CD157 change in intestinal/mucosal inflammation, gut barrier/permeability, or intestinal leukocyte
+recruitment.
+
+**Live Opus run (searcher, extractor and checker; PMC full text; `--max-papers 24`): 4 queries, 24 papers, 0
+quotes, 0 sound.** The four Opus queries were:
+
+1. `(BST1 OR "BST-1" OR CD157 OR "bone marrow stromal cell antigen 1") AND (intestinal OR intestine OR gut OR colitis OR mucosal OR colon) AND (inflammation OR barrier OR permeability OR epithelial)`
+2. `(CD157 OR "bone marrow stromal cell antigen 1" OR "BST-1/CD157") AND (neutrophil OR monocyte OR leukocyte OR macrophage) AND (migration OR transmigration OR adhesion OR recruitment OR inflammation)`
+3. `(CD157 OR "bone marrow stromal cell antigen 1") AND ("Paneth cell" OR "intestinal stem cell" OR "gut microbiota" OR "nicotinamide riboside" OR "cyclic ADP-ribose")`
+4. `(CD157 OR BST1 OR "BST-1") AND (knockout OR deficient OR "knock-out" OR deficiency) AND (mucosal OR intestinal OR "Peyer's patches" OR infection OR protective)`
+
+Opus read 24 papers across them and proposed no quote: not one named a BST1/CD157 change together with intestinal
+inflammation. **Do not repeat these four searches.** The one route that might still exist is a CD157/BST1 gut
+manipulation outside open-access PMC (the search reads abstracts there, full text only when open access). The
+ceiling the G3.17u decision named is unchanged: BST1 is back among the genes with no modellable Parkinson's
+mechanism.
+
+Rerun (cached, free):
+
+    S=scripts/evidence; L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    uv run python $S/link_evidence.py run --links $L --out $D --rejected $D/rejected.tsv \
+        --lean BioLean/Stress/Parkinsons/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --full-text pmc --max-papers 24 --keep-earlier --paragraphs 20 --ids G-BST1
+    uv run python scripts/diseases/render_joins.py $L \
+        BioLean/Stress/Parkinsons/JoinStatements.lean BioLean/Stress/Parkinsons/Joins.lean
+
 ## G3.17s: Parkinson's, the 21 unjoined genes
 
 **Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;

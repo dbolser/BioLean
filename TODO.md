@@ -56,16 +56,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.44-pd-a Parkinson's: the next unplaced gene, BST1 on intestinal inflammation (step 17)** (tiny, optional; from
-  G3.44-pd). `step_similarity.py parkinsons -v` flags only two unplaced genes with a clear new step: PACRG (done,
-  G3.44-pd) and BST1 -> step 17 Intestinal Inflammation (1.00 via inflammatory response). G3.17f dropped BST1 (its tie
-  is genetic association; GO gives only regulation of superoxide, no direction, no neural evidence), but it was never
-  searched for the gut angle. BST1/CD157 is a gut-expressed ectoenzyme; a sentence search for a CD157/BST1 manipulation
-  changing intestinal inflammation (PD has an enteric arm) is the one untried route. If it joins, genes 28 -> 29 of 39,
-  but symptoms (41 of 58) still set the floor, so no figure moves. The other 10 unjoined Parkinson's genes still have no
-  mechanism (G3.17u, Blocked on Dan): genes cannot reach 90 percent under D12. `docs/g3-joins.md`, "G3.44-pd".
-  **Claimed:** Opus 5.5 (T3 thread, branch t3/g3-44-pd-a-bst1-join), 2026-12-24.
 ## Ready
+- **G3.44-pd-a-note BST1's gut angle is searched out; CD157/BST1 intestinal inflammation needs non-open-access**
+  (note, tiny, later; from G3.44-pd-a). BST1 (CD157) was placed by hand on step 17 (Intestinal Inflammation,
+  effect raises) and searched (Opus searcher/extractor/checker, 4 queries, 24 PMC papers): **0 quotes, does not
+  join.** No sentence names a BST1/CD157 change together with intestinal inflammation. Kept as a placed-but-unjoined
+  link (`G-BST1`, like GAK). Do not repeat the four searches in `docs/g3-joins.md`, "G3.44-pd-a"; the one route left
+  is a CD157/BST1 gut manipulation in a non-open-access full text (abstracts only in the search). Genes stay 28 of
+  39; no figure moves. BST1 is back among G3.17u's genes with no modellable Parkinson's mechanism (Blocked on Dan).
 - **G2.19f batch 7: Checked quotes for ~20 more clean human group-9 processes nothing annotates + g2.19f6-reviews**
   (bulk, ~1 hour; from G2.19f batch 6). Remaining ~47 clean human group-9 processes (`central`/`peripheral B cell selection`,
   `anergy`, `deletion`, `positive`/`negative selection`, `peripheral B cell receptor editing`, `pre-B cell receptor

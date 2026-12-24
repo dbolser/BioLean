@@ -600,4 +600,6 @@ def gene_PACRG_endoplasmicReticulumStress : Statement where
     { pmid := 35076500, year := 2021, kind := .observational, polarity := .supports, note := "PACRG protein suppresses cell death caused by the accumulation of an unfolded protein substrate of Parkin [30]." }
   ]
 
+-- gene_BST1_intestinalInflammation: no sound quote, no statement.
+
 end BioLean.Stress.Parkinsons

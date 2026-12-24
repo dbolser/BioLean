@@ -752,14 +752,28 @@
    "seed_papers_read": 4,
    "seed_papers_with_sound_support": 3,
    "settled_by_seeds": true
+  },
+  {
+   "link": "G-BST1",
+   "statement": "BST1 (CD157, bone marrow stromal cell antigen 1) raises Intestinal Inflammation and Barrier Dysfunction",
+   "papers_read": 24,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 1.981654,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": null
   }
  ],
- "cost_searcher_usd": 0.462323,
- "cost_checker_usd": 0.55745,
- "links_not_run": 51,
+ "cost_searcher_usd": 1.981654,
+ "cost_checker_usd": 0.0,
+ "links_not_run": 52,
  "links_waiting": 0,
  "sound_quotes": 258,
- "cost_total_usd": 1.019773,
+ "cost_total_usd": 1.981654,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
