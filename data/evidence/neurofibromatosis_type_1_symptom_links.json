@@ -1,5 +1,5 @@
 {
-  "_about": "42 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "43 links from a step of neurofibromatosis type 1's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "neurofibromatosis type 1",
   "lean": {
     "imports": [
@@ -1289,6 +1289,45 @@
         "name": "st_rasMAPKPathwayHyperactivation_pheochromocytoma",
         "text": "ras-mapk pathway hyperactivation raises pheochromocytoma",
         "claim": ".effect s_rasMAPKPathwayHyperactivation .pos (.phenotype p_pheochromocytoma)"
+      },
+      "need": 1
+    },
+    {
+      "id": "plexiformNeurofibromas__hearingImpairment",
+      "agent": "Plexiform Neurofibromas",
+      "effect": "raises",
+      "target": "Hearing impairment",
+      "checklist": "symptoms",
+      "item_id": "HP:0000365",
+      "placed_by": "hand (G3.12m): a plexiform neurofibroma of the ear or temporal region impairs hearing",
+      "meaning": "In neurofibromatosis type 1, plexiform neurofibromas (by where they grow: in the ear canal, temporal bone, skull base or along a cranial nerve) lead to hearing impairment (or: hearing loss, hypacusis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a list of the deficits plexiform neurofibromas cause that names hearing impairment counts, as it did for proptosis. The quote must name hearing impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign: conductive or sensorineural hearing loss alone is narrower, and hearing loss from a vestibular schwannoma (neurofibromatosis type 2) or from surgery is not the link.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42006260"
+        ]
+      },
+      "seed_pmids": [
+        "20543202",
+        "42006260",
+        "41645458",
+        "39720298",
+        "35418368"
+      ],
+      "seed_sentences": {
+        "41645458": [
+          "Common complications include disfigurement, pain, motor dysfunction, visual or hearing impairments, airway obstruction, speech and swallowing difficulties, bowel or bladder dysfunction, and, rarely, hemorrhages.4,39,48,49 Tumors involving the abdominopelvic region, brachial plexus, or lumbosacral plexus pose particularly high morbidity risk due to their proximity to critical anatomical structures.7,46 In the NCI Natural History study, 88% of patients experienced at least 1 PN-related morbidity, often emerging early in life and typically requiring intervention.40 The most common baseline findings were pain (51%), the need for PN-related surgery (44%), and motor dysfunction (27%).40 Over time, more than 52% (30 of 57) of PNs exhibited an increase in associated functional morbidities between baseline and maximum PN volume assessment.40 Importantly, the study population had higher tumor and overall disease burden compared to the general NF1 population.40 Larger tumors are generally associated with more severe functional impairments, although smaller tumors can still cause significant morbidity depending on location.40 Symptomatic PNs and their associated morbidities tend to worsen over time if untreated."
+        ],
+        "39720298": [
+          "Symptoms vary based on PN location, including impairments in vision or hearing, airway obstruction, speech and swallowing difficulties, motor dysfunction, gastrointestinal or bladder issues, deformities, as well as common symptoms such as pain and reduced mobility (11)."
+        ],
+        "35418368": [
+          "Neurofibromatosis type 1 rarely causes conductive hearing loss when the neurofibroma invades the ear canal.7,8 Conductive hearing loss caused by an anterior bony defect of the EAC with TMJ herniation has not been previously reported in patients with NF1."
+        ]
+      },
+      "lean": {
+        "name": "st_plexiformNeurofibromas_hearingImpairment",
+        "text": "plexiform neurofibroma raises hearing impairment",
+        "claim": ".effect p_plexiformNeurofibromas .pos (.phenotype p_hearingImpairment)"
       },
       "need": 1
     }

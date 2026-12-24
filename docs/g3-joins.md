@@ -30410,6 +30410,73 @@ nothing (G3.43-c). Full findings, seeds and rerun in `changelog.d/2026-12-24-G3.
   all name a **dopaminergic** mechanism (40801272, 39407332), which the placed GABAergic node's meaning rejects (a
   target/meaning mismatch). ADHD wants a dopaminergic deficit node off step 1 (G3.43-c-b-a).
 
+## G3.43-c-a-d-b-a: neurofibromatosis type 1, hearing impairment joins off plexiform neurofibromas; the other 9 microdeletion signs stay dry (symptoms 23 -> 24 of 76)
+
+**Neurofibromatosis type 1 symptoms 23 -> 24 of 76 (30.3 -> 31.6 percent), still its lowest share: hearing impairment
+(HP:0000365) joins, not off the deletion root but off Plexiform Neurofibromas.** No deletion paper gives any of the 10
+signs a cause. Hearing impairment is annotated to NF1 itself (ORPHA:636), not only to the microdeletion, and NF1 reviews
+name it among the deficits a plexiform neurofibroma gives by where it grows, as proptosis joined (G3.43-c-a-d). Paid cost
+$0.25 (seeds-only run $0.14, Opus recheck $0.11); the searches are free. Full findings in
+`changelog.d/2026-12-24-G3.43-c-a-d-b-a.md`.
+
+- **Joined** (1 sound paper is NF1's bar; 2 here, Haiku and Opus agree): 41645458 (PN review, "Common complications
+  include disfigurement, pain, motor dysfunction, visual or hearing impairments, ..."), 39720298 (NF1 case report's
+  background, "Symptoms vary based on PN location, including impairments in vision or hearing, ..."). Not sound: 35418368
+  ("NF1 rarely causes conductive hearing loss when the neurofibroma invades the ear canal": conductive hearing loss is the
+  narrower HPO child, D5, as in achondroplasia; and it says "neurofibroma", not plexiform), and 41645458's shorter quote
+  (names only "tumor").
+- **Caution.** Both joins are feature lists of what a plexiform neurofibroma causes, not a mechanism; the meaning says
+  such a list counts (the proptosis precedent), and Opus's pass on 41645458 leans on that sentence. Neither is a cohort
+  finding. 39720298 reads "neurofibromatosis type I", which the other-disease text check missed: read by hand as "this"
+  (`other_disease_reads.tsv`).
+- **Searches, all free (`sentence_search.py search`; do not repeat).** Sign words the G3.43-c-a-d-b searches left out:
+  `coarse|neck|palpebral|downslant|down-slant|foot|feet|hearing|deaf|sensorineural|laxity|lax|proportionate`.
+  1. Full text, open access: G3.43-c-a-d-b's two queries, the deletion names widened with "type 1 NF1 deletion",
+     "NF1 deletions", "NF1 whole gene deletion", "whole-gene deletion", 300 hits each; terms deletion word, the new sign
+     words, a causal word: 25 sentences in 19 of 554 papers. None sound: 38448973 (the SUZ12-only patient, already
+     ruled out), 35885913 (feature list, already turned down), 34168676 (hearing impairment, "hard to tell whether these
+     symptoms are associated with the observed large deletion": against), 31703719 (a feature table), the rest other
+     genes (GATA3, POGZ, ACTB) or no sign.
+  2. Titles and abstracts, any access, the same names plus SUZ12 or RNF135 with NF1 or 17q11, 1,000 hits: 3 sentences
+     in 3 papers. 30564341's "webbed neck and short stature ... due to a de novo ... 1.7 Mb microdeletion at 17q11.2"
+     names webbed neck (HP:0000465), not broad neck (HP:0000475), together with NF1 and short stature: not the link.
+  3. Mautner 2010 (20543202) and Pasmant 2010 (20513137), the two cohort papers: neither has a full text in Europe PMC;
+     their abstracts give only frequencies against the general NF1 population ("disproportionately associated with
+     facial dysmorphic features (90%), tall stature (46%), large hands and feet (46%), ... joint hyperflexibility
+     (72%)"), which the meanings say is not the link.
+  4. NF1 and hearing, full text, 300 hits: 29 sentences in 26 papers. Gave 35418368 (above). 35723774 ("functional
+     hearing deficiency as a result of neural abnormality in the late auditory brainstem") wants a central auditory node
+     the skeleton lacks; 34870681 (auditory processing, not sound detection) likewise.
+  5. NF1 and joint hypermobility, laxity or hyperlaxity, full text, 129 papers: 9 sentences, none causal (38448973
+     again; 24767283 a case's feature list).
+  6. Plexiform neurofibroma and hearing, full text, 256 papers: 23 sentences; gave 41645458 and 39720298.
+- **Left, no sound sentence:** coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral
+  fissures, long foot, proportionate tall stature, large hands and joint hypermobility. Across G3.43-c-a-d-b and this
+  task, the open literature names them only as deletion-syndrome features or frequencies. Further search is unlikely to
+  pay; what remains is a checklist call (G3.43-c-a-d-b-b, Blocked on Dan).
+
+Rerun (cached). `S` holds the search TSVs and `hear-cut.tsv` (41645458, 39720298, 35418368);
+`D=data/evidence/neurofibromatosis_type_1`, `M=BioLean/Lib/Diseases/NeurofibromatosisType1`,
+`O=$D/symptoms-opus-g3.43-c-a-d-b-a`:
+
+    # add HP:0000365 to symptom_placement.HAND for neurofibromatosis_type_1 (off "Plexiform Neurofibromas"), then
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1   # appends the link
+    # rewrite its meaning by hand (where the tumour grows; a list of PN deficits counts; conductive or sensorineural
+    # alone is narrower; vestibular schwannoma or surgery is not the link)
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id plexiformNeurofibromas__hearingImpairment --from $S/hear-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json \
+        --ids plexiformNeurofibromas__hearingImpairment --out $D/symptoms --searcher-model opus --extractor-model opus \
+        --checker-model haiku --max-papers 0 --keep-earlier --paragraphs 20 --full-text pmc \
+        --rejected $D/symptoms-rejected.tsv --link-workers 1
+    # the 4 new rows of $D/symptoms/marks.tsv into $O/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json \
+        --ids plexiformNeurofibromas__hearingImpairment --quotes $O/all-quotes.tsv --out $O --checker-model opus \
+        --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
+    # other_disease_quotes.py --write (39720298 read by hand into other_disease_reads.tsv), g3.py --write-figures,
+    # as G3.43-c-b
+
 ## G3.17g-a-next-2-ms-treatments-b: multiple sclerosis, the 3 interferons join on their EAE / lesion primaries (treatments 19 -> 22 of 27)
 
 **Multiple sclerosis treatments 19 -> 22 of 27 (70.4 -> 81.5 percent); MS's lowest share is unchanged at 53.3 percent,

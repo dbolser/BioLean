@@ -99,15 +99,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   2 joins (5 of 48 such pairs were sound elsewhere); stop if the first 10 links give no sound quote. It cannot reach the
   35 signs with no link: those need a cause in the model (G3.43-c-a-d-b-a, G3.43-c-a-d-c).
   `changelog.d/2026-12-24-C-step-out-hpoa.md`.
-- **G3.43-c-a-d-b-a NF1: the 10 microdeletion signs with no causal sentence** (small, decision; from G3.43-c-a-d-b).
-  Coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral fissures, long foot,
-  proportionate tall stature, hearing impairment, large hands and joint hypermobility are 17q11.2 microdeletion signs
-  that NF1 records annotate too. Two searches (87 full-text and 13 abstract sentences) found them only in feature
-  lists, or the cause given for "facial dysmorphism" as a whole; large hands and joint hypermobility had one sentence,
-  about a child whose deletion spares NF1 (36544348, Imagawa-Matsumoto syndrome), so not NF1 (Carbon review). The
-  deletion root (`HAND_ROOT`) and the links for large hands and joint hypermobility are ready. Untried: NF1
-  microdeletion cohort papers (Mautner 2010, 20543202, is the links' HPOA seed) for a sentence giving a single sign a
-  cause; else a checklist call on these rows. `docs/g3-joins.md`, "G3.43-c-a-d-b".
 - **G3.43-c-a-d-c NF1: hypertension and brain imaging abnormality want steps the skeleton lacks** (small, later; from
   G3.43-c-a-d). Hypertension: an NF1 vasculopathy step (renal artery stenosis); brain imaging abnormality: the T2
   hyperintensities (myelin vacuolation). Headache, aqueductal stenosis and ataxia might hang off Glioma or Optic
@@ -1607,6 +1598,15 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.43-c-a-d-b-b NF1: count the 9 microdeletion-only signs as out of reach?** (tiny, checklist call; from
+  G3.43-c-a-d-b-a). Coarse facial features, hypertelorism, long philtrum, broad neck, downslanted palpebral fissures,
+  long foot, proportionate tall stature, large hands and joint hypermobility stay in NF1's symptom checklist because NF1
+  records annotate them too, but they are signs of the 17q11.2 microdeletion (5 to 10 percent of patients). Two tasks
+  (about 190 sentences, 7 searches, both cohort papers' abstracts) found them only in feature lists or frequency
+  comparisons, never with a single-sign cause. **Decide:** keep them in the denominator (NF1's symptoms ceiling then
+  stays below 90 percent by these 9, about 12 percent), or drop rows whose NF1 annotation is only a microdeletion
+  feature (a D4/D6-style rule; moves NF1 from 24 of 76 to 24 of 67). Lead leans keep: the rows are real NF1 records,
+  and a rule tuned to lift one disease is the wrong shape. `docs/g3-joins.md`, "G3.43-c-a-d-b-a".
 - **G3.31-a-a: is Fabry's hyperkeratosis a sign of its own, or the angiokeratoma's keratotic cap?** (decision, tiny;
   from G3.31-a-a). Hyperkeratosis (HP:0000962) joined off angiokeratoma on three general sentences saying the
   epidermal change is secondary to the papillary vessel dilatation ("resultant secondary epidermal changes of

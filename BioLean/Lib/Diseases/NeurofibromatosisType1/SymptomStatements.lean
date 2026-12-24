@@ -227,4 +227,13 @@ def st_rasMAPKPathwayHyperactivation_pheochromocytoma : Statement where
     { pmid := 40741550, year := 2025, kind := .observational, polarity := .supports, note := "In the context of pheochromocytoma, tumor development is believed to result from biallelic inactivation of the NF1 gene in chromaffin cells, leading to unchecked Ras/MAPK pathway activation and cellular proliferation." }
   ]
 
+def st_plexiformNeurofibromas_hearingImpairment : Statement where
+  id := "st_plexiformNeurofibromas_hearingImpairment"
+  text := "plexiform neurofibroma raises hearing impairment"
+  claim := .effect p_plexiformNeurofibromas .pos (.phenotype p_hearingImpairment)
+  evidence := [
+    { pmid := 39720298, year := 2025, kind := .observational, polarity := .supports, note := "Symptoms vary based on PN location, including impairments in vision or hearing, airway obstruction, speech and swallowing difficulties, motor dysfunction, gastrointestinal or bladder issues, deformities, as well as common symptoms such as pain and reduced mobility (11)." },
+    { pmid := 41645458, year := 2026, kind := .review, polarity := .supports, note := "Common complications include disfigurement, pain, motor dysfunction, visual or hearing impairments, airway obstruction, speech and swallowing difficulties, bowel or bladder dysfunction, and, rarely, hemorrhages.4,39,48,49 Tumors involving the abdominopelvic region, brachial plexus, or lumbosacral plexus pose particularly high morbidity risk due to their proximity to critical anatomical structures.7,46 In the NCI Natural History study, 88% of patients experienced at least 1 PN-related morbidity, often emerging early in life and typically requiring intervention.40 The most common baseline findings were pain (51%), the need for PN-related surgery (44%), and motor dysfunction (27%).40 Over time, more than 52% (30 of 57) of PNs exhibited an increase in associated functional morbidities between baseline and maximum PN volume assessment.40 Importantly, the study population had higher tumor and overall disease burden compared to the general NF1 population.40 Larger tumors are generally associated with more severe functional impairments, although smaller tumors can still cause significant morbidity depending on location.40 Symptomatic PNs and their associated morbidities tend to worsen over time if untreated." }
+  ]
+
 end BioLean.Diseases.NeurofibromatosisType1
