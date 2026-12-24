@@ -24,9 +24,10 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    validation sample shows the cheap model is good enough. Record the sample result here.
    **Codex account (Dan, 2026-12-24):** every Codex model here (Sol, Astra, Terra, Luna) runs on **Codex (Personal)**,
    `providerInstanceId: "codex_2"`. Never use `codex` (Codex (Work)), even when Personal has run out.
-   **Reviews (Dan, 2026-12-24; replaces the sol-loop skill's budget here):** at most **2 Sol calls** per change in total,
-   counting any check of later fixes, then **1 Neon call** (`gemini-4-neon`, provider `antigravity`) in place of the
-   skill's Carbon final round. No extensions unless Dan asks.
+   **Reviews (Dan, 2026-12-24; replaces the sol-loop skill's three Sol rounds here):** round 1 **Sol**, round 2 **Neon**
+   (`gemini-4-neon`, provider `antigravity`), round 3 **Sol**, then **Carbon** once at the end as in the skill. Give each
+   round the findings so far (Carbon gets none). Stop early on nits only, as in the skill, and go straight to Carbon. At
+   most 2 Sol calls: no Sol check after Carbon's fixes, re-run the tests instead. No extensions unless Dan asks.
    If a Sol child still says "starting" after 5 minutes, Codex is out of credits;
    cancel it and get the review from Carbon (gemini-4-carbon) or Opus. Don't wait on it (2026-12-23: three
    agents stalled 20-30 min this way).
