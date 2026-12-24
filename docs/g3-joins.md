@@ -31547,6 +31547,97 @@ chronic granulomatous disease (9, 7) are not read.
     # G3.30a-gaucher-next-e, the two rejected rows added before `review`, and
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the 8 reads
 
+## G3.31-a-b-a-b-a: SemMedDB on colorectal cancer's and CGD's unplaced signs (CGD symptoms 28 -> 29 of 60; colorectal 24 -> 25 of 54)
+
+**One join in each disease.** Chronic granulomatous disease's lowest share goes from 46.7 to 48.3 percent, still set
+by symptoms: atelectasis joins off lymphadenopathy (a new `HAND` entry places it). Colorectal cancer's symptoms go from
+24 to 25 of 54 (44.4 to 46.3 percent): seizure joins off glioblastoma multiforme, a new hand link in
+`colorectal_cancer_links.json` and entity in `SymptomEntities.lean` (colorectal cancer is a large disease and is not
+in `symptom_placement.SLUGS`, so its signs are placed by hand links, as in G3.26-i-a). Colorectal's lowest share stays
+43.6 percent, set by genes. CGD 44 derivations, colorectal 45. Under the G3.15s line (Blocked on Dan) CGD stays 28 of
+60: all six atelectasis papers are about another disease. Cost $0.80 (CGD Opus extraction and Haiku check $0.29, Opus
+recheck $0.29; colorectal $0.10 and $0.12).
+
+**Read.** `semmed.py propose --disease colorectal_cancer --disease chronic_granulomatous_disease` gives 57 rows, 31 on
+unplaced signs (22 colorectal on 8 signs, 9 CGD on 7). As before, most first sentences are risk factors or predictors
+("increased the risk of depression", "predictors for anxiety", the IBD -> skin and renal cancer rows), case histories
+naming both, drug notes ("oral dosage forms are not workable in migraine because of the associated nausea") or the
+wrong way round (weight loss *lowering* raised intracranial pressure). 2 of 22 colorectal and 3 of 9 CGD are causal sign
+to sign; one each was run.
+
+- Not run, colorectal: constipation -> seizure (one mouse study, "constipated mice are more prone to seizure", a
+  predisposition) and glioblastoma -> migraine (an Alice in Wonderland syndrome case; migraine is a primary headache,
+  so a tumour cannot give it).
+- Not run, CGD: abscess -> ascites ("A growing abscess ... causing bacterial ascites", one bowel perforation case; a
+  free search is the next step), immunodeficiency -> decreased lymphocyte count (an immunodeficiency is a class that
+  holds lymphopenia, so circular) and recurrent E. coli infection -> haemolytic anaemia (a 1964 title; the route is
+  Shiga toxin haemolytic uraemic syndrome, not the E. coli infections CGD gets).
+
+| link | seeds (SemMedDB) | Opus sound | kept papers |
+|---|---|---|---|
+| CGD: lymphadenopathy -> atelectasis | 7 (2) | 11 of 11 quotes | 16500210, 23117365, 26288514, 28702302, 29052771, 35001143 (lead turned down one 26288514 quote) |
+| colorectal: glioblastoma multiforme -> seizure | 4 (2) | 5 of 6 quotes | 25565956, 39796773, 34092568, 31911779 |
+
+- **Atelectasis.** "Occasionally, adenopathy may be the only finding which may cause atelectasis by compression of
+  adjacent bronchi" (16500210, histoplasmosis), "The compressed middle lobe bronchus by enlarged lymph nodes was
+  consider to be the cause of the middle lobe atelectasis" (23117365, SemMedDB, sarcoidosis), "Obstructive atelectasis
+  or overinflation can result from compression by an adjacent enlarged node" (29052771) and three more tuberculosis
+  sentences. The meaning lets lung, lobar or segmental collapse name atelectasis and turns away radiograph finding
+  lists and a tumour mass with nodes beside it. The lead turned down 26288514's figure legend "calcified LN in RT hilum
+  causing post-obstructive atelectasis" (both checkers kept it): a calcified node is not named enlarged (D5); the paper
+  stays on its other sentence. 13189258 (SemMedDB, a 1954 title) was not found word for word.
+- **Seizure.** "GBM can lead to tumor-derived seizures" (25565956), "Seizures are a common symptom in glioblastoma,
+  often occurring due to tumor-related cortical irritation" (39796773), "epilepsy secondary to glioblastoma" (34092568,
+  SemMedDB) and "symptomatic epilepsy due to previously treated glioblastoma multiforme" (31911779, SemMedDB; its title
+  was not found word for word). The meaning accepts tumour-related epilepsy, HPO's related synonym ("Epilepsy",
+  RELATED), as the recurrent seizures the tumour gives; two papers name seizures outright.
+- **Other-disease reads (G3.15s).** 6 CGD rows, all other (tuberculosis 4, sarcoidosis, histoplasmosis). Colorectal is a
+  large disease, so the script does not read it.
+- **Cautions.** No person has checked the marks. No kept quote is about either disease. CGD's atelectasis rests wholly
+  on other granulomatous and infectious diseases (the mechanism, a node pressing on a bronchus, is the same). The
+  colorectal seizure join hangs off glioblastoma, a Lynch-spectrum tumour that the G3.26-i-a caution says Dan may rule
+  out of colorectal cancer; if he does, this link comes out with it.
+- **Checks.** `stamp_link_hash.py --only` on both folders: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py` clean. `lake.sh build` of both diseases' chains: clean. `uv run pytest` 857 passed, 5
+  skipped.
+
+**Left.** All five diseases in G3.31-a-b's list are now read (CTX and Smith-Magenis in G3.31-a-b-a-ctx). CGD's other 13
+unplaced signs and colorectal's other 28 have no causal SemMedDB row.
+
+    W=<scratch>; S=scripts/evidence; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|produc\w*|give\w*'
+    uv run python scripts/coverage/g3.py --json > $W/g3.json
+    uv run python $S/semmed.py propose --g3 $W/g3.json --disease colorectal_cancer --disease chronic_granulomatous_disease --out $W/prop.tsv  # 57 rows, 31 effect_placed no
+    uv run python $S/sentence_search.py semmed --cause HP:0002716 --effect HP:0100750 --out $W/atel.tsv   # 2, both seeded
+    uv run python $S/sentence_search.py semmed --cause HP:0012174 --effect HP:0001250 --out $W/gbm.tsv    # 2, both seeded
+    uv run python $S/sentence_search.py search --query '(lymphadenopathy OR "enlarged lymph nodes" OR "lymph node enlargement") AND atelectasis AND OPEN_ACCESS:y' \
+        --n 300 --sort 'CITED desc' --term 'lymphadenopath\w*|enlarged (hilar |mediastinal )?lymph node\w*|lymph node enlargement|adenopath\w*|nodal enlargement' \
+        --term 'atelecta\w*|collapse' --term "$C" --out $W/atel_s.tsv   # 27 in 23; 26288514, 28702302, 29052771 (the "complete obstruction" legend), 35001143, 16500210 (2)
+    uv run python $S/sentence_search.py search --query 'glioblastoma AND (seizures OR epilepsy) AND OPEN_ACCESS:y' --n 300 --sort 'CITED desc' \
+        --term 'glioblastoma\w*|\bGBM\b|glioma\w*' --term 'seizure\w*|epilep\w*' --term "$C|trigger\w*|drive\w*" --out $W/gbm_s.tsv   # rows 19, 32 (25565956, 39796773)
+    # CGD: HAND entry HP:0100750, then
+    D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
+    uv run python scripts/diseases/symptom_placement.py links chronic_granulomatous_disease --ids lymphadenopathy__atelectasis   # meaning by hand
+    uv run python $S/sentence_search.py seed --links ${D}_symptom_links.json --id lymphadenopathy__atelectasis --from $W/pick-atel.tsv
+    uv run python $S/link_evidence.py run --links ${D}_symptom_links.json --ids lymphadenopathy__atelectasis --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+    # the 11 new rows into $D/symptoms-opus-g3.31-a-b-a-b-a/all-quotes.tsv, then
+    uv run python $S/link_evidence.py check --links ${D}_symptom_links.json --ids lymphadenopathy__atelectasis \
+        --quotes $D/symptoms-opus-g3.31-a-b-a-b-a/all-quotes.tsv --out $D/symptoms-opus-g3.31-a-b-a-b-a --checker-model opus --full-text pmc
+    # its marks (no header) appended to $D/symptoms-opus/marks.tsv; 1 row into symptoms-rejected.tsv; then review
+    # and skeleton_chains.py as in G3.43-b-a-b, and other_disease_quotes.py --write after the 6 reads
+    # colorectal: the hand link glioblastomaMultiforme__seizure and p_seizure written by hand, then
+    D=data/evidence/colorectal_cancer; M=BioLean/Lib/Diseases/ColorectalCancer
+    uv run python $S/sentence_search.py seed --links ${D}_links.json --id glioblastomaMultiforme__seizure --from $W/pick-gbm.tsv
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids glioblastomaMultiforme__seizure --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links ${D}_links.json --ids glioblastomaMultiforme__seizure \
+        --quotes $D/opus-g3.31-a-b-a-b-a/all-quotes.tsv --out $D/opus-g3.31-a-b-a-b-a --checker-model opus --workers 4 --full-text pmc --rejected $D/rejected.tsv
+    # its marks (no header) appended to $D/opus/marks.tsv, then
+    uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean
+
 ## G3.41-b-b and G3.41-a-a-b-a: Huntington disease, involuntary eye movements and an HD hyperreflexia sentence (none found; symptoms stay 35 of 47)
 
 **No figure moves.** Free Europe PMC sentence searches only; nothing was seeded and no checker ran ($0).

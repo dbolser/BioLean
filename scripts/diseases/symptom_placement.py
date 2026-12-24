@@ -116,6 +116,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002027": [("Colitis", "CGD colitis gives abdominal pain")],
         "HP:0005218": [("Colitis", "Crohn's-like CGD colitis forms perianal fistulas")],
         "HP:0004322": [("Colitis", "CGD colitis stunts growth")],
+        # G3.31-a-b-a-b-a: SemMedDB's one causal pair onto an unplaced CGD sign. Enlarged hilar or mediastinal nodes
+        # (CGD's lymphadenitis, as in tuberculosis) press on a bronchus and the lung beyond it collapses.
+        "HP:0100750": [("Lymphadenopathy", "enlarged lymph nodes compress a bronchus and the lobe beyond collapses")],
         "HP:0011227": [("Dysregulated inflammation and granuloma formation", "the inflammation raises C-reactive "
                                                                              "protein")],
         "HP:0003565": [("Dysregulated inflammation and granuloma formation", "the inflammation raises the "

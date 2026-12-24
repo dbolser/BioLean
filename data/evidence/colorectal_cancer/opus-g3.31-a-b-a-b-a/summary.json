@@ -1,0 +1,30 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/colorectal_cancer/opus-g3.31-a-b-a-b-a/all-quotes.tsv",
+ "links": [
+  {
+   "link": "glioblastomaMultiforme__seizure",
+   "statement": "Glioblastoma multiforme raises Seizure",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.122621,
+   "cost_per_sound_quote_usd": 0.024524
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.122621,
+ "links_not_run": 41,
+ "links_waiting": 0,
+ "sound_quotes": 5,
+ "cost_total_usd": 0.122621,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

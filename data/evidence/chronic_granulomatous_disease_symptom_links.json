@@ -1,5 +1,5 @@
 {
- "_about": "36 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "37 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "chronic granulomatous disease",
  "lean": {
   "imports": [
@@ -1160,6 +1160,62 @@
     "name": "st_colitis_shortStature",
     "text": "colitis raises short stature",
     "claim": ".effect p_colitis .pos (.phenotype p_shortStature)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lymphadenopathy__atelectasis",
+   "agent": "Lymphadenopathy",
+   "effect": "raises",
+   "target": "Atelectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0100750",
+   "placed_by": "hand (G3.12m): enlarged lymph nodes compress a bronchus and the lobe beyond collapses",
+   "meaning": "In chronic granulomatous disease, lymphadenopathy leads to atelectasis (or: Pulmonary atelectasis). A symptom-to-symptom link (G3.31-a-b-a-b-a, after G3.10e): enlarged lymph nodes (lymphadenopathy, adenopathy, enlarged hilar or mediastinal nodes) of any cause, tuberculosis included, compress or obstruct a bronchus and the lung beyond it collapses. The quote must name both ends and say that the first causes or raises the second (in this disease or in general): the nodes cause, lead to or result in the collapse, or the collapse is due to or secondary to them. Collapse of a lung, lobe or segment names atelectasis. A list of radiographic findings that names both is not the link, nor atelectasis caused by a tumour mass or a foreign body with nodes merely beside it. The quote must name atelectasis itself (or lung, lobar or segmental collapse), not a broader, narrower or neighbouring sign such as air trapping, hyperinflation or obstructive pneumonia alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43094592"
+    ]
+   },
+   "seed_pmids": [
+    "24991462",
+    "43094592",
+    "26288514",
+    "28702302",
+    "29052771",
+    "35001143",
+    "16500210",
+    "23117365",
+    "13189258"
+   ],
+   "seed_sentences": {
+    "26288514": [
+     "Complications of gangliopulmonary TB include perforation of an enlarged LN into a bronchus, bronchial compression due to adenopathy leading to retro-obstructive pneumonia, and/or atelectasis."
+    ],
+    "28702302": [
+     "Enlarged lymph nodes compressing the airway, causing either complete obstruction with lobar collapse (right middle and lower lobes), or partial obstruction with a ball-valve effect leading to hyperinflation (left upper and lower lobes)."
+    ],
+    "29052771": [
+     "Diagram of lymphobronchial tuberculosis with complete obstruction by enlarged lymph nodes (green) of the right main bronchus, resulting in right lung atelectasis"
+    ],
+    "35001143": [
+     "TB lymphadenopathy may be complicated by obstructive consolidation, obstructive atelectasis or hyperinflation secondary to compression of a bronchus by an adjacent enlarged node, perforation of a lymph node into a bronchus, typically at the level of a right lobar bronchus or bronchus intermedius [7, 24], (Fig. 6).Fig. 6A 34-year-old male with Crohn’s disease presented with recurrent pyrexia and raised inflammatory markers."
+    ],
+    "16500210": [
+     "Occasionally, adenopathy may be the only finding which may cause atelectasis by compression of adjacent bronchi.",
+     "Adenopathy is common in children and can be striking; occasionally, it causes atelectasis by airway compression."
+    ],
+    "23117365": [
+     "The compressed middle lobe bronchus by enlarged lymph nodes was consider to be the cause of the middle lobe atelectasis."
+    ],
+    "13189258": [
+     "[Atelectasis of the central lobe caused by adenopathy in children]."
+    ]
+   },
+   "lean": {
+    "name": "st_lymphadenopathy_atelectasis",
+    "text": "lymphadenopathy raises atelectasis",
+    "claim": ".effect p_lymphadenopathy .pos (.phenotype p_atelectasis)"
    },
    "need": 1
   }

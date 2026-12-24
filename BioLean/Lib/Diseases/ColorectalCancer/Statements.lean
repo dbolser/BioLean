@@ -435,4 +435,15 @@ def st_intestinalObstruction_inflammationOfTheLargeIntestine : Statement where
     { pmid := 40938534, year := 2025, kind := .observational, polarity := .supports, note := "Obstructive colitis is reportedly caused by cancer in approximately 90% of cases, making it a relatively common occurrence." }
   ]
 
+def st_glioblastomaMultiforme_seizure : Statement where
+  id := "st_glioblastomaMultiforme_seizure"
+  text := "glioblastoma multiforme raises seizure"
+  claim := .effect p_glioblastomaMultiforme .pos (.phenotype p_seizure)
+  evidence := [
+    { pmid := 25565956, year := 2014, kind := .review, polarity := .supports, note := "In the clinical context, GBM can lead to tumor-derived seizures, which represent a challenge to patients and clinicians, since drugs used for its treatment must be able to cross the BBB." },
+    { pmid := 31911779, year := 2019, kind := .observational, polarity := .supports, note := "We report the case of a 35-year-old female on phenytoin for symptomatic epilepsy due to previously treated glioblastoma multiforme, who presented with status epilepticus 1 week after being treated for a urinary tract infection." },
+    { pmid := 34092568, year := 2021, kind := .review, polarity := .supports, note := "For epilepsy secondary to glioblastoma, a novel class of antiepileptics such as levetiracetam and lacosamide is preferred given the lack of drug-drug interactions." },
+    { pmid := 39796773, year := 2025, kind := .review, polarity := .supports, note := "Seizures are a common symptom in glioblastoma, often occurring due to tumor-related cortical irritation [56]." }
+  ]
+
 end BioLean.Diseases.ColorectalCancer

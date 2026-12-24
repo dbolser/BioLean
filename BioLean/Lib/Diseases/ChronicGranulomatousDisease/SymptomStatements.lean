@@ -188,4 +188,17 @@ def st_dysregulatedInflammationAndGranulomaFormation_elevatedCirculatingCReactiv
 
 -- st_colitis_shortStature: no sound quote, no statement.
 
+def st_lymphadenopathy_atelectasis : Statement where
+  id := "st_lymphadenopathy_atelectasis"
+  text := "lymphadenopathy raises atelectasis"
+  claim := .effect p_lymphadenopathy .pos (.phenotype p_atelectasis)
+  evidence := [
+    { pmid := 16500210, year := 2006, kind := .review, polarity := .supports, note := "Occasionally, adenopathy may be the only finding which may cause atelectasis by compression of adjacent bronchi." },
+    { pmid := 23117365, year := 2012, kind := .observational, polarity := .supports, note := "The compressed middle lobe bronchus by enlarged lymph nodes was consider to be the cause of the middle lobe atelectasis." },
+    { pmid := 26288514, year := 2015, kind := .review, polarity := .supports, note := "Complications of gangliopulmonary TB include perforation of an enlarged LN into a bronchus, bronchial compression due to adenopathy leading to retro-obstructive pneumonia, and/or atelectasis." },
+    { pmid := 28702302, year := 2016, kind := .review, polarity := .supports, note := "Enlarged lymph nodes compressing the airway, causing either complete obstruction with lobar collapse (right middle and lower lobes), or partial obstruction with a ball-valve effect leading to hyperinflation (left upper and lower lobes)." },
+    { pmid := 29052771, year := 2017, kind := .review, polarity := .supports, note := "Diagram of lymphobronchial tuberculosis with complete obstruction by enlarged lymph nodes (green) of the right main bronchus, resulting in right lung atelectasis" },
+    { pmid := 35001143, year := 2022, kind := .review, polarity := .supports, note := "TB lymphadenopathy may be complicated by obstructive consolidation, obstructive atelectasis or hyperinflation secondary to compression of a bronchus by an adjacent enlarged node, perforation of a lymph node into a bronchus, typically at the level of a right lobar bronchus or bronchus intermedius [7, 24], (Fig. 6).Fig. 6A 34-year-old male with Crohn’s disease presented with recurrent pyrexia and raised inflammatory markers." }
+  ]
+
 end BioLean.Diseases.ChronicGranulomatousDisease

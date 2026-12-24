@@ -70,12 +70,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   degeneration to spasticity; step 10's link out rests on hereditary spastic paraplegia sentences only. Untried: the
   non-open-access spinal xanthomatosis and CTX autopsy reports (abstracts only). No figure moves. `docs/g3-joins.md`,
   "G3.12w-g-a and G3.12w-g-b".
-- **G3.31-a-b-a SemMedDB proposals on unplaced signs: colorectal cancer, CGD** (small; from G3.31-a-b,
-  G3.31-a-b-a-gaucher and G3.31-a-b-a-ctx). `semmed.py propose --disease <slug>` reads `g3.py --json`'s
-  `unplaced_items`. Read so far: Fabry (8 rows, all noise), ALD (40, 3 joined), Gaucher (141, 11 causal, 4 joined;
-  G3.31-a-b-a-gaucher), CTX (28, all noise) and Smith-Magenis (14, 2 joined; G3.31-a-b-a-ctx). Left: colorectal cancer
-  (22, 8) and chronic granulomatous disease (9, 7); expect about 1 in 10 causal. A join on an unplaced sign needs a
-  `HAND` entry, which places it. Commands in `docs/g3-joins.md`, "G3.31-a-b".
 - **G3.31-a-b-a-ctx-a Cerebrotendinous xanthomatosis: place the unplaced signs its own steps name** (small; from
   G3.31-a-b-a-ctx). CTX symptoms are 17 of 67, and SemMedDB gave nothing on its 23 unplaced signs. Several are named by
   CTX's own DisMech steps: cataract (ocular cholestanol deposition and cataractogenesis), elevated circulating and
@@ -84,6 +78,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   deficiency), cerebellar and cerebral atrophy and periventricular white matter (CNS sterol deposition). First find why
   cataract is unplaced although a step names it, then `HAND` entries and sentence searches; up to about 10 signs.
   `docs/g3-joins.md`, "G3.31-a-b-a-ctx".
+- **G3.31-a-b-a-b-a-a CGD ascites off abscess** (tiny; from G3.31-a-b-a-b-a). SemMedDB's one causal row is a bowel
+  perforation case ("A growing abscess ... causing bacterial ascites", 37665490). A free sentence search for an
+  intra-abdominal or liver abscess giving ascites, then a `HAND` entry for ascites (HP:0001541) off abscess
+  (HP:0025615, joined). Skip if every sentence is peritonitis from perforation. `docs/g3-joins.md`, "G3.31-a-b-a-b-a".
 - **G3.31-a-b-a-gaucher-a Gaucher growth delay off feeding difficulties or anaemia** (tiny; from G3.31-a-b-a-gaucher).
   SemMedDB has one causal sentence each ("Feeding problems ... have led to growth retardation", 7324572; "growth
   retardation due to anemia", thalassaemia, 24275591); not run. A free sentence search for each, then a `HAND` entry
