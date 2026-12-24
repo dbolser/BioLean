@@ -13079,6 +13079,15 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+**G3.26-f-a: a human sentence for anorexia off the carcinoma.** One search (400 open-access papers, anorexia with a
+colorectal tumour and GDF15, IL-6, cytokines or cachexia; 30 sentences in 21 papers). One seed, 42143365 (a 2026
+review): "CRC can lead to increased levels of ghrelin and suppressed leptin signaling, disrupting energy homeostasis
+and exacerbating cancer-related anorexia and cachexia [84]." Haiku and Opus both sound; kept on the lead's D5 read
+(names anorexia and the tumour; hedged, "can lead to"; raised ghrelin would be expected to increase appetite, so its
+mechanism is not evidence). The link now has 4 sound papers, 1 of them on human disease and not an animal model. It
+moves no figure. The same paper's GDF15 sentence was turned down by Haiku (the cause named is GDF15, not the tumour).
+The recheck run also applied an earlier lead rejection (G3.26-i-a, 36768460) to `opus/marks.tsv`. Cost: $0.16.
+
 ## G3.26-e-a: colorectal, the step-8 Angiogenesis genes; BMP4, FGFR2 and TGFBR2 join
 
 **Colorectal genes 14 -> 17 of 55 (25.5 -> 30.9 percent). Since G3.26-f genes were the floor, so colorectal's
@@ -30618,3 +30627,83 @@ run on the two links (`--max-papers 0 --keep-earlier --full-text pmc`), the lead
 - **Cautions.** No person has checked the marks. No sentence says Gb3 storage itself causes ischaemic optic neuropathy:
   the link rests on endothelial or vascular dysfunction in general and one hedged Fabry sentence.
 
+||||||| 1b271985
+
+## G3.31-a: SemMedDB's proposed sign-to-sign pairs, checked (asthma symptoms 4 -> 6 of 8)
+
+**Asthma symptoms 4 to 6 of 8 (50.0 to 75.0 percent): sleep disturbance joins off wheezing and fatigue off cough, two
+hand sign-to-sign links seeded from SemMedDB and a PMC sentence search.** Asthma's lowest share stays genes, 27.4
+percent (34 of 124). No other figure moves. Of G3.31's ten candidates, 7 had joined by other routes since G3.31 and 1
+fails D5, so 2 joined here: below the 5 the task set for extending `propose` to the unplaced unjoined symptoms, which
+was not done.
+
+**Step out (TODO rule 4).** This is the import route itself (SemMedDB, G3.31); it gave the candidate pairs and 2 of the
+9 kept seed papers. The other 7 came from one PMC sentence search per pair.
+
+**The ten, against today's `g3.py --json`.**
+
+| pair (disease) | now | here |
+|---|---|---|
+| internuclear ophthalmoplegia -> diplopia (MS) | diplopia joined | not needed |
+| exocrine pancreatic insufficiency -> diarrhoea (CF) | diarrhoea joined (G3.12r-r) | not needed |
+| chronic lung disease -> recurrent pneumonia (CF) | open | **dropped, D5**: all 6 SemMedDB sentences are risk-factor lines naming "pulmonary infection", not recurrent pneumonia (G3.12r-l: that synonym widens the term) |
+| dementia -> dysphagia (Alzheimer's) | dysphagia joined | not needed |
+| cerebral amyloid angiopathy -> cortical atrophy (Alzheimer's) | joined | not needed |
+| thrombocytopenia -> purpura (Gaucher) | joined | not needed |
+| dysphagia -> decreased body weight (Gaucher) | joined (G3.30a-gaucher-next-e) | not needed |
+| recurrent corneal erosions -> ocular pain (cystinosis) | joined | not needed |
+| **wheezing -> sleep disturbance (asthma)** | open | **joins, 4 papers** |
+| **cough -> fatigue (asthma)** | open | **joins, 5 papers** |
+
+Neither asthma pair had been searched: the links file held only bronchoconstriction and mucus as agents for these two
+signs (G3.8p: "fatigue: papers give work of breathing or poor sleep, a symptom-to-symptom link"). Of the 216 proposed
+rows, 75 still reach an unjoined sign. On the lead's read of their first sentences, three more have a causal sentence
+(angiokeratoma -> hyperkeratosis in Fabry; peripheral neuropathy -> neurogenic bladder and -> paraparesis in ALD, now
+G3.31-a-a); the rest are the noise G3.31 described (wrong way round, HPO parent and child, risk factors, symptom lists).
+
+**Links** (`asthma_symptom_links.json`, `"hand": true`): `S-sleepWheeze` (wheezing raises sleep disturbance) and
+`S-fatigueCough` (cough raises fatigue). Each meaning names both signs and the cause "of any origin" (the G3.10e
+pattern), and says an ISAAC questionnaire item or case definition ("sleep disturbance due to wheeze" as a severity
+criterion) is not the link: 47 of the 51 wheeze-and-sleep sentences the search kept are that item.
+
+| link | seeds | Opus sound | kept papers |
+|---|---|---|---|
+| wheezing -> sleep disturbance | 5 (1 SemMedDB) | 8 of 8 quotes, 5 papers | 41030172, 3135048, 42991390, 42387609 (lead turned down 41938651) |
+| cough -> fatigue | 5 (1 SemMedDB) | 7 of 7 quotes, 5 papers | 9845998, 42081521, 42331391, 42676758, 42259823 |
+
+- **Sleep disturbance.** "Persistent wheeze commonly disrupts sleep, hindering children's ability to fall asleep and
+  causing frequent disruptions overnight" (41030172, preschool wheeze review) is the clean one. 3135048 (1988 audit,
+  SemMedDB): "54 reported regular sleep disturbance due to wheeze", patients' own account. 42991390 (COPD sleep review)
+  and 42387609 (allergic children) name wheeze among several night-time symptoms that disturb sleep. The lead turned
+  down 41938651 (Opus sound): it counts the ISAAC item, which the meaning excludes (`symptoms/rejected.tsv`).
+- **Fatigue.** "persistent coughing may lead to fatigue" (42081521, COPD symptom clusters) and "if it becomes
+  ineffective, excessive or persistent it may cause fatigue" (9845998, SemMedDB) are hedged but direct; 42331391 and
+  42676758 list fatigue among chronic cough's effects; 42259823 (bronchiectasis guideline) has cough with sputum
+  "contributing to fatigue and tiredness".
+- **Cautions.** No person has checked the marks. Neither join uses an asthma-specific sentence for fatigue (COPD,
+  bronchiectasis, bronchitis, general); 2 of the 4 sleep papers are asthma. Two sleep quotes name wheeze in a list of
+  causes; the join stands on 41030172 and 3135048 without them.
+
+Cost $0.66 ($0.25 Opus search and Haiku check, $0.41 Opus recheck). Checks: `stamp_link_hash.py --only asthma`,
+`paper_versions.py --check`, `check_marks_current.py` clean; `uv run pytest` 854 passed.
+
+    S=scripts/evidence; D=data/evidence/asthma; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Asthma
+    uv run python $S/sentence_search.py semmed --cause HP:0030828 --effect HP:0002360 --out ws.tsv
+    uv run python $S/sentence_search.py semmed --cause HP:0012735 --effect HP:0012378 --out cf.tsv
+    uv run python $S/sentence_search.py semmed --cause HP:0006528 --effect HP:0006532 --out rp.tsv   # D5, dropped
+    uv run python $S/sentence_search.py search --query '(wheeze OR wheezing) AND sleep AND OPEN_ACCESS:y' --term 'wheez' \
+        --term 'sleep|night.?time wak|nocturnal wak|awaken' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|owing|disturb|disrupt|wak|interrupt|induc' --n 300 --out ws_s.tsv
+    uv run python $S/sentence_search.py search --query '(cough OR coughing) AND fatigue AND OPEN_ACCESS:y' --term '\bcough' \
+        --term 'fatigue|exhaust|tired' --term 'caus|lead|result|due to|because|contribut|attribut|second|owing|induc' --n 300 --out cf_s.tsv
+    # cut to the chosen sentences; `sentence_search.py seed --links $L --id S-sleepWheeze|S-fatigueCough --from <tsv>`
+    uv run python $S/link_evidence.py run --links $L --ids S-sleepWheeze,S-fatigueCough --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids S-sleepWheeze,S-fatigueCough \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus --rejected $D/symptoms/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py --steps ${D}_links.json $M/Statements.lean \
+        --steps ${D}_hand_step_links.json $M/HandStepStatements.lean --symptoms $L $M/SymptomStatements.lean \
+        --joins ${D}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments

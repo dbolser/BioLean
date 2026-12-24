@@ -79,4 +79,27 @@ def sy_respiratoryDistress : Statement where
     { pmid := 41220452, year := 2025, kind := .observational, polarity := .supports, note := "Consequently, she developed a sudden severe anaphylactic shock leading to hypotension, tachycardia, and bronchospasm, leading to respiratory distress, managed with endotracheal intubation, vasopressor support, intramuscular adrenaline, and urgent ICU admission." }
   ]
 
+def sy_sleepWheeze : Statement where
+  id := "sy_sleepWheeze"
+  text := "wheezing raises sleep disturbance"
+  claim := .effect p_wheezing .pos (.phenotype p_sleepDisturbance)
+  evidence := [
+    { pmid := 3135048, year := 1988, kind := .observational, polarity := .supports, note := "When interviewed an appreciable proportion of patients said that their asthma had been poorly controlled after their discharge from the hospital: 54 reported regular sleep disturbance due to wheeze, 78 tightness of the chest in the morning, and 77 wheeze after climbing one flight of stairs." },
+    { pmid := 41030172, year := 2025, kind := .review, polarity := .supports, note := "13 , 14 , 15 Persistent wheeze commonly disrupts sleep, hindering children's ability to fall asleep and causing frequent disruptions overnight." },
+    { pmid := 42387609, year := 2026, kind := .observational, polarity := .supports, note := "Coughing, wheezing, nasal congestion and other symptoms occur at night, leading to a decline in the sleep quality of children, which is consistent with the results of previous studies [24]." },
+    { pmid := 42991390, year := 2026, kind := .review, polarity := .supports, note := "Nocturnal respiratory symptoms such as dyspnea, cough, wheeze, sputum production, and hypoxemia may contribute to sleep disruption." }
+  ]
+
+def sy_fatigueCough : Statement where
+  id := "sy_fatigueCough"
+  text := "cough raises fatigue"
+  claim := .effect p_coughing .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 9845998, year := 1998, kind := .review, polarity := .supports, note := "Coughing is a defence mechanism to clear the airways but if it becomes ineffective, excessive or persistent it may cause fatigue and impair body function as well as create social problems for the patient." },
+    { pmid := 42081521, year := 2026, kind := .observational, polarity := .supports, note := "A cough can trigger dyspnoea; persistent coughing may lead to fatigue, while reduced oxygen saturation associated with dyspnoea can further deplete energy levels, illustrating a physiological interrelationship between these symptoms." },
+    { pmid := 42259823, year := 2026, kind := .review, polarity := .supports, note := "Patients’ experience a high symptom burden with cough and sputum production contributing to fatigue and tiredness in addition to anxiety and depression with haemoptysis and weight loss occurring in some individuals5,6." },
+    { pmid := 42331391, year := 2026, kind := .observational, polarity := .supports, note := "Chronic cough is a common and burdensome symptom encountered in patients with various pulmonary conditions,1 including chronic obstructive pulmonary disease (COPD),25 asthma,68 idiopathic pulmonary fibrosis (IPF)913 and bronchiectasis.1416 In addition to the immediate physical discomfort it causes, chronic cough can significantly impair quality of life and contribute to pain, fatigue, sleep disturbance, emotional distress and social isolation.17 Owing to its multifactorial nature, accurate and practical assessment of cough severity and related burdens is essential in both clinical practice and research settings." },
+    { pmid := 42676758, year := 2026, kind := .observational, polarity := .supports, note := "Chronic coughing can lead to long-term discomfort, affecting daily life, work, sleep, and overall mental health, as well as causing fatigue, poor concentration, and strained social relationships (10)." }
+  ]
+
 end BioLean.Diseases.Asthma
