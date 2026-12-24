@@ -1213,6 +1213,28 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000742": [("Reduced Serotonin Biosynthesis", "too little brain serotonin, as from tryptophan deficiency, "
                                                           "gives self-mutilation")],
     },
+    # G3.31-a-b-a-ctx-a: CTX's chemistry and skin signs under the step its biochemistry names. The bile alcohols hang
+    # off the disinhibited precursor synthesis (7-alpha-hydroxylated precursors the blocked 27-hydroxylase cannot
+    # take on are 25-hydroxylated in the microsomes and excreted as bile alcohol glucuronides), not off their own
+    # accumulation, which would name one thing twice; CSF cholestanol off the plasma and tissue excess, which crosses
+    # a leaky blood-brain barrier. The skin xanthomas off the same excess, as no skin deposition step exists; and
+    # diarrhoea also off the bile acid deficiency (it goes on chenodiol), beside its is_a placement.
+    "cerebrotendinous_xanthomatosis": {
+        "HP:6000821": [("Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+                        "upregulated CYP7A1 floods the pathway; the stalled precursors are 25-hydroxylated into bile "
+                        "alcohols that rise in plasma")],
+        "HP:6001007": [("Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+                        "the stalled precursors are made into bile alcohol glucuronides excreted in the urine")],
+        "HP:6000203": [("Cholestanol and bile alcohol accumulation", "excess plasma cholestanol crosses the "
+                                                                     "blood-brain barrier into the CSF")],
+        "HP:0001114": [("Cholestanol and bile alcohol accumulation", "cholestanol and cholesterol deposit in the "
+                                                                     "eyelid skin as xanthelasma")],
+        "HP:0031290": [("Cholestanol and bile alcohol accumulation", "cholestanol and cholesterol deposit in the "
+                                                                     "skin as tuberous xanthomas")],
+        "HP:0002014": [("Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
+                        "too little chenodeoxycholic acid (or the bile alcohols in the gut) gives chronic diarrhoea, "
+                        "which chenodiol corrects")],
+    },
     # G3.41-b: Huntington disease's signs no import places, under the step free Europe PMC sentence searches name
     # (rigidity: late loss of direct-pathway D1 MSNs, 39500579, 35095429; personality change and dementia: mutant
     # huntingtin aggregating in striatum and cortex, 40537007; broad-based gait: "a classical presentation of chorea",
@@ -1350,6 +1372,15 @@ DROPPED: dict[str, set[str]] = {
         "rai1Haploinsufficiency__abnormalityOfTheThyroidGland", "contiguousGeneDeletionAt17p112__abnormalityOfTheImmuneSystem",
         "contiguousGeneDeletionAt17p112__abnormalMiddleEarMorphology",
         "contiguousGeneDeletionAt17p112__abnormalCardiovascularSystemMorphology"},
+    # G3.31-a-b-a-ctx-a: anatomy placements with the wrong mechanism. Xanthelasma is eyelid skin, not the lens's
+    # cholestanol (it hangs off the plasma excess by hand); and the dysfunction steps cannot shrink the brain or
+    # injure its white matter, which CNS sterol deposition does (those links stay).
+    "cerebrotendinous_xanthomatosis": {
+        "ocularCholestanolDepositionAndCataractogenesis__xanthelasma",
+        "cerebellarCorticospinalAndBulbarPathwayDysfunction__cerebellarAtrophy",
+        "extrapyramidalAndNeuropsychiatricInvolvement__cerebellarAtrophy",
+        "extrapyramidalAndNeuropsychiatricInvolvement__cerebralAtrophy",
+        "extrapyramidalAndNeuropsychiatricInvolvement__abnormalPeriventricularWhiteMatterMorphology"},
 }
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
