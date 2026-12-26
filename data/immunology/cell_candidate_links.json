@@ -8990,14 +8990,11 @@
    "agent": "immature NK T cell stage III, mouse",
    "effect": "function",
    "targets": [
-    "type II interferon production",
     "cytokine production"
    ],
    "need": 1,
    "meaning": "A CD24-low, CD44-positive, DX5-low, NK1.1-negative NK T cell.",
    "seed_pmids": [
-    "30319649",
-    "30287480",
     "37742056",
     "30250136",
     "16087715",
@@ -9008,10 +9005,6 @@
    ],
    "cell": "CL:0002041",
    "objects": {
-    "type II interferon production": {
-     "rel": "RO:0002215",
-     "curie": "GO:0032609"
-    },
     "cytokine production": {
      "rel": "RO:0002215",
      "curie": "GO:0001816"
