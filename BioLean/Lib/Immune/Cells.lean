@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 228 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 235 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 467 with a
-marker, 328 with a function, 308 with all three. The plan's G2 cells layer counts a cell when all
+marker, 335 with a function, 315 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 399 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-282 of 576 (`with_all_paper`); without mouse evidence, 227. -/
+289 of 576 (`with_all_paper`); without mouse evidence, 232. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -2181,7 +2181,7 @@ def cell_CL_0001015 : Cell := Cell.cite [(18082389, 2008)] ⟨CL_0001015,
   []⟩
 
 /-- immature CD1a-positive Langerhans cell -/
-def cell_CL_0001016 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001016,
+def cell_CL_0001016 : Cell := Cell.quote quoted_CL_0001016 <| Cell.cite [(17850486, 2007)] ⟨CL_0001016,
   [isA .subclass CL_0001016 CL_0000840,
    isA .inferred CL_0001016 CL_0001014],
   [pmLowC .equivalence CL_0001016 GO_0042613,
@@ -2279,7 +2279,7 @@ def cell_CL_0001046 : Cell := Cell.quote quoted_CL_0001046 <| Cell.cite [(223435
   []⟩
 
 /-- CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell -/
-def cell_CL_0001047 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001047,
+def cell_CL_0001047 : Cell := Cell.quote quoted_CL_0001047 <| Cell.cite [(22343568, 2012)] ⟨CL_0001047,
   [isA .subclass CL_0001047 CL_0000792],
   [pmPartP .subclass CL_0001047 PR_000001200],
   []⟩
@@ -2435,7 +2435,7 @@ def cell_CL_0001074 : Cell := Cell.cite [(30193847, 2018)] ⟨CL_0001074,
   []⟩
 
 /-- KLRG1-positive innate lymphoid cell, human -/
-def cell_CL_0001075 : Cell := Cell.cite [(31201208, 2019)] ⟨CL_0001075,
+def cell_CL_0001075 : Cell := Cell.quote quoted_CL_0001075 <| Cell.cite [(31201208, 2019)] ⟨CL_0001075,
   [isA .subclass CL_0001075 CL_0001072],
   [pmPartP .subclass CL_0001075 PR_Q96E93],
   []⟩
@@ -2518,7 +2518,7 @@ def cell_CL_0001202 : Cell := Cell.cite [(20398308, 2010)] ⟨CL_0001202,
   []⟩
 
 /-- CD8-positive, alpha-beta memory T cell, CD45RO-positive -/
-def cell_CL_0001203 : Cell := Cell.cite [(20146720, 2010), (21926977, 2011), (24258910, 2013)] ⟨CL_0001203,
+def cell_CL_0001203 : Cell := Cell.quote quoted_CL_0001203 <| Cell.cite [(20146720, 2010), (21926977, 2011), (24258910, 2013)] ⟨CL_0001203,
   [isA .inferred CL_0001203 CL_0000909,
    developsFrom .subclass CL_0001203 CL_0000906],
   [pmPartP .subclass CL_0001203 PR_000001017,
@@ -2996,7 +2996,7 @@ def cell_CL_0002343 : Cell := Cell.go (go_CL_0002343 ++ mgi_CL_0002343) <| Cell.
   []⟩
 
 /-- CD56-negative, CD161-positive immature natural killer cell, human -/
-def cell_CL_0002344 : Cell := Cell.cite [(12457618, 2002)] ⟨CL_0002344,
+def cell_CL_0002344 : Cell := Cell.quote quoted_CL_0002344 <| Cell.cite [(12457618, 2002)] ⟨CL_0002344,
   [isA .subclass CL_0002344 CL_0000823],
   [pmPartP .subclass CL_0002344 PR_000001381,
    pmPartP .subclass CL_0002344 PR_000001874,
@@ -3006,7 +3006,7 @@ def cell_CL_0002344 : Cell := Cell.cite [(12457618, 2002)] ⟨CL_0002344,
   []⟩
 
 /-- CD27-low, CD11b-low immature natural killer cell, mouse -/
-def cell_CL_0002345 : Cell := Cell.cite [(19949422, 2010)] ⟨CL_0002345,
+def cell_CL_0002345 : Cell := Cell.quote quoted_CL_0002345 <| Cell.cite [(19949422, 2010)] ⟨CL_0002345,
   [isA .subclass CL_0002345 CL_0000823,
    developsFrom .subclass CL_0002345 CL_0002346],
   [pmPartP .subclass CL_0002345 PR_000001008,
@@ -4282,7 +4282,7 @@ def cell_CL_4033039 : Cell := Cell.quote quoted_CL_4033039 <| Cell.cite [(284187
   []⟩
 
 /-- lung resident memory CD8-positive, CD103-positive, alpha-beta T cell -/
-def cell_CL_4033040 : Cell := Cell.cite [(27776108, 2016)] ⟨CL_4033040,
+def cell_CL_4033040 : Cell := Cell.quote quoted_CL_4033040 <| Cell.cite [(27776108, 2016)] ⟨CL_4033040,
   [isA .subclass CL_4033040 CL_4033039],
   [pmPartP .subclass CL_4033040 PR_000001010],
   []⟩
@@ -5166,12 +5166,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 467 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 328 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 335 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    308 := by decide +kernel
+    315 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 399 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 282 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 227 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 289 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 232 :=
   by decide +kernel
 
 end BioLean.Immune.CL
