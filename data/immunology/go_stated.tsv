@@ -331,7 +331,7 @@ processes	GO:0009626	plant-type hypersensitive response	0	0
 processes	GO:0009682	induced systemic resistance	0	0	
 processes	GO:0009864	induced systemic resistance, jasmonic acid mediated signaling pathway	0	0	
 processes	GO:0009866	induced systemic resistance, ethylene mediated signaling pathway	0	0	
-processes	GO:0010818	T cell chemotaxis	10	7	cells:go cells:logdef
+processes	GO:0010818	T cell chemotaxis	10	7	cells:go cells:logdef cells:quote
 processes	GO:0010931	macrophage tolerance induction	0	0	cells:quote
 processes	GO:0010934	macrophage cytokine production	0	0	cells:quote
 processes	GO:0016064	immunoglobulin mediated immune response	8	6	
