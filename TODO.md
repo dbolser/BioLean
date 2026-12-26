@@ -421,11 +421,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
   should say islet-intrinsic secretion (meaning edit) or stay contested. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
-- **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
-  `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
-  is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
-  seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
+- **G3.21a-d-i-t-b-a-b-a-b Coronary artery disease FN1: human evidence for the thrombosis join** (tiny, optional;
+  from G3.21a-d-i-t-b-a-b-a-a). FN1 now joins on 3 sound papers, but all three are mouse (Fn-EDA knockout:
+  `25700433`, `26508731`, review `33680285`). CAD human evidence sits at 20 of 179 (11.2%). A human sentence tying a
+  fibronectin variant or plasma fibronectin to coagulation/thrombosis (an EDA-FN plasma-level study, a clinical clot
+  assay) would firm the link and nudge the human-evidence share. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
 - **G3.43-c-b-a-a NF1 ADHD: a human sentence for the dopaminergic node** (tiny, optional; from G3.43-c-b-a). ADHD
   joins off the new Dopaminergic deficit node on 8 papers, nearly all on Nf1 mouse attention deficits (Brown 2010 line,
   Gutmann lab), with the meaning counting "attention deficit(s)" as ADHD (HPO exact, layperson-marked). A human study
