@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-553 statements on 235 cells. No person has checked these marks. -/
+560 statements on 235 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -270,6 +270,8 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
    qMouseParticipatesInProcess CL_0000236 GO_0002358
     [quote 25172502 2014 "Loss of CD4(+) T cells or CD40-CD40L interaction leads to reduced B cell homeostatic proliferation and hindered B cell reconstitution posttransplantation." "mouse" (some Taxa.mouse),
      quote 39911392 2025 "During homeostatic proliferation, B cells undergo antigen-independent clonal expansion and differentiation into antibody-producing plasma cells (PCs)." "mouse" (some Taxa.mouse)],
+   qParticipatesInProcess CL_0000236 GO_0002388
+    [quote 42483538 2026 "Therefore, Peyer patches function as key immune priming sites in which B cells are activated by gut-derived antigens, leading to the proliferation and expansion of antigen-specific IgA-producing mucosal B cells." "not stated"],
    qParticipatesInProcess CL_0000236 GO_0002453
     [quote 28368006 2017 "The notion of anergy as a mechanism of B cell tolerance also changed when it was shown that anergic B cells in the peripheral lymphoid organs had a reduced lifespan when in competition with non-autoreactive B cells, such that over time the anergic cells were effectively deleted30,31." "not stated",
      quote 28632714 2017 "Approximately 5–7% of peripheral B cells appear to be in an anergic state, and transitional T3 B cells in the spleen may be anergic rather than arrested at an intermediate developmental stage34." "not stated",
@@ -305,6 +307,8 @@ def quoted_CL_0000236 : List Statement × List Statement × List Statement :=
     [quote 14517273 2003 "This indicates that the majority of the effects seen in the bcl-2 transgenic mice are directly due to its inhibition of Bim's pro-apoptotic activity and that consequently Bim is a major mediator of tolerance induction in B cells." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000236 GO_0002564
     [quote 19561614 2009 "After leaving the bone marrow to colonize secondary lymphoid organs, B cells acquire surface IgD of the same specificity as surface IgM through alternative splicing of a pre-messenger RNA comprising V(D)J and both heavy chain constant μ (Cμ) and Cδ exons7." "not stated"],
+   qCapableOfProcess CL_0000236 GO_0002745
+    [quote 43176068 2026 "Following BCR-mediated uptake, internalized antigen enters late endosomal and lysosomal antigen-processing compartments, where proteolysis and peptide loading onto MHC II support subsequent presentation at the B-cell surface [50]." "not stated"],
    qMouseCapableOfProcess CL_0000236 GO_0002745
     [quote 9815254 1998 "Endocytosis via the BCR not only greatly increases the sensitivity of processing but also helps ensure that B cells stimulate only T cells that are specific for the processed Ag (2, 4–9)." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000236 GO_0035708
@@ -343,6 +347,8 @@ def quoted_CL_0000451 : List Statement × List Statement × List Statement :=
      quote 39617785 2024 "While DCs can secrete a diverse array of cytokines that profoundly shape the immune milieu, exogenous cytokines are often needed to maintain the survival, proliferation, and differentiation of DCs, T cells, and B cells." "not stated"],
    qMouseCapableOfProcess CL_0000451 GO_0002371
     [quote 33440149 2021 "Bone-marrow-derived and/or splenic dendritic cells (DCs) grown in vitro at physiological resting stiffness have reduced proliferation, activation, and cytokine production compared with cells grown under higher stiffness, mimicking fibro-inflammatory disease." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000451 GO_0002389
+    [quote 42144512 2026 "Notably, DCs migrate from the subepithelial dome (SED) to the T-cell zone in Peyer’s patches during inflammation, generating Tregs via secretion of IL-10 or TGF-β." "not stated"],
    qCapableOfProcess CL_0000451 GO_0002405
     [quote 9382745 1997 "In gut and nasal-associated lymphoid tissue, Salmonella are taken up by dendritic cells which form a dense cellular network in the dome regions of MALT." "not stated",
      quote 15681746 2004 "Dendritic cells (DCs) sample enteric antigens in the lamina propria and Peyer's patches, and transport them within the patch or to mesenteric nodes where they are presented to lymphocytes." "not stated"],
@@ -852,7 +858,9 @@ def quoted_CL_0000786 : List Statement × List Statement × List Statement :=
      quote 43027291 2026 "Lamina propria plasma cells produce polymeric IgA, which is transported across the epithelium by the polymeric immunoglobulin receptor (pIgR) and released into the lumen as secretory IgA [16]." "not stated",
      quote 43114178 2026 "The intestinal mucosa harbors the body’s largest population of antibody-producing plasma cells, with immunoglobulin A (IgA) representing the predominant isotype under physiological conditions [6]." "not stated"],
    qMouseCapableOfProcess CL_0000786 GO_0002426
-    [quote 38294253 2024 "The intestinal lamina propria harbors the largest population of plasma cells, most of which produce IgA." "mouse" (some Taxa.mouse)]])
+    [quote 38294253 2024 "The intestinal lamina propria harbors the largest population of plasma cells, most of which produce IgA." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000786 GO_0097282
+    [quote 24659989 2014 "Plasma cells are the terminal effectors of adaptive immunity endowed with the unique ability to secrete Abs capable of neutralizing pathogens and toxins." "not stated"]])
 
 /-- memory B cell: lineage, markers, functions -/
 def quoted_CL_0000787 : List Statement × List Statement × List Statement :=
@@ -1004,6 +1012,8 @@ def quoted_CL_0000815 : List Statement × List Statement × List Statement :=
    [],
    [qCapableOfProcess CL_0000815 GO_0002413
     [quote 24217608 2014 "Treg cells play also a central role in tumor progression; different reports have proposed that tumor microenvironment can induce the recruitment of Treg cells which can promote tumor tolerance and angiogenesis through expression of suppressive molecules, cytokines and angiogenic factors (i.e. vascular endothelial growth factor, leptin)." "not stated"],
+   qMouseCapableOfProcess CL_0000815 GO_0002425
+    [quote 26089520 2015 "These newly induced Tregs were required for tolerance to Ct infection, because anti-CD25 mediated Treg depletion in UV-Ct treated mice reduced uterine Ct burden upon subsequent infection to levels comparable to naive mice (Fig. 4E)." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000815 GO_0002427
     [quote 41607801 2026 "Tregs are unequivocally established as pivotal in the induction of oral tolerance." "not stated"],
    qMouseCapableOfProcess CL_0000815 GO_0002427
@@ -1083,7 +1093,10 @@ def quoted_CL_0000819 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000821 : List Statement × List Statement × List Statement :=
   ([],
    [],
-   [qCapableOfProcess CL_0000821 GO_0002377
+   [qMouseParticipatesInProcess CL_0000821 GO_0002338
+    [quote 1376053 1992 "Developmentally, B-1a and B-1b cells are indistinguishable with respect to generation from progenitors present in fetal liver and omentum, feedback regulation of new B-1a and B-1b cells from bone marrow, self-replenishment from Ig+ cells following adoptive transfer, and the generation of clonal populations." "mouse" (some Taxa.mouse),
+     quote 1376053 1992 "The major difference in the two populations is seen in the development of B-1a and B-1b cells from B220- progenitors in the adult bone marrow." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000821 GO_0002377
     [quote 35209718 2022 "B1a and B1b lymphocytes produce IgM that inactivates oxidation-specific epitopes (IgM OSE ) on LDL (low-density lipoprotein) and protects against atherosclerosis." "not stated",
      quote 41891978 2026 "Although B-1b cells secrete lower amounts of IgM, they can alleviate metabolic dysregulation in adipose tissue by suppressing the pro-inflammatory responses of M1 macrophages (24,25)." "not stated"],
    qMouseCapableOfProcess CL_0000821 GO_0002377
@@ -1273,6 +1286,8 @@ def quoted_CL_0000893 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0000893 GO_0002568
     [quote 41902554 2026 "In developing lymphocytes in the thymus these checkpoints come at the transition of DN3 to DN4 and TCR intermediate DP stage when TCRB and TCRA recombination occur." "not stated",
      quote 42609165 2026 "As thymocytes progress through these early stages, they undergo V(D)J recombination, rearranging variable (V), diversity (D), and joining (J) gene segments to generate their T‐cell receptors (TCRs) [4, 5]." "human"],
+   qMouseCapableOfProcess CL_0000893 GO_0002569
+    [quote 33042119 2020 "By contrast, the extent of N addition and the variance of created CDR3 lengths are regulated by the cell of origin, the thymocyte." "mouse" (some Taxa.mouse)],
    qCapableOfProcess CL_0000893 GO_0002571
     [quote 42524081 2026 "Interestingly, an increase in N additions of the Vδ2 repertoire was already noticeable in fetal thymocytes from 21 weeks of gestation onwards (9)." "human"],
    qCapableOfProcess CL_0000893 GO_0072679
