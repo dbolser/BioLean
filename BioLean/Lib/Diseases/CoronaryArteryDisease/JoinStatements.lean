@@ -47,6 +47,8 @@ def gene_FN1_plaqueRuptureAndThrombosis : Statement where
   text := "FN1 raises blood coagulation"
   claim := .effect g_fn1 .pos (.process s_plaqueRuptureAndThrombosis)
   evidence := [
+    { pmid := 25700433, year := 2015, kind := .mechanistic, polarity := .supports, note := "Fn-EDA(-/-) mice exhibited prolonged times to first thrombus formation and complete occlusion and a significant decrease in the rate of thrombus growth (P < .05 vs Fn-EDA(+/+) mice)." },
+    { pmid := 26508731, year := 2015, kind := .mechanistic, polarity := .supports, note := "In an FeCl3 injury-induced carotid artery thrombosis model, thrombus growth rate and the time to occlusion were prolonged in Fn-EDA(-/-)Apoe(-/-) mice (P<0.05 versus Apoe(-/-) mice)." },
     { pmid := 33680285, year := 2021, kind := .review, polarity := .supports, note := "Similar to HMGB1, FN-EDA−/− mice showed prolonged time for thrombosis and complete occlusion, and the thrombus growth rate was significantly reduced compared with FN-EDA+/+ mice." }
   ]
 

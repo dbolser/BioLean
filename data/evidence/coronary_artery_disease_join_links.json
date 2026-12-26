@@ -329,8 +329,18 @@
     "claim": ".effect g_fn1 .pos (.process s_plaqueRuptureAndThrombosis)"
    },
    "seed_pmids": [
-    "3997886"
+    "3997886",
+    "25700433",
+    "26508731"
    ],
+   "seed_sentences": {
+    "25700433": [
+     "Fn-EDA(-/-) mice exhibited prolonged times to first thrombus formation and complete occlusion and a significant decrease in the rate of thrombus growth (P < .05 vs Fn-EDA(+/+) mice)."
+    ],
+    "26508731": [
+     "In an FeCl3 injury-induced carotid artery thrombosis model, thrombus growth rate and the time to occlusion were prolonged in Fn-EDA(-/-)Apoe(-/-) mice (P<0.05 versus Apoe(-/-) mice)."
+    ]
+   },
    "need": 2
   },
   {
