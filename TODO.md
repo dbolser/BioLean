@@ -62,7 +62,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **Land PR 728 (G2.19f batch 8, processes 434 -> 444)** — Opus 5.5, worktree, 2026-12-26 (coordinator restart; prior
+  child stalled 2 days). Rebase onto main (conflicts in generated immune-cell files after PR 729/727 landed), regenerate,
+  reprove, merge.
+- **G2.17e batch 9: phrase-search pinned cells with short names** — Opus 5.5, worktree, 2026-12-26 (from G2.17e batch 8
+  Next step). Moves the G2 cells floor.
+- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** — Opus 5.5, worktree, 2026-12-26 (coordinator restart).
 ## Ready
+- **G3.17j-recipe Fix the IGF1R rerun recipe and disclose 21677284's whole-body result** (tiny, doc; from CodeRabbit on
+  PR 727). (1) `docs/g3-joins.md` IGF1R rerun recipe omits `render_step_chains.py`, so a from-merge-base rerun leaves the
+  5 chains out and the committed-chain test fails; add the Type 2 diabetes `render_step_chains.py` step. (2) The table
+  lists 21677284 as sound support but not its whole-body glucose-intolerance result; disclose it in the evidence note and
+  either scope the hepatic/hyperglycemia chains to cell-level insulin sensitivity or record the open organismal question.
 - **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
   local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
   matrix breakdown and remodeling side by side as results of elastase, not injury causing remodeling. Add it to
