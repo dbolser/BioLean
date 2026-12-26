@@ -8955,6 +8955,315 @@
      "curie": "GO:0032626"
     }
    }
+  },
+  {
+   "id": "CL_0002039-function2",
+   "kind": "cell",
+   "agent": "immature NK T cell stage I, mouse",
+   "effect": "function",
+   "targets": [
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A CD24-high, CD4-low, CD8-low, CD44-negative, NK1.1-negative NK T cell.",
+   "seed_pmids": [
+    "39221140",
+    "36951874",
+    "30487800",
+    "16087715",
+    "17589542",
+    "19423665",
+    "26802287",
+    "38440725"
+   ],
+   "cell": "CL:0002039",
+   "objects": {
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0002041-function2",
+   "kind": "cell",
+   "agent": "immature NK T cell stage III, mouse",
+   "effect": "function",
+   "targets": [
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A CD24-low, CD44-positive, DX5-low, NK1.1-negative NK T cell.",
+   "seed_pmids": [
+    "37742056",
+    "30250136",
+    "16087715",
+    "17589542",
+    "19423665",
+    "26802287",
+    "38440725"
+   ],
+   "cell": "CL:0002041",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002349-function2",
+   "kind": "cell",
+   "agent": "CD27-high, CD11b-low natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "natural killer cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is CD27-high and CD11b-low.",
+   "seed_pmids": [
+    "38375483",
+    "39583926",
+    "42315839",
+    "38730291",
+    "1994922"
+   ],
+   "cell": "CL:0002349",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "natural killer cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001787"
+    }
+   }
+  },
+  {
+   "id": "CL_0002047-function2",
+   "kind": "cell",
+   "agent": "fraction B precursor B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin V(D)J recombination",
+    "B cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A precursor B cell that is CD45RA-positive, CD43-positive, CD24-positive and BP-1-negative.",
+   "seed_pmids": [
+    "42501330",
+    "28922373",
+    "42577866",
+    "30060475",
+    "35250971",
+    "18432934",
+    "37442242"
+   ],
+   "cell": "CL:0002047",
+   "objects": {
+    "immunoglobulin V(D)J recombination": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033152"
+    },
+    "B cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042100"
+    }
+   }
+  },
+  {
+   "id": "CL_0002049-function2",
+   "kind": "cell",
+   "agent": "fraction C precursor B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin V(D)J recombination"
+   ],
+   "need": 1,
+   "meaning": "A precursor B cell that is CD45R-positive, CD43-positive, CD24-positive, and BP-positive. Intracellularly expression of surrogate light chain, Rag1 and Rag2, TdT, occurs while there is no expression of mu heavy chain.",
+   "seed_pmids": [
+    "29623080",
+    "29399633",
+    "42501330",
+    "17582343",
+    "37442242"
+   ],
+   "cell": "CL:0002049",
+   "objects": {
+    "immunoglobulin V(D)J recombination": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033152"
+    }
+   }
+  },
+  {
+   "id": "CL_0002050-function2",
+   "kind": "cell",
+   "agent": "fraction C' precursor B cell",
+   "effect": "function",
+   "targets": [
+    "B cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A pre-BCR-positive precursor B cell that is CD24-high, CD25-positive, CD43-positive, CD45R-positive and BP-positive.",
+   "seed_pmids": [
+    "42577866",
+    "42501330",
+    "29623080",
+    "17582343",
+    "37442242"
+   ],
+   "cell": "CL:0002050",
+   "objects": {
+    "B cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042100"
+    }
+   }
+  },
+  {
+   "id": "CL_0001005-function2",
+   "kind": "cell",
+   "agent": "mature CD8-alpha-positive CD11b-negative dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "Mature CD8-alpha-positive CD11b-negative dendritic cell is a CD8-alpha-positive CD11b-negative dendritic cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [
+    "34882757",
+    "35550636",
+    "23761969",
+    "19243617"
+   ],
+   "cell": "CL:0001005",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0001003-function2",
+   "kind": "cell",
+   "agent": "mature CD8-alpha-negative CD11b-positive dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "Mature CD8-alpha-negative CD11b-positive dendritic cell is a CD8-alpha-negative CD11b-positive dendritic cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [
+    "27217957",
+    "19243617"
+   ],
+   "cell": "CL:0001003",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0001053-function2",
+   "kind": "cell",
+   "agent": "IgD-negative memory B cell",
+   "effect": "function",
+   "targets": [
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A memory B cell that lacks expression of surface IgD. Also called: IgD- memory B cell.",
+   "seed_pmids": [
+    "37291228",
+    "22343568"
+   ],
+   "cell": "CL:0001053",
+   "objects": {
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0000962-function2",
+   "kind": "cell",
+   "agent": "Bm2 B cell",
+   "effect": "function",
+   "targets": [
+    "B cell activation"
+   ],
+   "need": 1,
+   "meaning": "A follicular B cell that is IgD-positive and CD23-positive and CD38-positive. This naive cell type is activated in the extrafollicular areas via interaction with dendritic cells and antigen specific T cells. Also called: Bm2 B lymphocyte; Bm2 B-cell; Bm2 B-lymphocyte.",
+   "seed_pmids": [
+    "36091064",
+    "11564773",
+    "17992590",
+    "18432934",
+    "19350211",
+    "31681331",
+    "8006591"
+   ],
+   "cell": "CL:0000962",
+   "objects": {
+    "B cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042113"
+    }
+   }
+  },
+  {
+   "id": "CL_0000580-function2",
+   "kind": "cell",
+   "agent": "neutrophilic myelocyte",
+   "effect": "function",
+   "targets": [
+    "cell population proliferation"
+   ],
+   "need": 1,
+   "meaning": "A neutrophil precursor in the granulocytic series, being a cell intermediate in development between a promyelocyte and a metamyelocyte; in this stage, production of primary granules is complete and neutrophil-specific granules has started. No nucleolus is present. This cell type is CD13-positive, CD16-negative, integrin alpha-M-positive, CD15-positive, CD33-positive, CD24-positive, C/EBP-a-positive, C/EBPe-positive, PU.1-positive, lactotransferrin-positive, myeloperoxidase-positive and NGAL-positive.",
+   "seed_pmids": [
+    "43176625",
+    "39638788",
+    "10618520",
+    "12560239",
+    "15514007"
+   ],
+   "cell": "CL:0000580",
+   "objects": {
+    "cell population proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0008283"
+    }
+   }
+  },
+  {
+   "id": "CL_0002346-function3",
+   "kind": "cell",
+   "agent": "Dx5-negative, NK1.1-positive immature natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "tumor necrosis factor production"
+   ],
+   "need": 1,
+   "meaning": "An immature natural killer cell that is NK1.1-positive and DX-5 negative.",
+   "seed_pmids": [
+    "24714492",
+    "12766763"
+   ],
+   "cell": "CL:0002346",
+   "objects": {
+    "tumor necrosis factor production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032640"
+    }
+   }
   }
  ]
 }

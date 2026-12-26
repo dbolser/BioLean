@@ -125,6 +125,8 @@ seeds-only into immune_cells-functions-g2.17e8 (`sound --round g2.17e8`).
 G2.17e batch 9: the same route for the other pinned cells with a short name (CCR4+ Treg splits, CD117+ ILCs, DC and
 Langerhans maturation states, immature NK subsets by marker, ...) and a second phrase for 4 cells batch 8 turned down
 (`# G2.17e batch 9` block), run seeds-only into immune_cells-functions-g2.17e9 (`sound --round g2.17e9`).
+G2.17e batch 10: the same route for the last pinned cells with a short name (`# G2.17e batch 10` block), run seeds-only
+into immune_cells-functions-g2.17e10 (`sound --round g2.17e10`).
 G2.19g-a: batch 4's processes with mouse quotes only are reread in round g2.19f4-reviews (`block-reviews --block
 "G2.19f batch 4"`).
 
@@ -222,7 +224,8 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.17k': EVIDENCE / 'immune_cells-functions-g2.17k',
           'g2.17m': EVIDENCE / 'immune_cells-functions-g2.17m',
           'g2.17e8': EVIDENCE / 'immune_cells-functions-g2.17e8',
-          'g2.17e9': EVIDENCE / 'immune_cells-functions-g2.17e9'}  # Opus: the dir + '-opus'
+          'g2.17e9': EVIDENCE / 'immune_cells-functions-g2.17e9',
+          'g2.17e10': EVIDENCE / 'immune_cells-functions-g2.17e10'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
