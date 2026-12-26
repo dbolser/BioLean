@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-569 statements on 241 cells. No person has checked these marks. -/
+570 statements on 241 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -420,7 +420,9 @@ def quoted_CL_0000542 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0000542 GO_0002449
     [quote 41488770 2025 "Lymphocytes then generate a specific attack with antibodies and specialized T cells, generating a targeted response to the antigen." "not stated"],
    qMouseCapableOfProcess CL_0000542 GO_0002449
-    [quote 15247420 2004 "These results indicate that lymphocyte-mediated immunity is contingent on adaptation to physiologic osmotic stress, thus providing insight into the lymphoid microenvironment and the importance of the NFAT5/TonEBP osmotic stress response pathway in vivo." "mouse" (some Taxa.mouse)]])
+    [quote 15247420 2004 "These results indicate that lymphocyte-mediated immunity is contingent on adaptation to physiologic osmotic stress, thus providing insight into the lymphoid microenvironment and the importance of the NFAT5/TonEBP osmotic stress response pathway in vivo." "mouse" (some Taxa.mouse)],
+   qCapableOfProcess CL_0000542 GO_0090719
+    [quote 42766303 2026 "T and B lymphocytes, cells of the adaptive immune system, are stimulated by cancer vaccines and can provide a highly specific and durable immune response directed against cancer." "human"]])
 
 /-- T-helper 1 cell: lineage, markers, functions -/
 def quoted_CL_0000545 : List Statement × List Statement × List Statement :=

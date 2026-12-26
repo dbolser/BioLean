@@ -1,0 +1,130 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000786-function3",
+   "kind": "cell",
+   "agent": "plasma cell",
+   "effect": "function",
+   "targets": [
+    "type IIb hypersensitivity"
+   ],
+   "need": 1,
+   "meaning": "A terminally differentiated, post-mitotic, antibody secreting cell of the B cell lineage with the phenotype CD138-positive, surface immunonoglobulin-negative, and MHC Class II-negative. Plasma cells are oval or round with extensive rough endoplasmic reticulum, a well-developed Golgi apparatus, and a round nucleus having a characteristic cartwheel heterochromatin pattern and are devoted to producing large amounts of immunoglobulin. Also called: plasma B cell; plasma B-cell; plasmacyte; plasmocyte. What type IIb hypersensitivity is: An inflammatory response resulting in cell death or dysfunction mediated by the direct binding of antibody to cellular receptors.",
+   "seed_pmids": [],
+   "cell": "CL:0000786",
+   "objects": {
+    "type IIb hypersensitivity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001795"
+    }
+   }
+  },
+  {
+   "id": "CL_0000451-function5",
+   "kind": "cell",
+   "agent": "dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation of exogenous protein antigen via MHC class Ib, TAP-independent",
+    "antigen processing and presentation of endogenous peptide antigen via MHC class I via endolysosomal pathway"
+   ],
+   "need": 1,
+   "meaning": "A cell of hematopoietic origin, typically resident in particular tissues, specialized in the uptake, processing, and transport of antigens to lymph nodes for the purpose of stimulating an immune response via T cell activation. These cells are lineage negative (CD3-negative, CD19-negative, CD34-negative, and CD56-negative). What antigen processing and presentation of exogenous protein antigen via MHC class Ib, TAP-independent is: The process in which an antigen-presenting cell expresses a peptide antigen of exogenous origin on its cell surface in association with an MHC class Ib protein complex following intracellular transport via a pathway not requiring TAP (transporter associated with antigen processing). The peptide is typically a fragment of a larger exogenous protein which has been degraded within the cell. Class Ib here refers to non-classical class I molecules, such as those of the HLA-E gene family. What antigen processing and presentation of endogenous peptide antigen via MHC class I via endolysosomal pathway is: The process in which an antigen-presenting cell expresses a peptide antigen of endogenous origin on its cell surface in association with an MHC class I protein complex. The peptide is typically a fragment of a larger endogenous protein which has been degraded within the cell and becomes associated with the MHC class I molecule in an endolysosome. Class I here refers to classical class I molecules.",
+   "seed_pmids": [],
+   "cell": "CL:0000451",
+   "objects": {
+    "antigen processing and presentation of exogenous protein antigen via MHC class Ib, TAP-independent": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002482"
+    },
+    "antigen processing and presentation of endogenous peptide antigen via MHC class I via endolysosomal pathway": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002487"
+    }
+   }
+  },
+  {
+   "id": "CL_0000145-function2",
+   "kind": "cell",
+   "agent": "professional antigen presenting cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation of endogenous peptide antigen via MHC class Ib via ER pathway, TAP-independent",
+    "peptide antigen assembly with MHC class Ib protein complex"
+   ],
+   "need": 1,
+   "meaning": "A cell capable of processing and presenting lipid and protein antigens to T cells in order to initiate an immune response. What antigen processing and presentation of endogenous peptide antigen via MHC class Ib via ER pathway, TAP-independent is: The process in which an antigen-presenting cell expresses a peptide antigen of endogenous origin on its cell surface in association with an MHC class Ib protein complex following intracellular transport via a pathway not requiring TAP (transporter associated with antigen processing). The peptide is typically a fragment of a larger endogenous protein which has been degraded within the cell. Class Ib here refers to non-classical class I molecules, such as those of the HLA-E gene family. What peptide antigen assembly with MHC class Ib protein complex is: The binding of a peptide antigen to the antigen binding groove of an MHC class Ib protein complex. Class Ib here refers to non-classical class I molecules, such as those of the HLA-E gene family.",
+   "seed_pmids": [],
+   "cell": "CL:0000145",
+   "objects": {
+    "antigen processing and presentation of endogenous peptide antigen via MHC class Ib via ER pathway, TAP-independent": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002490"
+    },
+    "peptide antigen assembly with MHC class Ib protein complex": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002492"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-function5",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "tolerance induction in urogenital tract"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg. What tolerance induction in urogenital tract is: Tolerance induction taking place in the urogenital tract.",
+   "seed_pmids": [],
+   "cell": "CL:0000815",
+   "objects": {
+    "tolerance induction in urogenital tract": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002425"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-function6",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "function",
+   "targets": [
+    "somatic diversification of immune receptors by N region addition"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte. What somatic diversification of immune receptors by N region addition is: The addition of variable numbers of random nucleotides by terminal deoxytransferase in the N regions of heavy chain immunoglobulin and T cell receptor genes. N regions are found at the V-D, D-D, V-J, and D-J recombinational junctions, depending on the immune receptor gene.",
+   "seed_pmids": [],
+   "cell": "CL:0000893",
+   "objects": {
+    "somatic diversification of immune receptors by N region addition": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002569"
+    }
+   }
+  },
+  {
+   "id": "CL_0000542-function6",
+   "kind": "cell",
+   "agent": "lymphocyte",
+   "effect": "function",
+   "targets": [
+    "adaptive immune effector response involving T cells and B lineage cells"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte is a leukocyte commonly found in the blood and lymph that has the characteristics of a large nucleus, a neutral staining cytoplasm, and prominent heterochromatin. What adaptive immune effector response involving T cells and B lineage cells is: An adaptive immune effector response involving T cells and B lineage cells. In the case of B lineage cells, the effector cells are the antibody secreting plasma cells whereas for T cells the effector cells may be helper T cells or cytotoxic T cells.",
+   "seed_pmids": [],
+   "cell": "CL:0000542",
+   "objects": {
+    "adaptive immune effector response involving T cells and B lineage cells": {
+     "rel": "RO:0002215",
+     "curie": "GO:0090719"
+    }
+   }
+  }
+ ]
+}
