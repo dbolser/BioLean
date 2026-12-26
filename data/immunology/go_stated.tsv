@@ -145,7 +145,7 @@ processes	GO:0002384	hepatic immune response	2	2
 processes	GO:0002385	mucosal immune response	0	0	cells:cl
 processes	GO:0002387	immune response in gut-associated lymphoid tissue	2	1	cells:cl
 processes	GO:0002388	immune response in Peyer's patch	0	0	cells:quote
-processes	GO:0002389	tolerance induction in Peyer's patch	0	0	cells:quote
+processes	GO:0002389	tolerance induction in Peyer's patch	0	0	
 processes	GO:0002394	tolerance induction in gut-associated lymphoid tissue	0	0	
 processes	GO:0002395	immune response in nasopharyngeal-associated lymphoid tissue	1	1	cells:cl
 processes	GO:0002400	tolerance induction in nasopharyngeal-associated lymphoid tissue	0	0	

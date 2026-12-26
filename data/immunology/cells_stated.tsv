@@ -13,7 +13,7 @@ CL:0000145	professional antigen presenting cell	1	0	1	1	2	0	0	0	0	0	0	0	1
 CL:0000235	macrophage	4	0	3	129	27	187	0	0	3	11	0	0	13	16213494|1919437
 CL:0000236	B cell	1	0	1	24	2	51	0	0	8	8	0	0	29	
 CL:0000442	follicular dendritic cell	1	0	0	0	0	0	0	0	1	22	1	0	0	
-CL:0000451	dendritic cell	2	5	4	49	19	47	0	0	3	10	1	0	7	
+CL:0000451	dendritic cell	2	5	4	49	19	47	0	0	3	10	1	0	6	
 CL:0000453	Langerhans cell	3	1	1	0	0	0	0	0	0	0	0	0	2	18082389|17850486
 CL:0000484	connective tissue type mast cell	2	0	0	0	0	0	0	0	0	0	0	1	2	19923473|9354811
 CL:0000485	mucosal type mast cell	1	0	1	0	0	0	0	0	0	0	0	1	0	19923473|9354811

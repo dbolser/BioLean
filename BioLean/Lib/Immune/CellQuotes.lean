@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-560 statements on 235 cells. No person has checked these marks. -/
+559 statements on 235 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -347,8 +347,6 @@ def quoted_CL_0000451 : List Statement × List Statement × List Statement :=
      quote 39617785 2024 "While DCs can secrete a diverse array of cytokines that profoundly shape the immune milieu, exogenous cytokines are often needed to maintain the survival, proliferation, and differentiation of DCs, T cells, and B cells." "not stated"],
    qMouseCapableOfProcess CL_0000451 GO_0002371
     [quote 33440149 2021 "Bone-marrow-derived and/or splenic dendritic cells (DCs) grown in vitro at physiological resting stiffness have reduced proliferation, activation, and cytokine production compared with cells grown under higher stiffness, mimicking fibro-inflammatory disease." "mouse" (some Taxa.mouse)],
-   qCapableOfProcess CL_0000451 GO_0002389
-    [quote 42144512 2026 "Notably, DCs migrate from the subepithelial dome (SED) to the T-cell zone in Peyer’s patches during inflammation, generating Tregs via secretion of IL-10 or TGF-β." "not stated"],
    qCapableOfProcess CL_0000451 GO_0002405
     [quote 9382745 1997 "In gut and nasal-associated lymphoid tissue, Salmonella are taken up by dendritic cells which form a dense cellular network in the dome regions of MALT." "not stated",
      quote 15681746 2004 "Dendritic cells (DCs) sample enteric antigens in the lamina propria and Peyer's patches, and transport them within the patch or to mesenteric nodes where they are presented to lymphocytes." "not stated"],

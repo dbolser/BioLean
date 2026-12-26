@@ -195,7 +195,6 @@ GO:0002385	CL:0002496	cl	capable_of	unstated	29674648
 GO:0002385	CL:0020035	cl	capable_of	unstated	29674648
 GO:0002387	CL:0000885	cl	capable_of	unstated	19906191
 GO:0002388	CL:0000236	quote	participates_in	unstated	42483538
-GO:0002389	CL:0000451	quote	capable_of	unstated	42144512
 GO:0002395	CL:0000869	cl	capable_of	unstated	16048540
 GO:0002395	CL:0000886	cl	capable_of	unstated	16048540
 GO:0002405	CL:0000451	quote	capable_of	mouse	18268033|22155637

@@ -16,7 +16,7 @@ lines of a non-experimental code with a paper (`others`, task G2.19b), and their
 G2 genes share: 1364 of 1364 gene products have a statement.
 290 of the 662 immune processes are the process of at least one statement here (the
 rest of the statements are about regulation terms, which GO links by `regulates`). G2 processes share:
-448 of 662, counting also the processes the cells, Reactome and GO-CAM libraries state with a human or
+447 of 662, counting also the processes the cells, Reactome and GO-CAM libraries state with a human or
 unstated-species paper (task G2.19a; `import_go.py`). Counting only statements here with an experimental line:
 258 processes.
 3564 of the 3999 statements rest on a single paper. -/
