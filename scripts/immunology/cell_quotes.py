@@ -217,6 +217,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.19f6-reviews': EVIDENCE / 'immune_cells-g2.19f6-reviews',
           'g2.19f7-reviews': EVIDENCE / 'immune_cells-g2.19f7-reviews',
           'g2.19f8-reviews': EVIDENCE / 'immune_cells-g2.19f8-reviews',
+          'g2.19f9-reviews': EVIDENCE / 'immune_cells-g2.19f9-reviews',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
           'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g',
           'g2.17k': EVIDENCE / 'immune_cells-functions-g2.17k',
@@ -232,7 +233,7 @@ GATE_BLOCK = 'G2.18g sample'  # the block of CANDIDATES whose cells `gates` writ
 ALL_LINKS = (LINKS, CANDIDATE_LINKS, MARKER_CANDIDATE_LINKS, CANDIDATE_LINEAGE_LINKS, GATE_LINKS)  # every links file `pin` reads
 REVIEW_BLOCKS = ('G2.18d batch 1', 'G2.18d batch 2', 'G2.18b batch 2', 'G2.18d batch 3',
                  'G2.19f batch 2', 'G2.19f batch 3', 'G2.19f batch 4', 'G2.19f batch 5',
-                 'G2.19f batch 6', 'G2.19f batch 7', 'G2.19f batch 8')  # blocks of both candidate files whose short cells `block-reviews` rereads
+                 'G2.19f batch 6', 'G2.19f batch 7', 'G2.19f batch 8', 'G2.19f batch 9')  # blocks of both candidate files whose short cells `block-reviews` rereads
 PROCESS_BLOCK = 'G2.19f'  # a block for the processes share: `block-reviews` rereads its processes, not its cells
 PROCESS_SPECIES = tuple(s for s, mouse in ic.QUOTE_SPECIES.items() if not mouse)  # what counts a process: human, not stated
 # cells a block's reviews round leaves out: the cycling cells' searches ran dry at 9 to 32 papers on Ki-67 and TOP2A;
