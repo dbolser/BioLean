@@ -937,6 +937,7 @@
         "text": "IGF1R lowers insulin receptor signalling",
         "claim": ".effect g_igf1r .neg (.process s_insulinResistance)"
       },
+      "no_chains": "G3.17j-whole-body: sound in cells only (endothelium, brown adipocytes). In the whole body IGF1R loss raises glucose: hepatic IGF1R deletion raises hepatic glucose output (40115165), beta-cell knockout and aged Igf1r+/- mice are glucose intolerant, and the IGF1R antibody teprotumumab causes hyperglycemia in trials (41767371). So the join stays but is not chained on to insulin resistance, hyperglycemia or type 2 diabetes.",
       "seed_pmids": [
         "21677284",
         "11872675"

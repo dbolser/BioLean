@@ -17,7 +17,8 @@ links:
 Each suffix of a path is its own derivation: `scripts/coverage/g3.py` counts a derivation only when
 every link on it holds 2 sound quotes, so a short path can count while a longer one does not. The
 chaining rule follows the kind of the middle target (`viaProcess`, `viaPhenotype`, `viaActivity`).
-Statements without a sound quote are not in the statements files, so they never appear.
+Statements without a sound quote are not in the statements files, so they never appear. A link whose links file
+gives it a `no_chains` reason starts or carries no chain (G3.17j-whole-body).
 
 `--steps` and `--symptoms` may be given more than once (G3.16a: Parkinson's program 12 statements and its new
 DisMech step links; a symptoms file's links of checklist "symptoms" only). `--through LINKS` keeps only the chains that
@@ -69,11 +70,14 @@ class Stated:
 
 
 def stated(links_path: Path, statements_path: Path, checklist: str | None = None) -> list[Stated]:
-    """The links of a file that have a statement, optionally only those of one checklist."""
+    """The links of a file that have a statement, optionally only those of one checklist.
+
+    A link with a `no_chains` reason is left out (G3.17j-whole-body): its statement and join stay, but evidence
+    says the effect does not carry on through the model (IGF1R: sound in cells, opposite in the whole body)."""
     names = set(re.findall(r"(?m)^def (\S+) : Statement where", statements_path.read_text(encoding="utf-8")))
     out = []
     for link in json.loads(links_path.read_text(encoding="utf-8"))["links"]:
-        if checklist and link.get("checklist") != checklist:
+        if (checklist and link.get("checklist") != checklist) or link.get("no_chains"):
             continue
         name = link["lean"]["name"]
         m = CLAIM.match(link["lean"]["claim"])

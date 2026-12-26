@@ -356,6 +356,10 @@ def test_render_step_chains(tmp_path: Path) -> None:
     assert "def chain_c_t :=\n  lit c_t" in out and counts["symptom_links_alone"] == 1
     out, counts = render(stated(*steps), stated(*symptoms), [], ["M"], "N", "test", through={"c_t"}, elsewhere=lone)
     assert "chain_c_t :=" not in out
+    # G3.17j-whole-body: a link with a `no_chains` reason keeps its statement but is not chained (IGF1R).
+    cut = write("cut", [link("g_a", ".effect g .neg (.activity a)", "genes") | {"no_chains": "cells only"},
+                        link("g_c", ".effect g .pos (.process c)", "genes")], ["g_a", "g_c"])  # fmt: skip
+    assert [s.name for s in stated(*cut, "genes")] == ["g_c"]
 
 
 def test_render_step_chains_lone_symptom_link_once(tmp_path: Path) -> None:
