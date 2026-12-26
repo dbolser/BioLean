@@ -248,7 +248,6 @@ def st_neutrophilElastaseMediatedTissueInjury_airwayRemodeling : Statement where
   text := "neutrophil elastase-mediated tissue injury raises airway remodeling"
   claim := .effect s_neutrophilElastaseMediatedTissueInjury .pos (.phenotype s_airwayRemodeling)
   evidence := [
-    { pmid := 31756380, year := 2020, kind := .other, polarity := .supports, note := "In cystic fibrosis (CF), increased neutrophil infiltration to the lungs along with dysfunction in protease-regulatory mechanisms can lead to high local elastase concentration [22], which in turn can result in degradation of extracellular matrix and airway remodelling." },
     { pmid := 42397467, year := 2026, kind := .review, polarity := .supports, note := "When the massive release of proteases (NE, MMPs) from inflammatory cells such as neutrophils overwhelms the inhibitory capacity of antiproteases (TIMPs), it leads to direct destruction of lung tissue, resulting in declining lung function and airway remodeling, and ultimately, irreversible airflow limitation [29]." }
   ]
 

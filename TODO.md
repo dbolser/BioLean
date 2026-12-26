@@ -64,7 +64,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G2.17e batch 9: phrase-search pinned cells with short names** — Opus 5.5, worktree, 2026-12-26 (from G2.17e batch 8
   Next step). Moves the G2 cells floor.
-- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** — Opus 5.5, worktree, 2026-12-26 (coordinator restart).
 ## Ready
 - **G3.17j-whole-body Do the IGF1R chains to hyperglycemia stand?** (small, read; from G3.17j-recipe). Both sound
   papers (`21677284`, `11872675`) show cell-level insulin sensitivity only (endothelium, brown adipocytes), and
@@ -72,12 +71,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   IGF1R loss-of-function results (e.g. liver-specific knockout glucose tolerance); if none support lower glucose, decide
   whether the 5 T2D chains through hepatic glucose overproduction and hyperglycemia should be cut (see
   `docs/g3-joins.md` "G3.17j", open question).
-- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
-  local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
-  matrix breakdown and remodeling side by side as results of elastase, not injury causing remodeling. Add it to
-  `data/evidence/cystic_fibrosis/rejected.tsv` for `neutrophilElastaseMediatedTissueInjury__airwayRemodeling`, rerun
-  `link_evidence.py review` (no model call) and `skeleton_chains.py`; 42397467 alone keeps the link at the bar, so CF
-  steps should not move (check with `g3.py`). Recipe in `docs/g3-joins.md`, "G3.12r-g".
 - **G2.19f batch 9: g2.19f8-reviews for batch 8's 19 short processes + the last clean human group-9 processes**
   (bulk, ~1 hour; from G2.19f batch 8). `block-reviews --block "G2.19f batch 8"` (add the block to `REVIEW_BLOCKS` and
   the round to `ROUNDS`, as batch 8 did for batch 7): 18 misses (alpha-beta IEL and B-1b differentiation, Peyer's patch

@@ -8695,8 +8695,11 @@ Rerun (cached, so free except new NCBI fetches; `--pending FILE` if the `claude`
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystic_fibrosis_links.json \
         --out data/evidence/cystic_fibrosis/links --recheck data/evidence/cystic_fibrosis/opus \
         --rejected data/evidence/cystic_fibrosis/rejected.tsv --lean BioLean/Lib/Diseases/CysticFibrosis/Statements.lean
-    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystic_fibrosis_links.json \
-        BioLean/Lib/Diseases/CysticFibrosis/Statements.lean BioLean/Lib/Diseases/CysticFibrosis/Chains.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/cystic_fibrosis.tsv \
+        data/evidence/cystic_fibrosis_links.json \
+        BioLean/Lib/Diseases/CysticFibrosis/Statements.lean BioLean/Lib/Diseases/CysticFibrosis/Chains.lean \
+        data/evidence/cystic_fibrosis_symptom_links.json BioLean/Lib/Diseases/CysticFibrosis/SymptomStatements.lean
+    # (G3.12r-n: without --mapping and the symptom links, CF chains fall 45 -> 21 and steps 93.1 -> 72.4%)
     # same review + chains for malaria with its paths
 
 ## G3.12n: sickle cell disease, the 4 symptoms left
