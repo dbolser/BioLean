@@ -9,9 +9,9 @@ CL:0000096	mature neutrophil	2	6	3	4	0	0	0	0	0	0	0	0	0	11138776|12560239|1551400
 CL:0000097	mast cell	3	5	6	10	1	36	0	0	5	12	0	0	11	16330751|18483499|15153310|16455980|19671378|21236338|9354811
 CL:0000113	mononuclear phagocyte	2	0	0	4	0	3	0	0	0	0	0	1	0	
 CL:0000129	microglial cell	3	3	1	95	3	101	0	0	1	0	0	0	4	11517395|12430718|14561199|14612429|16177057|19461673|2089275
-CL:0000145	professional antigen presenting cell	1	0	1	1	2	0	0	0	0	0	0	0	0	
-CL:0000235	macrophage	4	0	3	129	27	187	0	0	3	11	0	0	12	16213494|1919437
-CL:0000236	B cell	1	0	1	24	2	51	0	0	8	8	0	0	24	
+CL:0000145	professional antigen presenting cell	1	0	1	1	2	0	0	0	0	0	0	0	1	
+CL:0000235	macrophage	4	0	3	129	27	187	0	0	3	11	0	0	13	16213494|1919437
+CL:0000236	B cell	1	0	1	24	2	51	0	0	8	8	0	0	27	
 CL:0000442	follicular dendritic cell	1	0	0	0	0	0	0	0	1	22	1	0	0	
 CL:0000451	dendritic cell	2	5	4	49	19	47	0	0	3	10	1	0	6	
 CL:0000453	Langerhans cell	3	1	1	0	0	0	0	0	0	0	0	0	2	18082389|17850486
@@ -61,9 +61,9 @@ CL:0000789	alpha-beta T cell	1	1	0	1	0	1	0	0	1	0	1	1	2
 CL:0000790	immature alpha-beta T cell	2	0	0	0	0	13	0	0	0	0	0	1	0	
 CL:0000791	mature alpha-beta T cell	3	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000792	CD4-positive, CD25-positive, alpha-beta regulatory T cell	2	2	1	0	0	0	0	0	0	0	0	0	0	19464985|22343568
-CL:0000793	CD4-positive, alpha-beta intraepithelial T cell	3	0	1	0	0	0	0	0	0	0	0	0	0	
-CL:0000794	CD8-positive, alpha-beta cytotoxic T cell	2	0	2	0	0	1	0	0	0	5	1	0	1	
-CL:0000795	CD8-positive, alpha-beta regulatory T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	
+CL:0000793	CD4-positive, alpha-beta intraepithelial T cell	3	0	1	0	0	0	0	0	0	0	0	0	2	
+CL:0000794	CD8-positive, alpha-beta cytotoxic T cell	2	0	2	0	0	1	0	0	0	5	1	0	2	
+CL:0000795	CD8-positive, alpha-beta regulatory T cell	2	0	1	0	0	0	0	0	0	0	0	0	1	
 CL:0000796	CD8-alpha-beta-positive, alpha-beta intraepithelial T cell	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000797	alpha-beta intraepithelial T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	
 CL:0000798	gamma-delta T cell	1	1	0	0	0	0	0	0	1	23	1	0	1	
@@ -81,8 +81,8 @@ CL:0000810	CD4-positive, alpha-beta thymocyte	3	2	0	0	0	0	0	0	0	0	0	0	0
 CL:0000811	CD8-positive, alpha-beta thymocyte	3	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000813	memory T cell	1	0	0	3	0	1	0	0	2	0	1	1	1	
 CL:0000814	mature NK T cell	2	1	2	2	9	0	0	0	1	0	0	1	2	
-CL:0000815	regulatory T cell	1	0	1	2	0	4	0	0	0	9	1	0	5	
-CL:0000816	immature B cell	2	3	0	0	0	0	0	0	0	9	0	0	6	20081059|20839338
+CL:0000815	regulatory T cell	1	0	1	2	0	4	0	0	0	9	1	0	6	
+CL:0000816	immature B cell	2	3	0	0	0	0	0	0	0	9	0	0	7	20081059|20839338
 CL:0000817	precursor B cell	1	2	0	1	0	13	0	0	0	7	0	0	1	
 CL:0000818	transitional stage B cell	2	4	0	0	0	0	0	3	0	37	0	0	1	12810111|22343568
 CL:0000819	B-1 B cell	1	4	1	0	0	3	0	0	0	0	0	0	2	11861604|20933013|21220451
@@ -128,7 +128,7 @@ CL:0000887	lymph node subcapsular sinus macrophage	1	1	1	0	0	0	0	0	0	9	0	0	0	146
 CL:0000888	lymph node tingible body macrophage	1	0	2	0	0	0	0	0	0	8	0	0	0	19631584
 CL:0000889	myeloid suppressor cell	1	2	1	0	0	0	0	0	0	0	0	0	0	16168663|17016554|17016559
 CL:0000890	M2 macrophage	2	0	1	2	0	2	0	0	0	0	0	2	0	20510870
-CL:0000893	thymocyte	1	0	0	0	0	15	0	0	0	0	0	1	8	12415312
+CL:0000893	thymocyte	1	0	0	0	0	15	0	0	0	0	0	1	9	12415312
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	3	6	0	0	0	2	0	0	0	9	0	0	0	19100699|22343568
 CL:0000896	activated CD4-positive, alpha-beta T cell	2	4	0	1	3	0	0	0	0	0	0	1	2	
 CL:0000897	CD4-positive, alpha-beta memory T cell	2	0	0	0	0	0	0	0	0	19	0	0	0	

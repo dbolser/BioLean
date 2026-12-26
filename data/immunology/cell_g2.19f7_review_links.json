@@ -1,0 +1,140 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000816-function2",
+   "kind": "cell",
+   "agent": "immature B cell",
+   "effect": "function",
+   "targets": [
+    "central B cell anergy (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "central B cell deletion (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "central B cell positive selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "An immature B cell is a B cell that has the phenotype surface IgM-positive and surface IgD-negative, and have not undergone class immunoglobulin class switching or peripheral encounter with antigen and activation. Also called: immature B lymphocyte; immature B-cell; immature B-lymphocyte; newly formed B cell. What central B cell anergy is: Any process contributing to anergy, a state of functional inactivation that occurs as part of tolerance induction, in B cells in the bone marrow. What central B cell deletion is: The deletion of B cells by apoptotic process occurring as part of central tolerance induction and B cell selection. What central B cell positive selection is: Any process leading to positive selection of B cells in the bone marrow. Positive selection is the process in which B or T cells are selected to survive based on signaling through their antigen receptors.",
+   "seed_pmids": [],
+   "cell": "CL:0000816",
+   "objects": {
+    "central B cell anergy (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002341"
+    },
+    "central B cell deletion (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002342"
+    },
+    "central B cell positive selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002348"
+    }
+   }
+  },
+  {
+   "id": "CL_0000236-function7",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "function",
+   "targets": [
+    "peripheral B cell selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "peripheral B cell positive selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "peripheral B cell negative selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte. What peripheral B cell selection is: Any B cell selection process that occurs in the periphery. What peripheral B cell positive selection is: Any process leading to positive selection of B cells in the periphery. Positive selection is the process in which B or T cells are selected to survive based on signaling through their antigen receptors. What peripheral B cell negative selection is: Any process leading to negative selection of B cells in the periphery.",
+   "seed_pmids": [],
+   "cell": "CL:0000236",
+   "objects": {
+    "peripheral B cell selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002343"
+    },
+    "peripheral B cell positive selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002350"
+    },
+    "peripheral B cell negative selection (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002356"
+    }
+   }
+  },
+  {
+   "id": "CL_0000817-function",
+   "kind": "cell",
+   "agent": "precursor B cell",
+   "effect": "function",
+   "targets": [
+    "somatic diversification of immunoglobulin genes by N region addition"
+   ],
+   "need": 1,
+   "meaning": "A precursor B cell is a B cell with the phenotype CD10-positive. What somatic diversification of immunoglobulin genes by N region addition is: The addition of variable numbers of random nucleotides by terminal deoxytransferase in the N regions of heavy chain immunoglobulin genes. N regions are found at the V-D and D-J recombinational junctions.",
+   "seed_pmids": [],
+   "cell": "CL:0000817",
+   "objects": {
+    "somatic diversification of immunoglobulin genes by N region addition": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002570"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-function4",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "function",
+   "targets": [
+    "somatic diversification of T cell receptor genes by N region addition"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte. What somatic diversification of T cell receptor genes by N region addition is: The addition of variable numbers of random nucleotides by terminal deoxytransferase in the N regions of T cell receptor genes. N regions are found at the V-D, D-D, V-J, and D-J recombinational junctions, depending on the T cell receptor gene.",
+   "seed_pmids": [],
+   "cell": "CL:0000893",
+   "objects": {
+    "somatic diversification of T cell receptor genes by N region addition": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002571"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-function3",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "peripheral tolerance induction to nonself antigen"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg. What peripheral tolerance induction to nonself antigen is: Tolerance induction to nonself antigens in the periphery.",
+   "seed_pmids": [],
+   "cell": "CL:0000815",
+   "objects": {
+    "peripheral tolerance induction to nonself antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002464"
+    }
+   }
+  },
+  {
+   "id": "CL_0000775-function3",
+   "kind": "cell",
+   "agent": "neutrophil",
+   "effect": "function",
+   "targets": [
+    "type III hypersensitivity"
+   ],
+   "need": 1,
+   "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has a nucleus with three to five lobes connected by slender threads of chromatin, and cytoplasm containing fine inconspicuous granules and stainable by neutral dyes. Also called: neutrocyte; neutrophil leucocyte; neutrophil leukocyte; neutrophilic leucocyte; neutrophilic leukocyte. What type III hypersensitivity is: An inflammatory response resulting from recognition of immune complexes via complement or Fc receptors on effector cells leading to activation of neutrophils and other leukocytes and damage to bystander tissue.",
+   "seed_pmids": [],
+   "cell": "CL:0000775",
+   "objects": {
+    "type III hypersensitivity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001802"
+    }
+   }
+  }
+ ]
+}
