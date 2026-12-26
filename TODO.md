@@ -72,12 +72,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   listed under G2.17e below) and phrase-search those papers name in short form, as batch 9 did. Two near misses to try
   first: DX5- NK1.1+ mouse NK (PMID 30705364 says "liver DX5− NK cells"; find a sentence that also says NK1.1+, or
   gate text naming both) and Gr1+ CD43+ monocyte (papers say Ly6C+CD43+; a sentence with "Gr-1" is needed).
-- **G3.17j-whole-body Do the IGF1R chains to hyperglycemia stand?** (small, read; from G3.17j-recipe). Both sound
-  papers (`21677284`, `11872675`) show cell-level insulin sensitivity only (endothelium, brown adipocytes), and
-  `21677284` reports whole-body glucose intolerance in IGF-1R haploinsufficient mice. Search for hepatic or whole-body
-  IGF1R loss-of-function results (e.g. liver-specific knockout glucose tolerance); if none support lower glucose, decide
-  whether the 5 T2D chains through hepatic glucose overproduction and hyperglycemia should be cut (see
-  `docs/g3-joins.md` "G3.17j", open question).
+- **G3.17j-against Record the papers against the IGF1R join and decide whether IGF1R still counts** (small, paid
+  check about $1; from G3.17j-whole-body). The 5 IGF1R chains are cut (`no_chains` on `G-IGF1R`), but the join
+  `IGF1R lowers insulin receptor signalling` still shows 0 papers against and the gene still counts (34 of 243). Put
+  the against quotes found in `docs/g3-joins.md` "G3.17j-whole-body" through `link_evidence.py check` (hepatic IGF1R
+  deletion raises hepatic glucose output `40115165`; teprotumumab hyperglycemia `41767371`; Igf1r+/- rats and mice
+  `41402425`), record the ones that pass as against, then decide: keep the join as a cell-level claim, or drop IGF1R
+  (genes 34 -> 33) because its whole-body effect runs the other way.
 - **G2.19f batch 9: g2.19f8-reviews for batch 8's 19 short processes + the last clean human group-9 processes**
   (bulk, ~1 hour; from G2.19f batch 8). `block-reviews --block "G2.19f batch 8"` (add the block to `REVIEW_BLOCKS` and
   the round to `ROUNDS`, as batch 8 did for batch 7): 18 misses (alpha-beta IEL and B-1b differentiation, Peyer's patch

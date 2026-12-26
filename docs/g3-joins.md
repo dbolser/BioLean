@@ -25021,7 +25021,50 @@ to ... increased EC insulin sensitivity", quote G-IGF1R-04). Both sound papers s
 only (endothelial cells, brown adipocytes); neither shows it in liver, nor that losing IGF1R lowers blood glucose. So the
 join is sound for cell insulin receptor signalling, but the chains it now joins onward to hepatic glucose
 overproduction and hyperglycemia rest on that cell-level link alone, and whether IGF1R loss improves glucose handling in
-the whole body is open (this paper says no). The chains stay; the question is on the board as G3.17j-whole-body.
+the whole body is open (this paper says no). Settled below (G3.17j-whole-body): the 5 chains are cut, the join stays.
+
+**G3.17j-whole-body (2026-12-26): the 5 IGF1R chains are cut; the join stays; no figure moves.** Three free Europe PMC
+sentence searches (open access, full text) found no paper in which losing IGF1R lowers blood glucose or hepatic glucose
+output, and several in which it raises them. The chains said IGF1R's normal action leads on to insulin resistance,
+hyperglycemia and type 2 diabetes, so losing it should protect; the whole-body evidence says the opposite.
+
+| search (`sentence_search.py search`, `OPEN_ACCESS:y`) | papers read | kept | what it shows |
+|---|---:|---:|---|
+| IGF1R + liver- or hepatocyte-specific + knockout or deletion + glucose tolerance, glucose production or gluconeogenesis | 150 | 37 sentences, 15 papers | one primary study of hepatic IGF1R deletion (`40115165`), against; no clean liver-only knockout with a glucose result |
+| IGF1R + haploinsufficient, heterozygous, knockout or knockdown + glucose (in)tolerance, hyperglycemia or fasting glucose + mice | 200 | 35 sentences, 20 papers | every tissue: glucose unchanged or worse, never better |
+| IGF1R + an IGF1R-blocking drug (teprotumumab, figitumumab, ganitumab, cixutumumab, linsitinib) + hyperglycemia | 150 | 227 sentences, 89 papers | blocking IGF1R in people raises blood glucose |
+
+Quotes against the chains (none found for them):
+
+- Liver, primary (`40115165`, hepatocyte IGF1R deleted on a PTEN-deficient background): "the absence of IGF1R in
+  hepatocytes reverses the inhibition of HGO [hepatic glucose output] associated with PTEN deficiency, which appears to
+  abolish the benefit of PTEN deletion in improving glucose tolerance"; and "in the absence of IR, IGF-1 can mimic the
+  function of insulin and inhibit hepatic gluconeogenesis through its receptor IGF1R". The same paper notes "the
+  metabolic impact of IGF1R deletion in hepatocytes remains less explored", so there is no clean liver-only result.
+- Whole body, primary (`41402425`, Igf1r heterozygous rats): no "notable impairments to glucose homeostasis", and of
+  the mouse line, "worsened glucose tolerance and insulin resistance emerges in older Igf1r+/- mice".
+- Beta cell (`39638246`, review of the knockout): "defective glucose-stimulated insulin secretion and impaired glucose
+  tolerance". Brain (`34202916`, review): heterozygous deletion gave "impaired glucose tolerance"; (`40443802`)
+  "a moderate hyperglycemia". Muscle and fat (`34202916`, `42722676`, reviews): normal glucose tolerance.
+- Review of the mechanism (`42722676`): "systemic IGF1R deficiency triggers compensatory hypergrowth-hormonemia that
+  paradoxically induces insulin resistance".
+- People, meta-analysis of trials (`41767371`): the IGF1R-blocking antibody teprotumumab "was associated with a
+  statistically increased risk of hyperglycemia (RR, 2.82; 95% CI, 1.08 to 7.37; P = 0.03)" against placebo.
+
+**The call.** Cut all 5 chains: IGF1R onto insulin resistance, onto type 2 diabetes, onto hyperglycemia through
+hepatic glucose overproduction, onto hyperglycemia through beta-cell dysfunction, and onto type 2 diabetes through
+insulin secretion. Each is a whole-body claim, and the liver study speaks against the very step the hepatic chain
+passes through. The join `IGF1R lowers insulin receptor signalling` stays: it is a cell-level claim with 2 sound papers,
+and a gene counts by its join to a step, so type 2 diabetes genes stay 34 of 243 and `docs/g3-figures.md` is unchanged.
+None of these quotes was put through the paid check, and they are not recorded on the join as papers against (it still
+shows 0 against); doing that, and deciding whether a gene whose whole-body effect runs the other way should still
+count, is the next task (G3.17j-against).
+
+**How.** The link `G-IGF1R` in `type_2_diabetes_join_links.json` gains a `no_chains` reason. `render_step_chains.py`
+now leaves out any link that has one, so the statement and join are kept and the cut survives a re-render (the last
+`render_step_chains.py` command of the rerun below; T2D gene chains 89 -> 84). Proof:
+`uv run pytest tests/test_disease_joins.py tests/test_g3_figures.py` and
+`scripts/dev/lake.sh build BioLean.Lib.Diseases.Type2Diabetes.Chains`.
 
 Paid cost about $0.91 (Opus extractor $0.15, Opus final check $0.74). No person has checked the IGF1R marks.
 
@@ -25044,7 +25087,7 @@ Paid cost about $0.91 (Opus extractor $0.15, Opus final check $0.74). No person 
         --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json \
         BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
-    L=data/evidence/type_2_diabetes; M=BioLean/Lib/Diseases/Type2Diabetes      # as in "G3.8i": adds the 5 IGF1R chains
+    L=data/evidence/type_2_diabetes; M=BioLean/Lib/Diseases/Type2Diabetes      # as in "G3.8i": added the 5 IGF1R chains (cut since by `no_chains`)
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
