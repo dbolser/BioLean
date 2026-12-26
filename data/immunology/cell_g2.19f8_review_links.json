@@ -1,0 +1,227 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000797-function",
+   "kind": "cell",
+   "agent": "alpha-beta intraepithelial T cell",
+   "effect": "function",
+   "targets": [
+    "alpha-beta intraepithelial T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A mature alpha-beta T cell of the columnar epithelium of the gastrointestinal tract. Intraepithelial T cells often have distinct developmental pathways and activation requirements. Also called: alpha-beta intraepithelial T lymphocyte; alpha-beta intraepithelial T-cell; alpha-beta intraepithelial T-lymphocyte. What alpha-beta intraepithelial T cell differentiation is: The process in which a precursor cell type acquires the specialized features of an alpha-beta intraepithelial T cell. Intraepithelial T cells are found among epithelial cells in mucosal areas and have distinct phenotypes and developmental pathways.",
+   "seed_pmids": [],
+   "cell": "CL:0000797",
+   "objects": {
+    "alpha-beta intraepithelial T cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002299"
+    }
+   }
+  },
+  {
+   "id": "CL_0000821-function2",
+   "kind": "cell",
+   "agent": "B-1b B cell",
+   "effect": "function",
+   "targets": [
+    "B-1b B cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "A B-1 B cell that has the phenotype CD5-negative, but having other phenotypic attributes of a B-1 B cell. Also called: B-1b B lymphocyte; B-1b B-cell; B-1b B-lymphocyte; B1b B cell; B1b B lymphocyte; B1b B-cell; B1b B-lymphocyte; B1b cell. What B-1b B cell differentiation is: The process in which B cells acquire the specialized features of B-1b B cells. B-1b B cells are B-1 cells that do not express CD5.",
+   "seed_pmids": [],
+   "cell": "CL:0000821",
+   "objects": {
+    "B-1b B cell differentiation (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002338"
+    }
+   }
+  },
+  {
+   "id": "CL_0000236-function8",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "function",
+   "targets": [
+    "immune response in Peyer's patch (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)",
+    "proteolysis within endosome associated with antigen processing and presentation",
+    "antigen processing and presentation initiated by receptor mediated uptake of antigen",
+    "somatic diversification of immune receptors via alternate splicing"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte. What immune response in Peyer's patch is: Immune response taking place in the Peyer's patch, nodular lymphoid structures on the serosal surface of the small intestine. What proteolysis within endosome associated with antigen processing and presentation is: The hydrolysis of a peptide bond or bonds within a protein by endosomal resident proteases contributing to antigen processing and presentation. What antigen processing and presentation initiated by receptor mediated uptake of antigen is: Antigen processing and presentation which is initiated by uptake of antigen bound to a cell surface receptor. What somatic diversification of immune receptors via alternate splicing is: The process in which immune receptor genes are diversified through alternate splicing.",
+   "seed_pmids": [],
+   "cell": "CL:0000236",
+   "objects": {
+    "immune response in Peyer's patch (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002388"
+    },
+    "proteolysis within endosome associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002499"
+    },
+    "antigen processing and presentation initiated by receptor mediated uptake of antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002745"
+    },
+    "somatic diversification of immune receptors via alternate splicing": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002563"
+    }
+   }
+  },
+  {
+   "id": "CL_0000451-function4",
+   "kind": "cell",
+   "agent": "dendritic cell",
+   "effect": "function",
+   "targets": [
+    "tolerance induction in Peyer's patch",
+    "tolerance induction in nasopharyngeal-associated lymphoid tissue",
+    "lipid antigen assembly with MHC class Ib protein complex",
+    "lipid antigen transport",
+    "antigen processing and presentation following pinocytosis",
+    "antigen processing and presentation following receptor mediated endocytosis"
+   ],
+   "need": 1,
+   "meaning": "A cell of hematopoietic origin, typically resident in particular tissues, specialized in the uptake, processing, and transport of antigens to lymph nodes for the purpose of stimulating an immune response via T cell activation. These cells are lineage negative (CD3-negative, CD19-negative, CD34-negative, and CD56-negative). What tolerance induction in Peyer's patch is: Tolerance induction taking place in the Peyer's patches. What tolerance induction in nasopharyngeal-associated lymphoid tissue is: Tolerance induction taking place in the nasopharyngeal-associated lymphoid tissue (NALT). What lipid antigen assembly with MHC class Ib protein complex is: The binding of a lipid antigen to the antigen binding groove of an MHC class Ib protein complex. Class Ib here refers to non-classical class I molecules, such as those of the CD1 gene family. What lipid antigen transport is: The directed movement of a lipid antigen into, out of or within a cell, or between cells, by means of some agent such as a transporter or pore. What antigen processing and presentation following pinocytosis is: Antigen processing and presentation which is initiated by uptake of antigen via pinocytosis. What antigen processing and presentation following receptor mediated endocytosis is: Antigen processing and presentation which is initiated by uptake of antigen receptor-mediated endocytosis.",
+   "seed_pmids": [],
+   "cell": "CL:0000451",
+   "objects": {
+    "tolerance induction in Peyer's patch": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002389"
+    },
+    "tolerance induction in nasopharyngeal-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002400"
+    },
+    "lipid antigen assembly with MHC class Ib protein complex": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002493"
+    },
+    "lipid antigen transport": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002494"
+    },
+    "antigen processing and presentation following pinocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002746"
+    },
+    "antigen processing and presentation following receptor mediated endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002751"
+    }
+   }
+  },
+  {
+   "id": "CL_0000145-function",
+   "kind": "cell",
+   "agent": "professional antigen presenting cell",
+   "effect": "function",
+   "targets": [
+    "proteasomal proteolysis associated with antigen processing and presentation",
+    "proteolysis within endoplasmic reticulum associated with antigen processing and presentation",
+    "proteolysis by cytosolic proteases associated with antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A cell capable of processing and presenting lipid and protein antigens to T cells in order to initiate an immune response. What proteasomal proteolysis associated with antigen processing and presentation is: The hydrolysis of a peptide bond or bonds within a protein by the proteasome complex contributing to antigen processing and presentation. What proteolysis within endoplasmic reticulum associated with antigen processing and presentation is: The hydrolysis of a peptide bond or bonds within a protein by ER resident proteases contributing to antigen processing and presentation. What proteolysis by cytosolic proteases associated with antigen processing and presentation is: The hydrolysis of a peptide bond or bonds within a protein by cytosolic resident proteases during antigen processing and presentation.",
+   "seed_pmids": [],
+   "cell": "CL:0000145",
+   "objects": {
+    "proteasomal proteolysis associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002497"
+    },
+    "proteolysis within endoplasmic reticulum associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002498"
+    },
+    "proteolysis by cytosolic proteases associated with antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002203"
+    }
+   }
+  },
+  {
+   "id": "CL_0000235-function7",
+   "kind": "cell",
+   "agent": "macrophage",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen"
+   ],
+   "need": 1,
+   "meaning": "A mononuclear phagocyte present in variety of tissues, typically differentiated from monocytes, capable of phagocytosing a variety of extracellular particulate material, including immune complexes, microorganisms, and dead cells. Also called: histiocyte. What antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen is: Antigen processing and presentation which is initiated by uptake of antigen bound to a cell surface pattern recognition receptor (PRR).",
+   "seed_pmids": [],
+   "cell": "CL:0000235",
+   "objects": {
+    "antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002748"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-function4",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "tolerance induction in mucosal-associated lymphoid tissue"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg. What tolerance induction in mucosal-associated lymphoid tissue is: Tolerance induction taking place in the mucosal-associated lymphoid tissue (MALT).",
+   "seed_pmids": [],
+   "cell": "CL:0000815",
+   "objects": {
+    "tolerance induction in mucosal-associated lymphoid tissue": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002401"
+    }
+   }
+  },
+  {
+   "id": "CL_0000893-function5",
+   "kind": "cell",
+   "agent": "thymocyte",
+   "effect": "function",
+   "targets": [
+    "central tolerance induction to nonself antigen (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)"
+   ],
+   "need": 1,
+   "meaning": "An immature T cell located in the thymus. Also called: thymic lymphocyte. What central tolerance induction to nonself antigen is: Tolerance induction to nonself antigens in the central lymphoid organs.",
+   "seed_pmids": [],
+   "cell": "CL:0000893",
+   "objects": {
+    "central tolerance induction to nonself antigen (cells of this type undergo it: the quote must say they are what it acts on, not that they do it to others)": {
+     "rel": "RO:0000056",
+     "curie": "GO:0002463"
+    }
+   }
+  },
+  {
+   "id": "CL_0000786-function2",
+   "kind": "cell",
+   "agent": "plasma cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin-mediated neutralization"
+   ],
+   "need": 1,
+   "meaning": "A terminally differentiated, post-mitotic, antibody secreting cell of the B cell lineage with the phenotype CD138-positive, surface immunonoglobulin-negative, and MHC Class II-negative. Plasma cells are oval or round with extensive rough endoplasmic reticulum, a well-developed Golgi apparatus, and a round nucleus having a characteristic cartwheel heterochromatin pattern and are devoted to producing large amounts of immunoglobulin. Also called: plasma B cell; plasma B-cell; plasmacyte; plasmocyte. What immunoglobulin-mediated neutralization is: The inhibition of an antigen's biological effects by antibody binding to it. An example is neutralization of diphtheria toxin by preventing its entry into human cells via the binding of antibody specific for diphtheria toxin.",
+   "seed_pmids": [],
+   "cell": "CL:0000786",
+   "objects": {
+    "immunoglobulin-mediated neutralization": {
+     "rel": "RO:0002215",
+     "curie": "GO:0097282"
+    }
+   }
+  }
+ ]
+}

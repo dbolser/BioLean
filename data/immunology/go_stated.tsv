@@ -144,7 +144,7 @@ processes	GO:0002383	immune response in brain or nervous system	0	0	cells:quote
 processes	GO:0002384	hepatic immune response	2	2	
 processes	GO:0002385	mucosal immune response	0	0	cells:cl
 processes	GO:0002387	immune response in gut-associated lymphoid tissue	2	1	cells:cl
-processes	GO:0002388	immune response in Peyer's patch	0	0	
+processes	GO:0002388	immune response in Peyer's patch	0	0	cells:quote
 processes	GO:0002389	tolerance induction in Peyer's patch	0	0	
 processes	GO:0002394	tolerance induction in gut-associated lymphoid tissue	0	0	
 processes	GO:0002395	immune response in nasopharyngeal-associated lymphoid tissue	1	1	cells:cl
@@ -291,7 +291,7 @@ processes	GO:0002575	basophil chemotaxis	1	1	cells:logdef
 processes	GO:0002679	respiratory burst involved in defense response	2	2	
 processes	GO:0002680	pro-T cell lineage commitment	0	0	
 processes	GO:0002681	somatic recombination of T cell receptor gene segments	0	0	cells:quote
-processes	GO:0002745	antigen processing and presentation initiated by receptor mediated uptake of antigen	0	0	
+processes	GO:0002745	antigen processing and presentation initiated by receptor mediated uptake of antigen	0	0	cells:quote
 processes	GO:0002746	antigen processing and presentation following pinocytosis	0	0	
 processes	GO:0002747	antigen processing and presentation following phagocytosis	1	1	
 processes	GO:0002748	antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen	0	0	
@@ -629,7 +629,7 @@ processes	GO:0097022	lymphocyte migration into lymph node	2	2	cells:go
 processes	GO:0097279	histamine secretion mediated by IgE immunoglobulin	0	0	
 processes	GO:0097280	histamine secretion mediated by immunoglobulin	0	0	cells:quote
 processes	GO:0097281	immune complex formation	0	0	
-processes	GO:0097282	immunoglobulin-mediated neutralization	0	0	
+processes	GO:0097282	immunoglobulin-mediated neutralization	0	0	cells:quote
 processes	GO:0097350	neutrophil clearance	2	2	
 processes	GO:0097529	myeloid leukocyte migration	0	0	cells:quote
 processes	GO:0097530	granulocyte migration	1	1	cells:logdef
