@@ -25012,6 +25012,14 @@ GO-reproduction test (`test_reproduces_the_g3_17a_type_2_diabetes_gene_links`) r
 |---|---|---|---:|---:|---|
 | **IGF1R** | lowers insulin receptor signalling | 4 | 2 | 0 | endothelial IGF-1R is "a negative regulator of ... insulin sensitivity"; siRNA/haploinsufficiency raise EC insulin sensitivity (`21677284`); IGF-IR(-/-) brown adipocytes gain insulin sensitivity and IRS-1 phosphorylation (`11872675`). The muscle dominant-negative MKR evidence for *raises* (`15231693`, `16507604`) is confounded: a kinase-dead IGF-IR also blocks IR through hybrids. |
 
+**Open question: the whole-body result points the other way.** `21677284` itself reports that IGF-1R haploinsufficient
+mice have *whole-body glucose intolerance* ("despite whole-body glucose intolerance, haploinsufficiency of IGF-1R leads
+to ... increased EC insulin sensitivity", quote G-IGF1R-04). Both sound papers show cell-level insulin sensitivity
+only (endothelial cells, brown adipocytes); neither shows it in liver, nor that losing IGF1R lowers blood glucose. So the
+join is sound for cell insulin receptor signalling, but the chains it now joins onward to hepatic glucose
+overproduction and hyperglycemia rest on that cell-level link alone, and whether IGF1R loss improves glucose handling in
+the whole body is open (this paper says no). The chains stay; the question is on the board as G3.17j-whole-body.
+
 Paid cost about $0.91 (Opus extractor $0.15, Opus final check $0.74). No person has checked the IGF1R marks.
 
 **Rerun (cached).** `S` holds `igf1r.tsv` from the `search` below (same query as G3.21a-d-i-t-b-a-a-c):
@@ -25033,6 +25041,10 @@ Paid cost about $0.91 (Opus extractor $0.15, Opus final check $0.74). No person 
         --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json \
         BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
+    L=data/evidence/type_2_diabetes; M=BioLean/Lib/Diseases/Type2Diabetes      # as in "G3.8i": adds the 5 IGF1R chains
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     uv run python scripts/coverage/g3.py --write-figures
 
 ## G3.43-c-a-a: neurofibromatosis type 1, no sound quote for the freckling signs (symptoms stay 13 of 76)

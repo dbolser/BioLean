@@ -69,11 +69,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Next step). Moves the G2 cells floor.
 - **G3.12r-n Cystic fibrosis: reject the weak elastase quote** — Opus 5.5, worktree, 2026-12-26 (coordinator restart).
 ## Ready
-- **G3.17j-recipe Fix the IGF1R rerun recipe and disclose 21677284's whole-body result** (tiny, doc; from CodeRabbit on
-  PR 727). (1) `docs/g3-joins.md` IGF1R rerun recipe omits `render_step_chains.py`, so a from-merge-base rerun leaves the
-  5 chains out and the committed-chain test fails; add the Type 2 diabetes `render_step_chains.py` step. (2) The table
-  lists 21677284 as sound support but not its whole-body glucose-intolerance result; disclose it in the evidence note and
-  either scope the hepatic/hyperglycemia chains to cell-level insulin sensitivity or record the open organismal question.
+- **G3.17j-whole-body Do the IGF1R chains to hyperglycemia stand?** (small, read; from G3.17j-recipe). Both sound
+  papers (`21677284`, `11872675`) show cell-level insulin sensitivity only (endothelium, brown adipocytes), and
+  `21677284` reports whole-body glucose intolerance in IGF-1R haploinsufficient mice. Search for hepatic or whole-body
+  IGF1R loss-of-function results (e.g. liver-specific knockout glucose tolerance); if none support lower glucose, decide
+  whether the 5 T2D chains through hepatic glucose overproduction and hyperglycemia should be cut (see
+  `docs/g3-joins.md` "G3.17j", open question).
 - **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
   local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
   matrix breakdown and remodeling side by side as results of elastase, not injury causing remodeling. Add it to
