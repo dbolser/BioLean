@@ -24,9 +24,10 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    validation sample shows the cheap model is good enough. Record the sample result here.
    **Codex account (Dan, 2026-12-24):** every Codex model here (Sol, Astra, Terra, Luna) runs on **Codex (Personal)**,
    `providerInstanceId: "codex_2"`. Never use `codex` (Codex (Work)), even when Personal has run out.
-   **Reviews (Dan, 2026-12-24; replaces the sol-loop skill's budget here):** at most **2 Sol calls** per change in total,
-   counting any check of later fixes, then **1 Neon call** (`gemini-4-neon`, provider `antigravity`) in place of the
-   skill's Carbon final round. No extensions unless Dan asks.
+   **Reviews (Dan, 2026-12-24; replaces the sol-loop skill's three Sol rounds here):** round 1 **Sol**, round 2 **Neon**
+   (`gemini-4-neon`, provider `antigravity`), round 3 **Sol**, then **Carbon** once at the end as in the skill. Give each
+   round the findings so far (Carbon gets none). Stop early on nits only, as in the skill, and go straight to Carbon. At
+   most 2 Sol calls: no Sol check after Carbon's fixes, re-run the tests instead. No extensions unless Dan asks.
    If a Sol child still says "starting" after 5 minutes, Codex is out of credits;
    cancel it and get the review from Carbon (gemini-4-carbon) or Opus. Don't wait on it (2026-12-23: three
    agents stalled 20-30 min this way).
@@ -57,11 +58,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.3 percent: 296 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 4 in part, 1 not at all, none without a claim since G1.9i-j (98.7 before: 14 comparisons hedged at both ends rejudged, and 3.6.2.2-3 split, Opus in part on a hedge already there, `docs/g1-judge.md`, "G1.9i-j"; 98.3 before G1.9l-a) (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the rows whose draws split on whole, 25 now (27 before G1.9i-g, 18 at G1.12h), take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 765 of them. 4,945 claims on 2,850 terms, 2,159 local (3 claims since G1.9i-c: small cells have a large ratio, and in most cases small organisms do and large organisms have a small one, so 3.3.1-1 was whole on 3 of 3 Haiku draws; since G1.9i-f, which hedged 3.3.2-1's single-celled-organism claims (a giant single cell such as Valonia has a small ratio; giant cells may not have a short diffusion distance) and moved the cell comparison to small cells, 3.3.1-1 and 3.3.2-1 are each whole on 1 of 3, both whole by the Opus tie-break; since G1.9i-g, which hedged the second end of 3 size comparisons and put 3.3.1-3's on animals, 3.3.1-1, -2 and -3 are whole on 3 of 3; the rank chain of 3.4.5-3 on local taxa since G1.9j-a, TAXRANK dropped, whole on 3 of 3 draws; a rivalry since G1.9l-a: DNA and protein as rival carriers of genetic information, 3.1.5.1-6 whole on 3 of 3 draws; 5 revisions, a claim that states what scientists once held and what replaced it, since G1.9l: 3.1.4.2-6 whole on 3 of 3 draws, 98.0 percent before; 2 claims and a local genus taxon in G1.9j: 3.4 now says a species, not the rank, is a taxon), no claim has evidence yet (2 equations since G1.9i, PR 266: 3.5.3-5 and 3.5.3-7 whole on 3 of 3 draws, G1 unchanged; G1.9i-a adds products and quotients and 4 equations for 3.3.1-1, whole by the Opus tie-break, Haiku 1 of 3, 3 of 3 in G1.9i-c; 97.7 percent before). Of the 5 rows not whole: 3.2.1.1-1 (hedged claims for Haiku, G1.13v; Opus whole), 3.6.2.2-3 ("usually needs no summation" against "always", G1.9i-j), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 ("in some cases" against "often", G1.13q-a); Opus calls 3.8.2.3-1 whole. 98.0 percent before G1.13v (PR 206), which re-grounded 3 retired terms and judged 3 rows again; 96.7 percent before G1.13t, u (PR 200), which stated the facts the closure rebuild lost; 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 47.6 percent, set by cells since G2.19a, b (PR 183; 47.2 before G2.18b-next; 46.2 before G2.18b round 4; 46.0 before G2.17m, PR 407; 45.8 before G2.17k, PR 357; 45.3 before G2.16f round 2, PR 264; 44.6 before G2.18c lymphocyte and G2.18b round 3, PR 201; 44.4 before G2.18d batch 3 reviews, PR 196; 43.8 before G2.18b reviews round, PR 194; 42.7 before G2.18d batch 2 reviews and batch 3, PR 190; 42.2 before G2.18c phrase search, PR 189; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 274 of 576 (47.6; 221 without mouse evidence; 219 before G2.19f batch 7; 217 before G2.18b-next; 213 before G2.18b round 4; 212 before G2.17m, PR 407, unchanged by G2.17k, PR 357; 211 before G2.19f batch 3, PR 283; 210 before G2.19f batch 2, PR 273; 209 before G2.19f batch 1, PR 231; 272 before G2.18b-next; 266 before G2.18b round 4; 265 before G2.17m, PR 407; 264 before G2.17k, PR 357; 261 before G2.16f round 2, PR 264; 257 before G2.18c lymphocyte and G2.18b round 3, PR 201; 256 before G2.18d batch 3 reviews, PR 196; 252 before G2.18b reviews round, PR 194; unchanged by G2.18c marker round 2, PR 193; 246 before G2.18d batch 2 reviews and batch 3, PR 190; 243 before G2.18c phrase search, PR 189; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c reviews, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 444 of 662 (67.1; 434 before G2.19f batch 8; 415 before G2.19f batch 7; 405 before G2.19f batch 6; 387 before G2.19f batch 5; 384 before G2.19g-a; 364 before G2.19g, PR 288; 360 before G2.19f-a, PR 284; 354 before G2.19f batch 3, PR 283; 336 before G2.19f batch 2, PR 273; 314 before G2.19f batch 1, PR 231; 313 before G2.18d batch 3, PR 190; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,779 in full since G2.8h, PR 234, 246 of them through a class; 1,677 after G2.8b; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 510 of 559 (91.2; 509 before G2.13e, IL1R1 CRMO3 on its own subtype's papers; 510 before G2.9k, CTC1's DC/TBD-wide immunodeficiency dropped; 508 before G2.9l-a, hand seeds for C9 and RANBP2; 502 before G2.9l, second terms for G2.9f's empty rows; 501 before G2.9h-b last 4, RHOG; 489 before G2.9h-b batch 3, PR 286; 476 before G2.9h-b batch 2, PR 275; 466 before G2.9h batch 1, PR 271). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183, 187, 189, 190, 193, 194, 196, 201, 264, 271, 273, 275, 283, 284, 286 and 288 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 49.0 percent, set by cells since G2.19a, b (PR 183; 47.6 before G2.17e batch 8; 47.2 before G2.18b-next; 46.2 before G2.18b round 4; 46.0 before G2.17m, PR 407; 45.8 before G2.17k, PR 357; 45.3 before G2.16f round 2, PR 264; 44.6 before G2.18c lymphocyte and G2.18b round 3, PR 201; 44.4 before G2.18d batch 3 reviews, PR 196; 43.8 before G2.18b reviews round, PR 194; 42.7 before G2.18d batch 2 reviews and batch 3, PR 190; 42.2 before G2.18c phrase search, PR 189; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 282 of 576 (49.0; 227 without mouse evidence; 221 before G2.17e batch 8; 219 before G2.19f batch 7; 217 before G2.18b-next; 213 before G2.18b round 4; 212 before G2.17m, PR 407, unchanged by G2.17k, PR 357; 211 before G2.19f batch 3, PR 283; 210 before G2.19f batch 2, PR 273; 209 before G2.19f batch 1, PR 231; 274 before G2.17e batch 8; 272 before G2.18b-next; 266 before G2.18b round 4; 265 before G2.17m, PR 407; 264 before G2.17k, PR 357; 261 before G2.16f round 2, PR 264; 257 before G2.18c lymphocyte and G2.18b round 3, PR 201; 256 before G2.18d batch 3 reviews, PR 196; 252 before G2.18b reviews round, PR 194; unchanged by G2.18c marker round 2, PR 193; 246 before G2.18d batch 2 reviews and batch 3, PR 190; 243 before G2.18c phrase search, PR 189; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c reviews, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 444 of 662 (67.1; 434 before G2.19f batch 8; 415 before G2.19f batch 7; 405 before G2.19f batch 6; 387 before G2.19f batch 5; 384 before G2.19g-a; 364 before G2.19g, PR 288; 360 before G2.19f-a, PR 284; 354 before G2.19f batch 3, PR 283; 336 before G2.19f batch 2, PR 273; 314 before G2.19f batch 1, PR 231; 313 before G2.18d batch 3, PR 190; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,779 in full since G2.8h, PR 234, 246 of them through a class; 1,677 after G2.8b; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 510 of 559 (91.2; 509 before G2.13e, IL1R1 CRMO3 on its own subtype's papers; 510 before G2.9k, CTC1's DC/TBD-wide immunodeficiency dropped; 508 before G2.9l-a, hand seeds for C9 and RANBP2; 502 before G2.9l, second terms for G2.9f's empty rows; 501 before G2.9h-b last 4, RHOG; 489 before G2.9h-b batch 3, PR 286; 476 before G2.9h-b batch 2, PR 275; 466 before G2.9h batch 1, PR 271). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183, 187, 189, 190, 193, 194, 196, 201, 264, 271, 273, 275, 283, 284, 286 and 288 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 5 of 100 small (cystinosis, G3.15z-c; atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G2.17e batch 9: phrase-search pinned cells with short names** — Opus 5.5, worktree, 2026-12-26 (from G2.17e batch 8
+  Next step). Moves the G2 cells floor.
+- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** — Opus 5.5, worktree, 2026-12-26 (coordinator restart).
 ## Ready
+- **G3.17j-recipe Fix the IGF1R rerun recipe and disclose 21677284's whole-body result** (tiny, doc; from CodeRabbit on
+  PR 727). (1) `docs/g3-joins.md` IGF1R rerun recipe omits `render_step_chains.py`, so a from-merge-base rerun leaves the
+  5 chains out and the committed-chain test fails; add the Type 2 diabetes `render_step_chains.py` step. (2) The table
+  lists 21677284 as sound support but not its whole-body glucose-intolerance result; disclose it in the evidence note and
+  either scope the hepatic/hyperglycemia chains to cell-level insulin sensitivity or record the open organismal question.
+- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
+  local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
+  matrix breakdown and remodeling side by side as results of elastase, not injury causing remodeling. Add it to
+  `data/evidence/cystic_fibrosis/rejected.tsv` for `neutrophilElastaseMediatedTissueInjury__airwayRemodeling`, rerun
+  `link_evidence.py review` (no model call) and `skeleton_chains.py`; 42397467 alone keeps the link at the bar, so CF
+  steps should not move (check with `g3.py`). Recipe in `docs/g3-joins.md`, "G3.12r-g".
 - **G2.19f batch 9: g2.19f8-reviews for batch 8's 19 short processes + the last clean human group-9 processes**
   (bulk, ~1 hour; from G2.19f batch 8). `block-reviews --block "G2.19f batch 8"` (add the block to `REVIEW_BLOCKS` and
   the round to `ROUNDS`, as batch 8 did for batch 7): 18 misses (alpha-beta IEL and B-1b differentiation, Peyer's patch
@@ -76,12 +91,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   B lineage cells`. No G2 cell (cells route cannot count them): `pro-T cell lineage commitment` (no lymphoid progenitor
   among the 576), `CD4-positive gamma-delta intraepithelial T cell differentiation`, `non-professional antigen
   presenting cell antigen processing and presentation`. `changelog.d/2026-12-24-G2.19f-batch-8.md`.
-- **G3.12r-n Cystic fibrosis: reject the weak elastase quote** (tiny; Sol's late review of PR 366). 31756380 ("high
-  local elastase concentration ... can result in degradation of extracellular matrix and airway remodelling") names
-  matrix breakdown and remodeling side by side as results of elastase, not injury causing remodeling. Add it to
-  `data/evidence/cystic_fibrosis/rejected.tsv` for `neutrophilElastaseMediatedTissueInjury__airwayRemodeling`, rerun
-  `link_evidence.py review` (no model call) and `skeleton_chains.py`; 42397467 alone keeps the link at the bar, so CF
-  steps should not move (check with `g3.py`). Recipe in `docs/g3-joins.md`, "G3.12r-g".
 - **G2.19f-seeds: phrase-search seeds for the 10 processes two rounds missed** (small, later; from G2.19f batches 7, 8).
   `positive`/`negative extrathymic T cell selection`, `mucosal lymphocyte homeostasis`, `adaptive immune effector
   response`, `toll-like receptor 1 signaling pathway` have no sound quote after batch 6 and `g2.19f6-reviews`; batch 7's
@@ -368,10 +377,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 3 is insulin-stimulated uptake via FATP1, and a knockdown leaves uptake unchanged. Decide whether to add a
   hepatic glucose output (glycogenolysis) node or widen the targets; if yes, re-point the links and rerun `review` (lift
   the `rejected.tsv` lines). Would take T2D genes 31 to 33 of 243.
-- **G3.21a-d-i-t-b-a-a-c-b T2D IGF1R: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-c). `G-IGF1R` says raises
-  insulin receptor signalling, but IGF1R-deficient brown adipocytes and endothelial cells gain insulin sensitivity
-  (`11872675`, `21677284`); only muscle dominant-negative MKR mice (`15231693`, `16507604`) lose it, and their kinase-dead
-  receptor also blocks the insulin receptor through hybrids. Likely flip to lowers, then seed both and run seeds-only.
+- **G3.21a-d-i-t-b-a-a-c-b T2D IGF1R: which sign?** RESOLVED (G3.17j, PR PENDING): flipped raises -> lowers. IGF1R
+  restrains insulin receptor signalling (insulin-resistant IGF1R/IR hybrids); two clean loss-of-function papers are
+  Opus-sound (`11872675`, `21677284`), the MKR dominant-negative evidence for raises is confounded. Sign is a
+  `gene_link_decisions.tsv` row so the GO-reproduction test reproduces it; IGF1R joins, T2D genes 33 -> 34 of 243.
 - **G3.21a-d-i-t-b-a-a-c-c-note T2D: the second-step route is spent for IL12B, PNPLA3, PTPN22, PDE3A** (note; from
   G3.21a-d-i-t-b-a-a-c-c, this PR). The other four of the five have no sound sentence on any step we model: PDE3A is
   the wrong paralog (islet work is all PDE3B; PDE3A only detected), PTPN22 is type 1 / autoimmune diabetes only, PNPLA3
@@ -893,7 +902,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   $0.002), so paper discovery is not the bottleneck; 6 have no experimental seed in the pinned GAF at all. Lever is a
   GO refresh (G3.17-go-refresh), not more papers or a new seeding route. **G3.21a-d-i-t-b-a-a-c (PR 539) joined 6 of
   the 14** (HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4, FBXW7) by citation-sorted title search, so the search was the
-  bottleneck after all; the rest are in G3.21a-d-i-t-b-a-a-c-a, -b, -c.
+  bottleneck after all; the rest are in G3.21a-d-i-t-b-a-a-c-a, -b, -c. **G3.17j (PR PENDING) joined IGF1R** (14th
+  gene) after flipping its sign raises -> lowers (resolves -b), genes 33 -> 34 of 243 (13.6 -> 14.0 percent). **Next
+  step:** no pure-evidence genes remain; the last two routes are parked design decisions for Dan (ACSL1/PGM1 targets,
+  G3.21a-d-i-t-b-a-a-c-a; LPL off-GO hand link, G3.21a-d-i-t-b-a-a-c-c-lpl). Reopen only if a target node is added.
 - **G3.17c-next TNFRSF11A asthma: one strong paper short** (tiny; from G3.17c, PR PENDING). TNFRSF11A is linked on
   airway remodeling with 1 sound paper (PMID 39155739, Tnfrsf11a +/- mice attenuate HDM remodeling); a 2nd
   independent asthma airway-remodeling paper (RANKL/RANK -> remodeling) would join it. RUNX1 stays unsupported (its
@@ -1216,11 +1228,12 @@ Days 1 to 3:
     because gate names hold both ("Ly49H(+)NK1.1(+) NK cells", "Ly6C+MHCII+ monocytes"): papers use the gate as a
     label and never state it. Revisit only if Dan's name-entailed lineage call (G2.16f, Blocked on Dan) lands and is
     widened to markers in the name.
-  - **Not worth doing:** more search on group A's 66 pinned cells (G2.17e batch 8+: both rounds spent, expected 5 of
-    100); group G's 81 name-only cells (expected 5 for 6 hours); Cell Taxonomy as a marker import (4 of 24 sampled
+  - **Not worth doing:** more open search on group A's pinned cells (both rounds spent; phrase search does pay:
+    G2.17e batch 8 gained 8 of 12); group G's 81 name-only cells (expected 5 for 6 hours); Cell Taxonomy as a marker import (4 of 24 sampled
     cells had the marker in the cited abstract; licence is academic use only; a fifth of it is CellMarker's rows).
-- **G2.17e The other 92 CL-marker cells with no function in their definition (batch 8+)** (bulk; from G2.17e batch 7).
-  **G2.18 (2026-12-14): stop here; the G2.18 tasks above pay more.**
+- **G2.17e The other 84 CL-marker cells with no function in their definition (batch 9+)** (bulk, about an hour a batch;
+  from G2.17e batch 8). **G2.18 (2026-12-14): stop here; the G2.18 tasks above pay more** (stood until batch 8 showed
+  the phrase route pays; see its Next step below).
   **Rule 4 step-out (2026-12-13, Neon):** across all 171 cells with lineage, marker and paper but no function (163
   CL-marker + 8 HuBMAP-only), `cl-full.obo` and `cl-plus.obo` (v2026-11-13) have **0** `capable_of` (`RO:0002215`),
   `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms; `go-plus.json.gz` references 3 and
@@ -1259,6 +1272,24 @@ Days 1 to 3:
   (PMID 38446855), not receptor editing. Fraction E stays without a quote.
   92 cells remain: 66 pinned without a quote, 26 unpinned (the 24 splits, `immature NK T cell stage IV, mouse`, tonsil
   centroblast).
+  **Batch 8 (G2.17e batch 8, 2026-12-24, Opus 5.5): phrase search, 8 of 12 cells gained (cells 274 to 282).** Route
+  (b) above, widened: Europe PMC exact-phrase search of open-access full texts (`sentence_search.py`) for the cell's
+  own name as papers write it ("CD4+TEM cells", "Langerin+ dDCs", "CD8α−Sirpα+ cDCs", "multinucleated osteoclasts")
+  with an act; new candidate rows from those sentences in a `# G2.17e batch 8` block (`-function2` links), run
+  seeds-only (`--max-papers 0 --paragraphs 16`, round `g2.17e8`). Haiku marked 24 sound, Opus kept 18. Gained:
+  effector memory CD4 T cell, CD4 exhausted T cell, IgD-negative class switched memory B cell, splenic white pulp
+  macrophage, langerin-positive dermal DC (migration only: its cross-presentation row was dropped, as its parent
+  CD103-positive DC holds that candidate, D9 test), CD8-alpha-negative thymic cDC, multinuclear osteoclast, CD8αα αβ IEL.
+  Opus turned down the other 4 as a broader or narrower population: CD45RO+ CD8 memory ("CD8+ memory T cells"), lung
+  CD103+ CD8 TRM (tumour clones), small intestine lamina propria lymphocyte (IL-22 from "intestinal" LPLs, no small
+  intestine), KLRG1+ ILC (IL-5 from its ILC2 progeny). Searched, nothing to pin: Bm1, Bm5, fraction F, pre-NK, bone
+  marrow segmented neutrophil, human mature NKT, tonsil centroblast, CD86+ plasmablast.
+  **Next step (batch 9):** the same phrase route pays where papers have a short name for the cell (8 of 12 here, after
+  both open rounds found 0 for most). Try the other pinned cells with such a name: the CCR4+ Treg splits, CD34- CD117+
+  and CD56+ CD117+ ILCs, CD1a+ and interstitial DC maturation states, Gr1+ CD43+ monocyte, immature NK subsets by
+  marker, the 3 alveolar macrophage and monocyte clusters (CCL3+, MT+, BAG3+), granzyme H CD8 T cell; and a second
+  phrase for the 4 Opus turned down ("small intestinal lamina propria lymphocytes", "lung CD103+ CD8+ TRM" in
+  infection, "CD45RO+CD8+ T cells" with IFN-γ, "KLRG1+ ILCs produced").
   **Next step:** the pinned 66 have had both rounds; more search on the same pins is unlikely to pay (batch 7: 1 cell
   from 16). Either (a) re-pin with other GO processes where review text gives one (e.g. Bm1, whose review sentence
   says "Bm1 and Bm2 can become activated", PMID 33467204, Haiku: side-by-side list), or (b) phrase-search full texts

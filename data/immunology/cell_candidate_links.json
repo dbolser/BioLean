@@ -8179,6 +8179,350 @@
      "curie": "GO:0097282"
     }
    }
+  },
+  {
+   "id": "CL_0000905-function2",
+   "kind": "cell",
+   "agent": "effector memory CD4-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "CD4-positive, alpha-beta memory T cell with the phenotype CCR7-negative, CD127-positive, CD45RA-negative, CD45RO-positive, and CD25-negative. Also called: effector CD4-positive, alpha-beta memory T cell; effector CD4-positive, alpha-beta memory T lymphocyte; effector CD4-positive, alpha-beta memory T-cell; effector CD4-positive, alpha-beta memory T-lymphocyte; effector memory CD4-positive, alpha-beta T lymphocyte; effector memory CD4-positive, alpha-beta T-cell; effector memory CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "37086441",
+    "41618722",
+    "37199578",
+    "22343568"
+   ],
+   "cell": "CL:0000905",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0001203-function2",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+   "effect": "function",
+   "targets": [
+    "interleukin-2 production",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell with memory phenotype indicated by being CD45RO and CD127-positive. This cell type is also described as being CD25-negative. Also called: CD8-positive, alpha-beta memory T lymphocyte, CD45RO-positive; CD8-positive, alpha-beta memory T-cell, CD45RO-positive; CD8-positive, alpha-beta memory T-lymphocyte, CD45RO-positive.",
+   "seed_pmids": [
+    "40242761",
+    "25636730",
+    "20146720",
+    "21926977",
+    "24258910"
+   ],
+   "cell": "CL:0001203",
+   "objects": {
+    "interleukin-2 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032623"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_4033040-function2",
+   "kind": "cell",
+   "agent": "lung resident memory CD8-positive, CD103-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "T cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A lung resident memory CD8-positive, alpha-beta T cell that is CD103-positive. Also called: lung resident memory CD8-positive CD103-positive, alpha-beta T cell; lung TRM CD8-positive, CD103-positive cell; lung TRM CD8-positive, integrin alpha E-positive cell.",
+   "seed_pmids": [
+    "39193473",
+    "35418483",
+    "27776108"
+   ],
+   "cell": "CL:4033040",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    }
+   }
+  },
+  {
+   "id": "CL_0020030-function2",
+   "kind": "cell",
+   "agent": "CD4-positive exhausted alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "chemokine production",
+    "interleukin-1 beta production"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive alpha-beta T cell that displays impaired function and altered differentiation as a result of chronic antigenic stimulation (e.g., chronic infection, tumors, or persistent inflammation). This state is characterised by sustained expression of PD-1 as a shared feature. Additional exhaustion-associated molecules, including the transcription factor TOX, and context- or stage-dependent changes in markers such as LAG-3, TIM-3, CD39, and T-bet, may also be observed; however, the expression levels of these molecules vary depending on exhaustion stage and tissue environment. Also called: CD4+ exhausted T lymphocyte; exhausted CD4 T cell; exhausted CD4-positive T cell.",
+   "seed_pmids": [
+    "42158858",
+    "42373228",
+    "31207603",
+    "31390978",
+    "36907685",
+    "38166256"
+   ],
+   "cell": "CL:0020030",
+   "objects": {
+    "chemokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032602"
+    },
+    "interleukin-1 beta production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032611"
+    }
+   }
+  },
+  {
+   "id": "CL_4052108-function2",
+   "kind": "cell",
+   "agent": "IgD-negative class switched memory B cell",
+   "effect": "function",
+   "targets": [
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A class switched memory B cell that lacks IgD on the cell surface.",
+   "seed_pmids": [
+    "42575251",
+    "20839340",
+    "32741082",
+    "36617261",
+    "37254600"
+   ],
+   "cell": "CL:4052108",
+   "objects": {
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0000876-function2",
+   "kind": "cell",
+   "agent": "splenic white pulp macrophage",
+   "effect": "function",
+   "targets": [
+    "apoptotic cell clearance",
+    "phagocytosis",
+    "erythrocyte clearance"
+   ],
+   "need": 1,
+   "meaning": "A splenic macrophage found in the white pulp of the spleen. Markers include F4/80-negative, CD68-positive, and macrosialin-positive.",
+   "seed_pmids": [
+    "32733446",
+    "41171200",
+    "11207597",
+    "25827019",
+    "31892341",
+    "21394653"
+   ],
+   "cell": "CL:0000876",
+   "objects": {
+    "apoptotic cell clearance": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043277"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "erythrocyte clearance": {
+     "rel": "RO:0002215",
+     "curie": "GO:0034102"
+    }
+   }
+  },
+  {
+   "id": "CL_0002458-function2",
+   "kind": "cell",
+   "agent": "langerin-positive dermal dendritic cell",
+   "effect": "function",
+   "targets": [
+    "dendritic cell migration",
+    "positive regulation of CD8-positive, alpha-beta T cell activation"
+   ],
+   "need": 1,
+   "meaning": "A dermal dendritic cell that is langerin-positive and CD103-positive.",
+   "seed_pmids": [
+    "25085878",
+    "37398665",
+    "39159267",
+    "39654684"
+   ],
+   "cell": "CL:0002458",
+   "objects": {
+    "dendritic cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0036336"
+    },
+    "positive regulation of CD8-positive, alpha-beta T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:2001187"
+    }
+   }
+  },
+  {
+   "id": "CL_0002460-function2",
+   "kind": "cell",
+   "agent": "CD8-alpha-negative thymic conventional dendritic cell",
+   "effect": "function",
+   "targets": [
+    "negative T cell selection",
+    "positive regulation of regulatory T cell differentiation",
+    "dendritic cell migration"
+   ],
+   "need": 1,
+   "meaning": "A conventional thymic dendritic cell that is CD8-alpha-negative. Also called: DC.8-.Th.",
+   "seed_pmids": [
+    "22815949",
+    "24187562",
+    "19273629",
+    "11285302",
+    "26682055",
+    "32079746"
+   ],
+   "cell": "CL:0002460",
+   "objects": {
+    "negative T cell selection": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043383"
+    },
+    "positive regulation of regulatory T cell differentiation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0045591"
+    },
+    "dendritic cell migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0036336"
+    }
+   }
+  },
+  {
+   "id": "CL_0000779-function2",
+   "kind": "cell",
+   "agent": "multinuclear osteoclast",
+   "effect": "function",
+   "targets": [
+    "bone resorption"
+   ],
+   "need": 1,
+   "meaning": "A specialized multinuclear osteoclast, forming a syncytium through the fusion of mononuclear precursor cells, associated with the absorption and removal of bone. Also called: multinucleated osteoclast.",
+   "seed_pmids": [
+    "25489571",
+    "34987201",
+    "33371306",
+    "34177950",
+    "12713016",
+    "29379067",
+    "38903088",
+    "9415452"
+   ],
+   "cell": "CL:0000779",
+   "objects": {
+    "bone resorption": {
+     "rel": "RO:0002215",
+     "curie": "GO:0045453"
+    }
+   }
+  },
+  {
+   "id": "CL_0009044-function2",
+   "kind": "cell",
+   "agent": "lymphocyte of small intestine lamina propria",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte that resides in the lamina propria of the small intestine. Lamina propria leukocytes and intraepithelial lymphocytes are the effector compartments of the gut mucosal immune system. Lymphocytes circulate through gut associated lymphoid tissues until recruitment by intestinal antigens. They are involved in the gut immune response. Also called: gastrointestinal tract (lamina propria) lymphocyte of small intestine; lamina propria lymphocyte of small intestine; small intestine lamina propria lymphocyte.",
+   "seed_pmids": [
+    "41008518",
+    "42187770",
+    "42221959",
+    "26551552"
+   ],
+   "cell": "CL:0009044",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    }
+   }
+  },
+  {
+   "id": "CL_0000915-function2",
+   "kind": "cell",
+   "agent": "CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "An alpha-beta intraepithelial T cell with the phenotype CD8-alpha-alpha-positive located in the columnar epithelium of the gastrointestinal tract. These cells have a memory phenotype of CD2-negative and CD5-negative. Also called: CD8-alpha-alpha-positive, alpha-beta intraepithelial T lymphocyte; CD8-alpha-alpha-positive, alpha-beta intraepithelial T-cell; CD8-alpha-alpha-positive, alpha-beta intraepithelial T-lymphocyte.",
+   "seed_pmids": [
+    "34999729",
+    "11685222"
+   ],
+   "cell": "CL:0000915",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    }
+   }
+  },
+  {
+   "id": "CL_0001075-function2",
+   "kind": "cell",
+   "agent": "KLRG1-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-5 production",
+    "interleukin-13 production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype KLRG1-positive that is a precursor for ILC2 cells. Also called: KLRG1-positive ILC.",
+   "seed_pmids": [
+    "31201208"
+   ],
+   "cell": "CL:0001075",
+   "objects": {
+    "interleukin-5 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032634"
+    },
+    "interleukin-13 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032616"
+    }
+   }
   }
  ]
 }

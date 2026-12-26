@@ -370,7 +370,7 @@ processes	GO:0033151	V(D)J recombination	3	3
 processes	GO:0033152	immunoglobulin V(D)J recombination	2	2	cells:quote
 processes	GO:0033153	T cell receptor V(D)J recombination	0	0	cells:quote
 processes	GO:0034101	erythrocyte homeostasis	3	4	
-processes	GO:0034102	erythrocyte clearance	0	0	cells:cl
+processes	GO:0034102	erythrocyte clearance	0	0	cells:cl cells:quote
 processes	GO:0034130	toll-like receptor 1 signaling pathway	0	0	
 processes	GO:0034134	toll-like receptor 2 signaling pathway	3	3	gocam:gocam
 processes	GO:0034138	toll-like receptor 3 signaling pathway	9	7	cells:go gocam:gocam reactome:pathway
