@@ -81,13 +81,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   papers' numbering; replace them (stage III: IL-4 and IL-17, the papers' stage 2; batch 10's stage III row is already on
   stage 2) and check that no counted quote
   names the wrong stage (stage II's 30013556 is right).
-- **G3.17j-against Record the papers against the IGF1R join and decide whether IGF1R still counts** (small, paid
-  check about $1; from G3.17j-whole-body). The 5 IGF1R chains are cut (`no_chains` on `G-IGF1R`), but the join
-  `IGF1R lowers insulin receptor signalling` still shows 0 papers against and the gene still counts (34 of 243). Put
-  the against quotes found in `docs/g3-joins.md` "G3.17j-whole-body" through `link_evidence.py check` (hepatic IGF1R
-  deletion raises hepatic glucose output `40115165`; teprotumumab hyperglycemia `41767371`; Igf1r+/- rats and mice
-  `41402425`), record the ones that pass as against, then decide: keep the join as a cell-level claim, or drop IGF1R
-  (genes 34 -> 33) because its whole-body effect runs the other way.
 - **G2.19f batch 10: g2.19f9-reviews for batch 9's 8 short processes** (small, ~30 min; from G2.19f batch 9).
   `block-reviews --block "G2.19f batch 9"` (add the block to `REVIEW_BLOCKS` and the round to `ROUNDS`, as batch 9 did
   for batch 8): 5 misses (`type IIb hypersensitivity`, MHC class Ib exogenous and endogenous TAP-independent, peptide
