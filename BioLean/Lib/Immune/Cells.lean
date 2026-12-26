@@ -31,17 +31,17 @@ CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
 with no definition paper whose quote Haiku found and Opus rechecked, and the pinned candidate functions (G2.17h) and
-markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 235 cells have one.
+markers (G2.18a, `expresses`) of cells that have none in CL, once a quote is checked: 241 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 467 with a
-marker, 335 with a function, 315 with all three. The plan's G2 cells layer counts a cell when all
+marker, 341 with a function, 321 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 399 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-289 of 576 (`with_all_paper`); without mouse evidence, 232. -/
+295 of 576 (`with_all_paper`); without mouse evidence, 236. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -356,7 +356,7 @@ def cell_CL_0000576 : Cell := Cell.quote quoted_CL_0000576 <| Cell.mark hubmap_C
    capableOfP .subclass CL_0000576 GO_0043011]⟩
 
 /-- neutrophilic myelocyte -/
-def cell_CL_0000580 : Cell := Cell.cite [(10618520, 1999), (12560239, 2003), (15514007, 2005)] ⟨CL_0000580,
+def cell_CL_0000580 : Cell := Cell.quote quoted_CL_0000580 <| Cell.cite [(10618520, 1999), (12560239, 2003), (15514007, 2005)] ⟨CL_0000580,
   [isA .inferred CL_0000580 CL_0000776,
    isA .subclass CL_0000580 CL_0002087,
    isA .subclass CL_0000580 CL_0002193],
@@ -2556,7 +2556,7 @@ def cell_CL_0002038 : Cell := Cell.mark hubmap_CL_0002038 <| Cell.cite [(1985540
    capableOfP .subclass CL_0002038 GO_0045830]⟩
 
 /-- immature NK T cell stage I, mouse -/
-def cell_CL_0002039 : Cell := Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002039,
+def cell_CL_0002039 : Cell := Cell.quote quoted_CL_0002039 <| Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002039,
   [isA .inferred CL_0002039 CL_0000914],
   [noPmPartP .subclass CL_0002039 PR_000001307,
    noPmPartP .subclass CL_0002039 PR_000001874,
@@ -2575,7 +2575,7 @@ def cell_CL_0002040 : Cell := Cell.quote quoted_CL_0002040 <| Cell.cite [(160877
   []⟩
 
 /-- immature NK T cell stage III, mouse -/
-def cell_CL_0002041 : Cell := Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002041,
+def cell_CL_0002041 : Cell := Cell.quote quoted_CL_0002041 <| Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002041,
   [isA .inferred CL_0002041 CL_0000914,
    developsFrom .subclass CL_0002041 CL_0002040],
   [pmPartP .subclass CL_0002041 PR_000001307,
@@ -2595,7 +2595,7 @@ def cell_CL_0002042 : Cell := Cell.cite [(16087715, 2005), (17589542, 2007), (19
   []⟩
 
 /-- fraction B precursor B cell -/
-def cell_CL_0002047 : Cell := Cell.cite [(18432934, 2004), (37442242, 2023)] ⟨CL_0002047,
+def cell_CL_0002047 : Cell := Cell.quote quoted_CL_0002047 <| Cell.cite [(18432934, 2004), (37442242, 2023)] ⟨CL_0002047,
   [isA .inferred CL_0002047 CL_0002400,
    developsFrom .subclass CL_0002047 CL_0002045],
   [pmPartP .subclass CL_0002047 PR_000001014,
@@ -2625,7 +2625,7 @@ def cell_CL_0002049 : Cell := Cell.cite [(17582343, 2007), (37442242, 2023)] ⟨
   []⟩
 
 /-- fraction C' precursor B cell -/
-def cell_CL_0002050 : Cell := Cell.cite [(17582343, 2007), (37442242, 2023)] ⟨CL_0002050,
+def cell_CL_0002050 : Cell := Cell.quote quoted_CL_0002050 <| Cell.cite [(17582343, 2007), (37442242, 2023)] ⟨CL_0002050,
   [isA .inferred CL_0002050 CL_0000817,
    developsFrom .subclass CL_0002050 CL_0002049],
   [pmPartC .subclass CL_0002050 GO_0035369,
@@ -3040,7 +3040,7 @@ def cell_CL_0002348 : Cell := Cell.quote quoted_CL_0002348 <| Cell.cite [(199492
   []⟩
 
 /-- CD27-high, CD11b-low natural killer cell, mouse -/
-def cell_CL_0002349 : Cell := Cell.cite [(1994922, 1991)] ⟨CL_0002349,
+def cell_CL_0002349 : Cell := Cell.quote quoted_CL_0002349 <| Cell.cite [(1994922, 1991)] ⟨CL_0002349,
   [isA .subclass CL_0002349 CL_0000824,
    developsFrom .subclass CL_0002349 CL_0002345],
   [pmHighP .subclass CL_0002349 PR_000001963,
@@ -5166,12 +5166,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 467 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 335 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 341 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    315 := by decide +kernel
+    321 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 399 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 289 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 232 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 295 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 236 :=
   by decide +kernel
 
 end BioLean.Immune.CL

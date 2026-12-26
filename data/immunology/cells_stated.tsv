@@ -23,7 +23,7 @@ CL:0000545	T-helper 1 cell	1	2	1	1	0	3	0	0	1	10	0	0	8	19375293|20303875|22343568
 CL:0000546	T-helper 2 cell	2	2	1	5	0	2	0	0	0	10	0	0	5	19375293|20103781|22343568
 CL:0000560	band form neutrophil	2	5	0	0	0	0	0	0	0	0	0	0	1	10618520|12560239|15514007
 CL:0000576	monocyte	4	0	3	92	8	14	0	0	5	10	1	0	4	
-CL:0000580	neutrophilic myelocyte	3	6	0	0	0	0	0	0	0	0	0	0	0	10618520|12560239|15514007
+CL:0000580	neutrophilic myelocyte	3	6	0	0	0	0	0	0	0	0	0	0	1	10618520|12560239|15514007
 CL:0000581	peritoneal macrophage	1	7	1	4	0	29	0	0	0	0	0	0	0	15771589|19201820
 CL:0000582	neutrophilic metamyelocyte	3	7	0	0	0	0	0	0	0	0	0	0	0	10618520|12560239|15514007
 CL:0000583	alveolar macrophage	2	8	1	5	0	2	0	0	0	0	2	1	0	
@@ -293,14 +293,14 @@ CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	2	3	0	0	0	0	0
 CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	2	3	0	0	0	0	0	0	0	0	0	0	1	21926977|24258910
 CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	1	3	0	0	0	0	0	0	0	0	0	0	0	16048545
 CL:0002038	T follicular helper cell	3	4	2	0	0	0	0	0	0	20	0	0	0	19855402|20107805|22043829
-CL:0002039	immature NK T cell stage I, mouse	1	5	0	0	0	0	0	0	0	0	0	0	0	16087715|17589542|19423665|26802287|38440725
+CL:0002039	immature NK T cell stage I, mouse	1	5	0	0	0	0	0	0	0	0	0	0	1	16087715|17589542|19423665|26802287|38440725
 CL:0002040	immature NK T cell stage II, mouse	2	3	0	0	0	0	0	0	0	0	0	0	1	16087715|17589542|19423665|26802287|38440725
-CL:0002041	immature NK T cell stage III, mouse	2	4	0	0	0	0	0	0	0	0	0	0	0	16087715|17589542|19423665|26802287|38440725
+CL:0002041	immature NK T cell stage III, mouse	2	4	0	0	0	0	0	0	0	0	0	0	1	16087715|17589542|19423665|26802287|38440725
 CL:0002042	immature NK T cell stage IV, mouse	2	4	0	0	0	0	0	0	0	0	0	0	0	16087715|17589542|19423665|26802287|38440725
-CL:0002047	fraction B precursor B cell	2	3	0	0	0	0	0	0	0	0	0	0	0	18432934|37442242
+CL:0002047	fraction B precursor B cell	2	3	0	0	0	0	0	0	0	0	0	0	3	18432934|37442242
 CL:0002048	late pro-B cell	2	4	0	0	0	0	0	0	0	0	0	0	1	18432934
 CL:0002049	fraction C precursor B cell	2	5	0	0	0	0	0	0	0	0	0	0	0	17582343|37442242
-CL:0002050	fraction C' precursor B cell	2	6	0	0	0	0	0	0	0	0	0	0	0	17582343|37442242
+CL:0002050	fraction C' precursor B cell	2	6	0	0	0	0	0	0	0	0	0	0	2	17582343|37442242
 CL:0002051	CD38-high pre-BCR positive cell	2	2	0	0	0	0	0	0	0	0	0	0	0	18432934
 CL:0002052	fraction D precursor B cell	2	8	0	0	0	0	0	0	0	0	0	0	1	17582343|18432934|37442242
 CL:0002053	CD22-positive, CD38-low small pre-B cell	2	2	0	0	0	0	0	0	0	0	0	0	0	18432934
@@ -352,7 +352,7 @@ CL:0002345	CD27-low, CD11b-low immature natural killer cell, mouse	2	5	0	0	0	0	0
 CL:0002346	Dx5-negative, NK1.1-positive immature natural killer cell, mouse	1	2	0	0	0	0	0	0	0	0	0	0	0	12766763
 CL:0002347	CD27-high, CD11b-high natural killer cell, mouse	2	2	1	0	0	0	0	0	0	0	0	0	0	19949422
 CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	2	2	0	0	0	0	0	0	0	0	0	0	1	1994922
-CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	2	2	0	0	0	0	0	0	0	0	0	0	0	1994922
+CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	2	2	0	0	0	0	0	0	0	0	0	0	2	1994922
 CL:0002378	immature Vgamma2-positive fetal thymocyte	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002393	intermediate monocyte	2	4	0	0	0	0	0	0	0	0	0	0	2	20628149|20870168
 CL:0002394	CD141-positive myeloid dendritic cell	1	1	3	0	0	0	0	0	0	16	0	0	0	20479116|20479115|17332250|20628149
