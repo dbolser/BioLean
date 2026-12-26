@@ -23392,8 +23392,14 @@ d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under 
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
 
-Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
-found by `sentence_search.py` and added as a seed.
+Done (G3.21a-d-i-t-b-a-b-a-a): `sentence_search.py` over Europe PMC (fibronectin/Fn-EDA AND thrombosis AND
+knockout/deficient) found the primary Fn-EDA knockout studies the 2021 review cites. Two seeded (`25700433`
+arterial FeCl3, `26508731` carotid Apoe-null), seeds-only (`--max-papers 0 --keep-earlier`), then an Opus recheck
+of every FN1 quote. Opus kept 6 sound quotes over 3 distinct papers (both primaries + the review), so FN1 meets the
+2-paper bar and joins: CAD genes 23 -> 24 of 154 (14.9 -> 15.6%). The plasma-fibronectin hemostasis quotes
+(`25180602`) and the balance review (`27098513`) were judged not sound (hemostasis and clot structure are
+neighbouring endpoints, not blood coagulation itself). All three sound papers are mouse; a human sentence would
+firm the link (Ready: G3.21a-d-i-t-b-a-b-a-b).
 
 ## G3.43-a: COPD, skeleton, hand links into airflow limitation, 15 drugs and 2 genes joined
 
