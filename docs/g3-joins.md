@@ -25056,9 +25056,8 @@ hepatic glucose overproduction, onto hyperglycemia through beta-cell dysfunction
 insulin secretion. Each is a whole-body claim, and the liver study speaks against the very step the hepatic chain
 passes through. The join `IGF1R lowers insulin receptor signalling` stays: it is a cell-level claim with 2 sound papers,
 and a gene counts by its join to a step, so type 2 diabetes genes stay 34 of 243 and `docs/g3-figures.md` is unchanged.
-None of these quotes was put through the paid check, and they are not recorded on the join as papers against (it still
-shows 0 against); doing that, and deciding whether a gene whose whole-body effect runs the other way should still
-count, is the next task (G3.17j-against).
+Those quotes were not yet put through the paid check, nor recorded on the join as papers against; doing that, and
+deciding whether a gene whose whole-body effect runs the other way should still count, is settled next (G3.17j-against).
 
 **How.** The link `G-IGF1R` in `type_2_diabetes_join_links.json` gains a `no_chains` reason. `render_step_chains.py`
 now leaves out any link that has one, so the statement and join are kept and the cut survives a re-render (the last
@@ -25088,6 +25087,49 @@ Paid cost about $0.91 (Opus extractor $0.15, Opus final check $0.74). No person 
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json \
         BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     L=data/evidence/type_2_diabetes; M=BioLean/Lib/Diseases/Type2Diabetes      # as in "G3.8i": added the 5 IGF1R chains (cut since by `no_chains`)
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    uv run python scripts/coverage/g3.py --write-figures
+
+**G3.17j-against (2026-12-26): 2 of the 3 against-papers pass the paid check; recorded as against; IGF1R stays, genes
+34 of 243; no figure moves.** The three whole-body quotes above went through `link_evidence.py check` with the Opus
+checker. Two are sound refutes of the cell-level link `IGF1R lowers insulin receptor signalling`; the hepatic-deletion
+paper's quotes do not pass, because they name hepatic glucose output and gluconeogenesis but never insulin receptor
+signalling, insulin action or insulin sensitivity (the link's own target). So the join now carries 2 sound papers for
+and 2 against (`sound_supports` 8 quotes from 2 papers, `sound_refutes` 2).
+
+| paper | quote checked | checker verdict |
+|---|---|---|
+| **41402425** (Igf1r+/− mice) | "worsened glucose tolerance and insulin resistance emerges in older Igf1r+/− mice" | **refutes, sound** — names the gene's loss and insulin resistance, the sign opposite to the link (partial IGF1R loss should improve insulin action if the link held) |
+| **41767371** (teprotumumab) | "teprotumumab-induced IGF-1R blockade disrupts glucose homeostasis by ... impairing insulin signaling through internalization of IGF-1R/insulin receptor hybrid complexes" | **refutes, sound** — both ends in the quote, IGF-1R blockade impairs insulin signalling, sign opposite to the link |
+| 41767371 (teprotumumab) | "Safety analysis indicated elevated risks of hyperglycemia (RR, 2.82 ...)" | irrelevant — names neither IGF1R nor its inhibitor; hyperglycemia is not insulin receptor signalling |
+| **40115165** (hepatic IGF1R deletion) | "the absence of IGF1R in hepatocytes reverses the inhibition of HGO ... abolish the benefit ... in improving glucose tolerance" | irrelevant — names IGF1R but the outcome is hepatic glucose output and glucose tolerance, not insulin receptor signalling |
+| 40115165 (hepatic IGF1R deletion) | "in the absence of IR, IGF-1 can mimic the function of insulin and inhibit hepatic gluconeogenesis through its receptor IGF1R" | irrelevant — describes IGF-1/IGF1R substituting for insulin on gluconeogenesis when IR is missing, not a change to insulin receptor signalling |
+
+**The call: keep the join; IGF1R stays, genes 34 of 243.** The two sound support papers show IGF1R loss raising insulin
+sensitivity in specific cell types (endothelium, brown adipocytes); the two sound refutes are systemic (whole-animal
+Igf1r+/− insulin resistance; teprotumumab's GH-mediated systemic insulin resistance). The cell-level claim the join
+makes is the one with sound support, and it is the one the gene counts by — a gene counts by a sound join to a step, and
+the join still meets the bar (`meets_g3_large_bar` true, 2 papers for). Dropping IGF1R for its whole-body direction would
+double-count the objection already acted on when the 5 chains were cut (G3.17j-whole-body); the chains stay cut, so the
+opposite whole-body effect no longer propagates to the disease. What changes is only honesty: the contest is now on the
+record (0 → 2 papers against), where before the join showed 0 against. Type 2 diabetes genes stay 34 of 243 and
+`docs/g3-figures.md` is unchanged (gene chains stay 84; the refutes add evidence to `JoinStatements.lean` but render no
+new chain).
+
+Paid cost about $0.58 (one Opus check of the 5 quotes; the review and the cached re-check added no new API spend). No
+person has checked these marks.
+
+**Rerun (cached).** `$S/igf1r-against.tsv` is a 5-row marks file (columns `link pmid quote stance`, stance `oppose`)
+holding the quotes in the table above:
+
+    D=data/evidence/type_2_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/type_2_diabetes_join_links.json \
+        --quotes $S/igf1r-against.tsv --ids G-IGF1R --out $D --rejected $D/rejected.tsv --checker-model opus \
+        --workers 4 --full-text pmc --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    L=data/evidence/type_2_diabetes; M=BioLean/Lib/Diseases/Type2Diabetes
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments

@@ -1,9 +1,8 @@
 {
- "mode": "run",
+ "mode": "check",
  "prompt_version": "g3.5-v2",
- "searcher_model": "opus",
- "extractor_model": "opus",
- "checker_model": "haiku",
+ "checker_model": "opus",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-5fa7b08f-f28c825aa5c7ec2c/igf1r-against.tsv",
  "links": [
   {
    "link": "T-glipizide",
@@ -698,20 +697,16 @@
   {
    "link": "G-IGF1R",
    "statement": "IGF1R (insulin-like growth factor 1 receptor) lowers Insulin receptor signalling (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
-   "papers_read": 2,
-   "quotes_proposed": 13,
-   "quotes_found_in_paper": 12,
+   "papers_read": null,
+   "quotes_proposed": 18,
+   "quotes_found_in_paper": 17,
    "sound_supports": 8,
-   "sound_refutes": 0,
+   "sound_refutes": 2,
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
-   "cost_searcher_usd": 0.150257,
-   "cost_checker_usd": 0.024744,
-   "cost_per_sound_quote_usd": 0.021875,
-   "seed_pmids": 2,
-   "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 2,
-   "settled_by_seeds": true
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.5751,
+   "cost_per_sound_quote_usd": 0.05751
   },
   {
    "link": "G-IL12B",
@@ -1188,12 +1183,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.150257,
- "cost_checker_usd": 0.024744,
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.5751,
  "links_not_run": 74,
  "links_waiting": 0,
- "sound_quotes": 239,
- "cost_total_usd": 0.175001,
+ "sound_quotes": 241,
+ "cost_total_usd": 0.5751,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

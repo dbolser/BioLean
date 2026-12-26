@@ -419,7 +419,9 @@ def gene_IGF1R_insulinSignalling : Statement where
   claim := .effect g_igf1r .neg (.process s_insulinResistance)
   evidence := [
     { pmid := 11872675, year := 2002, kind := .inVitro, polarity := .supports, note := "Upon insulin stimulation, tyrosine phosphorylation of (insulin receptor substrate-1) IRS-1 was much higher in IGF-IR(-/-) brown adipocytes, although IRS-1 protein content was reduced." },
-    { pmid := 21677284, year := 2011, kind := .inVitro, polarity := .supports, note := "Complementary studies in human umbilical vein EC in which IGF-1R was reduced using siRNA confirmed that reducing IGF-1R has favorable effects on NO bioavailability and EC insulin sensitivity." }
+    { pmid := 21677284, year := 2011, kind := .inVitro, polarity := .supports, note := "Complementary studies in human umbilical vein EC in which IGF-1R was reduced using siRNA confirmed that reducing IGF-1R has favorable effects on NO bioavailability and EC insulin sensitivity." },
+    { pmid := 41402425, year := 2025, kind := .mechanistic, polarity := .refutes, note := "worsened glucose tolerance and insulin resistance emerges in older Igf1r+/− mice" },
+    { pmid := 41767371, year := 2026, kind := .review, polarity := .refutes, note := "Mechanistically, teprotumumab-induced IGF-1R blockade disrupts glucose homeostasis by enhancing growth hormone-mediated insulin resistance and impairing insulin signaling through internalization of IGF-1R/insulin receptor hybrid complexes." }
   ]
 
 -- gene_IL12B_adiposeInflammation: no sound quote, no statement.
