@@ -621,7 +621,7 @@ processes	GO:0090715	immunological memory formation process	0	0
 processes	GO:0090716	adaptive immune memory response	1	1	
 processes	GO:0090717	adaptive immune memory response involving T cells and B cells	2	1	
 processes	GO:0090718	adaptive immune effector response	0	0	
-processes	GO:0090719	adaptive immune effector response involving T cells and B lineage cells	0	0	
+processes	GO:0090719	adaptive immune effector response involving T cells and B lineage cells	0	0	cells:quote
 processes	GO:0090720	primary adaptive immune response	1	1	
 processes	GO:0090721	primary adaptive immune response involving T cells and B cells	1	1	
 processes	GO:0097021	lymphocyte migration into lymphoid organs	1	2	
