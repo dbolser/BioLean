@@ -8523,6 +8523,285 @@
      "curie": "GO:0032616"
     }
    }
+  },
+  {
+   "id": "CL_0001047-function2",
+   "kind": "cell",
+   "agent": "CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "T cell chemotaxis",
+    "interleukin-10 production"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, CD25-positive, alpha-beta regulatory T cell with the additional phenotype CCR4-positive. Also called: CCR+ Treg; CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T lymphocyte; CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T-cell; CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T-lymphocyte.",
+   "seed_pmids": [
+    "35222362",
+    "42883805",
+    "42179967",
+    "22343568"
+   ],
+   "cell": "CL:0001047",
+   "objects": {
+    "T cell chemotaxis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0010818"
+    },
+    "interleukin-10 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032613"
+    }
+   }
+  },
+  {
+   "id": "CL_0001016-function2",
+   "kind": "cell",
+   "agent": "immature CD1a-positive Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "endocytosis"
+   ],
+   "need": 1,
+   "meaning": "Immature CD1a-positive Langerhans cell is a CD1a-positive Langerhans cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "25889448",
+    "31856198",
+    "32292405",
+    "17850486",
+    "19243617"
+   ],
+   "cell": "CL:0001016",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    }
+   }
+  },
+  {
+   "id": "CL_0002398-function2",
+   "kind": "cell",
+   "agent": "Gr1-positive, CD43-positive monocyte",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "An intermediate monocyte that is Gr1-positive, CD43-positive.",
+   "seed_pmids": [
+    "41097891",
+    "20628149",
+    "27098205"
+   ],
+   "cell": "CL:0002398",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0002344-function2",
+   "kind": "cell",
+   "agent": "CD56-negative, CD161-positive immature natural killer cell, human",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is developmentally immature, has the phenotype CD34-negative, CD56-negative, CD117-positive, CD122-positive,and CD161-positive.",
+   "seed_pmids": [
+    "23162553",
+    "12457618"
+   ],
+   "cell": "CL:0002344",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    }
+   }
+  },
+  {
+   "id": "CL_0002338-function2",
+   "kind": "cell",
+   "agent": "CD56-positive, CD161-positive immature natural killer cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is developmentally immature, has the phenotype CD34-negative, CD56-positive, CD117-positive, CD122-positive,and CD161-positive.",
+   "seed_pmids": [
+    "30405627",
+    "12457618"
+   ],
+   "cell": "CL:0002338",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    }
+   }
+  },
+  {
+   "id": "CL_0001073-function2",
+   "kind": "cell",
+   "agent": "CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype CD34-negative, CD56-positive, CD117-positive. This cell type may include precursors to NK cells and ILC3 cells. Also called: CD34-negative, CD56-positive, CD117-positive ILC; CD34-negative, CD56-positive, CD117-positive ILCP; CD34-negative, CD56-positive, CD117-positive innate lymphoid cell precursor.",
+   "seed_pmids": [
+    "30405627",
+    "33467134",
+    "30193847",
+    "31201208"
+   ],
+   "cell": "CL:0001073",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    }
+   }
+  },
+  {
+   "id": "CL_0002345-function2",
+   "kind": "cell",
+   "agent": "CD27-low, CD11b-low immature natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "An immature natural killer cell that is NK1.1-positive, DX5-positive, Ly49-positive, CD27-low and CD11b-low. This cell type is found in high numbers in the liver.",
+   "seed_pmids": [
+    "30816463",
+    "38375483",
+    "19949422"
+   ],
+   "cell": "CL:0002345",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002346-function2",
+   "kind": "cell",
+   "agent": "Dx5-negative, NK1.1-positive immature natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "An immature natural killer cell that is NK1.1-positive and DX-5 negative.",
+   "seed_pmids": [
+    "30705364",
+    "12766763"
+   ],
+   "cell": "CL:0002346",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    }
+   }
+  },
+  {
+   "id": "CL_4033040-function3",
+   "kind": "cell",
+   "agent": "lung resident memory CD8-positive, CD103-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "granzyme B production"
+   ],
+   "need": 1,
+   "meaning": "A lung resident memory CD8-positive, alpha-beta T cell that is CD103-positive. Also called: lung resident memory CD8-positive CD103-positive, alpha-beta T cell; lung TRM CD8-positive, CD103-positive cell; lung TRM CD8-positive, integrin alpha E-positive cell.",
+   "seed_pmids": [
+    "35108347",
+    "27776108"
+   ],
+   "cell": "CL:4033040",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "granzyme B production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0071613"
+    }
+   }
+  },
+  {
+   "id": "CL_0001203-function3",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "tumor necrosis factor production"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell with memory phenotype indicated by being CD45RO and CD127-positive. This cell type is also described as being CD25-negative. Also called: CD8-positive, alpha-beta memory T lymphocyte, CD45RO-positive; CD8-positive, alpha-beta memory T-cell, CD45RO-positive; CD8-positive, alpha-beta memory T-lymphocyte, CD45RO-positive.",
+   "seed_pmids": [
+    "35741048",
+    "38971819",
+    "40584362",
+    "20146720",
+    "21926977",
+    "24258910"
+   ],
+   "cell": "CL:0001203",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "tumor necrosis factor production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032640"
+    }
+   }
+  },
+  {
+   "id": "CL_0001075-function3",
+   "kind": "cell",
+   "agent": "KLRG1-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "interleukin-22 production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype KLRG1-positive that is a precursor for ILC2 cells. Also called: KLRG1-positive ILC.",
+   "seed_pmids": [
+    "31201208"
+   ],
+   "cell": "CL:0001075",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    }
+   }
   }
  ]
 }
