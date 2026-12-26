@@ -363,10 +363,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 3 is insulin-stimulated uptake via FATP1, and a knockdown leaves uptake unchanged. Decide whether to add a
   hepatic glucose output (glycogenolysis) node or widen the targets; if yes, re-point the links and rerun `review` (lift
   the `rejected.tsv` lines). Would take T2D genes 31 to 33 of 243.
-- **G3.21a-d-i-t-b-a-a-c-b T2D IGF1R: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-c). `G-IGF1R` says raises
-  insulin receptor signalling, but IGF1R-deficient brown adipocytes and endothelial cells gain insulin sensitivity
-  (`11872675`, `21677284`); only muscle dominant-negative MKR mice (`15231693`, `16507604`) lose it, and their kinase-dead
-  receptor also blocks the insulin receptor through hybrids. Likely flip to lowers, then seed both and run seeds-only.
+- **G3.21a-d-i-t-b-a-a-c-b T2D IGF1R: which sign?** RESOLVED (G3.17j, PR PENDING): flipped raises -> lowers. IGF1R
+  restrains insulin receptor signalling (insulin-resistant IGF1R/IR hybrids); two clean loss-of-function papers are
+  Opus-sound (`11872675`, `21677284`), the MKR dominant-negative evidence for raises is confounded. Sign is a
+  `gene_link_decisions.tsv` row so the GO-reproduction test reproduces it; IGF1R joins, T2D genes 33 -> 34 of 243.
 - **G3.21a-d-i-t-b-a-a-c-c-note T2D: the second-step route is spent for IL12B, PNPLA3, PTPN22, PDE3A** (note; from
   G3.21a-d-i-t-b-a-a-c-c, this PR). The other four of the five have no sound sentence on any step we model: PDE3A is
   the wrong paralog (islet work is all PDE3B; PDE3A only detected), PTPN22 is type 1 / autoimmune diabetes only, PNPLA3
@@ -888,7 +888,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   $0.002), so paper discovery is not the bottleneck; 6 have no experimental seed in the pinned GAF at all. Lever is a
   GO refresh (G3.17-go-refresh), not more papers or a new seeding route. **G3.21a-d-i-t-b-a-a-c (PR 539) joined 6 of
   the 14** (HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4, FBXW7) by citation-sorted title search, so the search was the
-  bottleneck after all; the rest are in G3.21a-d-i-t-b-a-a-c-a, -b, -c.
+  bottleneck after all; the rest are in G3.21a-d-i-t-b-a-a-c-a, -b, -c. **G3.17j (PR PENDING) joined IGF1R** (14th
+  gene) after flipping its sign raises -> lowers (resolves -b), genes 33 -> 34 of 243 (13.6 -> 14.0 percent). **Next
+  step:** no pure-evidence genes remain; the last two routes are parked design decisions for Dan (ACSL1/PGM1 targets,
+  G3.21a-d-i-t-b-a-a-c-a; LPL off-GO hand link, G3.21a-d-i-t-b-a-a-c-c-lpl). Reopen only if a target node is added.
 - **G3.17c-next TNFRSF11A asthma: one strong paper short** (tiny; from G3.17c, PR PENDING). TNFRSF11A is linked on
   airway remodeling with 1 sound paper (PMID 39155739, Tnfrsf11a +/- mice attenuate HDM remodeling); a 2nd
   independent asthma airway-remodeling paper (RANKL/RANK -> remodeling) would join it. RUNX1 stays unsupported (its

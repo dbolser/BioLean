@@ -53,7 +53,7 @@ def join_gene_GRB10_insulinSignalling : Derivation (.effect g_grb10 .neg (.proce
 def join_gene_GRB14_insulinSignalling : Derivation (.effect g_grb14 .neg (.process s_insulinResistance)) := lit gene_GRB14_insulinSignalling
 def join_gene_HNF1A_insulinSecretion : Derivation (.effect g_hnf1a .pos (.process s_betaCellDysfunction)) := lit gene_HNF1A_insulinSecretion
 def join_gene_HNF4A_insulinSecretion : Derivation (.effect g_hnf4a .pos (.process s_betaCellDysfunction)) := lit gene_HNF4A_insulinSecretion
--- gene_IGF1R_insulinSignalling: no statement, no join.
+def join_gene_IGF1R_insulinSignalling : Derivation (.effect g_igf1r .neg (.process s_insulinResistance)) := lit gene_IGF1R_insulinSignalling
 -- gene_IL12B_adiposeInflammation: no statement, no join.
 def join_gene_INHBB_insulinSecretion : Derivation (.effect g_inhbb .neg (.process s_betaCellDysfunction)) := lit gene_INHBB_insulinSecretion
 def join_gene_INS_insulinSignalling : Derivation (.effect g_ins .pos (.process s_insulinResistance)) := lit gene_INS_insulinSignalling

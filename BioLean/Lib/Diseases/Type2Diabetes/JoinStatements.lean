@@ -413,7 +413,14 @@ def gene_HNF4A_insulinSecretion : Statement where
     { pmid := 40954556, year := 2025, kind := .observational, polarity := .supports, note := "Mutations in hepatic nuclear factor 4A (HNF4A), the gene encoding this protein, result in reduced insulin secretory responses to glucose at glucose levels above 7mmol/L and the absence of the priming effect of glucose on insulin secretion." }
   ]
 
--- gene_IGF1R_insulinSignalling: no sound quote, no statement.
+def gene_IGF1R_insulinSignalling : Statement where
+  id := "gene_IGF1R_insulinSignalling"
+  text := "IGF1R lowers insulin receptor signalling"
+  claim := .effect g_igf1r .neg (.process s_insulinResistance)
+  evidence := [
+    { pmid := 11872675, year := 2002, kind := .inVitro, polarity := .supports, note := "Upon insulin stimulation, tyrosine phosphorylation of (insulin receptor substrate-1) IRS-1 was much higher in IGF-IR(-/-) brown adipocytes, although IRS-1 protein content was reduced." },
+    { pmid := 21677284, year := 2011, kind := .inVitro, polarity := .supports, note := "Complementary studies in human umbilical vein EC in which IGF-1R was reduced using siRNA confirmed that reducing IGF-1R has favorable effects on NO bioavailability and EC insulin sensitivity." }
+  ]
 
 -- gene_IL12B_adiposeInflammation: no sound quote, no statement.
 

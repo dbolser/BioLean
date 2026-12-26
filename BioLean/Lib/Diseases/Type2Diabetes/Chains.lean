@@ -59,6 +59,8 @@ def chain_gene_GRB10_insulinSignalling_st_insulinResistance_betaCellDysfunction_
   viaProcess (lit gene_GRB10_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit st_betaCellDysfunction_hyperglycemia))
 def chain_gene_GRB14_insulinSignalling_st_insulinResistance_betaCellDysfunction_st_betaCellDysfunction_hyperglycemia :=
   viaProcess (lit gene_GRB14_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit st_betaCellDysfunction_hyperglycemia))
+def chain_gene_IGF1R_insulinSignalling_st_insulinResistance_betaCellDysfunction_st_betaCellDysfunction_hyperglycemia :=
+  viaProcess (lit gene_IGF1R_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit st_betaCellDysfunction_hyperglycemia))
 def chain_gene_INS_insulinSignalling_st_insulinResistance_betaCellDysfunction_st_betaCellDysfunction_hyperglycemia :=
   viaProcess (lit gene_INS_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit st_betaCellDysfunction_hyperglycemia))
 def chain_gene_IRS1_insulinSignalling_st_insulinResistance_betaCellDysfunction_st_betaCellDysfunction_hyperglycemia :=
@@ -111,6 +113,8 @@ def chain_gene_GRB10_insulinSignalling_st_insulinResistance_hepaticGlucoseOverpr
   viaProcess (lit gene_GRB10_insulinSignalling) (viaProcess (lit st_insulinResistance_hepaticGlucoseOverproduction) (lit st_hepaticGlucoseOverproduction_hyperglycemia))
 def chain_gene_GRB14_insulinSignalling_st_insulinResistance_hepaticGlucoseOverproduction_st_hepaticGlucoseOverproduction_hyperglycemia :=
   viaProcess (lit gene_GRB14_insulinSignalling) (viaProcess (lit st_insulinResistance_hepaticGlucoseOverproduction) (lit st_hepaticGlucoseOverproduction_hyperglycemia))
+def chain_gene_IGF1R_insulinSignalling_st_insulinResistance_hepaticGlucoseOverproduction_st_hepaticGlucoseOverproduction_hyperglycemia :=
+  viaProcess (lit gene_IGF1R_insulinSignalling) (viaProcess (lit st_insulinResistance_hepaticGlucoseOverproduction) (lit st_hepaticGlucoseOverproduction_hyperglycemia))
 def chain_gene_INS_insulinSignalling_st_insulinResistance_hepaticGlucoseOverproduction_st_hepaticGlucoseOverproduction_hyperglycemia :=
   viaProcess (lit gene_INS_insulinSignalling) (viaProcess (lit st_insulinResistance_hepaticGlucoseOverproduction) (lit st_hepaticGlucoseOverproduction_hyperglycemia))
 def chain_gene_IRS1_insulinSignalling_st_insulinResistance_hepaticGlucoseOverproduction_st_hepaticGlucoseOverproduction_hyperglycemia :=
@@ -211,6 +215,8 @@ def chain_gene_GRB10_insulinSignalling_insulinSignalling_insulinResistance :=
   viaProcess (lit gene_GRB10_insulinSignalling) (lit insulinSignalling_insulinResistance)
 def chain_gene_GRB14_insulinSignalling_insulinSignalling_insulinResistance :=
   viaProcess (lit gene_GRB14_insulinSignalling) (lit insulinSignalling_insulinResistance)
+def chain_gene_IGF1R_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_IGF1R_insulinSignalling) (lit insulinSignalling_insulinResistance)
 def chain_gene_INS_insulinSignalling_insulinSignalling_insulinResistance :=
   viaProcess (lit gene_INS_insulinSignalling) (lit insulinSignalling_insulinResistance)
 def chain_gene_IRS1_insulinSignalling_insulinSignalling_insulinResistance :=
@@ -283,6 +289,8 @@ def chain_gene_GRB10_insulinSignalling_st_insulinResistance_betaCellDysfunction_
   viaProcess (lit gene_GRB10_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_gene_GRB14_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaProcess (lit gene_GRB14_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_IGF1R_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_IGF1R_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_gene_INS_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaProcess (lit gene_INS_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_gene_IRS1_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
@@ -331,6 +339,8 @@ def chain_gene_GRB10_insulinSignalling_insulinSignalling_type2Diabetes :=
   viaProcess (lit gene_GRB10_insulinSignalling) (lit insulinSignalling_type2Diabetes)
 def chain_gene_GRB14_insulinSignalling_insulinSignalling_type2Diabetes :=
   viaProcess (lit gene_GRB14_insulinSignalling) (lit insulinSignalling_type2Diabetes)
+def chain_gene_IGF1R_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_IGF1R_insulinSignalling) (lit insulinSignalling_type2Diabetes)
 def chain_gene_INS_insulinSignalling_insulinSignalling_type2Diabetes :=
   viaProcess (lit gene_INS_insulinSignalling) (lit insulinSignalling_type2Diabetes)
 def chain_gene_IRS1_insulinSignalling_insulinSignalling_type2Diabetes :=

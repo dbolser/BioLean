@@ -12,7 +12,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 5 of 100 small.
 
 - Parkinson's disease (`parkinsons`): lowest 70.7 percent, set by symptoms; symptoms 41 of 58 (70.7), genes 28 of 39 (71.8), treatments 22 of 27 (81.5), steps 35 of 38 (92.1).
 - Alzheimer's disease (`alzheimers`): lowest 70.6 percent, set by genes; symptoms 35 of 43 (81.4), genes 36 of 51 (70.6), treatments 7 of 7 (100.0), steps 26 of 31 (83.9).
-- Type 2 diabetes (`type_2_diabetes`): lowest 13.6 percent, set by genes; symptoms 2 of 3 (66.7), genes 33 of 243 (13.6), treatments 22 of 41 (53.7), steps 8 of 13 (61.5).
+- Type 2 diabetes (`type_2_diabetes`): lowest 14.0 percent, set by genes; symptoms 2 of 3 (66.7), genes 34 of 243 (14.0), treatments 22 of 41 (53.7), steps 8 of 13 (61.5).
 - Type 1 diabetes (`type_1_diabetes`): lowest 41.9 percent, set by genes; symptoms 6 of 8 (75.0), genes 13 of 31 (41.9), treatments 6 of 6 (100.0), steps 10 of 13 (76.9).
 - Rheumatoid arthritis (`rheumatoid_arthritis`): lowest 76.4 percent, set by genes; symptoms 28 of 36 (77.8), genes 55 of 72 (76.4), treatments 26 of 33 (78.8), steps 13 of 16 (81.2).
 - Multiple sclerosis (`multiple_sclerosis`): lowest 53.3 percent, set by genes; symptoms 21 of 22 (95.5), genes 8 of 15 (53.3), treatments 22 of 27 (81.5), steps 10 of 13 (76.9).
