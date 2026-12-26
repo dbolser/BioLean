@@ -64,7 +64,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G2.17e batch 10: phrase-search the last pinned cells** (Opus 5.5, worktree; 2026-12-26 16:0x). Coordinator-C(hourly). Moves the G2 cells floor.
 - **G2.19f batch 9: g2.19f8-reviews + pin clean group-9 processes** (Opus 5.5, worktree; 2026-12-26 16:0x). Coordinator-C(hourly).
-- **G3.17j-whole-body: do the IGF1R→hyperglycemia T2D chains stand?** (Fable 5.2, worktree; 2026-12-26 16:0x). Coordinator-C(hourly).
 ## Ready
 - **G2.17e batch 10: phrase-search the last pinned cells with a short name** (bulk, about an hour; from G2.17e batch
   9). Batches 8 and 9 phrase-searched 30 cells and gained 15. List the pinned CL-marker cells still without a confirmed
